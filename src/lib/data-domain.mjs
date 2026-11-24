@@ -3,11 +3,7 @@ export const COLLECTION_MODES = {
   'taccap-g1': '不带头显',
   unknown: '采集模式未标注',
 }
-// Explicitly reviewed aliases; collection modes and unrelated suffixes stay distinct.
-const ENGLISH_ALIASES = {
-  'xtac-umi-g1': {'insert-locating-pin-b':'insert-locating-pin'},
-}
-export function datasetIdentity(dataset) {
+function rawIdentity(dataset) {
   const slug=dataset.repo_id.split('/').at(-1)
   let mode=dataset.collection_mode||'unknown'
   if(slug.startsWith('xtac-umi-g1-'))mode='xtac-umi-g1'
@@ -21,37 +17,61 @@ export function datasetIdentity(dataset) {
     const parsed=new Date(`${date.slice(0,4)}-${date.slice(4,6)}-${date.slice(6,8)}T00:00:00Z`)
     if(Number.isFinite(parsed.getTime())&&parsed.toISOString().slice(0,10).replaceAll('-','')===date){batch=match[1];english=english.slice(0,-match[0].length)}
   }
-  const canonical=ENGLISH_ALIASES[mode]?.[english]||english
-  return {collection_mode:mode,english_name:canonical,...(canonical!==english?{source_english_name:english}:{}),batch,record_kind:dataset.platform==='inventory'?'summary':batch?'batch':'published'}
+  return {collection_mode:mode,english_name:english,batch,record_kind:dataset.platform==='inventory'?'summary':batch?'batch':'published'}
+}
+const nameIndexes=new WeakMap()
+export function knownEnglishNames(datasets,tasks=[]) {
+  // Dataset identities are immutable in the editor; refresh replaces the array.
+  let index=nameIndexes.get(datasets)
+  if(!index||index.count!==datasets.length){
+    index={count:datasets.length,names:new Set(datasets.map(d=>rawIdentity(d).english_name))}
+    nameIndexes.set(datasets,index)
+  }
+  return new Set([...index.names,...tasks.flatMap(t=>t.english_names||[])])
+}
+export function datasetIdentity(dataset,knownNames) {
+  const identity=rawIdentity(dataset),english=identity.english_name
+  const match=/^(.+)[-_][a-z]$/i.exec(english)
+  const recognized=['xtac-umi-g1','taccap-g1'].includes(identity.collection_mode)
+  const confirmed=match&&(knownNames?.has(match[1])||(dataset.source_english_name===english&&dataset.english_name===match[1]))
+  return recognized&&confirmed?{...identity,english_name:match[1],source_english_name:english}:identity
 }
 function sumKnown(records,field) {
   const values=records.map(d=>field==='hours'?d.duration?.total_hours:d[field])
   return values.length&&values.every(v=>typeof v==='number'&&Number.isFinite(v))?values.reduce((a,b)=>a+b,0):null
 }
-// Prefer one published repository; otherwise use individual batches. A mirror
-// with the same mode/name/date is counted once, preferring Hugging Face.
-export function selectRecords(records,platform='all') {
+// Prefer the main publication; otherwise count each published letter variant
+// once. Without publications, use batches keyed by mode/original name/date.
+export function selectRecords(records,platform='all',knownNames=knownEnglishNames(records)) {
   const candidates=records.filter(d=>['huggingface','modelscope'].includes(d.platform)&&(platform==='all'||d.platform===platform))
-  const published=candidates.filter(d=>!datasetIdentity(d).batch)
+  const identify=d=>datasetIdentity(d,knownNames)
+  const published=candidates.filter(d=>!identify(d).batch)
+  const prefer=items=>items.find(d=>d.platform==='huggingface'&&d.duration)||items.find(d=>d.duration)||items[0]
   if(published.length){
-    const knownHF=published.filter(d=>d.platform==='huggingface'&&d.duration)
-    const known=published.filter(d=>d.duration)
-    const preferred=knownHF.length?knownHF:known.length?known:published
-    return [preferred.find(d=>!datasetIdentity(d).source_english_name)||preferred[0]]
+    const canonical=published.filter(d=>!identify(d).source_english_name)
+    if(canonical.length)return [prefer(canonical)]
+    const variants=new Map()
+    for(const d of published){
+      const id=identify(d),key=id.collection_mode+'|'+id.source_english_name
+      if(!variants.has(key))variants.set(key,[])
+      variants.get(key).push(d)
+    }
+    return [...variants.values()].map(prefer)
   }
   const batches=new Map()
   for(const d of candidates.sort((a,b)=>Number(b.platform==='huggingface')-Number(a.platform==='huggingface'))){
-    const id=datasetIdentity(d),key=id.collection_mode+'|'+id.english_name+'|'+id.batch
+    const id=identify(d),key=id.collection_mode+'|'+(id.source_english_name||id.english_name)+'|'+id.batch
     if(!batches.has(key))batches.set(key,d)
   }
   return [...batches.values()]
 }
 export function taskDataRows(task,datasets,{mode='all',platform='all',split=false}={}) {
+  const names=knownEnglishNames(datasets,[task])
   const related=new Set(task.related_datasets||[])
   const groups=new Map()
   for(const d of datasets){
     if(!related.has(d.id))continue
-    const identity=datasetIdentity(d)
+    const identity=datasetIdentity(d,names)
     if(mode!=='all'&&identity.collection_mode!==mode)continue
     const key=identity.collection_mode+'|'+identity.english_name
     if(!groups.has(key))groups.set(key,[])
@@ -59,10 +79,10 @@ export function taskDataRows(task,datasets,{mode='all',platform='all',split=fals
   }
   const rows=[]
   for(const records of groups.values()){
-    const identity=datasetIdentity(records[0])
+    const identity=datasetIdentity(records[0],names)
     const platforms=split?['huggingface','modelscope'].filter(p=>(platform==='all'||platform===p)&&records.some(d=>d.platform===p)):[platform]
     for(const source of platforms){
-      const selected=selectRecords(records,source)
+      const selected=selectRecords(records,source,names)
       const summary=records.find(d=>d.platform==='inventory')
       const fallback=!selected.length&&source==='all'?summary:null
       const chosen=selected.length?selected:fallback?[fallback]:[]
@@ -80,31 +100,48 @@ export function taskDataHours(rows) {
   return rows.length && rows.every(r=>typeof r.hours==='number'&&Number.isFinite(r.hours))
     ? rows.reduce((sum,row)=>sum+row.hours,0) : null
 }
+export function inventorySummaryHours(datasets) {
+  const names=knownEnglishNames(datasets),groups=new Map()
+  for(const d of datasets.filter(d=>d.platform==='inventory')){
+    const id=datasetIdentity(d,names),key=id.collection_mode+'|'+id.english_name
+    if(!groups.has(key)||!id.source_english_name)groups.set(key,d)
+  }
+  return [...groups.values()].reduce((sum,d)=>sum+(d.duration?.total_hours||0),0)
+}
 export function enrichSnapshot(snapshot) {
   const datasets=snapshot.datasets
+  const names=knownEnglishNames(datasets,snapshot.tasks)
   const catalogGroups=new Map()
   for(const d of datasets){
-    Object.assign(d,datasetIdentity(d))
+    const identity=datasetIdentity(d,names)
+    delete d.source_english_name
+    Object.assign(d,identity)
     if(d.platform!=='inventory'){
       const key=d.collection_mode+'|'+d.english_name
       if(!catalogGroups.has(key))catalogGroups.set(key,[])
       catalogGroups.get(key).push(d)
     }
   }
-  for(const d of datasets.filter(d=>d.platform==='inventory')){
+  const summaries=datasets.filter(d=>d.platform==='inventory')
+  for(const d of summaries)d.reported_duration=d.reported_duration||structuredClone(d.duration)
+  for(const d of summaries){
     d.reported_duration=d.reported_duration||structuredClone(d.duration)
     d.reported_source_platforms=['huggingface','modelscope']
     const records=catalogGroups.get(d.collection_mode+'|'+d.english_name)||[]
     d.source_platforms=[...new Set(records.map(r=>r.platform))]
-    const selected=selectRecords(records)
+    const selected=selectRecords(records,'all',names)
     const hours=sumKnown(selected,'hours')
     d.stats_basis=hours!==null?'platform_catalog':'stock_snapshot'
     if(hours!==null){d.duration={total_hours:hours,total_seconds:hours*3600};d.episodes=sumKnown(selected,'episodes');d.total_frames=sumKnown(selected,'total_frames')??undefined}
-    else d.duration=structuredClone(d.reported_duration)
+    else {
+      const hours=summaries.filter(s=>s.collection_mode===d.collection_mode&&s.english_name===d.english_name).reduce((sum,s)=>sum+(s.reported_duration?.total_hours||0),0)
+      d.duration={total_hours:hours,total_seconds:hours*3600}
+    }
   }
   for(const task of snapshot.tasks){
     task.code=task.code.replace(/^TV-/,'XR-')
     if(task.english_names_mode==='manual'){
+      task.english_names=[...new Set((task.english_names||[]).map(name=>datasets.find(d=>d.source_english_name===name)?.english_name||name))]
       const names=new Set(task.english_names||[])
       const ids=datasets.filter(d=>names.has(d.english_name)).map(d=>d.id)
       task.related_datasets=ids
@@ -140,7 +177,7 @@ export function enrichSnapshot(snapshot) {
   snapshot.metadata.unmatched_inventory=datasets.filter(d=>d.platform==='inventory'&&!d.related_tasks.length).map(d=>({dataset_id:d.id,task_name:d.name,row:d.provenance?.[0]?.row||0}))
   snapshot.metadata.warnings=snapshot.metadata.warnings.filter(w=>!/^\d+条存量记录未找到/.test(w))
   if(snapshot.metadata.unmatched_inventory.length)snapshot.metadata.warnings.push(`${snapshot.metadata.unmatched_inventory.length}条存量记录未找到确定规划关联，保留待确认，不猜测供应方。`)
-  snapshot.metadata.statistics.inventory_hours=datasets.filter(d=>d.platform==='inventory').reduce((n,d)=>n+(d.duration?.total_hours||0),0)
+  snapshot.metadata.statistics.inventory_hours=inventorySummaryHours(datasets)
   snapshot.metadata.statistics.stock_reported_hours=datasets.filter(d=>d.platform==='inventory').reduce((n,d)=>n+(d.reported_duration?.total_hours||0),0)
   snapshot.metadata.statistics.total_mappings=snapshot.tasks.filter(t=>t.related_datasets?.length).length
   snapshot.metadata.statistics.coverage_rate=Number((snapshot.tasks.length?snapshot.metadata.statistics.total_mappings/snapshot.tasks.length*100:0).toFixed(2))

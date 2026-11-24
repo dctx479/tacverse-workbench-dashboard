@@ -495,7 +495,10 @@
       "name": "整理桌面小物件",
       "aliases": [
         "整理桌面小物件",
-        "整理桌面小物件"
+        "arrange-desk-items-a",
+        "xtac-umi-g1-arrange-desk-items-a",
+        "arrange-desk-items-b",
+        "xtac-umi-g1-arrange-desk-items-b"
       ],
       "sources": [
         "qianjue"
@@ -555,6 +558,8 @@
       "related_datasets": [
         "inventory-8d088f6d4374ce7b",
         "inventory-d77fecbffb23ac0e",
+        "huggingface-476dd6d69397d408",
+        "huggingface-75e23729f936e06e",
         "huggingface-9efabb1cb442b090",
         "huggingface-0ed6ff8545988912",
         "huggingface-58b9a69864fc02b7",
@@ -5418,7 +5423,10 @@
       "name": "安装压缩弹簧到定位柱",
       "aliases": [
         "安装压缩弹簧到定位柱",
-        "安装压缩弹簧到定位柱"
+        "install-compression-spring-b",
+        "xtac-umi-g1-install-compression-spring-b",
+        "install-compression-spring-a",
+        "xtac-umi-g1-install-compression-spring-a"
       ],
       "sources": [
         "qianjue"
@@ -5482,6 +5490,8 @@
       "related_datasets": [
         "inventory-00501962d10afcc1",
         "inventory-6b408c7eb673cbcb",
+        "huggingface-8d2b3221f18458cc",
+        "huggingface-9b137ef8dc8c9897",
         "huggingface-c01e7c609ae887f8",
         "huggingface-70f5c762caa45dca",
         "huggingface-df9b6f2f514c1159",
@@ -6938,7 +6948,10 @@
       "name": "打开鞋盒取物",
       "aliases": [
         "打开鞋盒取物",
-        "打开鞋盒取物"
+        "operate-shoe-box-b",
+        "taccap-g1-operate-shoe-box-b",
+        "operate-shoe-box-a",
+        "taccap-g1-operate-shoe-box-a"
       ],
       "sources": [
         "qianjue"
@@ -7000,6 +7013,8 @@
       ],
       "related_datasets": [
         "inventory-a60312f3a179782b",
+        "huggingface-fc9c37492b34b6cc",
+        "huggingface-3a0211d78755ded9",
         "huggingface-d97dba39f6eda9a3",
         "huggingface-9d8dc812d5035120",
         "huggingface-6a70eed056c12c55",
@@ -10342,7 +10357,10 @@
       "name": "从轴槽中拆下O形圈",
       "aliases": [
         "从轴槽中拆下O形圈",
-        "从轴槽中拆下O形圈"
+        "remove-oring-b",
+        "xtac-umi-g1-remove-oring-b",
+        "remove-oring-a",
+        "xtac-umi-g1-remove-oring-a"
       ],
       "sources": [
         "qianjue"
@@ -10405,6 +10423,8 @@
       "related_datasets": [
         "inventory-455087e7b492ec41",
         "inventory-dddb96696c1742e3",
+        "huggingface-5b8fd0e4c466c101",
+        "huggingface-5fa5cbba70ce297f",
         "huggingface-25913dee987e92df",
         "huggingface-248b9ff961966ede",
         "huggingface-76766154c9a24fc7",
@@ -14434,7 +14454,9 @@
       "aliases": [
         "插入定位销到孔位",
         "insert-locating-pin-b",
-        "xtac-umi-g1-insert-locating-pin-b"
+        "xtac-umi-g1-insert-locating-pin-b",
+        "insert-locating-pin-a",
+        "xtac-umi-g1-insert-locating-pin-a"
       ],
       "sources": [
         "qianjue"
@@ -14497,6 +14519,7 @@
       ],
       "related_datasets": [
         "inventory-2677e87c0e016de5",
+        "huggingface-7bf70b43037044a5",
         "huggingface-a1e479ff6219b095",
         "huggingface-b96585317956dc60",
         "huggingface-c15a21689046e557",
@@ -30548,11 +30571,11 @@
       "layout": "带头显",
       "collection_type": "带头显",
       "status": "unknown",
-      "episodes": 2639,
+      "episodes": 2594,
       "size_bytes": null,
       "duration": {
-        "total_hours": 44.796853,
-        "total_seconds": 161268.6708
+        "total_hours": 44.342518999999996,
+        "total_seconds": 159633.0684
       },
       "tags": {
         "scene": [],
@@ -30598,7 +30621,7 @@
         "modelscope"
       ],
       "stats_basis": "platform_catalog",
-      "total_frames": 4838060
+      "total_frames": 4788992
     },
     {
       "id": "inventory-f3bd5f2bd658795f",
@@ -30795,11 +30818,11 @@
       "layout": "带头显",
       "collection_type": "带头显",
       "status": "unknown",
-      "episodes": 6098,
+      "episodes": 6761,
       "size_bytes": null,
       "duration": {
-        "total_hours": 117.067094,
-        "total_seconds": 421441.53839999996
+        "total_hours": 132.143863,
+        "total_seconds": 475717.90680000006
       },
       "tags": {
         "scene": [],
@@ -30840,7 +30863,7 @@
         "modelscope"
       ],
       "stats_basis": "platform_catalog",
-      "total_frames": 12643246
+      "total_frames": 14271537
     },
     {
       "id": "inventory-2f95eb80d493faf9",
@@ -30850,11 +30873,11 @@
       "layout": "带头显",
       "collection_type": "带头显",
       "status": "unknown",
-      "episodes": 663,
+      "episodes": 6761,
       "size_bytes": null,
       "duration": {
-        "total_hours": 15.076769,
-        "total_seconds": 54276.3684
+        "total_hours": 132.143863,
+        "total_seconds": 475717.90680000006
       },
       "tags": {
         "scene": [],
@@ -30880,7 +30903,7 @@
         }
       ],
       "collection_mode": "xtac-umi-g1",
-      "english_name": "clean-test-tube-turn-upside-down-b",
+      "english_name": "clean-test-tube-turn-upside-down",
       "batch": "",
       "record_kind": "summary",
       "reported_duration": {
@@ -30895,7 +30918,8 @@
         "modelscope"
       ],
       "stats_basis": "platform_catalog",
-      "total_frames": 1628291
+      "total_frames": 14271537,
+      "source_english_name": "clean-test-tube-turn-upside-down-b"
     },
     {
       "id": "inventory-b5e0b193f9043a19",
@@ -30967,11 +30991,11 @@
       "layout": "带头显",
       "collection_type": "带头显",
       "status": "unknown",
-      "episodes": 939,
+      "episodes": 1543,
       "size_bytes": null,
       "duration": {
-        "total_hours": 20.731315,
-        "total_seconds": 74632.734
+        "total_hours": 35.529315,
+        "total_seconds": 127905.53399999999
       },
       "tags": {
         "scene": [
@@ -31021,7 +31045,7 @@
         "modelscope"
       ],
       "stats_basis": "platform_catalog",
-      "total_frames": 2238982
+      "total_frames": 3837166
     },
     {
       "id": "inventory-00501962d10afcc1",
@@ -31031,11 +31055,11 @@
       "layout": "带头显",
       "collection_type": "带头显",
       "status": "unknown",
-      "episodes": 2109,
+      "episodes": 2098,
       "size_bytes": null,
       "duration": {
-        "total_hours": 34.374972,
-        "total_seconds": 123749.8992
+        "total_hours": 33.967278,
+        "total_seconds": 122282.2008
       },
       "tags": {
         "scene": [
@@ -31085,7 +31109,7 @@
         "modelscope"
       ],
       "stats_basis": "platform_catalog",
-      "total_frames": 3712497
+      "total_frames": 3668466
     },
     {
       "id": "inventory-0554e502e8be7c2a",
@@ -31593,11 +31617,11 @@
       "layout": "带头显",
       "collection_type": "带头显",
       "status": "unknown",
-      "episodes": 8835,
+      "episodes": 9568,
       "size_bytes": null,
       "duration": {
-        "total_hours": 103.79244600000001,
-        "total_seconds": 373652.8056
+        "total_hours": 112.48809500000002,
+        "total_seconds": 404957.14200000005
       },
       "tags": {
         "scene": [],
@@ -31638,7 +31662,7 @@
         "modelscope"
       ],
       "stats_basis": "platform_catalog",
-      "total_frames": 11209584
+      "total_frames": 12148714
     },
     {
       "id": "inventory-b4ba08f2bf838f04",
@@ -31648,11 +31672,11 @@
       "layout": "带头显",
       "collection_type": "带头显",
       "status": "unknown",
-      "episodes": 733,
+      "episodes": 9568,
       "size_bytes": null,
       "duration": {
-        "total_hours": 8.695649,
-        "total_seconds": 31304.336399999997
+        "total_hours": 112.48809500000002,
+        "total_seconds": 404957.14200000005
       },
       "tags": {
         "scene": [],
@@ -31678,7 +31702,7 @@
         }
       ],
       "collection_mode": "xtac-umi-g1",
-      "english_name": "pick-up-screw-place-into-bin-b",
+      "english_name": "pick-up-screw-place-into-bin",
       "batch": "",
       "record_kind": "summary",
       "reported_duration": {
@@ -31693,7 +31717,8 @@
         "modelscope"
       ],
       "stats_basis": "platform_catalog",
-      "total_frames": 939130
+      "total_frames": 12148714,
+      "source_english_name": "pick-up-screw-place-into-bin-b"
     },
     {
       "id": "inventory-e09ae2b3e6b16140",
@@ -41933,11 +41958,11 @@
       "layout": "不带头显",
       "collection_type": "不带头显",
       "status": "unknown",
-      "episodes": 2109,
+      "episodes": 1205,
       "size_bytes": null,
       "duration": {
-        "total_hours": 80.13886200000002,
-        "total_seconds": 288499.90320000006
+        "total_hours": 40.626278,
+        "total_seconds": 146254.6008
       },
       "tags": {
         "scene": [
@@ -41987,7 +42012,7 @@
         "huggingface"
       ],
       "stats_basis": "platform_catalog",
-      "total_frames": 8654997
+      "total_frames": 4387638
     },
     {
       "id": "inventory-f14501f7c0d514a8",
@@ -42537,12 +42562,20 @@
       "episodes": 178,
       "size_bytes": 8783015222,
       "tags": {
-        "scene": [],
-        "capability": [],
-        "object": [],
+        "scene": [
+          "工业分拣/上料"
+        ],
+        "capability": [
+          "工具辅助操作"
+        ],
+        "object": [
+          "小型工业零件"
+        ],
         "custom": []
       },
-      "related_tasks": [],
+      "related_tasks": [
+        "task-0d4b0527663ff52e"
+      ],
       "metadata": {
         "created_at": "2026-10-19T11:17:40+00:00",
         "last_modified": "2026-11-10T01:45:04+00:00",
@@ -42574,9 +42607,10 @@
         "cameras": []
       },
       "collection_mode": "xtac-umi-g1",
-      "english_name": "remove-oring-b",
+      "english_name": "remove-oring",
       "batch": "",
-      "record_kind": "published"
+      "record_kind": "published",
+      "source_english_name": "remove-oring-b"
     },
     {
       "id": "huggingface-5fa5cbba70ce297f",
@@ -42588,12 +42622,20 @@
       "episodes": 896,
       "size_bytes": 22600971267,
       "tags": {
-        "scene": [],
-        "capability": [],
-        "object": [],
+        "scene": [
+          "工业分拣/上料"
+        ],
+        "capability": [
+          "工具辅助操作"
+        ],
+        "object": [
+          "小型工业零件"
+        ],
         "custom": []
       },
-      "related_tasks": [],
+      "related_tasks": [
+        "task-0d4b0527663ff52e"
+      ],
       "metadata": {
         "created_at": "2026-10-19T11:04:04+00:00",
         "last_modified": "2026-11-10T01:44:59+00:00",
@@ -42625,9 +42667,10 @@
         "cameras": []
       },
       "collection_mode": "xtac-umi-g1",
-      "english_name": "remove-oring-a",
+      "english_name": "remove-oring",
       "batch": "",
-      "record_kind": "published"
+      "record_kind": "published",
+      "source_english_name": "remove-oring-a"
     },
     {
       "id": "huggingface-db890bb6449ae6cb",
@@ -42957,12 +43000,20 @@
       "episodes": 1240,
       "size_bytes": 50554831809,
       "tags": {
-        "scene": [],
-        "capability": [],
-        "object": [],
+        "scene": [
+          "工业分拣/上料"
+        ],
+        "capability": [
+          "压合/卡扣/装配"
+        ],
+        "object": [
+          "小型工业零件"
+        ],
         "custom": []
       },
-      "related_tasks": [],
+      "related_tasks": [
+        "task-018bb67bb222942a"
+      ],
       "metadata": {
         "created_at": "2026-10-19T08:06:36+00:00",
         "last_modified": "2026-11-10T01:44:26+00:00",
@@ -42994,9 +43045,10 @@
         "cameras": []
       },
       "collection_mode": "xtac-umi-g1",
-      "english_name": "install-compression-spring-b",
+      "english_name": "install-compression-spring",
       "batch": "",
-      "record_kind": "published"
+      "record_kind": "published",
+      "source_english_name": "install-compression-spring-b"
     },
     {
       "id": "huggingface-9b137ef8dc8c9897",
@@ -43008,12 +43060,20 @@
       "episodes": 858,
       "size_bytes": 27610358715,
       "tags": {
-        "scene": [],
-        "capability": [],
-        "object": [],
+        "scene": [
+          "工业分拣/上料"
+        ],
+        "capability": [
+          "压合/卡扣/装配"
+        ],
+        "object": [
+          "小型工业零件"
+        ],
         "custom": []
       },
-      "related_tasks": [],
+      "related_tasks": [
+        "task-018bb67bb222942a"
+      ],
       "metadata": {
         "created_at": "2026-10-19T09:44:33+00:00",
         "last_modified": "2026-11-10T01:44:18+00:00",
@@ -43045,9 +43105,10 @@
         "cameras": []
       },
       "collection_mode": "xtac-umi-g1",
-      "english_name": "install-compression-spring-a",
+      "english_name": "install-compression-spring",
       "batch": "",
-      "record_kind": "published"
+      "record_kind": "published",
+      "source_english_name": "install-compression-spring-a"
     },
     {
       "id": "huggingface-7bf70b43037044a5",
@@ -43059,12 +43120,20 @@
       "episodes": 604,
       "size_bytes": 22856583706,
       "tags": {
-        "scene": [],
-        "capability": [],
-        "object": [],
+        "scene": [
+          "工业分拣/上料"
+        ],
+        "capability": [
+          "精密插接"
+        ],
+        "object": [
+          "小型工业零件"
+        ],
         "custom": []
       },
-      "related_tasks": [],
+      "related_tasks": [
+        "task-407fb00e8f0b395f"
+      ],
       "metadata": {
         "created_at": "2026-10-19T09:56:57+00:00",
         "last_modified": "2026-11-10T01:44:11+00:00",
@@ -43096,9 +43165,10 @@
         "cameras": []
       },
       "collection_mode": "xtac-umi-g1",
-      "english_name": "insert-locating-pin-a",
+      "english_name": "insert-locating-pin",
       "batch": "",
-      "record_kind": "published"
+      "record_kind": "published",
+      "source_english_name": "insert-locating-pin-a"
     },
     {
       "id": "huggingface-7e11c7e34bc75d98",
@@ -43299,11 +43369,15 @@
       "size_bytes": 30767636136,
       "tags": {
         "scene": [],
-        "capability": [],
+        "capability": [
+          "通用桌面整理"
+        ],
         "object": [],
         "custom": []
       },
-      "related_tasks": [],
+      "related_tasks": [
+        "task-dda503142ba5a9ee"
+      ],
       "metadata": {
         "created_at": "2026-10-19T09:35:40+00:00",
         "last_modified": "2026-11-10T01:43:40+00:00",
@@ -43335,9 +43409,10 @@
         "cameras": []
       },
       "collection_mode": "xtac-umi-g1",
-      "english_name": "arrange-desk-items-a",
+      "english_name": "arrange-desk-items",
       "batch": "",
-      "record_kind": "published"
+      "record_kind": "published",
+      "source_english_name": "arrange-desk-items-a"
     },
     {
       "id": "huggingface-9845d41ffff1dab3",
@@ -43726,9 +43801,9 @@
       },
       "collection_mode": "xtac-umi-g1",
       "english_name": "insert-locating-pin",
-      "source_english_name": "insert-locating-pin-b",
       "batch": "",
-      "record_kind": "published"
+      "record_kind": "published",
+      "source_english_name": "insert-locating-pin-b"
     },
     {
       "id": "huggingface-e24ec8c759698baf",
@@ -43800,11 +43875,15 @@
       "size_bytes": 18987716997,
       "tags": {
         "scene": [],
-        "capability": [],
+        "capability": [
+          "通用桌面整理"
+        ],
         "object": [],
         "custom": []
       },
-      "related_tasks": [],
+      "related_tasks": [
+        "task-dda503142ba5a9ee"
+      ],
       "metadata": {
         "created_at": "2026-10-19T09:05:18+00:00",
         "last_modified": "2026-11-02T11:49:11+00:00",
@@ -43836,9 +43915,10 @@
         "cameras": []
       },
       "collection_mode": "xtac-umi-g1",
-      "english_name": "arrange-desk-items-b",
+      "english_name": "arrange-desk-items",
       "batch": "",
-      "record_kind": "published"
+      "record_kind": "published",
+      "source_english_name": "arrange-desk-items-b"
     },
     {
       "id": "huggingface-4eae9476c3f7963e",
@@ -48685,12 +48765,21 @@
       "episodes": 279,
       "size_bytes": 5676912481,
       "tags": {
-        "scene": [],
-        "capability": [],
-        "object": [],
+        "scene": [
+          "家庭台面/洗护"
+        ],
+        "capability": [
+          "盒盖/抽屉/铰链开合"
+        ],
+        "object": [
+          "电商/质检商品",
+          "包装材料"
+        ],
         "custom": []
       },
-      "related_tasks": [],
+      "related_tasks": [
+        "task-cc9fb7bb8ce55c86"
+      ],
       "metadata": {
         "created_at": "2026-10-27T16:22:56+00:00",
         "last_modified": "2026-11-02T11:46:51+00:00",
@@ -48722,9 +48811,10 @@
         "cameras": []
       },
       "collection_mode": "taccap-g1",
-      "english_name": "operate-shoe-box-b",
+      "english_name": "operate-shoe-box",
       "batch": "",
-      "record_kind": "published"
+      "record_kind": "published",
+      "source_english_name": "operate-shoe-box-b"
     },
     {
       "id": "huggingface-3a0211d78755ded9",
@@ -48736,12 +48826,21 @@
       "episodes": 926,
       "size_bytes": 17385718263,
       "tags": {
-        "scene": [],
-        "capability": [],
-        "object": [],
+        "scene": [
+          "家庭台面/洗护"
+        ],
+        "capability": [
+          "盒盖/抽屉/铰链开合"
+        ],
+        "object": [
+          "电商/质检商品",
+          "包装材料"
+        ],
         "custom": []
       },
-      "related_tasks": [],
+      "related_tasks": [
+        "task-cc9fb7bb8ce55c86"
+      ],
       "metadata": {
         "created_at": "2026-10-26T22:43:37+00:00",
         "last_modified": "2026-11-02T11:46:48+00:00",
@@ -48773,9 +48872,10 @@
         "cameras": []
       },
       "collection_mode": "taccap-g1",
-      "english_name": "operate-shoe-box-a",
+      "english_name": "operate-shoe-box",
       "batch": "",
-      "record_kind": "published"
+      "record_kind": "published",
+      "source_english_name": "operate-shoe-box-a"
     },
     {
       "id": "huggingface-3757dfd1427a6fa0",
@@ -90539,9 +90639,10 @@
         "cameras": []
       },
       "collection_mode": "xtac-umi-g1",
-      "english_name": "clean-test-tube-turn-upside-down-b",
+      "english_name": "clean-test-tube-turn-upside-down",
       "batch": "261116",
-      "record_kind": "batch"
+      "record_kind": "batch",
+      "source_english_name": "clean-test-tube-turn-upside-down-b"
     },
     {
       "id": "modelscope-8f571438e2bffa28",
@@ -90590,9 +90691,10 @@
         "cameras": []
       },
       "collection_mode": "xtac-umi-g1",
-      "english_name": "clean-test-tube-turn-upside-down-b",
+      "english_name": "clean-test-tube-turn-upside-down",
       "batch": "261117",
-      "record_kind": "batch"
+      "record_kind": "batch",
+      "source_english_name": "clean-test-tube-turn-upside-down-b"
     },
     {
       "id": "modelscope-faafbfd7b502ae7c",
@@ -90641,9 +90743,10 @@
         "cameras": []
       },
       "collection_mode": "xtac-umi-g1",
-      "english_name": "clean-test-tube-turn-upside-down-b",
+      "english_name": "clean-test-tube-turn-upside-down",
       "batch": "261118",
-      "record_kind": "batch"
+      "record_kind": "batch",
+      "source_english_name": "clean-test-tube-turn-upside-down-b"
     },
     {
       "id": "modelscope-cd5bca2f3ca20ebf",
@@ -90692,9 +90795,10 @@
         "cameras": []
       },
       "collection_mode": "xtac-umi-g1",
-      "english_name": "clean-test-tube-turn-upside-down-b",
+      "english_name": "clean-test-tube-turn-upside-down",
       "batch": "261119",
-      "record_kind": "batch"
+      "record_kind": "batch",
+      "source_english_name": "clean-test-tube-turn-upside-down-b"
     },
     {
       "id": "modelscope-e13f99a2b872b245",
@@ -90743,9 +90847,10 @@
         "cameras": []
       },
       "collection_mode": "xtac-umi-g1",
-      "english_name": "clean-test-tube-turn-upside-down-b",
+      "english_name": "clean-test-tube-turn-upside-down",
       "batch": "261120",
-      "record_kind": "batch"
+      "record_kind": "batch",
+      "source_english_name": "clean-test-tube-turn-upside-down-b"
     },
     {
       "id": "modelscope-c26750065ff3147c",
@@ -94567,9 +94672,10 @@
         "cameras": []
       },
       "collection_mode": "xtac-umi-g1",
-      "english_name": "pick-up-screw-place-into-bin-b",
+      "english_name": "pick-up-screw-place-into-bin",
       "batch": "261116",
-      "record_kind": "batch"
+      "record_kind": "batch",
+      "source_english_name": "pick-up-screw-place-into-bin-b"
     },
     {
       "id": "modelscope-8146907f0c875f83",
@@ -94618,9 +94724,10 @@
         "cameras": []
       },
       "collection_mode": "xtac-umi-g1",
-      "english_name": "pick-up-screw-place-into-bin-b",
+      "english_name": "pick-up-screw-place-into-bin",
       "batch": "261117",
-      "record_kind": "batch"
+      "record_kind": "batch",
+      "source_english_name": "pick-up-screw-place-into-bin-b"
     },
     {
       "id": "modelscope-e9e8d59baec1d4da",
@@ -94669,9 +94776,10 @@
         "cameras": []
       },
       "collection_mode": "xtac-umi-g1",
-      "english_name": "pick-up-screw-place-into-bin-b",
+      "english_name": "pick-up-screw-place-into-bin",
       "batch": "261118",
-      "record_kind": "batch"
+      "record_kind": "batch",
+      "source_english_name": "pick-up-screw-place-into-bin-b"
     },
     {
       "id": "modelscope-6036a1b56f08cc3d",
@@ -95288,6 +95396,20 @@
           "dataset_id": "inventory-d77fecbffb23ac0e",
           "platform": "inventory",
           "repo_id": "arrange-desk-items",
+          "match_type": "auto",
+          "match_confidence": 1
+        },
+        {
+          "dataset_id": "huggingface-476dd6d69397d408",
+          "platform": "huggingface",
+          "repo_id": "TacVerse/xtac-umi-g1-arrange-desk-items-a",
+          "match_type": "auto",
+          "match_confidence": 1
+        },
+        {
+          "dataset_id": "huggingface-75e23729f936e06e",
+          "platform": "huggingface",
+          "repo_id": "TacVerse/xtac-umi-g1-arrange-desk-items-b",
           "match_type": "auto",
           "match_confidence": 1
         },
@@ -98488,6 +98610,20 @@
           "match_confidence": 1
         },
         {
+          "dataset_id": "huggingface-8d2b3221f18458cc",
+          "platform": "huggingface",
+          "repo_id": "TacVerse/xtac-umi-g1-install-compression-spring-b",
+          "match_type": "auto",
+          "match_confidence": 1
+        },
+        {
+          "dataset_id": "huggingface-9b137ef8dc8c9897",
+          "platform": "huggingface",
+          "repo_id": "TacVerse/xtac-umi-g1-install-compression-spring-a",
+          "match_type": "auto",
+          "match_confidence": 1
+        },
+        {
           "dataset_id": "huggingface-c01e7c609ae887f8",
           "platform": "huggingface",
           "repo_id": "TacVerse/taccap-g1-install-compression-spring",
@@ -99294,6 +99430,20 @@
           "dataset_id": "inventory-a60312f3a179782b",
           "platform": "inventory",
           "repo_id": "operate-shoe-box",
+          "match_type": "auto",
+          "match_confidence": 1
+        },
+        {
+          "dataset_id": "huggingface-fc9c37492b34b6cc",
+          "platform": "huggingface",
+          "repo_id": "TacVerse/taccap-g1-operate-shoe-box-b",
+          "match_type": "auto",
+          "match_confidence": 1
+        },
+        {
+          "dataset_id": "huggingface-3a0211d78755ded9",
+          "platform": "huggingface",
+          "repo_id": "TacVerse/taccap-g1-operate-shoe-box-a",
           "match_type": "auto",
           "match_confidence": 1
         },
@@ -101234,6 +101384,20 @@
           "match_confidence": 1
         },
         {
+          "dataset_id": "huggingface-5b8fd0e4c466c101",
+          "platform": "huggingface",
+          "repo_id": "TacVerse/xtac-umi-g1-remove-oring-b",
+          "match_type": "auto",
+          "match_confidence": 1
+        },
+        {
+          "dataset_id": "huggingface-5fa5cbba70ce297f",
+          "platform": "huggingface",
+          "repo_id": "TacVerse/xtac-umi-g1-remove-oring-a",
+          "match_type": "auto",
+          "match_confidence": 1
+        },
+        {
           "dataset_id": "huggingface-25913dee987e92df",
           "platform": "huggingface",
           "repo_id": "TacVerse/taccap-g1-remove-oring",
@@ -102938,6 +103102,13 @@
           "dataset_id": "inventory-2677e87c0e016de5",
           "platform": "inventory",
           "repo_id": "insert-locating-pin",
+          "match_type": "auto",
+          "match_confidence": 1
+        },
+        {
+          "dataset_id": "huggingface-7bf70b43037044a5",
+          "platform": "huggingface",
+          "repo_id": "TacVerse/xtac-umi-g1-insert-locating-pin-a",
           "match_type": "auto",
           "match_confidence": 1
         },
@@ -106080,14 +106251,14 @@
   },
   "metadata": {
     "version": "2.0.0",
-    "generated_at": "2026-11-24T08:30:44.827Z",
+    "generated_at": "2026-11-24T09:04:32.904Z",
     "aggregator_version": "2.0.0",
     "statistics": {
       "total_tasks": 304,
       "total_datasets": 1058,
       "total_mappings": 148,
       "coverage_rate": 48.68,
-      "inventory_hours": 1776.4605750000007,
+      "inventory_hours": 1750.8839630000004,
       "baseline_records": 246,
       "xinyi_records": 113,
       "stock_records": 189,

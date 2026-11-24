@@ -16,8 +16,23 @@ test('reviewed locating-pin B is searchable under its canonical task and produce
   await expect(page.locator('tbody')).toContainText('insert-locating-pin')
   await expect(page.locator('tbody')).not.toContainText('insert-locating-pin-b')
   await expect(page.locator('tbody')).toContainText('发布库优先')
-  const variant=snapshot.datasets.find(d=>d.repo_id==='TacVerse/xtac-umi-g1-insert-locating-pin-b')!
-  await expect(page.locator('tbody')).toContainText(variant.duration!.total_hours.toFixed(2))
+  const variants=snapshot.datasets.filter(d=>/^TacVerse\/xtac-umi-g1-insert-locating-pin-[ab]$/.test(d.repo_id)&&d.platform==='huggingface')
+  await expect(page.locator('tbody')).toContainText(variants.reduce((sum,d)=>sum+d.duration!.total_hours,0).toFixed(2))
+})
+test('other letter variants share their main task while original names stay searchable',async({page})=>{
+  await page.goto(`${prefix}/tasks/`)
+  for(const slug of ['xtac-umi-g1-remove-oring-a','xtac-umi-g1-install-compression-spring-b','xtac-umi-g1-arrange-desk-items-a','taccap-g1-operate-shoe-box-b']){
+    await page.getByPlaceholder('搜索任务名称、代码、场景...').fill(slug)
+    await expect(page.locator('tbody tr')).toHaveCount(1)
+    await expect(page.locator('tbody')).toContainText(slug.replace(/^(xtac-umi-g1-|taccap-g1-)/,'').replace(/-[ab]$/,''))
+  }
+  await page.goto(`${prefix}/datasets/`)
+  await page.getByLabel('采集类型').selectOption('带头显')
+  await page.getByLabel('搜索数据集').fill('clean-test-tube-turn-upside-down')
+  const summaries=snapshot.datasets.filter(d=>d.platform==='inventory'&&d.collection_type==='带头显'&&d.repo_id.startsWith('clean-test-tube-turn-upside-down'))
+  expect(summaries).toHaveLength(2)
+  await expect(page.getByTestId('dataset-count')).toContainText('2 条')
+  await expect(page.getByTestId('dataset-count')).toContainText(summaries[0].duration!.total_hours.toFixed(2))
 })
 test('XR identifiers, English names and collection mode/source breakdowns are visible',async({page})=>{
   await page.goto(`${prefix}/tasks/`)
@@ -55,6 +70,9 @@ test('Excel export opens as a real workbook with typed hours and demand/mode fie
   expect(headers).toContain('需求来源文件');expect(headers).toContain('采集模式');expect(headers).toContain('英文数据名')
   expect(sheet.getRow(2).getCell(headers.indexOf('内部标识')).value).toMatch(/^XR-/)
   expect(typeof sheet.getRow(2).getCell(headers.indexOf('数据时长(小时)')).value).toBe('number')
+  const exportedHours=sheet.getRow(2).getCell(headers.indexOf('数据时长(小时)')).value as number
+  const selected=snapshot.datasets.filter(d=>d.platform==='huggingface'&&(/^TacVerse\/xtac-umi-g1-arrange-desk-items-[ab]$/.test(d.repo_id)||d.repo_id==='TacVerse/taccap-g1-arrange-desk-items'))
+  expect(exportedHours).toBeCloseTo(selected.reduce((sum,d)=>sum+d.duration!.total_hours,0),6)
   await fs.mkdir('.cache/excel-qa',{recursive:true})
   await fs.copyFile((await downloaded.path())!,'.cache/excel-qa/tasks.xlsx')
 })

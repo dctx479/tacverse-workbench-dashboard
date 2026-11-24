@@ -65,13 +65,16 @@ class RefreshTests(unittest.TestCase):
                     current['datasets'].append({'id':'hf-new','repo_id':'TacVerse/taccap-g1-refresh-example','name':'refresh-example','platform':platform,
                         'metadata':{},'episodes':12,'total_frames':108000,'duration':{'total_hours':1,'total_seconds':3600},'urls':{},
                         'tags':{'scene':[],'capability':[],'object':[],'custom':[]},'provenance':[{'file':'https://huggingface.co/datasets/TacVerse/taccap-g1-refresh-example','sheet':'meta/info.json','row':0}]})
+                    variant=json.loads(json.dumps(current['datasets'][-1]));variant.update({'id':'hf-letter','repo_id':'TacVerse/taccap-g1-refresh-example-c','name':'refresh-example-c'})
+                    current['datasets'].append(variant)
                 return {'status':'success','succeeded':1,'failed':0}
             with patch('sys.argv',['refresh','--catalog',str(cache),'--snapshot',str(snapshot),'--editor',str(editor)]),patch.object(module,'refresh_catalog',side_effect=refresh),contextlib.redirect_stdout(io.StringIO()):module.main()
             updated=json.loads(snapshot.read_text(encoding='utf8'));task=next(t for t in updated['tasks'] if t['id']==task_id)
             self.assertEqual(task['name'],'Confirmed request');self.assertEqual(task['demand_sources'][0]['name'],'Demand team')
-            self.assertEqual(task['related_datasets'],['hf-new'])
+            self.assertEqual(task['related_datasets'],['hf-new','hf-letter'])
             self.assertEqual(len(updated['tasks']),len(original['tasks']))
             self.assertIn(task_id,next(d for d in updated['datasets'] if d['id']=='hf-new')['related_tasks'])
+            self.assertEqual(next(d for d in updated['datasets'] if d['id']=='hf-letter')['english_name'],'refresh-example')
             self.assertEqual(updated['metadata']['platform_refresh']['platforms']['huggingface']['status'],'success')
     def test_concurrent_confirmed_changes_prevent_refresh_from_overwriting_files(self):
         with tempfile.TemporaryDirectory() as directory:

@@ -10,6 +10,7 @@ snapshot.datasets=[...snapshot.datasets.filter(d=>d.platform==='inventory'),...c
   const old=previous.get(d.id)
   return {...d,notes:old?.notes,tags:old?.tags||d.tags,related_tasks:[]}
 })]
+enrichSnapshot(snapshot)
 for(const task of snapshot.tasks){
   const names=new Set(task.english_names||[])
   task.related_datasets=snapshot.datasets.filter(d=>names.has(datasetIdentity(d).english_name)).map(d=>d.id)

@@ -70,7 +70,8 @@ class SnapshotTests(unittest.TestCase):
         associated = sum(bool(t['related_datasets']) for t in self.tasks)
         self.assertEqual(stats['total_mappings'], associated)
         self.assertAlmostEqual(stats['coverage_rate'], round(associated / len(self.tasks) * 100, 2))
-        inventory_hours = sum(d['duration']['total_hours'] for d in self.datasets if d['platform'] == 'inventory')
+        inventory_groups={(d['collection_mode'],d['english_name']):d['duration']['total_hours'] for d in self.datasets if d['platform']=='inventory'}
+        inventory_hours = sum(inventory_groups.values())
         self.assertAlmostEqual(stats['inventory_hours'], inventory_hours, places=7)
         self.assertTrue(self.data['metadata']['generated_at'].startswith('2026-'))
 

@@ -57,7 +57,8 @@ test('multi-company source filtering retains the same deduplicated task',async({
 test('dataset platform/config filters, unknown size and traceable details',async({page})=>{
   await page.goto(url('/datasets/'));await expect(page.getByTestId('dataset-count')).toContainText('189 条')
   await page.getByLabel('采集类型').selectOption('带头显');await expect(page.getByTestId('dataset-count')).toContainText('21 条')
-  await expect(page.getByTestId('dataset-count')).toContainText(snapshot.datasets.filter(d=>d.platform==='inventory'&&d.collection_type==='带头显').reduce((n,d)=>n+(d.duration?.total_hours||0),0).toFixed(2))
+  const headGroups=new Map(snapshot.datasets.filter(d=>d.platform==='inventory'&&d.collection_type==='带头显').map(d=>[d.english_name,d.duration?.total_hours||0]))
+  await expect(page.getByTestId('dataset-count')).toContainText([...headGroups.values()].reduce((n,h)=>n+h,0).toFixed(2))
   await page.getByTestId('dataset-card').first().click();await expect(page.getByRole('dialog')).toContainText('第')
   await page.getByRole('button',{name:'关闭数据集详情'}).click()
   await page.getByRole('button',{name:`ModelScope (${platformCount('modelscope')})`,exact:true}).click()

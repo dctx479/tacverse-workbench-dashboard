@@ -11,7 +11,7 @@ export function DatasetDetail({dataset:source,onClose}:{dataset:Dataset;onClose:
   if(editable&&editing)return <DatasetForm dataset={dataset} onClose={()=>setEditing(false)}/>
   return <div className="fixed inset-0 bg-black/50 z-50 p-4 flex items-center justify-center"><section role="dialog" aria-modal="true" aria-label="数据集详情" className="bg-white rounded-xl p-6 max-w-2xl w-full max-h-[90vh] overflow-auto space-y-3">
     <div className="flex justify-between gap-4"><h2 className="text-xl font-bold">{dataset.name}</h2><button aria-label="关闭数据集详情" onClick={onClose}>关闭</button></div>
-    <p className="font-mono break-all">{dataset.repo_id}</p><p>{getPlatformText(dataset.platform)} · {dataset.collection_type}</p><p>时长：{dataset.duration?.total_hours.toFixed(4)??'未统计'} 小时；大小：{formatBytes(dataset.size_bytes)}</p>
+    <p className="font-mono break-all">{dataset.repo_id}</p>{dataset.source_english_name&&<p className="text-blue-700">归入：{dataset.english_name} · 原始名称：{dataset.source_english_name}</p>}<p>{getPlatformText(dataset.platform)} · {dataset.collection_type}</p><p>时长：{dataset.duration?.total_hours.toFixed(4)??'未统计'} 小时；大小：{formatBytes(dataset.size_bytes)}</p>
     {dataset.notes&&<section><h3 className="font-semibold">管理备注</h3><p className="text-sm whitespace-pre-wrap">{dataset.notes}</p></section>}
     {dataset.tags.custom.length>0&&<p className="text-sm text-gray-600">补充标签：{dataset.tags.custom.join(' / ')}</p>}
     {editable&&<button onClick={()=>setEditing(true)} className="border border-blue-300 rounded px-4 py-2 text-blue-800">编辑数据备注</button>}
