@@ -73,3 +73,17 @@ test('clearing English links restores previously associated summary records to t
   const result=applyEdits(base,edits)
   assert.ok(result.metadata.unmatched_inventory.some(row=>row.dataset_id===summary.id))
 })
+test('reviewed B alias survives source regeneration while explicit dataset selection stays precise',()=>{
+  const fresh=structuredClone(base),repo='TacVerse/xtac-umi-g1-insert-locating-pin-b'
+  const variant=fresh.datasets.find(d=>d.repo_id===repo),task=fresh.tasks.find(t=>t.english_names.includes('insert-locating-pin'))
+  task.related_datasets=task.related_datasets.filter(id=>id!==variant.id)
+  delete task.english_names_mode
+  fresh.mappings.find(m=>m.task_id===task.id).datasets=fresh.mappings.find(m=>m.task_id===task.id).datasets.filter(d=>d.dataset_id!==variant.id)
+  variant.related_tasks=[];variant.tags={scene:[],capability:[],object:[],custom:[]}
+  const result=applyEdits(fresh,emptyEdits()),updated=result.datasets.find(d=>d.id===variant.id)
+  assert.ok(updated.related_tasks.includes(task.id));assert.equal(updated.repo_id,repo)
+  assert.equal(updated.english_name,'insert-locating-pin')
+  assert.deepEqual(updated.tags.capability,task.tags.capability)
+  const selected=emptyEdits();selected.mappings[task.id]={dataset_ids:task.related_datasets}
+  assert.ok(!applyEdits(fresh,selected).tasks.find(t=>t.id===task.id).related_datasets.includes(variant.id))
+})

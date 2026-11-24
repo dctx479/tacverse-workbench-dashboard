@@ -14433,7 +14433,8 @@
       "name": "插入定位销到孔位",
       "aliases": [
         "插入定位销到孔位",
-        "插入定位销到孔位"
+        "insert-locating-pin-b",
+        "xtac-umi-g1-insert-locating-pin-b"
       ],
       "sources": [
         "qianjue"
@@ -14496,6 +14497,7 @@
       ],
       "related_datasets": [
         "inventory-2677e87c0e016de5",
+        "huggingface-a1e479ff6219b095",
         "huggingface-b96585317956dc60",
         "huggingface-c15a21689046e557",
         "huggingface-f7a62fe9062e9292",
@@ -30965,11 +30967,11 @@
       "layout": "带头显",
       "collection_type": "带头显",
       "status": "unknown",
-      "episodes": 1779,
+      "episodes": 939,
       "size_bytes": null,
       "duration": {
-        "total_hours": 40.989648,
-        "total_seconds": 147562.7328
+        "total_hours": 20.731315,
+        "total_seconds": 74632.734
       },
       "tags": {
         "scene": [
@@ -31019,7 +31021,7 @@
         "modelscope"
       ],
       "stats_basis": "platform_catalog",
-      "total_frames": 4426882
+      "total_frames": 2238982
     },
     {
       "id": "inventory-00501962d10afcc1",
@@ -43678,12 +43680,20 @@
       "episodes": 939,
       "size_bytes": 19131158005,
       "tags": {
-        "scene": [],
-        "capability": [],
-        "object": [],
+        "scene": [
+          "工业分拣/上料"
+        ],
+        "capability": [
+          "精密插接"
+        ],
+        "object": [
+          "小型工业零件"
+        ],
         "custom": []
       },
-      "related_tasks": [],
+      "related_tasks": [
+        "task-407fb00e8f0b395f"
+      ],
       "metadata": {
         "created_at": "2026-10-19T07:02:16+00:00",
         "last_modified": "2026-11-02T11:49:17+00:00",
@@ -43715,7 +43725,8 @@
         "cameras": []
       },
       "collection_mode": "xtac-umi-g1",
-      "english_name": "insert-locating-pin-b",
+      "english_name": "insert-locating-pin",
+      "source_english_name": "insert-locating-pin-b",
       "batch": "",
       "record_kind": "published"
     },
@@ -102931,6 +102942,13 @@
           "match_confidence": 1
         },
         {
+          "dataset_id": "huggingface-a1e479ff6219b095",
+          "platform": "huggingface",
+          "repo_id": "TacVerse/xtac-umi-g1-insert-locating-pin-b",
+          "match_type": "auto",
+          "match_confidence": 1
+        },
+        {
           "dataset_id": "huggingface-b96585317956dc60",
           "platform": "huggingface",
           "repo_id": "TacVerse/xtac-umi-g1-insert-locating-pin-0914",
@@ -106062,14 +106080,14 @@
   },
   "metadata": {
     "version": "2.0.0",
-    "generated_at": "2026-11-24T08:16:57.634Z",
+    "generated_at": "2026-11-24T08:30:44.827Z",
     "aggregator_version": "2.0.0",
     "statistics": {
       "total_tasks": 304,
       "total_datasets": 1058,
       "total_mappings": 148,
       "coverage_rate": 48.68,
-      "inventory_hours": 1796.7189080000005,
+      "inventory_hours": 1776.4605750000007,
       "baseline_records": 246,
       "xinyi_records": 113,
       "stock_records": 189,

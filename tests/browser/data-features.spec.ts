@@ -6,6 +6,19 @@ import type {WorkbenchSnapshot} from '../../src/lib/snapshot'
 import {taskDataRows,taskDataHours} from '../../src/lib/data-domain.mjs'
 const prefix=process.env.TEST_BASE_PATH||''
 const snapshot=rawSnapshot as unknown as WorkbenchSnapshot
+test('reviewed locating-pin B is searchable under its canonical task and produces one statistics row',async({page})=>{
+  await page.goto(`${prefix}/tasks/`)
+  await page.getByPlaceholder('搜索任务名称、代码、场景...').fill('xtac-umi-g1-insert-locating-pin-b')
+  await expect(page.locator('tbody tr')).toHaveCount(1)
+  await expect(page.locator('tbody')).toContainText('插入定位销到孔位')
+  await page.getByRole('button',{name:'数据统计',exact:true}).click()
+  await expect(page.locator('tbody tr')).toHaveCount(1)
+  await expect(page.locator('tbody')).toContainText('insert-locating-pin')
+  await expect(page.locator('tbody')).not.toContainText('insert-locating-pin-b')
+  await expect(page.locator('tbody')).toContainText('发布库优先')
+  const variant=snapshot.datasets.find(d=>d.repo_id==='TacVerse/xtac-umi-g1-insert-locating-pin-b')!
+  await expect(page.locator('tbody')).toContainText(variant.duration!.total_hours.toFixed(2))
+})
 test('XR identifiers, English names and collection mode/source breakdowns are visible',async({page})=>{
   await page.goto(`${prefix}/tasks/`)
   await expect(page.locator('tbody')).toContainText('XR-')

@@ -3,6 +3,10 @@ export const COLLECTION_MODES = {
   'taccap-g1': '不带头显',
   unknown: '采集模式未标注',
 }
+// Explicitly reviewed aliases; collection modes and unrelated suffixes stay distinct.
+const ENGLISH_ALIASES = {
+  'xtac-umi-g1': {'insert-locating-pin-b':'insert-locating-pin'},
+}
 export function datasetIdentity(dataset) {
   const slug=dataset.repo_id.split('/').at(-1)
   let mode=dataset.collection_mode||'unknown'
@@ -17,7 +21,8 @@ export function datasetIdentity(dataset) {
     const parsed=new Date(`${date.slice(0,4)}-${date.slice(4,6)}-${date.slice(6,8)}T00:00:00Z`)
     if(Number.isFinite(parsed.getTime())&&parsed.toISOString().slice(0,10).replaceAll('-','')===date){batch=match[1];english=english.slice(0,-match[0].length)}
   }
-  return {collection_mode:mode,english_name:english,batch,record_kind:dataset.platform==='inventory'?'summary':batch?'batch':'published'}
+  const canonical=ENGLISH_ALIASES[mode]?.[english]||english
+  return {collection_mode:mode,english_name:canonical,...(canonical!==english?{source_english_name:english}:{}),batch,record_kind:dataset.platform==='inventory'?'summary':batch?'batch':'published'}
 }
 function sumKnown(records,field) {
   const values=records.map(d=>field==='hours'?d.duration?.total_hours:d[field])
@@ -28,7 +33,12 @@ function sumKnown(records,field) {
 export function selectRecords(records,platform='all') {
   const candidates=records.filter(d=>['huggingface','modelscope'].includes(d.platform)&&(platform==='all'||d.platform===platform))
   const published=candidates.filter(d=>!datasetIdentity(d).batch)
-  if(published.length)return [published.find(d=>d.platform==='huggingface'&&d.duration)||published.find(d=>d.duration)||published[0]]
+  if(published.length){
+    const knownHF=published.filter(d=>d.platform==='huggingface'&&d.duration)
+    const known=published.filter(d=>d.duration)
+    const preferred=knownHF.length?knownHF:known.length?known:published
+    return [preferred.find(d=>!datasetIdentity(d).source_english_name)||preferred[0]]
+  }
   const batches=new Map()
   for(const d of candidates.sort((a,b)=>Number(b.platform==='huggingface')-Number(a.platform==='huggingface'))){
     const id=datasetIdentity(d),key=id.collection_mode+'|'+id.english_name+'|'+id.batch
@@ -100,14 +110,33 @@ export function enrichSnapshot(snapshot) {
       task.related_datasets=ids
       const mapping=snapshot.mappings.find(m=>m.task_id===task.id)
       if(mapping){mapping.datasets=ids.map(id=>{const d=datasets.find(d=>d.id===id);return {dataset_id:id,platform:d.platform,repo_id:d.repo_id,match_type:'manual',match_confidence:1}});mapping.coverage_status=ids.length?'partial':'gap'}
-    }else task.english_names=[...new Set(datasets.filter(d=>task.related_datasets?.includes(d.id)).map(d=>d.english_name))]
+    }else {
+      const names=new Set(datasets.filter(d=>task.related_datasets?.includes(d.id)).map(d=>d.english_name))
+      const mapping=snapshot.mappings.find(m=>m.task_id===task.id)
+      if(task.english_names_mode!=='auto'&&!mapping?.datasets.some(d=>d.match_type==='manual')){
+        for(const d of datasets.filter(d=>d.source_english_name&&names.has(d.english_name))){
+          if(!task.related_datasets.includes(d.id)){
+            task.related_datasets.push(d.id)
+            mapping?.datasets.push({dataset_id:d.id,platform:d.platform,repo_id:d.repo_id,match_type:'auto',match_confidence:1})
+          }
+        }
+      }
+      task.english_names=[...names]
+    }
+    for(const d of datasets.filter(d=>d.source_english_name&&task.related_datasets.includes(d.id)))task.aliases=[...new Set([...task.aliases,d.source_english_name,d.repo_id.split('/').at(-1)])]
     task.collection_modes=[...new Set(datasets.filter(d=>task.related_datasets?.includes(d.id)).map(d=>d.collection_mode))]
     task.demand_sources=task.demand_sources||[...new Map(task.provenance.map(p=>{
       const file=p.details?.['来源文件']||p.file
       return [file,{name:'',file,reference:`${p.sheet} / ${p.row}`,description:'任务源文件',url:''}]
     })).values()]
   }
-  for(const d of datasets)d.related_tasks=snapshot.tasks.filter(t=>t.related_datasets?.includes(d.id)).map(t=>t.id)
+  for(const d of datasets){
+    const tasks=snapshot.tasks.filter(t=>t.related_datasets?.includes(d.id))
+    d.related_tasks=tasks.map(t=>t.id)
+    if(d.source_english_name&&tasks.length&&['scene','capability','object'].every(tag=>!d.tags[tag].length)){
+      d.tags={...d.tags,scene:[...new Set(tasks.map(t=>t.tags.scene_domain).filter(Boolean))],capability:[...new Set(tasks.flatMap(t=>t.tags.capability))],object:[...new Set(tasks.flatMap(t=>t.tags.object))]}
+    }
+  }
   snapshot.metadata.unmatched_inventory=datasets.filter(d=>d.platform==='inventory'&&!d.related_tasks.length).map(d=>({dataset_id:d.id,task_name:d.name,row:d.provenance?.[0]?.row||0}))
   snapshot.metadata.warnings=snapshot.metadata.warnings.filter(w=>!/^\d+条存量记录未找到/.test(w))
   if(snapshot.metadata.unmatched_inventory.length)snapshot.metadata.warnings.push(`${snapshot.metadata.unmatched_inventory.length}条存量记录未找到确定规划关联，保留待确认，不猜测供应方。`)

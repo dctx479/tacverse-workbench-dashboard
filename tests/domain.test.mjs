@@ -23,3 +23,20 @@ test('missing hours stay unknown while a measured zero remains zero',()=>{
   assert.equal(taskDataHours([]),null)
   assert.equal(taskDataHours([{hours:0}]),0)
 })
+test('reviewed locating-pin B alias is scoped to the head-display mode and preserves the original name',()=>{
+  const original=record('b','TacVerse/xtac-umi-g1-insert-locating-pin-b','huggingface',2)
+  const identity=datasetIdentity(original)
+  assert.equal(identity.english_name,'insert-locating-pin')
+  assert.equal(identity.source_english_name,'insert-locating-pin-b')
+  assert.equal(original.repo_id,'TacVerse/xtac-umi-g1-insert-locating-pin-b')
+  assert.equal(datasetIdentity(record('a','TacVerse/xtac-umi-g1-insert-locating-pin-a','huggingface',1)).english_name,'insert-locating-pin-a')
+  assert.equal(datasetIdentity(record('b2','TacVerse/taccap-g1-insert-locating-pin-b','huggingface',2)).english_name,'insert-locating-pin-b')
+  assert.equal(datasetIdentity(record('dated','TacVerse/xtac-umi-g1-insert-locating-pin-b-261101','huggingface',1)).english_name,'insert-locating-pin')
+})
+test('reviewed alias and canonical records form one group, prefer canonical publication, and retain source links',()=>{
+  const records=[record('b','TacVerse/xtac-umi-g1-insert-locating-pin-b','huggingface',2),record('base','TacVerse/xtac-umi-g1-insert-locating-pin','huggingface',3),record('date','TacVerse/xtac-umi-g1-insert-locating-pin-261101','huggingface',3)]
+  const task={id:'task',code:'XR-test',name:'定位销',related_datasets:records.map(d=>d.id)}
+  const rows=taskDataRows(task,records)
+  assert.equal(rows.length,1);assert.equal(rows[0].english_name,'insert-locating-pin')
+  assert.equal(rows[0].hours,3);assert.deepEqual(rows[0].dataset_ids,['base']);assert.equal(rows[0].source_count,3)
+})

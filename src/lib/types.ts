@@ -63,6 +63,7 @@ export type DatasetStatus = 'valid' | 'error' | 'processing' | 'unknown'
 export interface Dataset {
   collection_mode?:string
   english_name?:string
+  source_english_name?:string
   record_kind?:'summary'|'published'|'batch'
   source_platforms?:string[]
   reported_duration?:{total_hours:number;total_seconds:number}
