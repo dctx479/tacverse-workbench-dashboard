@@ -24,6 +24,13 @@ export function WorkbenchProvider({children}:{children:ReactNode}) {
     request.catch(e=>setError(e instanceof Error?e.message:'数据加载失败')).finally(()=>setLoading(false))
   },[accept])
   useEffect(()=>{retry()},[retry])
+  useEffect(()=>{
+    const timer=setInterval(()=>{
+      const request=isDevelopmentEditor?editorRequest('state').then(accept):fetch(`${process.env.NEXT_PUBLIC_BASE_PATH||''}/data/workbench.json`,{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error('刷新失败');return r.json()}).then(validateSnapshot).then(setData)
+      void request.catch(()=>{}) // Keep the last successful snapshot during a temporary outage.
+    },300000)
+    return ()=>clearInterval(timer)
+  },[accept])
   const write=async(action:string,extra:Record<string,unknown>={})=>{
     if(!isDevelopmentEditor||!editorState||saving)return false
     setSaving(true);setEditError('')

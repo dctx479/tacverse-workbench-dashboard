@@ -1,4 +1,5 @@
 import { createHash } from 'node:crypto'
+import {enrichSnapshot} from '../src/lib/data-domain.mjs'
 
 export const emptyEdits = () => ({ version: 1, tasks: {}, datasets: {}, mappings: {}, created_tasks: {} })
 export const digest = value => createHash('sha256').update(typeof value === 'string' ? value : JSON.stringify(value)).digest('hex')
@@ -34,7 +35,7 @@ function tags(value, snapshot, dataset = false) {
   return result
 }
 export function validateTaskPatch(value, snapshot) {
-  fields(value, ['name', 'status', 'sources', 'scene_primary', 'scene_secondary', 'config', 'notes', 'priority', 'tags'], '任务')
+  fields(value, ['name', 'status', 'sources', 'scene_primary', 'scene_secondary', 'config', 'notes', 'priority', 'tags','english_names','demand_sources'], '任务')
   const result = {}
   for (const field of ['name', 'scene_primary', 'scene_secondary', 'config', 'notes']) {
     if (field in value) result[field] = text(value[field], field, field !== 'name')
@@ -52,6 +53,11 @@ export function validateTaskPatch(value, snapshot) {
     result.priority = value.priority
   }
   if ('tags' in value) result.tags = tags(value.tags, snapshot)
+  if('english_names' in value){result.english_names=strings(value.english_names,'英文数据名');if(result.english_names.some(v=>! /^[a-z0-9][a-z0-9_-]*$/.test(v)))fail('英文数据名只接受小写字母、数字、连字符与下划线')}
+  if('demand_sources' in value){
+    if(!Array.isArray(value.demand_sources)||value.demand_sources.length>50)fail('需求来源格式错误')
+    result.demand_sources=value.demand_sources.map(v=>{fields(v,['name','file','reference','description','url'],'需求来源');return Object.fromEntries(['name','file','reference','description','url'].map(k=>[k,text(v[k]??'',k)]))})
+  }
   return result
 }
 function datasetPatch(value, snapshot) {
@@ -72,6 +78,7 @@ export function combineEdits(approved = emptyEdits(), draft = emptyEdits()) {
         : structuredClone(patch)
     }
   }
+  for(const [id,patch] of Object.entries(draft.tasks||{}))if('english_names' in patch&&!draft.mappings?.[id])delete result.mappings[id]
   return result
 }
 export function applyEdits(base, edits = emptyEdits()) {
@@ -85,7 +92,7 @@ export function applyEdits(base, edits = emptyEdits()) {
     if (!patch.name) fail('新增任务需要名称')
     if (!tasks.has(id)) {
       const origin = { file: 'data/overrides/editor.json', sheet: '本地新增任务', row: 0 }
-      tasks.set(id, { id, code: 'TV-CUSTOM-' + id.slice(-8), name: patch.name, aliases: [], source: 'custom', sources: ['custom'], status: 'planned',
+      tasks.set(id, { id, code: 'XR-CUSTOM-' + id.slice(-8), name: patch.name, aliases: [], source: 'custom', sources: ['custom'], status: 'planned',
         scene_primary: '', scene_secondary: '', config: '', notes: '', priority: null,
         duration: { value: null, unit: '小时' }, quantity: { value: null, unit: 'episodes' },
         tags: { scene_domain: '', capability: [], object: [], custom: [] }, source_location: origin,
@@ -99,6 +106,7 @@ export function applyEdits(base, edits = emptyEdits()) {
     const patch = validateTaskPatch(value, snapshot)
     if (patch.name && patch.name !== task.name) task.aliases = [...new Set([...task.aliases, task.name])]
     Object.assign(task, { ...patch, tags: { ...task.tags, ...patch.tags } })
+    if('english_names' in patch)task.english_names_mode='manual'
     if ('scene_primary' in patch) task.scenes_primary = patch.scene_primary ? [patch.scene_primary] : []
     if ('scene_secondary' in patch) task.scenes_secondary = patch.scene_secondary ? [patch.scene_secondary] : []
     task.source = task.sources[0]
@@ -117,6 +125,7 @@ export function applyEdits(base, edits = emptyEdits()) {
     if (ids.length !== value.dataset_ids.length) fail('关联数据ID重复')
     if (ids.some(id => !datasets.has(id))) fail('关联引用了不存在的数据')
     links.set(id, ids.map(id => { const d = datasets.get(id); return { dataset_id: id, platform: d.platform, repo_id: d.repo_id, match_type: 'manual', match_confidence: 1 } }))
+    tasks.get(id).english_names_mode='auto'
   }
   snapshot.tasks = [...tasks.values()]
   snapshot.datasets = [...datasets.values()]
@@ -154,7 +163,7 @@ export function applyEdits(base, edits = emptyEdits()) {
   snapshot.metadata.warnings = snapshot.metadata.warnings.filter(w => !/^\d+条存量记录未找到/.test(w))
   const remaining = snapshot.metadata.unmatched_inventory.length
   if (remaining) snapshot.metadata.warnings.push(`${remaining}条存量记录未找到确定规划关联，保留待确认，不猜测供应方。`)
-  return snapshot
+  return enrichSnapshot(snapshot)
 }
 export function editSummary(base, edits) {
   const after = applyEdits(base, edits)
@@ -162,7 +171,7 @@ export function editSummary(base, edits) {
   for (const [section, beforeRows, afterRows] of [['tasks', base.tasks, after.tasks], ['datasets', base.datasets, after.datasets]]) {
     const before = new Map(beforeRows.map(row => [row.id, row]))
     for (const row of afterRows) {
-      const fields = section === 'tasks' ? ['name', 'status', 'sources', 'scene_primary', 'scene_secondary', 'config', 'notes', 'priority', 'tags'] : ['name', 'notes', 'tags']
+      const fields = section === 'tasks' ? ['name', 'status', 'sources', 'scene_primary', 'scene_secondary', 'config', 'notes', 'priority', 'tags','english_names','demand_sources'] : ['name', 'notes', 'tags']
       for (const field of fields) {
         const previous = before.get(row.id)?.[field] ?? null
         const next = row[field] ?? null

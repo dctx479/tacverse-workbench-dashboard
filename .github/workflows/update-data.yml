@@ -1,24 +1,74 @@
-name: Validate committed data snapshot
-# Local Excel files and viewer caches cannot be reached by a hosted runner.
-# Refresh locally, review and commit the regenerated snapshot before deployment.
+name: Refresh HF and ModelScope statistics
 on:
-  push:
-    paths: ['public/data/**', 'data/catalogs/**', 'data/overrides/**', 'scripts/**', 'tests/test_*.py']
-  pull_request:
-    paths: ['public/data/**', 'data/catalogs/**', 'data/overrides/**', 'scripts/**', 'tests/test_*.py']
+  schedule:
+    - cron: '0 */6 * * *'
   workflow_dispatch:
+  push:
+    paths: ['public/data/**','data/catalogs/**','data/overrides/**','scripts/**','tests/test_*.py']
+  pull_request:
+    paths: ['public/data/**','data/catalogs/**','data/overrides/**','scripts/**','tests/test_*.py']
 permissions:
-  contents: read
+  contents: write
+  pages: write
+  id-token: write
+concurrency:
+  group: platform-refresh
+  cancel-in-progress: false
 jobs:
-  validate:
+  verify:
+    if: github.event_name == 'push' || github.event_name == 'pull_request'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
+        with: {python-version: '3.12'}
       - uses: actions/setup-node@v4
-        with:
-          node-version: '22'
+        with: {node-version: '22'}
       - run: python -m pip install -r scripts/requirements.txt
       - run: python -m unittest discover -s tests -p 'test_*.py' -v
+  refresh:
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: '${{ github.event.repository.default_branch }}'}
+      - uses: actions/setup-node@v4
+        with: {node-version: '22',cache: npm}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: npm ci
+      - run: python -m pip install -r scripts/requirements.txt
+      - run: npm run data:refresh
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          MS_TOKEN: ${{ secrets.MS_TOKEN }}
+      - run: npm run test:data
+      - run: npm run test:editor
+      - run: npm run lint
+      - run: npm run typecheck
+      - name: Commit refreshed statistics
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add data/catalogs/viewer.json public/data/workbench.json
+          if ! git diff --cached --quiet; then
+            git commit -m 'data: refresh HF and ModelScope statistics'
+            git push
+          fi
+      - uses: actions/configure-pages@v5
+      - run: npm run build
+        env:
+          NEXT_PUBLIC_BASE_PATH: /${{ github.event.repository.name }}
+          NEXT_PUBLIC_AUTH_ENABLED: 'false'
+      - uses: actions/upload-pages-artifact@v3
+        with: {path: out}
+  deploy:
+    needs: refresh
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

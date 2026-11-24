@@ -104,7 +104,7 @@ def main():
            'duration':{'value':None,'unit':'小时'},'quantity':{'value':None,'unit':'episodes'},
            'tags':{'scene_domain':'','capability':[],'object':[],'custom':[]},
            'source_location':origin,'provenance':[],'related_datasets':[], 'notes':'', 'priority':None}
-        t['code']=t['id'].replace('task-','TV-')
+        t['code']=t['id'].replace('task-','XR-')
         tasks[t['id']]=t; name_index[k]=t['id']; return t
 
     def add_origin(t,company,name,origin,code='',details=None):
@@ -281,7 +281,7 @@ def main():
                       'objects':{'total':len(objects),'categories':[{'id':o,'name':o,'examples':[],'task_count':sum(o in t['tags']['object'] for t in tasks.values())} for o in objects]}},
         'coverage_matrix':{'total_cells':len(scenes)*len(caps)*len(objects),'occupied_cells':len(cells),'coverage_rate':round(len(cells)/(len(scenes)*len(caps)*len(objects))*100,2),'gap_candidates':0,'priority_gaps':{'S_level':0,'A_level':0,'B_level':0}},
         'matrices':matrices}
-    warnings=['存量表只有名称、采集类型、时长；未据此推断 HF/MS 平台、Episodes、大小或达标状态。',
+    warnings=['存量表是 HF/ModelScope 数据的历史汇总；按英文名与采集模式关联平台目录，不作为第三份数据相加。缺失轨迹数、大小和需求方保持未知。',
         '246为基线，星依113项按名称及已复核同义关系合并后补充；274表仅提供标签与同义关系。',
         '暂无目标时长/轨迹数，关联率不代表采集达标率。']
     if unmatched:warnings.append(f'{len(unmatched)}条存量记录未找到确定规划关联，保留待确认，不猜测供应方。')
@@ -299,13 +299,14 @@ def main():
     args.output.parent.mkdir(parents=True,exist_ok=True)
     temp=args.output.with_suffix('.tmp')
     temp.write_text(json.dumps(snapshot,ensure_ascii=False,indent=2,allow_nan=False),encoding='utf8')
-    if args.editor.is_file():
-        try:
-            subprocess.run(['node',str(Path(__file__).with_name('apply_editor_overrides.mjs')),str(temp),str(args.editor)],check=True)
-            snapshot=json.loads(temp.read_text(encoding='utf8'))
-        except Exception:
-            temp.unlink(missing_ok=True)
-            raise
+    try:
+        command=['node',str(Path(__file__).with_name('apply_editor_overrides.mjs')),str(temp)]
+        if args.editor.is_file():command.append(str(args.editor))
+        subprocess.run(command,check=True)
+        snapshot=json.loads(temp.read_text(encoding='utf8'))
+    except Exception:
+        temp.unlink(missing_ok=True)
+        raise
     temp.replace(args.output)
     print(json.dumps(snapshot['metadata']['statistics'],ensure_ascii=False))
 

@@ -10,6 +10,10 @@ export type TaskStatus = 'planned' | 'in_progress' | 'completed' | 'failed' | 'm
 export type TaskSource = 'qianjue' | 'xinyi' | 'boden' | 'custom' | 'inventory'
 
 export interface Task {
+  english_names?:string[]
+  english_names_mode?:'auto'|'manual'
+  collection_modes?:string[]
+  demand_sources?:{name:string;file:string;reference:string;description:string;url:string}[]
   source: TaskSource
   sources: TaskSource[]
   aliases: string[]
@@ -57,6 +61,12 @@ export type DatasetPlatform = 'huggingface' | 'modelscope' | 'local' | 'inventor
 export type DatasetStatus = 'valid' | 'error' | 'processing' | 'unknown'
 
 export interface Dataset {
+  collection_mode?:string
+  english_name?:string
+  record_kind?:'summary'|'published'|'batch'
+  source_platforms?:string[]
+  reported_duration?:{total_hours:number;total_seconds:number}
+  stats_basis?:string
   notes?: string
   platform: DatasetPlatform
   collection_type?: string

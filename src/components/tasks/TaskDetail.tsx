@@ -7,6 +7,7 @@ import {SourceBadge} from '@/components/shared/SourceBadge'
 import {useEffect,useState} from 'react'
 import {useWorkbench} from '@/lib/workbench'
 import {TaskForm} from '@/components/editor/TaskForm'
+import {taskDataRows,COLLECTION_MODES} from '@/lib/data-domain.mjs'
 
 interface TaskDetailProps {
   task: Task | null
@@ -88,6 +89,8 @@ export function TaskDetail({ task: sourceTask, isOpen, onClose }: TaskDetailProp
             <div className="p-6 space-y-6">
               {editable&&<button onClick={()=>setEditing(true)} className="border border-blue-300 text-blue-800 rounded px-4 py-2">编辑这项任务</button>}
               <div className="flex flex-wrap gap-2">{task.sources.map(s=><SourceBadge key={s} source={s}/>)}</div>
+              <section><h3 className="font-semibold mb-2">英文数据名与采集模式</h3><p className="text-blue-700 font-mono text-sm break-all">{task.english_names?.join(' / ')||'未关联'}</p>{task.collection_modes?.map(m=><p key={m} className="text-sm">{COLLECTION_MODES[m]} · {m}</p>)}{taskDataRows(task,data?.datasets||[]).map((r,i)=><p key={i} className="text-sm mt-1">{r.english_name} · {r.mode_label} · {r.hours===null?'时长未统计':`${r.hours.toFixed(2)} 小时`}</p>)}</section>
+              <section><h3 className="font-semibold mb-2">需求来源（数据需求方）</h3>{task.demand_sources?.map((s,i)=><div key={i} className="border rounded p-3 text-sm mb-2"><p>{s.name||'需求方未标注'}</p>{/^https?:\/\//.test(s.file)?<a href={s.file} target="_blank" rel="noopener noreferrer" className="text-blue-700 underline break-all">{s.file}</a>:<p className="break-all">{s.file}</p>}<p>{s.reference}</p><p className="whitespace-pre-wrap">{s.description}</p></div>)}</section>
               {/* 基本信息 */}
               <section>
                 <h3 className="text-lg font-semibold text-gray-900 dark:text-gray-100 mb-3">

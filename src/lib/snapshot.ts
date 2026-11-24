@@ -8,12 +8,13 @@ export interface WorkbenchSnapshot {
   taxonomy: Taxonomy & { matrices: { scene_capability: MatrixData; capability_object: MatrixData; scene_object: MatrixData } }
   metadata: {
     generated_at: string
-    statistics: {total_tasks: number; total_datasets: number; total_mappings: number; coverage_rate: number; inventory_hours: number; baseline_records: number; xinyi_records: number; stock_records: number; source_counts: Record<string, number>}
+    statistics: {total_tasks: number; total_datasets: number; total_mappings: number; coverage_rate: number; inventory_hours: number; stock_reported_hours?:number; baseline_records: number; xinyi_records: number; stock_records: number; source_counts: Record<string, number>}
     inputs: {file: string; sha256: string}[]
     catalog_sources?: {file:string;platform:string;refreshed_at:string;source_records:number;included_repositories:number}[]
     dsh_source?: {file:string;records:number;matched_records:number;sha256:string}|null
     warnings: string[]
     unmatched_inventory: {dataset_id: string; task_name: string; row: number}[]
+    platform_refresh?:{attempted_at:string;platforms:Record<string,{status:string;refreshed_at?:string;error?:string;succeeded?:number;failed?:number}>}
   }
 }
 export function validateSnapshot(value: unknown): WorkbenchSnapshot {

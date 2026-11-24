@@ -2,9 +2,10 @@
   "name": "tacverse-workbench-dashboard",
   "version": "0.1.0",
   "private": true,
+  "overrides": {"exceljs":{"uuid":"^11.1.1"}},
   "scripts": {
     "dev": "node scripts/dev.mjs",
-    "test:editor": "node --test tests/editor-core.test.mjs tests/editor-server.test.mjs",
+    "test:editor": "node --test tests/editor-core.test.mjs tests/editor-server.test.mjs tests/domain.test.mjs",
     "build": "next build --webpack",
     "start": "python scripts/serve_export.py",
     "lint": "eslint src",
@@ -12,11 +13,13 @@
     "test": "playwright test",
     "test:data": "python -m unittest discover -s tests -p test_*.py -v",
     "data:build": "python scripts/build_snapshot.py --catalog data/catalogs/viewer.json --dsh data/catalogs/dsh.json",
+    "data:refresh": "python scripts/refresh_platforms.py",
     "export": "npm run build"
   },
   "dependencies": {
     "@tanstack/react-table": "^8.20.5",
     "clsx": "^2.1.0",
+    "exceljs": "^4.4.0",
     "lucide-react": "^0.400.0",
     "next": "^16.4.6",
     "react": "^18.3.0",

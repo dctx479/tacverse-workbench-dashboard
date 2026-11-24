@@ -4,6 +4,7 @@ import snapshot from '../../public/data/workbench.json'
 const prefix=process.env.TEST_BASE_PATH||''
 const url=(route:string)=>`${prefix}${route}`
 const readOnly=process.env.TEST_READ_ONLY==='true'
+const platformCount=(platform:string)=>snapshot.datasets.filter(d=>d.platform===platform).length
 const statePattern=readOnly?'**/data/workbench.json':'**/api/editor/state/'
 const stateBody=(value:unknown)=>readOnly?value:{snapshot:value,revision:'fixture',base_revision:'fixture',stale:false,draft_count:0,changes:[],approved_file:'data/overrides/editor.json'}
 test.beforeEach(async({page})=>{await page.addInitScript(()=>localStorage.clear())})
@@ -56,16 +57,16 @@ test('multi-company source filtering retains the same deduplicated task',async({
 test('dataset platform/config filters, unknown size and traceable details',async({page})=>{
   await page.goto(url('/datasets/'));await expect(page.getByTestId('dataset-count')).toContainText('189 条')
   await page.getByLabel('采集类型').selectOption('带头显');await expect(page.getByTestId('dataset-count')).toContainText('21 条')
-  await expect(page.getByTestId('dataset-count')).toContainText('649.12')
+  await expect(page.getByTestId('dataset-count')).toContainText(snapshot.datasets.filter(d=>d.platform==='inventory'&&d.collection_type==='带头显').reduce((n,d)=>n+(d.duration?.total_hours||0),0).toFixed(2))
   await page.getByTestId('dataset-card').first().click();await expect(page.getByRole('dialog')).toContainText('第')
   await page.getByRole('button',{name:'关闭数据集详情'}).click()
-  await page.getByRole('button',{name:'ModelScope (126)',exact:true}).click()
-  await expect(page.getByTestId('dataset-count')).toContainText('126 条')
+  await page.getByRole('button',{name:`ModelScope (${platformCount('modelscope')})`,exact:true}).click()
+  await expect(page.getByTestId('dataset-count')).toContainText(`${platformCount('modelscope')} 条`)
   await expect(page.getByTestId('dataset-card').first()).toContainText('未统计')
   await page.getByTestId('dataset-card').first().click()
   await expect(page.getByRole('link',{name:'访问数据平台'})).toHaveAttribute('href',/^https:\/\/modelscope.cn\/datasets\/XenseRobotics\/TacVerse-Raw/)
   await page.getByRole('button',{name:'关闭数据集详情'}).click()
-  await page.getByRole('button',{name:'HuggingFace (743)',exact:true}).click();await expect(page.getByTestId('dataset-count')).toContainText('743 条')
+  await page.getByRole('button',{name:`HuggingFace (${platformCount('huggingface')})`,exact:true}).click();await expect(page.getByTestId('dataset-count')).toContainText(`${platformCount('huggingface')} 条`)
   await page.getByRole('button',{name:'本地 (0)',exact:true}).click();await expect(page.getByText('该来源尚未导入已核验的统计快照')).toBeVisible()
 })
 

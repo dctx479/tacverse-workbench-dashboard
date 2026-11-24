@@ -6,9 +6,10 @@ export default function OverviewPage() {
   const {data,error,loading}=useWorkbench()
   if (!data || error || loading) return <div className="p-6"><DataState/></div>
   const s=data.metadata.statistics
-  const metrics=[['规划任务',s.total_tasks,'246项基线与星依主表合并去重'],['存量记录',s.stock_records,'按采集配置区分，不等同平台仓库'],['存量时长',`${s.inventory_hours.toFixed(2)} h`,'来自存量表，排除小计/总计'],['已有关联',`${s.total_mappings} / ${s.total_tasks}`,`${s.coverage_rate}% 关联率，尚无达标目标`]]
+  const metrics=[['规划任务',s.total_tasks,'246项基线与星依主表合并去重'],['存量记录',s.stock_records,'HF / ModelScope 汇总，按采集配置区分'],['存量时长',`${s.inventory_hours.toFixed(2)} h`,`发布库优先，缺失时沿用原表；原表快照 ${s.stock_reported_hours?.toFixed(2)||'未统计'} h`],['已有关联',`${s.total_mappings} / ${s.total_tasks}`,`${s.coverage_rate}% 关联率，尚无达标目标`]]
   return <div className="p-4 md:p-6 space-y-6">
     <div><h1 className="text-3xl font-bold">仪表盘总览</h1><p className="mt-2 text-gray-600">真实源文件快照 · 更新于 {new Date(data.metadata.generated_at).toLocaleString('zh-CN')}</p></div>
+    {data.metadata.platform_refresh&&<div className="border bg-white rounded p-3 text-sm">平台定时刷新：{new Date(data.metadata.platform_refresh.attempted_at).toLocaleString('zh-CN')}{Object.entries(data.metadata.platform_refresh.platforms).map(([p,r])=><p key={p}>{p} · {r.status==='success'?'刷新成功':r.status==='partial'?`部分更新：${r.succeeded||0} 成功 / ${r.failed||0} 失败，失败项保留原值`:`保留上次数据：${r.error||'本次刷新失败'}`}</p>)}</div>}
     <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">{metrics.map(([label,value,detail])=><section key={label} className="bg-white border rounded-xl p-5"><p className="text-gray-600">{label}</p><p className="text-3xl font-bold mt-2" data-testid={`metric-${label}`}>{value}</p><p className="text-sm text-gray-500 mt-2">{detail}</p></section>)}</div>
     <div className="grid md:grid-cols-2 gap-6">
       <section className="bg-white border rounded-xl p-5"><h2 className="font-semibold text-lg mb-4">三方规划与数据关联</h2><p className="text-sm text-gray-500 mb-3">跨公司任务保留多个来源；来源计数之和可能大于去重任务数。</p>{['qianjue','xinyi','boden'].map(source=>{

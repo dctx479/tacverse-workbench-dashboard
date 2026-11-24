@@ -15,22 +15,30 @@ import { ChevronUp, ChevronDown, ChevronsUpDown, ChevronLeft, ChevronRight } fro
 import { cn, getTaskStatusText } from '@/lib/utils'
 import type { Task } from '@/lib/types'
 import {SourceBadge} from '@/components/shared/SourceBadge'
+import {taskDataRows,taskDataHours,COLLECTION_MODES} from '@/lib/data-domain.mjs'
+import {useWorkbench} from '@/lib/workbench'
 
 interface TaskTableProps {
   tasks: Task[]
   onTaskClick: (task: Task) => void
   loading?: boolean
+  mode?: string
+  platform?: string
 }
+type TableTask = Task & {data_hours:number|null}
 
 /**
  * 任务表格组件
  */
-export function TaskTable({ tasks, onTaskClick, loading }: TaskTableProps) {
+export function TaskTable({ tasks, onTaskClick, loading, mode='all', platform='all' }: TaskTableProps) {
   const [sorting, setSorting] = useState<SortingState>([])
+  const {data}=useWorkbench()
+  const tableData=useMemo<TableTask[]>(()=>tasks.map(task=>({...task,data_hours:taskDataHours(taskDataRows(task,data?.datasets||[],{mode,platform}))})),[tasks,data,mode,platform])
 
-  const columns = useMemo<ColumnDef<Task>[]>(
+  const columns = useMemo<ColumnDef<TableTask>[]>(
     () => [
-      {accessorKey:'sources',header:'来源公司',cell:({row})=><div className="flex flex-wrap gap-1">{row.original.sources.map(s=><SourceBadge key={s} source={s} showIcon={false}/>)}</div>,enableSorting:false,size:160},
+      {accessorKey:'sources',header:'采集方',cell:({row})=><div className="flex flex-wrap gap-1">{row.original.sources.map(s=><SourceBadge key={s} source={s} showIcon={false}/>)}</div>,enableSorting:false,size:130},
+      {id:'demand',header:'需求来源',cell:({row})=><div className="max-w-48 text-xs break-all" title={row.original.demand_sources?.map(s=>s.file).join('\n')}>{row.original.demand_sources?.some(s=>s.name)?row.original.demand_sources.filter(s=>s.name).map(s=>s.name).join(' / '):'需求方未标注'}<p className="text-gray-500 mt-1">{row.original.demand_sources?.length||0} 个来源文件/引用</p></div>,enableSorting:false,size:160},
       {
         accessorKey: 'code',
         header: '内部标识',
@@ -43,12 +51,15 @@ export function TaskTable({ tasks, onTaskClick, loading }: TaskTableProps) {
         accessorKey: 'name',
         header: '任务名称',
         cell: ({ row }) => (
-          <div className="max-w-xs truncate" title={row.original.name}>
+          <div className="max-w-xs" title={row.original.name}>
             {row.original.name}
+            <p className="text-xs text-blue-700 break-all mt-1">{row.original.english_names?.join(' / ')||'英文数据名未关联'}</p>
           </div>
         ),
         size: 250,
       },
+      {id:'modes',header:'采集模式',cell:({row})=><div className="text-xs space-y-1">{row.original.collection_modes?.map(m=><p key={m}>{COLLECTION_MODES[m]}<br/><span className="font-mono text-gray-500">{m}</span></p>)}</div>,enableSorting:false,size:150},
+      {accessorKey:'data_hours',header:'数据时长(小时)',cell:({getValue})=>{const hours=getValue<number|null>();return hours===null?'未统计':hours.toFixed(2)},size:120},
       {
         accessorKey: 'scene_primary',
         header: '主场景',
@@ -89,7 +100,7 @@ export function TaskTable({ tasks, onTaskClick, loading }: TaskTableProps) {
       },
       {
         accessorKey: 'duration.value',
-        header: '时长',
+        header: '规划时长',
         cell: ({ row }) => {
           const duration = row.original.duration
           return duration.value !== null ? `${duration.value} ${duration.unit}` : '未标注'
@@ -126,7 +137,7 @@ export function TaskTable({ tasks, onTaskClick, loading }: TaskTableProps) {
   )
 
   const table = useReactTable({
-    data: tasks,
+    data: tableData,
     columns,
     state: {
       sorting,

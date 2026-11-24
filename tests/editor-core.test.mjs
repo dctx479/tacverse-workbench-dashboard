@@ -55,3 +55,21 @@ test('later partial task label edits merge with previous approved fields',()=>{
   const task=applyEdits(base,combineEdits(approved,draft)).tasks.find(t=>t.id===id)
   assert.equal(task.status,'in_progress');assert.deepEqual(task.tags.capability,['精密插接']);assert.deepEqual(task.tags.custom,['采集批次A'])
 })
+test('English identities link multiple datasets while demand party remains independent of collector',()=>{
+  const edits=emptyEdits(),id=base.tasks[0].id
+  edits.tasks[id]={english_names:['arrange-desk-items','arrange-pen-set'],demand_sources:[{name:'研究组',file:'需求.xlsx',reference:'任务1',description:'采集需求',url:''}]}
+  const result=applyEdits(base,edits),task=result.tasks.find(t=>t.id===id)
+  assert.deepEqual(task.sources,base.tasks[0].sources)
+  assert.equal(task.demand_sources[0].name,'研究组')
+  assert.ok(task.related_datasets.length>1)
+  assert.deepEqual(new Set(result.datasets.filter(d=>task.related_datasets.includes(d.id)).map(d=>d.english_name)),new Set(['arrange-desk-items','arrange-pen-set']))
+  assert.ok(task.code.startsWith('XR-'))
+  assert.ok(result.metadata.unmatched_inventory.every(row=>!result.datasets.find(d=>d.id===row.dataset_id).related_tasks.length))
+})
+test('clearing English links restores previously associated summary records to the unmatched list',()=>{
+  const source=base.tasks.find(t=>t.english_names.includes('arrange-desk-items')),edits=emptyEdits()
+  const summary=base.datasets.find(d=>d.platform==='inventory'&&d.english_name==='arrange-desk-items')
+  edits.tasks[source.id]={english_names:[]}
+  const result=applyEdits(base,edits)
+  assert.ok(result.metadata.unmatched_inventory.some(row=>row.dataset_id===summary.id))
+})

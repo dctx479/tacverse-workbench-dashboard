@@ -10,11 +10,15 @@ export function TaskForm({task,onClose}:{task:Task|null;onClose:()=>void}){
   const [sources,setSources]=useState<TaskSource[]>(task?.sources||['custom'])
   const [primary,setPrimary]=useState(task?.scene_primary||''),[secondary,setSecondary]=useState(task?.scene_secondary||'')
   const [config,setConfig]=useState(task?.config||''),[notes,setNotes]=useState(task?.notes||''),[priority,setPriority]=useState(task?.priority||'')
+  const [english,setEnglish]=useState(task?.english_names?.join('\n')||'')
+  const [demands,setDemands]=useState(task?.demand_sources||[])
   const [scene,setScene]=useState(task?.tags.scene_domain||''),[capabilities,setCapabilities]=useState(task?.tags.capability||[]),[objects,setObjects]=useState(task?.tags.object||[]),[custom,setCustom]=useState(task?.tags.custom.join('\n')||'')
   if(!data)return null
   const inputClass='border rounded-lg p-2 w-full bg-white'
   const save=async()=>{
+    const names=english.split('\n').map(v=>v.trim()).filter(Boolean)
     const values={name,status,sources,scene_primary:primary,scene_secondary:secondary,config,notes,priority:priority?priority as PriorityLevel:null,
+      ...(JSON.stringify(names)!==JSON.stringify(task?.english_names||[])?{english_names:names}:{}),demand_sources:demands,
       tags:{scene_domain:scene,capability:capabilities,object:objects,custom:custom.split('\n').map(v=>v.trim()).filter(Boolean)}}
     if(await saveChange({kind:task?'task':'create-task',id:task?.id,values}))onClose()
   }
@@ -22,8 +26,10 @@ export function TaskForm({task,onClose}:{task:Task|null;onClose:()=>void}){
     <div className="flex justify-between items-center"><h2 className="font-bold text-xl">{task?'编辑任务':'新增规划任务'}</h2><button type="button" onClick={onClose}>关闭</button></div>
     <p className="text-sm text-gray-600">保存到本地草稿，确认变更后再写入正式展示数据。原始编号和来源记录保留。</p>
     <label className="block">任务名称<input aria-label="编辑任务名称" required value={name} onChange={e=>setName(e.target.value)} className={inputClass}/></label>
+    <label className="block">关联英文数据名（每行一个，不带采集模式前缀）<textarea aria-label="编辑英文数据名" rows={3} value={english} onChange={e=>setEnglish(e.target.value)} placeholder="arrange-desk-items" className={inputClass}/></label>
+    <fieldset className="border rounded-lg p-3 space-y-3"><legend>需求来源（独立于数据采集方）</legend>{demands.map((d,i)=><div key={i} className="border rounded p-3 space-y-2"><input aria-label={`需求方${i+1}`} placeholder="需求方名称，未知可留空" value={d.name} onChange={e=>setDemands(demands.map((v,n)=>n===i?{...v,name:e.target.value}:v))} className={inputClass}/><input aria-label={`需求来源文件${i+1}`} placeholder="来源文件名、链接或本地路径" value={d.file} onChange={e=>setDemands(demands.map((v,n)=>n===i?{...v,file:e.target.value}:v))} className={inputClass}/><input aria-label={`需求来源说明${i+1}`} placeholder="来源说明或需求背景" value={d.description} onChange={e=>setDemands(demands.map((v,n)=>n===i?{...v,description:e.target.value}:v))} className={inputClass}/><button type="button" className="text-red-700 text-sm" onClick={()=>setDemands(demands.filter((_,n)=>n!==i))}>移除这条需求来源</button></div>)}<button type="button" onClick={()=>setDemands([...demands,{name:'',file:'',reference:'',description:'',url:''}])} className="border rounded px-3 py-2">添加需求来源</button></fieldset>
     <div className="grid sm:grid-cols-2 gap-4"><label>任务状态<select aria-label="编辑任务状态" value={status} onChange={e=>setStatus(e.target.value as TaskStatus)} className={inputClass}>{(['planned','in_progress','completed','failed','merged'] as TaskStatus[]).map(s=><option key={s} value={s}>{getTaskStatusText(s)}</option>)}</select></label><label>优先级<select aria-label="编辑优先级" value={priority} onChange={e=>setPriority(e.target.value)} className={inputClass}><option value="">未标注</option>{['S','A','B','C'].map(p=><option key={p}>{p}</option>)}</select></label></div>
-    <fieldset><legend className="mb-2">任务来源（可多选）</legend><div className="flex flex-wrap gap-4">{(['qianjue','xinyi','boden','custom'] as TaskSource[]).map(s=><label key={s} className="flex gap-2 items-center"><input type="checkbox" checked={sources.includes(s)} onChange={e=>setSources(e.target.checked?[...sources,s]:sources.filter(v=>v!==s))}/>{getSourceName(s)}</label>)}</div></fieldset>
+    <fieldset><legend className="mb-2">数据采集方（可多选）</legend><div className="flex flex-wrap gap-4">{(['qianjue','xinyi','boden','custom'] as TaskSource[]).map(s=><label key={s} className="flex gap-2 items-center"><input type="checkbox" checked={sources.includes(s)} onChange={e=>setSources(e.target.checked?[...sources,s]:sources.filter(v=>v!==s))}/>{getSourceName(s)}</label>)}</div></fieldset>
     <div className="grid sm:grid-cols-2 gap-4"><label>业务主场景<input aria-label="编辑主场景" value={primary} onChange={e=>setPrimary(e.target.value)} className={inputClass}/></label><label>业务次场景<input aria-label="编辑次场景" value={secondary} onChange={e=>setSecondary(e.target.value)} className={inputClass}/></label></div>
     <label className="block">采集配置说明<input aria-label="编辑配置" value={config} onChange={e=>setConfig(e.target.value)} className={inputClass}/></label>
     <label className="block">本体场景域<select aria-label="编辑场景域" value={scene} onChange={e=>setScene(e.target.value)} className={inputClass}><option value="">未标注</option>{data.taxonomy.dimensions.scenes.domains.map(s=><option key={s.id}>{s.name}</option>)}</select></label>

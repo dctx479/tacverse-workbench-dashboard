@@ -7,14 +7,14 @@ import {DatasetForm} from './DatasetForm'
 import {getSourceName,getTaskStatusText} from '@/lib/utils'
 import type {Task,Dataset} from '@/lib/types'
 
-const labels:Record<string,string>={name:'名称',status:'状态',sources:'来源',scene_primary:'主场景',scene_secondary:'次场景',config:'配置',notes:'备注',priority:'优先级',tags:'标签',dataset_ids:'关联数据'}
+const labels:Record<string,string>={name:'名称',status:'状态',sources:'采集方',scene_primary:'主场景',scene_secondary:'次场景',config:'配置',notes:'备注',priority:'优先级',tags:'标签',dataset_ids:'关联数据',english_names:'英文数据名',demand_sources:'需求来源'}
 function display(value:unknown){return value===null||value===''?'未填写':typeof value==='object'?JSON.stringify(value,null,2):String(value)}
 export default function Manager(){
   const {data,error,loading,editorState,saving,publishDraft,discardDraft,editError}=useWorkbench()
   const [tab,setTab]=useState<'tasks'|'datasets'|'review'>('tasks'),[query,setQuery]=useState(''),[page,setPage]=useState(0)
   const [task,setTask]=useState<Task|null>(null),[taskOpen,setTaskOpen]=useState(false),[dataset,setDataset]=useState<Dataset|null>(null),[confirm,setConfirm]=useState<'publish'|'discard'|null>(null),[notice,setNotice]=useState('')
   if(!data||error||loading)return <div className="p-6"><DataState/></div>
-  const rows=tab==='tasks'?data.tasks.filter(t=>[t.name,t.code,...t.aliases].join(' ').toLowerCase().includes(query.toLowerCase())):data.datasets.filter(d=>`${d.name} ${d.repo_id}`.toLowerCase().includes(query.toLowerCase()))
+  const rows=tab==='tasks'?data.tasks.filter(t=>[t.name,t.code,...t.aliases,...(t.english_names||[]),...(t.demand_sources||[]).flatMap(s=>[s.name,s.file,s.description])].join(' ').toLowerCase().includes(query.toLowerCase())):data.datasets.filter(d=>`${d.name} ${d.repo_id}`.toLowerCase().includes(query.toLowerCase()))
   const pages=Math.ceil(rows.length/20),current=Math.min(page,Math.max(0,pages-1))
   return <div className="p-4 md:p-6 space-y-5">
     <div><h1 className="text-3xl font-bold">本地管理面板</h1><p className="mt-2 text-gray-600">直接编辑并保存草稿，检查变更后写入展示数据，再通过 Git 提交和合并。</p></div>

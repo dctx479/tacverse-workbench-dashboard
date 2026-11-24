@@ -10,7 +10,7 @@ export function formatBytes(bytes:number|null,decimals=2){
 export function formatDuration(seconds:number){return !Number.isFinite(seconds)||seconds<0?'未统计':seconds<60?`${seconds}s`:seconds<3600?`${Math.floor(seconds/60)}m`:`${(seconds/3600).toFixed(1)}h`}
 export function formatDate(value:string){const date=new Date(value);return Number.isFinite(date.getTime())?date.toLocaleString('zh-CN'):'未标注'}
 export function getTaskStatusText(s:string){return ({planned:'计划中',in_progress:'进行中',completed:'已完成',merged:'已合并',failed:'失败'} as Record<string,string>)[s]||s}
-export function getPlatformText(s:string){return ({huggingface:'HuggingFace',modelscope:'ModelScope',local:'本地',inventory:'存量汇总表'} as Record<string,string>)[s]||s}
+export function getPlatformText(s:string){return ({huggingface:'HuggingFace',modelscope:'ModelScope',local:'本地',inventory:'汇总（HF / MS）'} as Record<string,string>)[s]||s}
 export function getPriorityText(s:string){return ({S:'S级',A:'A级',B:'B级',C:'C级'} as Record<string,string>)[s]||s}
 export function getSourceName(s:string){return ({qianjue:'千觉',xinyi:'星依智能',boden:'博登',custom:'自定义',inventory:'存量记录'} as Record<string,string>)[s]||s}
 export function getSourceColor(s:string){return ({qianjue:'#2563eb',xinyi:'#7c3aed',boden:'#059669',custom:'#6b7280',inventory:'#b45309'} as Record<string,string>)[s]||'#6b7280'}

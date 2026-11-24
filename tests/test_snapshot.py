@@ -109,10 +109,10 @@ class SnapshotTests(unittest.TestCase):
             self.assertCountEqual(actual_rows, source_rows)
             self.assertEqual(len(inventory), 189, 'Configuration is part of inventory identity')
             self.assertAlmostEqual(sum(row[5] for row in source_rows.values()),
-                                   sum(d['duration']['total_hours'] for d in inventory), places=7)
+                                   sum(d.get('reported_duration',d['duration'])['total_hours'] for d in inventory), places=7)
             totals = {d['collection_type']: 0.0 for d in inventory}
             for d in inventory:
-                totals[d['collection_type']] += d['duration']['total_hours']
+                totals[d['collection_type']] += d.get('reported_duration',d['duration'])['total_hours']
             self.assertAlmostEqual(totals['带头显'], 649.1241018518517, places=7)
             self.assertAlmostEqual(totals['不带头显'], 1746.712972222222, places=7)
         finally:

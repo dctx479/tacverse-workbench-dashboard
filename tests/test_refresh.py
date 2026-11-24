@@ -1,0 +1,87 @@
+import importlib.util
+import contextlib
+import io
+import json
+from pathlib import Path
+import tempfile
+import unittest
+from unittest.mock import patch
+from urllib.error import HTTPError
+
+spec=importlib.util.spec_from_file_location('refresh',Path(__file__).resolve().parents[1]/'scripts/refresh_platforms.py')
+module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
+class RefreshTests(unittest.TestCase):
+    def test_temporary_network_failure_is_retried(self):
+        with patch.object(module,'urlopen',side_effect=[TimeoutError(),io.StringIO('{"total_frames":108000}')]) as request,patch.object(module.time,'sleep'):
+            self.assertEqual(module.fetch_json('https://example.com/info.json')['total_frames'],108000)
+            self.assertEqual(request.call_count,2)
+    def test_permission_error_is_not_retried(self):
+        with patch.object(module,'urlopen',side_effect=HTTPError('https://example.com',403,'denied',{},None)) as request,patch.object(module.time,'sleep') as sleep:
+            with self.assertRaises(HTTPError):module.fetch_json('https://example.com/info.json')
+            self.assertEqual(request.call_count,1);sleep.assert_not_called()
+    def fixture(self):
+        return {'datasets':[{'repo_id':'TacVerse/taccap-g1-task','platform':'huggingface','duration':{'total_hours':10},'metadata':{'catalog_refreshed_at':'old'},'id':'hf-1'}],
+                'metadata':{'sources':[{'platform':'huggingface','refreshed_at':'old'}]}}
+    def test_failed_metadata_preserves_known_values_and_does_not_claim_success(self):
+        catalog=self.fixture()
+        def fetch(url,*args):
+            if '/api/datasets?' in url:return [{'id':'TacVerse/taccap-g1-task'}]
+            raise TimeoutError()
+        status=module.refresh_catalog(catalog,'huggingface',fetch)
+        self.assertEqual(status['status'],'failed')
+        self.assertEqual(catalog['datasets'][0]['duration']['total_hours'],10)
+        self.assertEqual(catalog['metadata']['sources'][0]['refreshed_at'],'old')
+    def test_success_updates_frames_hours_and_refresh_time(self):
+        catalog=self.fixture()
+        def fetch(url,*args):
+            return [{'id':'TacVerse/taccap-g1-task'}] if '/api/datasets?' in url else {'total_frames':108000,'total_episodes':10,'fps':30}
+        status=module.refresh_catalog(catalog,'huggingface',fetch)
+        self.assertEqual(status['status'],'success')
+        self.assertEqual(catalog['datasets'][0]['duration']['total_hours'],1)
+        self.assertNotEqual(catalog['metadata']['sources'][0]['refreshed_at'],'old')
+        self.assertNotIn('last_modified',catalog['datasets'][0]['metadata'])
+    def test_incomplete_metadata_is_a_failure_and_preserves_the_previous_hours(self):
+        catalog=self.fixture()
+        def fetch(url,*args):return [{'id':'TacVerse/taccap-g1-task'}] if '/api/datasets?' in url else {'Code':403,'Message':'denied'}
+        status=module.refresh_catalog(catalog,'huggingface',fetch)
+        self.assertEqual(status['status'],'failed')
+        self.assertEqual(catalog['datasets'][0]['duration']['total_hours'],10)
+    def test_empty_list_cannot_delete_previous_cache(self):
+        catalog=self.fixture()
+        with self.assertRaises(ValueError):module.refresh_catalog(catalog,'huggingface',lambda *args:[])
+        self.assertEqual(len(catalog['datasets']),1)
+    def test_refresh_reconciles_new_repositories_and_preserves_confirmed_task_edits_without_excel(self):
+        root=Path(__file__).resolve().parents[1]
+        original=json.loads((root/'public/data/workbench.json').read_text(encoding='utf8'))
+        catalog=json.loads((root/'data/catalogs/viewer.json').read_text(encoding='utf8'))
+        task_id=original['tasks'][0]['id']
+        with tempfile.TemporaryDirectory() as directory:
+            directory=Path(directory);snapshot=directory/'snapshot.json';cache=directory/'catalog.json';editor=directory/'editor.json'
+            snapshot.write_text(json.dumps(original),encoding='utf8');cache.write_text(json.dumps(catalog),encoding='utf8')
+            editor.write_text(json.dumps({'version':1,'tasks':{task_id:{'name':'Confirmed request','english_names':['refresh-example'],
+                'demand_sources':[{'name':'Demand team','file':'request.xlsx','description':'approved'}]}},'datasets':{},'mappings':{},'created_tasks':{}}),encoding='utf8')
+            def refresh(current,platform,**kwargs):
+                if platform=='huggingface':
+                    current['datasets'].append({'id':'hf-new','repo_id':'TacVerse/taccap-g1-refresh-example','name':'refresh-example','platform':platform,
+                        'metadata':{},'episodes':12,'total_frames':108000,'duration':{'total_hours':1,'total_seconds':3600},'urls':{},
+                        'tags':{'scene':[],'capability':[],'object':[],'custom':[]},'provenance':[{'file':'https://huggingface.co/datasets/TacVerse/taccap-g1-refresh-example','sheet':'meta/info.json','row':0}]})
+                return {'status':'success','succeeded':1,'failed':0}
+            with patch('sys.argv',['refresh','--catalog',str(cache),'--snapshot',str(snapshot),'--editor',str(editor)]),patch.object(module,'refresh_catalog',side_effect=refresh),contextlib.redirect_stdout(io.StringIO()):module.main()
+            updated=json.loads(snapshot.read_text(encoding='utf8'));task=next(t for t in updated['tasks'] if t['id']==task_id)
+            self.assertEqual(task['name'],'Confirmed request');self.assertEqual(task['demand_sources'][0]['name'],'Demand team')
+            self.assertEqual(task['related_datasets'],['hf-new'])
+            self.assertEqual(len(updated['tasks']),len(original['tasks']))
+            self.assertIn(task_id,next(d for d in updated['datasets'] if d['id']=='hf-new')['related_tasks'])
+            self.assertEqual(updated['metadata']['platform_refresh']['platforms']['huggingface']['status'],'success')
+    def test_concurrent_confirmed_changes_prevent_refresh_from_overwriting_files(self):
+        with tempfile.TemporaryDirectory() as directory:
+            directory=Path(directory);snapshot=directory/'snapshot.json';cache=directory/'catalog.json';editor=directory/'editor.json'
+            snapshot.write_text('original snapshot',encoding='utf8');cache.write_text(json.dumps(self.fixture()),encoding='utf8');editor.write_text('original edits',encoding='utf8')
+            before=cache.read_bytes()
+            def reconcile(*args,**kwargs):
+                snapshot.with_suffix('.refresh.tmp').write_text('refreshed snapshot',encoding='utf8')
+                editor.write_text('new confirmed edits',encoding='utf8')
+            with patch('sys.argv',['refresh','--catalog',str(cache),'--snapshot',str(snapshot),'--editor',str(editor)]),patch.object(module,'refresh_catalog',return_value={'status':'success'}),patch.object(module.subprocess,'run',side_effect=reconcile):
+                with self.assertRaises(RuntimeError):module.main()
+            self.assertEqual(snapshot.read_text(encoding='utf8'),'original snapshot');self.assertEqual(cache.read_bytes(),before)
+if __name__=='__main__':unittest.main()

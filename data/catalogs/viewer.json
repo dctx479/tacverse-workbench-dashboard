@@ -40886,6 +40886,19 @@
     "warnings": [
       "huggingface 原统计缓存包含 1 项失败；保留未知/错误状态。",
       "HF/MS 使用各自缓存快照，跨平台数据可能为镜像，时长应分别展示。"
-    ]
+    ],
+    "refresh": {
+      "attempted_at": "2026-11-24T08:10:20.017918+00:00",
+      "platforms": {
+        "huggingface": {
+          "status": "failed",
+          "error": "TimeoutError"
+        },
+        "modelscope": {
+          "status": "failed",
+          "error": "HTTP 403"
+        }
+      }
+    }
   }
 }

@@ -31,6 +31,9 @@ test('本地面板保存磁盘草稿、预览、确认写入，再清空草稿',
   await page.getByLabel('编辑优先级').selectOption('S')
   await page.getByLabel('编辑任务族').selectOption(['精密插接'])
   await page.getByLabel('编辑任务备注').fill('本地管理备注测试')
+  await page.getByRole('button',{name:'添加需求来源',exact:true}).click()
+  const demandInputs=page.locator('input[aria-label^="需求方"]')
+  await demandInputs.last().fill('需求单位测试')
   await page.getByRole('button',{name:'保存任务草稿'}).click();await expect(page.getByRole('dialog')).toHaveCount(0)
   expect(await fs.readFile(publishedPath,'utf8')).toBe(original)
   await page.reload();await page.getByLabel('搜索管理记录').fill('已确认的面板任务名称')
@@ -49,6 +52,7 @@ test('本地面板保存磁盘草稿、预览、确认写入，再清空草稿',
   await expect(page.getByText('没有待确认的变更')).toBeVisible()
   const approved=JSON.parse(await fs.readFile(path.join(root,'data/overrides/editor.json'),'utf8'))
   expect(approved.tasks[snapshot.tasks[0].id].notes).toBe('本地管理备注测试')
+  expect(approved.tasks[snapshot.tasks[0].id].demand_sources.some((d:{name:string})=>d.name==='需求单位测试')).toBe(true)
   const state=await (await request.get(url('/api/editor/state/'))).json()
   expect(state.snapshot.tasks.find((t:{id:string})=>t.id===snapshot.tasks[0].id).name).toBe('已确认的面板任务名称')
   // Restore only this isolated test workspace for the next test.

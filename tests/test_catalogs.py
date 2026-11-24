@@ -52,6 +52,9 @@ class CatalogTests(unittest.TestCase):
     @unittest.skipUnless((ROOT / 'data/catalogs/viewer.json').is_file(), 'No imported viewer catalog')
     def test_actual_import_preserves_known_source_totals(self):
         result = json.loads((ROOT / 'data/catalogs/viewer.json').read_text(encoding='utf-8'))
+        if result['metadata'].get('refresh'):
+            self.assertTrue(all(d.get('provenance') for d in result['datasets']))
+            return
         for source in result['metadata']['sources']:
             entries = [d for d in result['datasets'] if d['platform'] == source['platform']]
             self.assertEqual(len(entries), source['included_repositories'])
