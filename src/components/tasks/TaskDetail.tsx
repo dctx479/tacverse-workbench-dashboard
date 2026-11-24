@@ -175,35 +175,8 @@ export function TaskDetail({ task: sourceTask, isOpen, onClose }: TaskDetailProp
                 </div>
               </section>
 
-              {/* 数据源信息 */}
-              <section>
-                <h3 className="text-lg font-semibold text-gray-900 dark:text-gray-100 mb-3">
-                  数据源信息
-                </h3>
-                <div className="bg-gray-50 dark:bg-gray-900/50 rounded-lg p-4 space-y-2">
-                  <div className="text-sm">
-                    <span className="text-gray-600 dark:text-gray-400">文件：</span>
-                    <span className="text-gray-900 dark:text-gray-100 ml-2">
-                      {task.source_location.file}
-                    </span>
-                  </div>
-                  <div className="text-sm">
-                    <span className="text-gray-600 dark:text-gray-400">工作表：</span>
-                    <span className="text-gray-900 dark:text-gray-100 ml-2">
-                      {task.source_location.sheet}
-                    </span>
-                  </div>
-                  <div className="text-sm">
-                    <span className="text-gray-600 dark:text-gray-400">行号：</span>
-                    <span className="text-gray-900 dark:text-gray-100 ml-2">
-                      {task.source_location.row}
-                    </span>
-                  </div>
-                </div>
-              </section>
-
               {/* 关联数据集 */}
-              <section><h3 className="font-semibold mb-2">原始任务与来源</h3><div className="space-y-3">{task.provenance.map((p,i)=><div key={i} className="p-3 border rounded text-sm"><p className="font-semibold">{p.original_name} · {p.original_code}</p><p className="text-gray-600 break-all">{p.file} / {p.sheet} / 第 {p.row} 行</p>{Object.entries(p.details).filter(([,v])=>v).map(([k,v])=><p key={k} className="whitespace-pre-wrap mt-1"><span className="text-gray-500">{k}：</span>{v}</p>)}</div>)}</div></section>
+              <details><summary className="cursor-pointer font-semibold">历史来源与原始任务记录（{task.provenance.length} 条）</summary><div className="space-y-3 mt-3">{task.provenance.map((p,i)=><div key={i} className="p-3 border rounded text-sm"><p className="font-semibold">{p.original_name} · {p.original_code}</p><p className="text-gray-600 break-all">{p.file} / {p.sheet} / 第 {p.row} 行</p>{Object.entries(p.details).filter(([,v])=>v).map(([k,v])=><p key={k} className="whitespace-pre-wrap mt-1"><span className="text-gray-500">{k}：</span>{v}</p>)}</div>)}</div></details>
               {task.related_datasets && task.related_datasets.length > 0 && (
                 <section>
                   <h3 className="text-lg font-semibold text-gray-900 dark:text-gray-100 mb-3">

@@ -95,6 +95,18 @@
           "description": "任务源文件",
           "url": ""
         }
+      ],
+      "source_candidates": [
+        "qianjue"
+      ],
+      "demand_source_candidates": [
+        {
+          "name": "",
+          "file": "千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx",
+          "reference": "246项任务汇总 / 8",
+          "description": "任务源文件",
+          "url": ""
+        }
       ]
     },
     {
@@ -192,6 +204,18 @@
           "description": "任务源文件",
           "url": ""
         }
+      ],
+      "source_candidates": [
+        "qianjue"
+      ],
+      "demand_source_candidates": [
+        {
+          "name": "",
+          "file": "千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx",
+          "reference": "246项任务汇总 / 9",
+          "description": "任务源文件",
+          "url": ""
+        }
       ]
     },
     {
@@ -282,6 +306,18 @@
         "taccap-g1"
       ],
       "demand_sources": [
+        {
+          "name": "",
+          "file": "千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx",
+          "reference": "246项任务汇总 / 10",
+          "description": "任务源文件",
+          "url": ""
+        }
+      ],
+      "source_candidates": [
+        "qianjue"
+      ],
+      "demand_source_candidates": [
         {
           "name": "",
           "file": "千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx",
@@ -387,6 +423,18 @@
           "description": "任务源文件",
           "url": ""
         }
+      ],
+      "source_candidates": [
+        "qianjue"
+      ],
+      "demand_source_candidates": [
+        {
+          "name": "",
+          "file": "千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx",
+          "reference": "246项任务汇总 / 11",
+          "description": "任务源文件",
+          "url": ""
+        }
       ]
     },
     {
@@ -480,6 +528,18 @@
         "taccap-g1"
       ],
       "demand_sources": [
+        {
+          "name": "",
+          "file": "千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx",
+          "reference": "246项任务汇总 / 12",
+          "description": "任务源文件",
+          "url": ""
+        }
+      ],
+      "source_candidates": [
+        "qianjue"
+      ],
+      "demand_source_candidates": [
         {
           "name": "",
           "file": "千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx",
@@ -603,7 +663,26 @@
       "demand_sources": [
         {
           "name": "",
+          "file": "[256] 千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx",
+          "reference": "246项任务汇总 / 13",
+          "description": "任务源文件",
+          "url": ""
+        }
+      ],
+      "source_candidates": [
+        "qianjue"
+      ],
+      "demand_source_candidates": [
+        {
+          "name": "",
           "file": "[106] 千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx\n[256] 千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx",
+          "reference": "246项任务汇总 / 13",
+          "description": "任务源文件",
+          "url": ""
+        },
+        {
+          "name": "",
+          "file": "[256] 千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx",
           "reference": "246项任务汇总 / 13",
           "description": "任务源文件",
           "url": ""
@@ -707,6 +786,18 @@
           "description": "任务源文件",
           "url": ""
         }
+      ],
+      "source_candidates": [
+        "qianjue"
+      ],
+      "demand_source_candidates": [
+        {
+          "name": "",
+          "file": "千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx",
+          "reference": "246项任务汇总 / 14",
+          "description": "任务源文件",
+          "url": ""
+        }
       ]
     },
     {
@@ -803,6 +894,18 @@
           "description": "任务源文件",
           "url": ""
         }
+      ],
+      "source_candidates": [
+        "qianjue"
+      ],
+      "demand_source_candidates": [
+        {
+          "name": "",
+          "file": "千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx",
+          "reference": "246项任务汇总 / 15",
+          "description": "任务源文件",
+          "url": ""
+        }
       ]
     },
     {
@@ -891,6 +994,18 @@
         "taccap-g1"
       ],
       "demand_sources": [
+        {
+          "name": "",
+          "file": "千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx",
+          "reference": "246项任务汇总 / 16",
+          "description": "任务源文件",
+          "url": ""
+        }
+      ],
+      "source_candidates": [
+        "qianjue"
+      ],
+      "demand_source_candidates": [
         {
           "name": "",
           "file": "千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx",
@@ -995,6 +1110,18 @@
           "description": "任务源文件",
           "url": ""
         }
+      ],
+      "source_candidates": [
+        "qianjue"
+      ],
+      "demand_source_candidates": [
+        {
+          "name": "",
+          "file": "千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx",
+          "reference": "246项任务汇总 / 17",
+          "description": "任务源文件",
+          "url": ""
+        }
       ]
     },
     {
@@ -1084,6 +1211,18 @@
         "taccap-g1"
       ],
       "demand_sources": [
+        {
+          "name": "",
+          "file": "千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx",
+          "reference": "246项任务汇总 / 18",
+          "description": "任务源文件",
+          "url": ""
+        }
+      ],
+      "source_candidates": [
+        "qianjue"
+      ],
+      "demand_source_candidates": [
         {
           "name": "",
           "file": "千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx",
@@ -1198,6 +1337,18 @@
           "description": "任务源文件",
           "url": ""
         }
+      ],
+      "source_candidates": [
+        "qianjue"
+      ],
+      "demand_source_candidates": [
+        {
+          "name": "",
+          "file": "千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx",
+          "reference": "246项任务汇总 / 19",
+          "description": "任务源文件",
+          "url": ""
+        }
       ]
     },
     {
@@ -1293,6 +1444,18 @@
         "taccap-g1"
       ],
       "demand_sources": [
+        {
+          "name": "",
+          "file": "千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx",
+          "reference": "246项任务汇总 / 20",
+          "description": "任务源文件",
+          "url": ""
+        }
+      ],
+      "source_candidates": [
+        "qianjue"
+      ],
+      "demand_source_candidates": [
         {
           "name": "",
           "file": "千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx",
@@ -1413,6 +1576,18 @@
           "description": "任务源文件",
           "url": ""
         }
+      ],
+      "source_candidates": [
+        "qianjue"
+      ],
+      "demand_source_candidates": [
+        {
+          "name": "",
+          "file": "千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx",
+          "reference": "246项任务汇总 / 21",
+          "description": "任务源文件",
+          "url": ""
+        }
       ]
     },
     {
@@ -1522,6 +1697,18 @@
           "description": "任务源文件",
           "url": ""
         }
+      ],
+      "source_candidates": [
+        "qianjue"
+      ],
+      "demand_source_candidates": [
+        {
+          "name": "",
+          "file": "千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx",
+          "reference": "246项任务汇总 / 22",
+          "description": "任务源文件",
+          "url": ""
+        }
       ]
     },
     {
@@ -1623,7 +1810,26 @@
       "demand_sources": [
         {
           "name": "",
+          "file": "[193] 千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx",
+          "reference": "246项任务汇总 / 23",
+          "description": "任务源文件",
+          "url": ""
+        }
+      ],
+      "source_candidates": [
+        "qianjue"
+      ],
+      "demand_source_candidates": [
+        {
+          "name": "",
           "file": "[116] 千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx\n[185] 千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx\n[193] 千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx",
+          "reference": "246项任务汇总 / 23",
+          "description": "任务源文件",
+          "url": ""
+        },
+        {
+          "name": "",
+          "file": "[193] 千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx",
           "reference": "246项任务汇总 / 23",
           "description": "任务源文件",
           "url": ""
@@ -1726,6 +1932,18 @@
           "description": "任务源文件",
           "url": ""
         }
+      ],
+      "source_candidates": [
+        "qianjue"
+      ],
+      "demand_source_candidates": [
+        {
+          "name": "",
+          "file": "千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx",
+          "reference": "246项任务汇总 / 24",
+          "description": "任务源文件",
+          "url": ""
+        }
       ]
     },
     {
@@ -1821,6 +2039,18 @@
           "description": "任务源文件",
           "url": ""
         }
+      ],
+      "source_candidates": [
+        "qianjue"
+      ],
+      "demand_source_candidates": [
+        {
+          "name": "",
+          "file": "千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx",
+          "reference": "246项任务汇总 / 25",
+          "description": "任务源文件",
+          "url": ""
+        }
       ]
     },
     {
@@ -1908,6 +2138,18 @@
         "taccap-g1"
       ],
       "demand_sources": [
+        {
+          "name": "",
+          "file": "千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx",
+          "reference": "246项任务汇总 / 26",
+          "description": "任务源文件",
+          "url": ""
+        }
+      ],
+      "source_candidates": [
+        "qianjue"
+      ],
+      "demand_source_candidates": [
         {
           "name": "",
           "file": "千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx",
@@ -2010,6 +2252,18 @@
           "description": "任务源文件",
           "url": ""
         }
+      ],
+      "source_candidates": [
+        "qianjue"
+      ],
+      "demand_source_candidates": [
+        {
+          "name": "",
+          "file": "千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx",
+          "reference": "246项任务汇总 / 27",
+          "description": "任务源文件",
+          "url": ""
+        }
       ]
     },
     {
@@ -2022,8 +2276,7 @@
         "拼接玩具"
       ],
       "sources": [
-        "qianjue",
-        "xinyi"
+        "qianjue"
       ],
       "source": "qianjue",
       "status": "planned",
@@ -2136,6 +2389,19 @@
           "reference": "246项任务汇总 / 28",
           "description": "任务源文件",
           "url": ""
+        }
+      ],
+      "source_candidates": [
+        "qianjue",
+        "xinyi"
+      ],
+      "demand_source_candidates": [
+        {
+          "name": "",
+          "file": "千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx",
+          "reference": "246项任务汇总 / 28",
+          "description": "任务源文件",
+          "url": ""
         },
         {
           "name": "",
@@ -2238,6 +2504,18 @@
           "description": "任务源文件",
           "url": ""
         }
+      ],
+      "source_candidates": [
+        "qianjue"
+      ],
+      "demand_source_candidates": [
+        {
+          "name": "",
+          "file": "千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx",
+          "reference": "246项任务汇总 / 29",
+          "description": "任务源文件",
+          "url": ""
+        }
       ]
     },
     {
@@ -2328,6 +2606,18 @@
         "taccap-g1"
       ],
       "demand_sources": [
+        {
+          "name": "",
+          "file": "千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx",
+          "reference": "246项任务汇总 / 30",
+          "description": "任务源文件",
+          "url": ""
+        }
+      ],
+      "source_candidates": [
+        "qianjue"
+      ],
+      "demand_source_candidates": [
         {
           "name": "",
           "file": "千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx",
@@ -2438,7 +2728,26 @@
       "demand_sources": [
         {
           "name": "",
+          "file": "[259] 千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx",
+          "reference": "246项任务汇总 / 31",
+          "description": "任务源文件",
+          "url": ""
+        }
+      ],
+      "source_candidates": [
+        "qianjue"
+      ],
+      "demand_source_candidates": [
+        {
+          "name": "",
           "file": "[124] 千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx\n[259] 千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx",
+          "reference": "246项任务汇总 / 31",
+          "description": "任务源文件",
+          "url": ""
+        },
+        {
+          "name": "",
+          "file": "[259] 千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx",
           "reference": "246项任务汇总 / 31",
           "description": "任务源文件",
           "url": ""
@@ -2455,8 +2764,7 @@
         "夹薯片"
       ],
       "sources": [
-        "qianjue",
-        "xinyi"
+        "qianjue"
       ],
       "source": "qianjue",
       "status": "planned",
@@ -2559,6 +2867,19 @@
       "demand_sources": [
         {
           "name": "",
+          "file": "[184] 千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx",
+          "reference": "246项任务汇总 / 32",
+          "description": "任务源文件",
+          "url": ""
+        }
+      ],
+      "source_candidates": [
+        "qianjue",
+        "xinyi"
+      ],
+      "demand_source_candidates": [
+        {
+          "name": "",
           "file": "[125] 千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx\n[184] 千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx",
           "reference": "246项任务汇总 / 32",
           "description": "任务源文件",
@@ -2568,6 +2889,13 @@
           "name": "",
           "file": "千觉-UMI视触觉平行夹爪数据采集任务规划.xlsx",
           "reference": "113项任务清单 / 115",
+          "description": "任务源文件",
+          "url": ""
+        },
+        {
+          "name": "",
+          "file": "[184] 千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx",
+          "reference": "246项任务汇总 / 32",
           "description": "任务源文件",
           "url": ""
         }
@@ -2668,6 +2996,18 @@
           "description": "任务源文件",
           "url": ""
         }
+      ],
+      "source_candidates": [
+        "qianjue"
+      ],
+      "demand_source_candidates": [
+        {
+          "name": "",
+          "file": "千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx",
+          "reference": "246项任务汇总 / 33",
+          "description": "任务源文件",
+          "url": ""
+        }
       ]
     },
     {
@@ -2757,6 +3097,18 @@
         "taccap-g1"
       ],
       "demand_sources": [
+        {
+          "name": "",
+          "file": "千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx",
+          "reference": "246项任务汇总 / 34",
+          "description": "任务源文件",
+          "url": ""
+        }
+      ],
+      "source_candidates": [
+        "qianjue"
+      ],
+      "demand_source_candidates": [
         {
           "name": "",
           "file": "千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx",
@@ -2861,6 +3213,18 @@
           "description": "任务源文件",
           "url": ""
         }
+      ],
+      "source_candidates": [
+        "qianjue"
+      ],
+      "demand_source_candidates": [
+        {
+          "name": "",
+          "file": "千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx",
+          "reference": "246项任务汇总 / 35",
+          "description": "任务源文件",
+          "url": ""
+        }
       ]
     },
     {
@@ -2956,7 +3320,26 @@
       "demand_sources": [
         {
           "name": "",
+          "file": "[248] 千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx",
+          "reference": "246项任务汇总 / 36",
+          "description": "任务源文件",
+          "url": ""
+        }
+      ],
+      "source_candidates": [
+        "qianjue"
+      ],
+      "demand_source_candidates": [
+        {
+          "name": "",
           "file": "[129] 千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx\n[248] 千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx",
+          "reference": "246项任务汇总 / 36",
+          "description": "任务源文件",
+          "url": ""
+        },
+        {
+          "name": "",
+          "file": "[248] 千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx",
           "reference": "246项任务汇总 / 36",
           "description": "任务源文件",
           "url": ""
@@ -3055,6 +3438,18 @@
           "description": "任务源文件",
           "url": ""
         }
+      ],
+      "source_candidates": [
+        "qianjue"
+      ],
+      "demand_source_candidates": [
+        {
+          "name": "",
+          "file": "千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx",
+          "reference": "246项任务汇总 / 37",
+          "description": "任务源文件",
+          "url": ""
+        }
       ]
     },
     {
@@ -3142,6 +3537,18 @@
         "taccap-g1"
       ],
       "demand_sources": [
+        {
+          "name": "",
+          "file": "千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx",
+          "reference": "246项任务汇总 / 38",
+          "description": "任务源文件",
+          "url": ""
+        }
+      ],
+      "source_candidates": [
+        "qianjue"
+      ],
+      "demand_source_candidates": [
         {
           "name": "",
           "file": "千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx",
@@ -3248,6 +3655,18 @@
           "description": "任务源文件",
           "url": ""
         }
+      ],
+      "source_candidates": [
+        "qianjue"
+      ],
+      "demand_source_candidates": [
+        {
+          "name": "",
+          "file": "千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx",
+          "reference": "246项任务汇总 / 39",
+          "description": "任务源文件",
+          "url": ""
+        }
       ]
     },
     {
@@ -3345,6 +3764,18 @@
           "description": "任务源文件",
           "url": ""
         }
+      ],
+      "source_candidates": [
+        "qianjue"
+      ],
+      "demand_source_candidates": [
+        {
+          "name": "",
+          "file": "千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx",
+          "reference": "246项任务汇总 / 40",
+          "description": "任务源文件",
+          "url": ""
+        }
       ]
     },
     {
@@ -3358,8 +3789,7 @@
         "Type-C插头插入接口"
       ],
       "sources": [
-        "qianjue",
-        "xinyi"
+        "qianjue"
       ],
       "source": "qianjue",
       "status": "planned",
@@ -3495,6 +3925,19 @@
       "demand_sources": [
         {
           "name": "",
+          "file": "[155] 千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx",
+          "reference": "246项任务汇总 / 41",
+          "description": "任务源文件",
+          "url": ""
+        }
+      ],
+      "source_candidates": [
+        "qianjue",
+        "xinyi"
+      ],
+      "demand_source_candidates": [
+        {
+          "name": "",
           "file": "[134] 千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx\n[135] 千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx\n[145] 千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx\n[155] 千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx",
           "reference": "246项任务汇总 / 41",
           "description": "任务源文件",
@@ -3504,6 +3947,13 @@
           "name": "",
           "file": "千觉-UMI视触觉平行夹爪数据采集任务规划.xlsx",
           "reference": "113项任务清单 / 82",
+          "description": "任务源文件",
+          "url": ""
+        },
+        {
+          "name": "",
+          "file": "[155] 千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx",
+          "reference": "246项任务汇总 / 41",
           "description": "任务源文件",
           "url": ""
         }
@@ -3606,6 +4056,18 @@
           "description": "任务源文件",
           "url": ""
         }
+      ],
+      "source_candidates": [
+        "qianjue"
+      ],
+      "demand_source_candidates": [
+        {
+          "name": "",
+          "file": "千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx",
+          "reference": "246项任务汇总 / 42",
+          "description": "任务源文件",
+          "url": ""
+        }
       ]
     },
     {
@@ -3695,6 +4157,18 @@
         "taccap-g1"
       ],
       "demand_sources": [
+        {
+          "name": "",
+          "file": "千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx",
+          "reference": "246项任务汇总 / 43",
+          "description": "任务源文件",
+          "url": ""
+        }
+      ],
+      "source_candidates": [
+        "qianjue"
+      ],
+      "demand_source_candidates": [
         {
           "name": "",
           "file": "千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx",
@@ -3802,6 +4276,18 @@
           "description": "任务源文件",
           "url": ""
         }
+      ],
+      "source_candidates": [
+        "qianjue"
+      ],
+      "demand_source_candidates": [
+        {
+          "name": "",
+          "file": "千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx",
+          "reference": "246项任务汇总 / 44",
+          "description": "任务源文件",
+          "url": ""
+        }
       ]
     },
     {
@@ -3814,8 +4300,7 @@
         "翻开粘连程度不同的书页"
       ],
       "sources": [
-        "qianjue",
-        "xinyi"
+        "qianjue"
       ],
       "source": "qianjue",
       "status": "completed",
@@ -3930,6 +4415,19 @@
       "demand_sources": [
         {
           "name": "",
+          "file": "[261] 千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx",
+          "reference": "246项任务汇总 / 45",
+          "description": "任务源文件",
+          "url": ""
+        }
+      ],
+      "source_candidates": [
+        "qianjue",
+        "xinyi"
+      ],
+      "demand_source_candidates": [
+        {
+          "name": "",
           "file": "[139] 千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx\n[261] 千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx",
           "reference": "246项任务汇总 / 45",
           "description": "任务源文件",
@@ -3939,6 +4437,13 @@
           "name": "",
           "file": "千觉-UMI视触觉平行夹爪数据采集任务规划.xlsx",
           "reference": "113项任务清单 / 21",
+          "description": "任务源文件",
+          "url": ""
+        },
+        {
+          "name": "",
+          "file": "[261] 千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx",
+          "reference": "246项任务汇总 / 45",
           "description": "任务源文件",
           "url": ""
         }
@@ -4038,7 +4543,26 @@
       "demand_sources": [
         {
           "name": "",
+          "file": "[146] 千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx",
+          "reference": "246项任务汇总 / 46",
+          "description": "任务源文件",
+          "url": ""
+        }
+      ],
+      "source_candidates": [
+        "qianjue"
+      ],
+      "demand_source_candidates": [
+        {
+          "name": "",
           "file": "[140] 千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx\n[146] 千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx",
+          "reference": "246项任务汇总 / 46",
+          "description": "任务源文件",
+          "url": ""
+        },
+        {
+          "name": "",
+          "file": "[146] 千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx",
           "reference": "246项任务汇总 / 46",
           "description": "任务源文件",
           "url": ""
@@ -4055,8 +4579,7 @@
         "叠衣服"
       ],
       "sources": [
-        "qianjue",
-        "xinyi"
+        "qianjue"
       ],
       "source": "qianjue",
       "status": "planned",
@@ -4180,7 +4703,27 @@
       "demand_sources": [
         {
           "name": "",
+          "file": "[141] 千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx",
+          "reference": "246项任务汇总 / 47",
+          "description": "任务源文件",
+          "url": ""
+        }
+      ],
+      "source_candidates": [
+        "qianjue",
+        "xinyi"
+      ],
+      "demand_source_candidates": [
+        {
+          "name": "",
           "file": "[141] 千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx\n[59] 星依智能/UMI视触觉泛化采集任务1021（蓝字挑选50任务）.xlsx",
+          "reference": "246项任务汇总 / 47",
+          "description": "任务源文件",
+          "url": ""
+        },
+        {
+          "name": "",
+          "file": "[141] 千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx",
           "reference": "246项任务汇总 / 47",
           "description": "任务源文件",
           "url": ""
@@ -4197,8 +4740,7 @@
         "毛巾擦桌子"
       ],
       "sources": [
-        "qianjue",
-        "xinyi"
+        "qianjue"
       ],
       "source": "qianjue",
       "status": "completed",
@@ -4304,6 +4846,19 @@
           "reference": "246项任务汇总 / 48",
           "description": "任务源文件",
           "url": ""
+        }
+      ],
+      "source_candidates": [
+        "qianjue",
+        "xinyi"
+      ],
+      "demand_source_candidates": [
+        {
+          "name": "",
+          "file": "千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx",
+          "reference": "246项任务汇总 / 48",
+          "description": "任务源文件",
+          "url": ""
         },
         {
           "name": "",
@@ -4324,8 +4879,7 @@
         "叠毛巾并对齐边缘"
       ],
       "sources": [
-        "qianjue",
-        "xinyi"
+        "qianjue"
       ],
       "source": "qianjue",
       "status": "completed",
@@ -4445,6 +4999,19 @@
           "reference": "246项任务汇总 / 49",
           "description": "任务源文件",
           "url": ""
+        }
+      ],
+      "source_candidates": [
+        "qianjue",
+        "xinyi"
+      ],
+      "demand_source_candidates": [
+        {
+          "name": "",
+          "file": "千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx",
+          "reference": "246项任务汇总 / 49",
+          "description": "任务源文件",
+          "url": ""
         },
         {
           "name": "",
@@ -4550,6 +5117,18 @@
           "description": "任务源文件",
           "url": ""
         }
+      ],
+      "source_candidates": [
+        "qianjue"
+      ],
+      "demand_source_candidates": [
+        {
+          "name": "",
+          "file": "千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx",
+          "reference": "246项任务汇总 / 50",
+          "description": "任务源文件",
+          "url": ""
+        }
       ]
     },
     {
@@ -4639,6 +5218,18 @@
         "taccap-g1"
       ],
       "demand_sources": [
+        {
+          "name": "",
+          "file": "千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx",
+          "reference": "246项任务汇总 / 51",
+          "description": "任务源文件",
+          "url": ""
+        }
+      ],
+      "source_candidates": [
+        "qianjue"
+      ],
+      "demand_source_candidates": [
         {
           "name": "",
           "file": "千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx",
@@ -4743,6 +5334,18 @@
           "description": "任务源文件",
           "url": ""
         }
+      ],
+      "source_candidates": [
+        "qianjue"
+      ],
+      "demand_source_candidates": [
+        {
+          "name": "",
+          "file": "千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx",
+          "reference": "246项任务汇总 / 52",
+          "description": "任务源文件",
+          "url": ""
+        }
       ]
     },
     {
@@ -4838,6 +5441,18 @@
           "description": "任务源文件",
           "url": ""
         }
+      ],
+      "source_candidates": [
+        "qianjue"
+      ],
+      "demand_source_candidates": [
+        {
+          "name": "",
+          "file": "千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx",
+          "reference": "246项任务汇总 / 53",
+          "description": "任务源文件",
+          "url": ""
+        }
       ]
     },
     {
@@ -4850,8 +5465,7 @@
         "插入并拔出抽屉分隔板"
       ],
       "sources": [
-        "qianjue",
-        "xinyi"
+        "qianjue"
       ],
       "source": "qianjue",
       "status": "planned",
@@ -4965,6 +5579,19 @@
       "demand_sources": [
         {
           "name": "",
+          "file": "[262] 千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx",
+          "reference": "246项任务汇总 / 54",
+          "description": "任务源文件",
+          "url": ""
+        }
+      ],
+      "source_candidates": [
+        "qianjue",
+        "xinyi"
+      ],
+      "demand_source_candidates": [
+        {
+          "name": "",
           "file": "[150] 千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx\n[262] 千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx",
           "reference": "246项任务汇总 / 54",
           "description": "任务源文件",
@@ -4974,6 +5601,13 @@
           "name": "",
           "file": "千觉-UMI视触觉平行夹爪数据采集任务规划.xlsx",
           "reference": "113项任务清单 / 18",
+          "description": "任务源文件",
+          "url": ""
+        },
+        {
+          "name": "",
+          "file": "[262] 千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx",
+          "reference": "246项任务汇总 / 54",
           "description": "任务源文件",
           "url": ""
         }
@@ -5074,6 +5708,18 @@
         "taccap-g1"
       ],
       "demand_sources": [
+        {
+          "name": "",
+          "file": "千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx",
+          "reference": "246项任务汇总 / 55",
+          "description": "任务源文件",
+          "url": ""
+        }
+      ],
+      "source_candidates": [
+        "qianjue"
+      ],
+      "demand_source_candidates": [
         {
           "name": "",
           "file": "千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx",
@@ -5184,6 +5830,18 @@
           "description": "任务源文件",
           "url": ""
         }
+      ],
+      "source_candidates": [
+        "qianjue"
+      ],
+      "demand_source_candidates": [
+        {
+          "name": "",
+          "file": "千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx",
+          "reference": "246项任务汇总 / 56",
+          "description": "任务源文件",
+          "url": ""
+        }
       ]
     },
     {
@@ -5196,8 +5854,7 @@
         "笔插入笔筒并取出"
       ],
       "sources": [
-        "qianjue",
-        "xinyi"
+        "qianjue"
       ],
       "source": "qianjue",
       "status": "completed",
@@ -5306,6 +5963,19 @@
       "demand_sources": [
         {
           "name": "",
+          "file": "[271] 千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx",
+          "reference": "246项任务汇总 / 57",
+          "description": "任务源文件",
+          "url": ""
+        }
+      ],
+      "source_candidates": [
+        "qianjue",
+        "xinyi"
+      ],
+      "demand_source_candidates": [
+        {
+          "name": "",
           "file": "[153] 千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx\n[208] 千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx\n[271] 千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx",
           "reference": "246项任务汇总 / 57",
           "description": "任务源文件",
@@ -5315,6 +5985,13 @@
           "name": "",
           "file": "千觉-UMI视触觉平行夹爪数据采集任务规划.xlsx",
           "reference": "113项任务清单 / 25",
+          "description": "任务源文件",
+          "url": ""
+        },
+        {
+          "name": "",
+          "file": "[271] 千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx",
+          "reference": "246项任务汇总 / 57",
           "description": "任务源文件",
           "url": ""
         }
@@ -5408,6 +6085,18 @@
         "taccap-g1"
       ],
       "demand_sources": [
+        {
+          "name": "",
+          "file": "千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx",
+          "reference": "246项任务汇总 / 58",
+          "description": "任务源文件",
+          "url": ""
+        }
+      ],
+      "source_candidates": [
+        "qianjue"
+      ],
+      "demand_source_candidates": [
         {
           "name": "",
           "file": "千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx",
@@ -5521,7 +6210,26 @@
       "demand_sources": [
         {
           "name": "",
+          "file": "[266] 千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx",
+          "reference": "246项任务汇总 / 59",
+          "description": "任务源文件",
+          "url": ""
+        }
+      ],
+      "source_candidates": [
+        "qianjue"
+      ],
+      "demand_source_candidates": [
+        {
+          "name": "",
           "file": "[156] 千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx\n[266] 千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx",
+          "reference": "246项任务汇总 / 59",
+          "description": "任务源文件",
+          "url": ""
+        },
+        {
+          "name": "",
+          "file": "[266] 千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx",
           "reference": "246项任务汇总 / 59",
           "description": "任务源文件",
           "url": ""
@@ -5628,7 +6336,26 @@
       "demand_sources": [
         {
           "name": "",
+          "file": "[197] 千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx",
+          "reference": "246项任务汇总 / 60",
+          "description": "任务源文件",
+          "url": ""
+        }
+      ],
+      "source_candidates": [
+        "qianjue"
+      ],
+      "demand_source_candidates": [
+        {
+          "name": "",
           "file": "[157] 千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx\n[196] 千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx\n[197] 千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx",
+          "reference": "246项任务汇总 / 60",
+          "description": "任务源文件",
+          "url": ""
+        },
+        {
+          "name": "",
+          "file": "[197] 千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx",
           "reference": "246项任务汇总 / 60",
           "description": "任务源文件",
           "url": ""
@@ -5722,6 +6449,18 @@
         "taccap-g1"
       ],
       "demand_sources": [
+        {
+          "name": "",
+          "file": "千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx",
+          "reference": "246项任务汇总 / 61",
+          "description": "任务源文件",
+          "url": ""
+        }
+      ],
+      "source_candidates": [
+        "qianjue"
+      ],
+      "demand_source_candidates": [
         {
           "name": "",
           "file": "千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx",
@@ -5824,6 +6563,18 @@
         "taccap-g1"
       ],
       "demand_sources": [
+        {
+          "name": "",
+          "file": "千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx",
+          "reference": "246项任务汇总 / 62",
+          "description": "任务源文件",
+          "url": ""
+        }
+      ],
+      "source_candidates": [
+        "qianjue"
+      ],
+      "demand_source_candidates": [
         {
           "name": "",
           "file": "千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx",
@@ -5936,7 +6687,26 @@
       "demand_sources": [
         {
           "name": "",
+          "file": "[267] 千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx",
+          "reference": "246项任务汇总 / 63",
+          "description": "任务源文件",
+          "url": ""
+        }
+      ],
+      "source_candidates": [
+        "qianjue"
+      ],
+      "demand_source_candidates": [
+        {
+          "name": "",
           "file": "[160] 千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx\n[267] 千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx",
+          "reference": "246项任务汇总 / 63",
+          "description": "任务源文件",
+          "url": ""
+        },
+        {
+          "name": "",
+          "file": "[267] 千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx",
           "reference": "246项任务汇总 / 63",
           "description": "任务源文件",
           "url": ""
@@ -6031,6 +6801,18 @@
         "taccap-g1"
       ],
       "demand_sources": [
+        {
+          "name": "",
+          "file": "千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx",
+          "reference": "246项任务汇总 / 64",
+          "description": "任务源文件",
+          "url": ""
+        }
+      ],
+      "source_candidates": [
+        "qianjue"
+      ],
+      "demand_source_candidates": [
         {
           "name": "",
           "file": "千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx",
@@ -6134,6 +6916,18 @@
           "description": "任务源文件",
           "url": ""
         }
+      ],
+      "source_candidates": [
+        "qianjue"
+      ],
+      "demand_source_candidates": [
+        {
+          "name": "",
+          "file": "千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx",
+          "reference": "246项任务汇总 / 65",
+          "description": "任务源文件",
+          "url": ""
+        }
       ]
     },
     {
@@ -6222,6 +7016,18 @@
         "taccap-g1"
       ],
       "demand_sources": [
+        {
+          "name": "",
+          "file": "千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx",
+          "reference": "246项任务汇总 / 66",
+          "description": "任务源文件",
+          "url": ""
+        }
+      ],
+      "source_candidates": [
+        "qianjue"
+      ],
+      "demand_source_candidates": [
         {
           "name": "",
           "file": "千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx",
@@ -6326,6 +7132,18 @@
           "description": "任务源文件",
           "url": ""
         }
+      ],
+      "source_candidates": [
+        "qianjue"
+      ],
+      "demand_source_candidates": [
+        {
+          "name": "",
+          "file": "千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx",
+          "reference": "246项任务汇总 / 67",
+          "description": "任务源文件",
+          "url": ""
+        }
       ]
     },
     {
@@ -6414,6 +7232,18 @@
         "taccap-g1"
       ],
       "demand_sources": [
+        {
+          "name": "",
+          "file": "千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx",
+          "reference": "246项任务汇总 / 68",
+          "description": "任务源文件",
+          "url": ""
+        }
+      ],
+      "source_candidates": [
+        "qianjue"
+      ],
+      "demand_source_candidates": [
         {
           "name": "",
           "file": "千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx",
@@ -6519,6 +7349,18 @@
           "description": "任务源文件",
           "url": ""
         }
+      ],
+      "source_candidates": [
+        "qianjue"
+      ],
+      "demand_source_candidates": [
+        {
+          "name": "",
+          "file": "千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx",
+          "reference": "246项任务汇总 / 69",
+          "description": "任务源文件",
+          "url": ""
+        }
       ]
     },
     {
@@ -6607,6 +7449,18 @@
         "taccap-g1"
       ],
       "demand_sources": [
+        {
+          "name": "",
+          "file": "千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx",
+          "reference": "246项任务汇总 / 70",
+          "description": "任务源文件",
+          "url": ""
+        }
+      ],
+      "source_candidates": [
+        "qianjue"
+      ],
+      "demand_source_candidates": [
         {
           "name": "",
           "file": "千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx",
@@ -6717,6 +7571,18 @@
           "description": "任务源文件",
           "url": ""
         }
+      ],
+      "source_candidates": [
+        "qianjue"
+      ],
+      "demand_source_candidates": [
+        {
+          "name": "",
+          "file": "千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx",
+          "reference": "246项任务汇总 / 71",
+          "description": "任务源文件",
+          "url": ""
+        }
       ]
     },
     {
@@ -6729,8 +7595,7 @@
         "打开并合上自封袋"
       ],
       "sources": [
-        "qianjue",
-        "xinyi"
+        "qianjue"
       ],
       "source": "qianjue",
       "status": "planned",
@@ -6836,6 +7701,19 @@
           "reference": "246项任务汇总 / 72",
           "description": "任务源文件",
           "url": ""
+        }
+      ],
+      "source_candidates": [
+        "qianjue",
+        "xinyi"
+      ],
+      "demand_source_candidates": [
+        {
+          "name": "",
+          "file": "千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx",
+          "reference": "246项任务汇总 / 72",
+          "description": "任务源文件",
+          "url": ""
         },
         {
           "name": "",
@@ -6933,6 +7811,18 @@
         "taccap-g1"
       ],
       "demand_sources": [
+        {
+          "name": "",
+          "file": "千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx",
+          "reference": "246项任务汇总 / 73",
+          "description": "任务源文件",
+          "url": ""
+        }
+      ],
+      "source_candidates": [
+        "qianjue"
+      ],
+      "demand_source_candidates": [
         {
           "name": "",
           "file": "千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx",
@@ -7051,7 +7941,26 @@
       "demand_sources": [
         {
           "name": "",
+          "file": "[172] 千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx",
+          "reference": "246项任务汇总 / 74",
+          "description": "任务源文件",
+          "url": ""
+        }
+      ],
+      "source_candidates": [
+        "qianjue"
+      ],
+      "demand_source_candidates": [
+        {
+          "name": "",
           "file": "[171] 千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx\n[172] 千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx",
+          "reference": "246项任务汇总 / 74",
+          "description": "任务源文件",
+          "url": ""
+        },
+        {
+          "name": "",
+          "file": "[172] 千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx",
           "reference": "246项任务汇总 / 74",
           "description": "任务源文件",
           "url": ""
@@ -7153,6 +8062,18 @@
           "description": "任务源文件",
           "url": ""
         }
+      ],
+      "source_candidates": [
+        "qianjue"
+      ],
+      "demand_source_candidates": [
+        {
+          "name": "",
+          "file": "千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx",
+          "reference": "246项任务汇总 / 75",
+          "description": "任务源文件",
+          "url": ""
+        }
       ]
     },
     {
@@ -7245,6 +8166,18 @@
         "taccap-g1"
       ],
       "demand_sources": [
+        {
+          "name": "",
+          "file": "千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx",
+          "reference": "246项任务汇总 / 76",
+          "description": "任务源文件",
+          "url": ""
+        }
+      ],
+      "source_candidates": [
+        "qianjue"
+      ],
+      "demand_source_candidates": [
         {
           "name": "",
           "file": "千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx",
@@ -7352,6 +8285,18 @@
           "description": "任务源文件",
           "url": ""
         }
+      ],
+      "source_candidates": [
+        "qianjue"
+      ],
+      "demand_source_candidates": [
+        {
+          "name": "",
+          "file": "千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx",
+          "reference": "246项任务汇总 / 77",
+          "description": "任务源文件",
+          "url": ""
+        }
       ]
     },
     {
@@ -7452,6 +8397,18 @@
           "description": "任务源文件",
           "url": ""
         }
+      ],
+      "source_candidates": [
+        "qianjue"
+      ],
+      "demand_source_candidates": [
+        {
+          "name": "",
+          "file": "千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx",
+          "reference": "246项任务汇总 / 78",
+          "description": "任务源文件",
+          "url": ""
+        }
       ]
     },
     {
@@ -7542,6 +8499,18 @@
         "taccap-g1"
       ],
       "demand_sources": [
+        {
+          "name": "",
+          "file": "千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx",
+          "reference": "246项任务汇总 / 79",
+          "description": "任务源文件",
+          "url": ""
+        }
+      ],
+      "source_candidates": [
+        "qianjue"
+      ],
+      "demand_source_candidates": [
         {
           "name": "",
           "file": "千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx",
@@ -7651,6 +8620,18 @@
           "description": "任务源文件",
           "url": ""
         }
+      ],
+      "source_candidates": [
+        "qianjue"
+      ],
+      "demand_source_candidates": [
+        {
+          "name": "",
+          "file": "千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx",
+          "reference": "246项任务汇总 / 80",
+          "description": "任务源文件",
+          "url": ""
+        }
       ]
     },
     {
@@ -7739,6 +8720,18 @@
         "taccap-g1"
       ],
       "demand_sources": [
+        {
+          "name": "",
+          "file": "千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx",
+          "reference": "246项任务汇总 / 81",
+          "description": "任务源文件",
+          "url": ""
+        }
+      ],
+      "source_candidates": [
+        "qianjue"
+      ],
+      "demand_source_candidates": [
         {
           "name": "",
           "file": "千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx",
@@ -7841,6 +8834,18 @@
           "description": "任务源文件",
           "url": ""
         }
+      ],
+      "source_candidates": [
+        "qianjue"
+      ],
+      "demand_source_candidates": [
+        {
+          "name": "",
+          "file": "千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx",
+          "reference": "246项任务汇总 / 82",
+          "description": "任务源文件",
+          "url": ""
+        }
       ]
     },
     {
@@ -7853,8 +8858,7 @@
         "夹取软质面包或点心并摆盘"
       ],
       "sources": [
-        "qianjue",
-        "xinyi"
+        "qianjue"
       ],
       "source": "qianjue",
       "status": "completed",
@@ -7958,6 +8962,19 @@
       "demand_sources": [
         {
           "name": "",
+          "file": "[183] 千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx",
+          "reference": "246项任务汇总 / 83",
+          "description": "任务源文件",
+          "url": ""
+        }
+      ],
+      "source_candidates": [
+        "qianjue",
+        "xinyi"
+      ],
+      "demand_source_candidates": [
+        {
+          "name": "",
           "file": "[181] 千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx\n[183] 千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx",
           "reference": "246项任务汇总 / 83",
           "description": "任务源文件",
@@ -7967,6 +8984,13 @@
           "name": "",
           "file": "千觉-UMI视触觉平行夹爪数据采集任务规划.xlsx",
           "reference": "113项任务清单 / 56",
+          "description": "任务源文件",
+          "url": ""
+        },
+        {
+          "name": "",
+          "file": "[183] 千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx",
+          "reference": "246项任务汇总 / 83",
           "description": "任务源文件",
           "url": ""
         }
@@ -8059,6 +9083,18 @@
         "taccap-g1"
       ],
       "demand_sources": [
+        {
+          "name": "",
+          "file": "千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx",
+          "reference": "246项任务汇总 / 84",
+          "description": "任务源文件",
+          "url": ""
+        }
+      ],
+      "source_candidates": [
+        "qianjue"
+      ],
+      "demand_source_candidates": [
         {
           "name": "",
           "file": "千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx",
@@ -8166,7 +9202,26 @@
       "demand_sources": [
         {
           "name": "",
+          "file": "[187] 千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx",
+          "reference": "246项任务汇总 / 85",
+          "description": "任务源文件",
+          "url": ""
+        }
+      ],
+      "source_candidates": [
+        "qianjue"
+      ],
+      "demand_source_candidates": [
+        {
+          "name": "",
           "file": "[186] 千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx\n[187] 千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx",
+          "reference": "246项任务汇总 / 85",
+          "description": "任务源文件",
+          "url": ""
+        },
+        {
+          "name": "",
+          "file": "[187] 千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx",
           "reference": "246项任务汇总 / 85",
           "description": "任务源文件",
           "url": ""
@@ -8266,6 +9321,18 @@
           "description": "任务源文件",
           "url": ""
         }
+      ],
+      "source_candidates": [
+        "qianjue"
+      ],
+      "demand_source_candidates": [
+        {
+          "name": "",
+          "file": "千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx",
+          "reference": "246项任务汇总 / 86",
+          "description": "任务源文件",
+          "url": ""
+        }
       ]
     },
     {
@@ -8355,6 +9422,18 @@
         "taccap-g1"
       ],
       "demand_sources": [
+        {
+          "name": "",
+          "file": "千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx",
+          "reference": "246项任务汇总 / 87",
+          "description": "任务源文件",
+          "url": ""
+        }
+      ],
+      "source_candidates": [
+        "qianjue"
+      ],
+      "demand_source_candidates": [
         {
           "name": "",
           "file": "千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx",
@@ -8465,7 +9544,26 @@
       "demand_sources": [
         {
           "name": "",
+          "file": "[270] 千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx",
+          "reference": "246项任务汇总 / 88",
+          "description": "任务源文件",
+          "url": ""
+        }
+      ],
+      "source_candidates": [
+        "qianjue"
+      ],
+      "demand_source_candidates": [
+        {
+          "name": "",
           "file": "[190] 千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx\n[237] 千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx\n[270] 千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx",
+          "reference": "246项任务汇总 / 88",
+          "description": "任务源文件",
+          "url": ""
+        },
+        {
+          "name": "",
+          "file": "[270] 千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx",
           "reference": "246项任务汇总 / 88",
           "description": "任务源文件",
           "url": ""
@@ -8574,6 +9672,18 @@
           "description": "任务源文件",
           "url": ""
         }
+      ],
+      "source_candidates": [
+        "qianjue"
+      ],
+      "demand_source_candidates": [
+        {
+          "name": "",
+          "file": "千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx",
+          "reference": "246项任务汇总 / 89",
+          "description": "任务源文件",
+          "url": ""
+        }
       ]
     },
     {
@@ -8669,6 +9779,18 @@
         "taccap-g1"
       ],
       "demand_sources": [
+        {
+          "name": "",
+          "file": "千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx",
+          "reference": "246项任务汇总 / 90",
+          "description": "任务源文件",
+          "url": ""
+        }
+      ],
+      "source_candidates": [
+        "qianjue"
+      ],
+      "demand_source_candidates": [
         {
           "name": "",
           "file": "千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx",
@@ -8783,7 +9905,26 @@
       "demand_sources": [
         {
           "name": "",
+          "file": "[272] 千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx",
+          "reference": "246项任务汇总 / 91",
+          "description": "任务源文件",
+          "url": ""
+        }
+      ],
+      "source_candidates": [
+        "qianjue"
+      ],
+      "demand_source_candidates": [
+        {
+          "name": "",
           "file": "[194] 千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx\n[272] 千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx",
+          "reference": "246项任务汇总 / 91",
+          "description": "任务源文件",
+          "url": ""
+        },
+        {
+          "name": "",
+          "file": "[272] 千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx",
           "reference": "246项任务汇总 / 91",
           "description": "任务源文件",
           "url": ""
@@ -8893,7 +10034,26 @@
       "demand_sources": [
         {
           "name": "",
+          "file": "[273] 千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx",
+          "reference": "246项任务汇总 / 92",
+          "description": "任务源文件",
+          "url": ""
+        }
+      ],
+      "source_candidates": [
+        "qianjue"
+      ],
+      "demand_source_candidates": [
+        {
+          "name": "",
           "file": "[195] 千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx\n[273] 千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx",
+          "reference": "246项任务汇总 / 92",
+          "description": "任务源文件",
+          "url": ""
+        },
+        {
+          "name": "",
+          "file": "[273] 千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx",
           "reference": "246项任务汇总 / 92",
           "description": "任务源文件",
           "url": ""
@@ -8987,6 +10147,18 @@
         "taccap-g1"
       ],
       "demand_sources": [
+        {
+          "name": "",
+          "file": "千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx",
+          "reference": "246项任务汇总 / 93",
+          "description": "任务源文件",
+          "url": ""
+        }
+      ],
+      "source_candidates": [
+        "qianjue"
+      ],
+      "demand_source_candidates": [
         {
           "name": "",
           "file": "千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx",
@@ -9093,6 +10265,18 @@
           "description": "任务源文件",
           "url": ""
         }
+      ],
+      "source_candidates": [
+        "qianjue"
+      ],
+      "demand_source_candidates": [
+        {
+          "name": "",
+          "file": "千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx",
+          "reference": "246项任务汇总 / 94",
+          "description": "任务源文件",
+          "url": ""
+        }
       ]
     },
     {
@@ -9181,6 +10365,18 @@
         "taccap-g1"
       ],
       "demand_sources": [
+        {
+          "name": "",
+          "file": "千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx",
+          "reference": "246项任务汇总 / 95",
+          "description": "任务源文件",
+          "url": ""
+        }
+      ],
+      "source_candidates": [
+        "qianjue"
+      ],
+      "demand_source_candidates": [
         {
           "name": "",
           "file": "千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx",
@@ -9289,6 +10485,18 @@
           "description": "任务源文件",
           "url": ""
         }
+      ],
+      "source_candidates": [
+        "qianjue"
+      ],
+      "demand_source_candidates": [
+        {
+          "name": "",
+          "file": "千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx",
+          "reference": "246项任务汇总 / 96",
+          "description": "任务源文件",
+          "url": ""
+        }
       ]
     },
     {
@@ -9378,6 +10586,18 @@
         "taccap-g1"
       ],
       "demand_sources": [
+        {
+          "name": "",
+          "file": "千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx",
+          "reference": "246项任务汇总 / 97",
+          "description": "任务源文件",
+          "url": ""
+        }
+      ],
+      "source_candidates": [
+        "qianjue"
+      ],
+      "demand_source_candidates": [
         {
           "name": "",
           "file": "千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx",
@@ -9481,6 +10701,18 @@
           "description": "任务源文件",
           "url": ""
         }
+      ],
+      "source_candidates": [
+        "qianjue"
+      ],
+      "demand_source_candidates": [
+        {
+          "name": "",
+          "file": "千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx",
+          "reference": "246项任务汇总 / 98",
+          "description": "任务源文件",
+          "url": ""
+        }
       ]
     },
     {
@@ -9570,6 +10802,18 @@
         "taccap-g1"
       ],
       "demand_sources": [
+        {
+          "name": "",
+          "file": "千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx",
+          "reference": "246项任务汇总 / 99",
+          "description": "任务源文件",
+          "url": ""
+        }
+      ],
+      "source_candidates": [
+        "qianjue"
+      ],
+      "demand_source_candidates": [
         {
           "name": "",
           "file": "千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx",
@@ -9673,6 +10917,18 @@
           "description": "任务源文件",
           "url": ""
         }
+      ],
+      "source_candidates": [
+        "qianjue"
+      ],
+      "demand_source_candidates": [
+        {
+          "name": "",
+          "file": "千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx",
+          "reference": "246项任务汇总 / 100",
+          "description": "任务源文件",
+          "url": ""
+        }
       ]
     },
     {
@@ -9769,7 +11025,26 @@
       "demand_sources": [
         {
           "name": "",
+          "file": "[275] 千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx",
+          "reference": "246项任务汇总 / 101",
+          "description": "任务源文件",
+          "url": ""
+        }
+      ],
+      "source_candidates": [
+        "qianjue"
+      ],
+      "demand_source_candidates": [
+        {
+          "name": "",
           "file": "[206] 千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx\n[242] 千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx\n[275] 千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx",
+          "reference": "246项任务汇总 / 101",
+          "description": "任务源文件",
+          "url": ""
+        },
+        {
+          "name": "",
+          "file": "[275] 千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx",
           "reference": "246项任务汇总 / 101",
           "description": "任务源文件",
           "url": ""
@@ -9869,6 +11144,18 @@
           "description": "任务源文件",
           "url": ""
         }
+      ],
+      "source_candidates": [
+        "qianjue"
+      ],
+      "demand_source_candidates": [
+        {
+          "name": "",
+          "file": "千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx",
+          "reference": "246项任务汇总 / 102",
+          "description": "任务源文件",
+          "url": ""
+        }
       ]
     },
     {
@@ -9956,6 +11243,18 @@
         "taccap-g1"
       ],
       "demand_sources": [
+        {
+          "name": "",
+          "file": "千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx",
+          "reference": "246项任务汇总 / 103",
+          "description": "任务源文件",
+          "url": ""
+        }
+      ],
+      "source_candidates": [
+        "qianjue"
+      ],
+      "demand_source_candidates": [
         {
           "name": "",
           "file": "千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx",
@@ -10059,6 +11358,18 @@
           "description": "任务源文件",
           "url": ""
         }
+      ],
+      "source_candidates": [
+        "qianjue"
+      ],
+      "demand_source_candidates": [
+        {
+          "name": "",
+          "file": "千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx",
+          "reference": "246项任务汇总 / 104",
+          "description": "任务源文件",
+          "url": ""
+        }
       ]
     },
     {
@@ -10149,6 +11460,18 @@
         "taccap-g1"
       ],
       "demand_sources": [
+        {
+          "name": "",
+          "file": "千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx",
+          "reference": "246项任务汇总 / 105",
+          "description": "任务源文件",
+          "url": ""
+        }
+      ],
+      "source_candidates": [
+        "qianjue"
+      ],
+      "demand_source_candidates": [
         {
           "name": "",
           "file": "千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx",
@@ -10254,6 +11577,18 @@
           "description": "任务源文件",
           "url": ""
         }
+      ],
+      "source_candidates": [
+        "qianjue"
+      ],
+      "demand_source_candidates": [
+        {
+          "name": "",
+          "file": "千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx",
+          "reference": "246项任务汇总 / 106",
+          "description": "任务源文件",
+          "url": ""
+        }
       ]
     },
     {
@@ -10342,6 +11677,18 @@
         "taccap-g1"
       ],
       "demand_sources": [
+        {
+          "name": "",
+          "file": "千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx",
+          "reference": "246项任务汇总 / 107",
+          "description": "任务源文件",
+          "url": ""
+        }
+      ],
+      "source_candidates": [
+        "qianjue"
+      ],
+      "demand_source_candidates": [
         {
           "name": "",
           "file": "千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx",
@@ -10458,7 +11805,26 @@
       "demand_sources": [
         {
           "name": "",
+          "file": "[276] 千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx",
+          "reference": "246项任务汇总 / 108",
+          "description": "任务源文件",
+          "url": ""
+        }
+      ],
+      "source_candidates": [
+        "qianjue"
+      ],
+      "demand_source_candidates": [
+        {
+          "name": "",
           "file": "[214] 千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx\n[276] 千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx",
+          "reference": "246项任务汇总 / 108",
+          "description": "任务源文件",
+          "url": ""
+        },
+        {
+          "name": "",
+          "file": "[276] 千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx",
           "reference": "246项任务汇总 / 108",
           "description": "任务源文件",
           "url": ""
@@ -10559,6 +11925,18 @@
           "description": "任务源文件",
           "url": ""
         }
+      ],
+      "source_candidates": [
+        "qianjue"
+      ],
+      "demand_source_candidates": [
+        {
+          "name": "",
+          "file": "千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx",
+          "reference": "246项任务汇总 / 109",
+          "description": "任务源文件",
+          "url": ""
+        }
       ]
     },
     {
@@ -10646,6 +12024,18 @@
         "taccap-g1"
       ],
       "demand_sources": [
+        {
+          "name": "",
+          "file": "千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx",
+          "reference": "246项任务汇总 / 110",
+          "description": "任务源文件",
+          "url": ""
+        }
+      ],
+      "source_candidates": [
+        "qianjue"
+      ],
+      "demand_source_candidates": [
         {
           "name": "",
           "file": "千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx",
@@ -10751,6 +12141,18 @@
           "description": "任务源文件",
           "url": ""
         }
+      ],
+      "source_candidates": [
+        "qianjue"
+      ],
+      "demand_source_candidates": [
+        {
+          "name": "",
+          "file": "千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx",
+          "reference": "246项任务汇总 / 111",
+          "description": "任务源文件",
+          "url": ""
+        }
       ]
     },
     {
@@ -10841,6 +12243,18 @@
         "taccap-g1"
       ],
       "demand_sources": [
+        {
+          "name": "",
+          "file": "千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx",
+          "reference": "246项任务汇总 / 112",
+          "description": "任务源文件",
+          "url": ""
+        }
+      ],
+      "source_candidates": [
+        "qianjue"
+      ],
+      "demand_source_candidates": [
         {
           "name": "",
           "file": "千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx",
@@ -10945,6 +12359,18 @@
           "description": "任务源文件",
           "url": ""
         }
+      ],
+      "source_candidates": [
+        "qianjue"
+      ],
+      "demand_source_candidates": [
+        {
+          "name": "",
+          "file": "千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx",
+          "reference": "246项任务汇总 / 113",
+          "description": "任务源文件",
+          "url": ""
+        }
       ]
     },
     {
@@ -11032,6 +12458,18 @@
         "taccap-g1"
       ],
       "demand_sources": [
+        {
+          "name": "",
+          "file": "千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx",
+          "reference": "246项任务汇总 / 114",
+          "description": "任务源文件",
+          "url": ""
+        }
+      ],
+      "source_candidates": [
+        "qianjue"
+      ],
+      "demand_source_candidates": [
         {
           "name": "",
           "file": "千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx",
@@ -11133,6 +12571,18 @@
           "description": "任务源文件",
           "url": ""
         }
+      ],
+      "source_candidates": [
+        "qianjue"
+      ],
+      "demand_source_candidates": [
+        {
+          "name": "",
+          "file": "千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx",
+          "reference": "246项任务汇总 / 115",
+          "description": "任务源文件",
+          "url": ""
+        }
       ]
     },
     {
@@ -11227,6 +12677,18 @@
         "taccap-g1"
       ],
       "demand_sources": [
+        {
+          "name": "",
+          "file": "千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx",
+          "reference": "246项任务汇总 / 116",
+          "description": "任务源文件",
+          "url": ""
+        }
+      ],
+      "source_candidates": [
+        "qianjue"
+      ],
+      "demand_source_candidates": [
         {
           "name": "",
           "file": "千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx",
@@ -11339,6 +12801,18 @@
           "description": "任务源文件",
           "url": ""
         }
+      ],
+      "source_candidates": [
+        "qianjue"
+      ],
+      "demand_source_candidates": [
+        {
+          "name": "",
+          "file": "千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx",
+          "reference": "246项任务汇总 / 117",
+          "description": "任务源文件",
+          "url": ""
+        }
       ]
     },
     {
@@ -11430,6 +12904,18 @@
         "taccap-g1"
       ],
       "demand_sources": [
+        {
+          "name": "",
+          "file": "千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx",
+          "reference": "246项任务汇总 / 118",
+          "description": "任务源文件",
+          "url": ""
+        }
+      ],
+      "source_candidates": [
+        "qianjue"
+      ],
+      "demand_source_candidates": [
         {
           "name": "",
           "file": "千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx",
@@ -11531,6 +13017,18 @@
           "description": "任务源文件",
           "url": ""
         }
+      ],
+      "source_candidates": [
+        "qianjue"
+      ],
+      "demand_source_candidates": [
+        {
+          "name": "",
+          "file": "千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx",
+          "reference": "246项任务汇总 / 119",
+          "description": "任务源文件",
+          "url": ""
+        }
       ]
     },
     {
@@ -11618,6 +13116,18 @@
         "taccap-g1"
       ],
       "demand_sources": [
+        {
+          "name": "",
+          "file": "千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx",
+          "reference": "246项任务汇总 / 120",
+          "description": "任务源文件",
+          "url": ""
+        }
+      ],
+      "source_candidates": [
+        "qianjue"
+      ],
+      "demand_source_candidates": [
         {
           "name": "",
           "file": "千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx",
@@ -11714,6 +13224,18 @@
         "taccap-g1"
       ],
       "demand_sources": [
+        {
+          "name": "",
+          "file": "千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx",
+          "reference": "246项任务汇总 / 121",
+          "description": "任务源文件",
+          "url": ""
+        }
+      ],
+      "source_candidates": [
+        "qianjue"
+      ],
+      "demand_source_candidates": [
         {
           "name": "",
           "file": "千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx",
@@ -11819,6 +13341,18 @@
           "description": "任务源文件",
           "url": ""
         }
+      ],
+      "source_candidates": [
+        "qianjue"
+      ],
+      "demand_source_candidates": [
+        {
+          "name": "",
+          "file": "千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx",
+          "reference": "246项任务汇总 / 122",
+          "description": "任务源文件",
+          "url": ""
+        }
       ]
     },
     {
@@ -11914,6 +13448,18 @@
           "description": "任务源文件",
           "url": ""
         }
+      ],
+      "source_candidates": [
+        "qianjue"
+      ],
+      "demand_source_candidates": [
+        {
+          "name": "",
+          "file": "千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx",
+          "reference": "246项任务汇总 / 123",
+          "description": "任务源文件",
+          "url": ""
+        }
       ]
     },
     {
@@ -12001,6 +13547,18 @@
         "taccap-g1"
       ],
       "demand_sources": [
+        {
+          "name": "",
+          "file": "千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx",
+          "reference": "246项任务汇总 / 124",
+          "description": "任务源文件",
+          "url": ""
+        }
+      ],
+      "source_candidates": [
+        "qianjue"
+      ],
+      "demand_source_candidates": [
         {
           "name": "",
           "file": "千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx",
@@ -12103,6 +13661,18 @@
           "description": "任务源文件",
           "url": ""
         }
+      ],
+      "source_candidates": [
+        "qianjue"
+      ],
+      "demand_source_candidates": [
+        {
+          "name": "",
+          "file": "千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx",
+          "reference": "246项任务汇总 / 125",
+          "description": "任务源文件",
+          "url": ""
+        }
       ]
     },
     {
@@ -12190,6 +13760,18 @@
         "taccap-g1"
       ],
       "demand_sources": [
+        {
+          "name": "",
+          "file": "千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx",
+          "reference": "246项任务汇总 / 126",
+          "description": "任务源文件",
+          "url": ""
+        }
+      ],
+      "source_candidates": [
+        "qianjue"
+      ],
+      "demand_source_candidates": [
         {
           "name": "",
           "file": "千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx",
@@ -12291,6 +13873,18 @@
           "description": "任务源文件",
           "url": ""
         }
+      ],
+      "source_candidates": [
+        "qianjue"
+      ],
+      "demand_source_candidates": [
+        {
+          "name": "",
+          "file": "千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx",
+          "reference": "246项任务汇总 / 127",
+          "description": "任务源文件",
+          "url": ""
+        }
       ]
     },
     {
@@ -12385,6 +13979,18 @@
           "description": "任务源文件",
           "url": ""
         }
+      ],
+      "source_candidates": [
+        "qianjue"
+      ],
+      "demand_source_candidates": [
+        {
+          "name": "",
+          "file": "千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx",
+          "reference": "246项任务汇总 / 128",
+          "description": "任务源文件",
+          "url": ""
+        }
       ]
     },
     {
@@ -12396,8 +14002,7 @@
         "挤牙膏"
       ],
       "sources": [
-        "qianjue",
-        "xinyi"
+        "qianjue"
       ],
       "source": "qianjue",
       "status": "planned",
@@ -12499,6 +14104,19 @@
           "reference": "246项任务汇总 / 129",
           "description": "任务源文件",
           "url": ""
+        }
+      ],
+      "source_candidates": [
+        "qianjue",
+        "xinyi"
+      ],
+      "demand_source_candidates": [
+        {
+          "name": "",
+          "file": "千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx",
+          "reference": "246项任务汇总 / 129",
+          "description": "任务源文件",
+          "url": ""
         },
         {
           "name": "",
@@ -12519,8 +14137,7 @@
         "将杯子或其他餐具叠放并控制对齐"
       ],
       "sources": [
-        "qianjue",
-        "xinyi"
+        "qianjue"
       ],
       "source": "qianjue",
       "status": "planned",
@@ -12616,6 +14233,19 @@
         "taccap-g1"
       ],
       "demand_sources": [
+        {
+          "name": "",
+          "file": "千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx",
+          "reference": "246项任务汇总 / 130",
+          "description": "任务源文件",
+          "url": ""
+        }
+      ],
+      "source_candidates": [
+        "qianjue",
+        "xinyi"
+      ],
+      "demand_source_candidates": [
         {
           "name": "",
           "file": "千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx",
@@ -12727,7 +14357,26 @@
       "demand_sources": [
         {
           "name": "",
+          "file": "[239] 千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx",
+          "reference": "246项任务汇总 / 131",
+          "description": "任务源文件",
+          "url": ""
+        }
+      ],
+      "source_candidates": [
+        "qianjue"
+      ],
+      "demand_source_candidates": [
+        {
+          "name": "",
           "file": "[238] 千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx\n[239] 千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx",
+          "reference": "246项任务汇总 / 131",
+          "description": "任务源文件",
+          "url": ""
+        },
+        {
+          "name": "",
+          "file": "[239] 千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx",
           "reference": "246项任务汇总 / 131",
           "description": "任务源文件",
           "url": ""
@@ -12819,6 +14468,18 @@
         "taccap-g1"
       ],
       "demand_sources": [
+        {
+          "name": "",
+          "file": "千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx",
+          "reference": "246项任务汇总 / 132",
+          "description": "任务源文件",
+          "url": ""
+        }
+      ],
+      "source_candidates": [
+        "qianjue"
+      ],
+      "demand_source_candidates": [
         {
           "name": "",
           "file": "千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx",
@@ -12926,6 +14587,18 @@
           "description": "任务源文件",
           "url": ""
         }
+      ],
+      "source_candidates": [
+        "qianjue"
+      ],
+      "demand_source_candidates": [
+        {
+          "name": "",
+          "file": "千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx",
+          "reference": "246项任务汇总 / 133",
+          "description": "任务源文件",
+          "url": ""
+        }
       ]
     },
     {
@@ -12938,8 +14611,7 @@
         "拉开抽屉至标线"
       ],
       "sources": [
-        "qianjue",
-        "xinyi"
+        "qianjue"
       ],
       "source": "qianjue",
       "status": "planned",
@@ -13036,6 +14708,19 @@
         "taccap-g1"
       ],
       "demand_sources": [
+        {
+          "name": "",
+          "file": "千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx",
+          "reference": "246项任务汇总 / 134",
+          "description": "任务源文件",
+          "url": ""
+        }
+      ],
+      "source_candidates": [
+        "qianjue",
+        "xinyi"
+      ],
+      "demand_source_candidates": [
         {
           "name": "",
           "file": "千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx",
@@ -13146,6 +14831,18 @@
           "description": "任务源文件",
           "url": ""
         }
+      ],
+      "source_candidates": [
+        "qianjue"
+      ],
+      "demand_source_candidates": [
+        {
+          "name": "",
+          "file": "千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx",
+          "reference": "246项任务汇总 / 135",
+          "description": "任务源文件",
+          "url": ""
+        }
       ]
     },
     {
@@ -13243,6 +14940,18 @@
           "description": "任务源文件",
           "url": ""
         }
+      ],
+      "source_candidates": [
+        "qianjue"
+      ],
+      "demand_source_candidates": [
+        {
+          "name": "",
+          "file": "千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx",
+          "reference": "246项任务汇总 / 136",
+          "description": "任务源文件",
+          "url": ""
+        }
       ]
     },
     {
@@ -13330,6 +15039,18 @@
         "taccap-g1"
       ],
       "demand_sources": [
+        {
+          "name": "",
+          "file": "千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx",
+          "reference": "246项任务汇总 / 137",
+          "description": "任务源文件",
+          "url": ""
+        }
+      ],
+      "source_candidates": [
+        "qianjue"
+      ],
+      "demand_source_candidates": [
         {
           "name": "",
           "file": "千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx",
@@ -13432,6 +15153,18 @@
           "description": "任务源文件",
           "url": ""
         }
+      ],
+      "source_candidates": [
+        "qianjue"
+      ],
+      "demand_source_candidates": [
+        {
+          "name": "",
+          "file": "千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx",
+          "reference": "246项任务汇总 / 138",
+          "description": "任务源文件",
+          "url": ""
+        }
       ]
     },
     {
@@ -13523,6 +15256,18 @@
         "taccap-g1"
       ],
       "demand_sources": [
+        {
+          "name": "",
+          "file": "千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx",
+          "reference": "246项任务汇总 / 139",
+          "description": "任务源文件",
+          "url": ""
+        }
+      ],
+      "source_candidates": [
+        "qianjue"
+      ],
+      "demand_source_candidates": [
         {
           "name": "",
           "file": "千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx",
@@ -13631,6 +15376,18 @@
           "description": "任务源文件",
           "url": ""
         }
+      ],
+      "source_candidates": [
+        "qianjue"
+      ],
+      "demand_source_candidates": [
+        {
+          "name": "",
+          "file": "千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx",
+          "reference": "246项任务汇总 / 140",
+          "description": "任务源文件",
+          "url": ""
+        }
       ]
     },
     {
@@ -13722,6 +15479,18 @@
         "taccap-g1"
       ],
       "demand_sources": [
+        {
+          "name": "",
+          "file": "千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx",
+          "reference": "246项任务汇总 / 141",
+          "description": "任务源文件",
+          "url": ""
+        }
+      ],
+      "source_candidates": [
+        "qianjue"
+      ],
+      "demand_source_candidates": [
         {
           "name": "",
           "file": "千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx",
@@ -13830,6 +15599,18 @@
           "description": "任务源文件",
           "url": ""
         }
+      ],
+      "source_candidates": [
+        "qianjue"
+      ],
+      "demand_source_candidates": [
+        {
+          "name": "",
+          "file": "千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx",
+          "reference": "246项任务汇总 / 142",
+          "description": "任务源文件",
+          "url": ""
+        }
       ]
     },
     {
@@ -13926,6 +15707,18 @@
           "description": "任务源文件",
           "url": ""
         }
+      ],
+      "source_candidates": [
+        "qianjue"
+      ],
+      "demand_source_candidates": [
+        {
+          "name": "",
+          "file": "千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx",
+          "reference": "246项任务汇总 / 143",
+          "description": "任务源文件",
+          "url": ""
+        }
       ]
     },
     {
@@ -13938,8 +15731,7 @@
         "擦玻璃镜面"
       ],
       "sources": [
-        "qianjue",
-        "xinyi"
+        "qianjue"
       ],
       "source": "qianjue",
       "status": "completed",
@@ -14047,6 +15839,19 @@
         "taccap-g1"
       ],
       "demand_sources": [
+        {
+          "name": "",
+          "file": "千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx",
+          "reference": "246项任务汇总 / 144",
+          "description": "任务源文件",
+          "url": ""
+        }
+      ],
+      "source_candidates": [
+        "qianjue",
+        "xinyi"
+      ],
+      "demand_source_candidates": [
         {
           "name": "",
           "file": "千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx",
@@ -14165,6 +15970,18 @@
           "description": "任务源文件",
           "url": ""
         }
+      ],
+      "source_candidates": [
+        "qianjue"
+      ],
+      "demand_source_candidates": [
+        {
+          "name": "",
+          "file": "千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx",
+          "reference": "246项任务汇总 / 145",
+          "description": "任务源文件",
+          "url": ""
+        }
       ]
     },
     {
@@ -14251,6 +16068,18 @@
         "xtac-umi-g1"
       ],
       "demand_sources": [
+        {
+          "name": "",
+          "file": "千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx",
+          "reference": "246项任务汇总 / 146",
+          "description": "任务源文件",
+          "url": ""
+        }
+      ],
+      "source_candidates": [
+        "qianjue"
+      ],
+      "demand_source_candidates": [
         {
           "name": "",
           "file": "千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx",
@@ -14351,6 +16180,18 @@
           "description": "任务源文件",
           "url": ""
         }
+      ],
+      "source_candidates": [
+        "qianjue"
+      ],
+      "demand_source_candidates": [
+        {
+          "name": "",
+          "file": "千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx",
+          "reference": "246项任务汇总 / 147",
+          "description": "任务源文件",
+          "url": ""
+        }
       ]
     },
     {
@@ -14438,6 +16279,18 @@
         "xtac-umi-g1"
       ],
       "demand_sources": [
+        {
+          "name": "",
+          "file": "千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx",
+          "reference": "246项任务汇总 / 148",
+          "description": "任务源文件",
+          "url": ""
+        }
+      ],
+      "source_candidates": [
+        "qianjue"
+      ],
+      "demand_source_candidates": [
         {
           "name": "",
           "file": "千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx",
@@ -14553,6 +16406,18 @@
           "description": "任务源文件",
           "url": ""
         }
+      ],
+      "source_candidates": [
+        "qianjue"
+      ],
+      "demand_source_candidates": [
+        {
+          "name": "",
+          "file": "千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx",
+          "reference": "246项任务汇总 / 149",
+          "description": "任务源文件",
+          "url": ""
+        }
       ]
     },
     {
@@ -14647,6 +16512,18 @@
           "description": "任务源文件",
           "url": ""
         }
+      ],
+      "source_candidates": [
+        "qianjue"
+      ],
+      "demand_source_candidates": [
+        {
+          "name": "",
+          "file": "千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx",
+          "reference": "246项任务汇总 / 150",
+          "description": "任务源文件",
+          "url": ""
+        }
       ]
     },
     {
@@ -14659,8 +16536,7 @@
         "橡胶塞压入瓶口"
       ],
       "sources": [
-        "qianjue",
-        "xinyi"
+        "qianjue"
       ],
       "source": "qianjue",
       "status": "planned",
@@ -14757,6 +16633,19 @@
         "xtac-umi-g1"
       ],
       "demand_sources": [
+        {
+          "name": "",
+          "file": "千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx",
+          "reference": "246项任务汇总 / 151",
+          "description": "任务源文件",
+          "url": ""
+        }
+      ],
+      "source_candidates": [
+        "qianjue",
+        "xinyi"
+      ],
+      "demand_source_candidates": [
         {
           "name": "",
           "file": "千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx",
@@ -14878,6 +16767,18 @@
           "description": "任务源文件",
           "url": ""
         }
+      ],
+      "source_candidates": [
+        "qianjue"
+      ],
+      "demand_source_candidates": [
+        {
+          "name": "",
+          "file": "千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx",
+          "reference": "246项任务汇总 / 152",
+          "description": "任务源文件",
+          "url": ""
+        }
       ]
     },
     {
@@ -14963,6 +16864,18 @@
         "xtac-umi-g1"
       ],
       "demand_sources": [
+        {
+          "name": "",
+          "file": "千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx",
+          "reference": "246项任务汇总 / 153",
+          "description": "任务源文件",
+          "url": ""
+        }
+      ],
+      "source_candidates": [
+        "qianjue"
+      ],
+      "demand_source_candidates": [
         {
           "name": "",
           "file": "千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx",
@@ -15069,6 +16982,18 @@
           "description": "任务源文件",
           "url": ""
         }
+      ],
+      "source_candidates": [
+        "qianjue"
+      ],
+      "demand_source_candidates": [
+        {
+          "name": "",
+          "file": "千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx",
+          "reference": "246项任务汇总 / 154",
+          "description": "任务源文件",
+          "url": ""
+        }
       ]
     },
     {
@@ -15081,8 +17006,7 @@
         "积木搭高"
       ],
       "sources": [
-        "qianjue",
-        "xinyi"
+        "qianjue"
       ],
       "source": "qianjue",
       "status": "planned",
@@ -15176,6 +17100,19 @@
         "xtac-umi-g1"
       ],
       "demand_sources": [
+        {
+          "name": "",
+          "file": "千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx",
+          "reference": "246项任务汇总 / 155",
+          "description": "任务源文件",
+          "url": ""
+        }
+      ],
+      "source_candidates": [
+        "qianjue",
+        "xinyi"
+      ],
+      "demand_source_candidates": [
         {
           "name": "",
           "file": "千觉/outputs/tacverse-oxt-20261109/TacVerse-OXT存量数据汇总表-20261109.xlsx",
@@ -15295,6 +17232,18 @@
       "demand_sources": [
         {
           "name": "",
+          "file": "千觉-UMI视触觉平行夹爪数据采集任务规划.xlsx",
+          "reference": "113项任务清单 / 4",
+          "description": "任务源文件",
+          "url": ""
+        }
+      ],
+      "source_candidates": [
+        "xinyi"
+      ],
+      "demand_source_candidates": [
+        {
+          "name": "",
           "file": "星依智能/UMI视触觉泛化采集任务1021（蓝字挑选50任务）.xlsx",
           "reference": "246项任务汇总 / 156",
           "description": "任务源文件",
@@ -15407,6 +17356,18 @@
       "english_names": [],
       "collection_modes": [],
       "demand_sources": [
+        {
+          "name": "",
+          "file": "千觉-UMI视触觉平行夹爪数据采集任务规划.xlsx",
+          "reference": "113项任务清单 / 6",
+          "description": "任务源文件",
+          "url": ""
+        }
+      ],
+      "source_candidates": [
+        "xinyi"
+      ],
+      "demand_source_candidates": [
         {
           "name": "",
           "file": "星依智能/UMI视触觉泛化采集任务1021（蓝字挑选50任务）.xlsx",
@@ -15522,6 +17483,18 @@
       "demand_sources": [
         {
           "name": "",
+          "file": "千觉-UMI视触觉平行夹爪数据采集任务规划.xlsx",
+          "reference": "113项任务清单 / 7",
+          "description": "任务源文件",
+          "url": ""
+        }
+      ],
+      "source_candidates": [
+        "xinyi"
+      ],
+      "demand_source_candidates": [
+        {
+          "name": "",
           "file": "星依智能/UMI视触觉泛化采集任务1021（蓝字挑选50任务）.xlsx",
           "reference": "246项任务汇总 / 158",
           "description": "任务源文件",
@@ -15633,6 +17606,18 @@
       "english_names": [],
       "collection_modes": [],
       "demand_sources": [
+        {
+          "name": "",
+          "file": "千觉-UMI视触觉平行夹爪数据采集任务规划.xlsx",
+          "reference": "113项任务清单 / 11",
+          "description": "任务源文件",
+          "url": ""
+        }
+      ],
+      "source_candidates": [
+        "xinyi"
+      ],
+      "demand_source_candidates": [
         {
           "name": "",
           "file": "星依智能/UMI视触觉泛化采集任务1021（蓝字挑选50任务）.xlsx",
@@ -15768,6 +17753,18 @@
       "demand_sources": [
         {
           "name": "",
+          "file": "千觉-UMI视触觉平行夹爪数据采集任务规划.xlsx",
+          "reference": "113项任务清单 / 46",
+          "description": "任务源文件",
+          "url": ""
+        }
+      ],
+      "source_candidates": [
+        "xinyi"
+      ],
+      "demand_source_candidates": [
+        {
+          "name": "",
           "file": "星依智能/UMI视触觉泛化采集任务1021（蓝字挑选50任务）.xlsx",
           "reference": "246项任务汇总 / 160",
           "description": "任务源文件",
@@ -15881,6 +17878,18 @@
       "demand_sources": [
         {
           "name": "",
+          "file": "千觉-UMI视触觉平行夹爪数据采集任务规划.xlsx",
+          "reference": "113项任务清单 / 55",
+          "description": "任务源文件",
+          "url": ""
+        }
+      ],
+      "source_candidates": [
+        "xinyi"
+      ],
+      "demand_source_candidates": [
+        {
+          "name": "",
           "file": "星依智能/UMI视触觉泛化采集任务1021（蓝字挑选50任务）.xlsx",
           "reference": "246项任务汇总 / 161",
           "description": "任务源文件",
@@ -15991,6 +18000,18 @@
       "english_names": [],
       "collection_modes": [],
       "demand_sources": [
+        {
+          "name": "",
+          "file": "千觉-UMI视触觉平行夹爪数据采集任务规划.xlsx",
+          "reference": "113项任务清单 / 22",
+          "description": "任务源文件",
+          "url": ""
+        }
+      ],
+      "source_candidates": [
+        "xinyi"
+      ],
+      "demand_source_candidates": [
         {
           "name": "",
           "file": "星依智能/UMI视触觉泛化采集任务1021（蓝字挑选50任务）.xlsx",
@@ -16109,6 +18130,18 @@
       "demand_sources": [
         {
           "name": "",
+          "file": "千觉-UMI视触觉平行夹爪数据采集任务规划.xlsx",
+          "reference": "113项任务清单 / 17",
+          "description": "任务源文件",
+          "url": ""
+        }
+      ],
+      "source_candidates": [
+        "xinyi"
+      ],
+      "demand_source_candidates": [
+        {
+          "name": "",
           "file": "星依智能/UMI视触觉泛化采集任务1021（蓝字挑选50任务）.xlsx",
           "reference": "246项任务汇总 / 163",
           "description": "任务源文件",
@@ -16223,6 +18256,18 @@
       "demand_sources": [
         {
           "name": "",
+          "file": "千觉-UMI视触觉平行夹爪数据采集任务规划.xlsx",
+          "reference": "113项任务清单 / 31",
+          "description": "任务源文件",
+          "url": ""
+        }
+      ],
+      "source_candidates": [
+        "xinyi"
+      ],
+      "demand_source_candidates": [
+        {
+          "name": "",
           "file": "星依智能/UMI视触觉泛化采集任务1021（蓝字挑选50任务）.xlsx",
           "reference": "246项任务汇总 / 164",
           "description": "任务源文件",
@@ -16333,6 +18378,18 @@
       "english_names": [],
       "collection_modes": [],
       "demand_sources": [
+        {
+          "name": "",
+          "file": "千觉-UMI视触觉平行夹爪数据采集任务规划.xlsx",
+          "reference": "113项任务清单 / 15",
+          "description": "任务源文件",
+          "url": ""
+        }
+      ],
+      "source_candidates": [
+        "xinyi"
+      ],
+      "demand_source_candidates": [
         {
           "name": "",
           "file": "星依智能/UMI视触觉泛化采集任务1021（蓝字挑选50任务）.xlsx",
@@ -16448,6 +18505,18 @@
       "demand_sources": [
         {
           "name": "",
+          "file": "千觉-UMI视触觉平行夹爪数据采集任务规划.xlsx",
+          "reference": "113项任务清单 / 29",
+          "description": "任务源文件",
+          "url": ""
+        }
+      ],
+      "source_candidates": [
+        "xinyi"
+      ],
+      "demand_source_candidates": [
+        {
+          "name": "",
           "file": "星依智能/UMI视触觉泛化采集任务1021（蓝字挑选50任务）.xlsx",
           "reference": "246项任务汇总 / 166",
           "description": "任务源文件",
@@ -16558,6 +18627,18 @@
       "demand_sources": [
         {
           "name": "",
+          "file": "千觉-UMI视触觉平行夹爪数据采集任务规划.xlsx",
+          "reference": "113项任务清单 / 32",
+          "description": "任务源文件",
+          "url": ""
+        }
+      ],
+      "source_candidates": [
+        "xinyi"
+      ],
+      "demand_source_candidates": [
+        {
+          "name": "",
           "file": "星依智能/UMI视触觉泛化采集任务1021（蓝字挑选50任务）.xlsx",
           "reference": "246项任务汇总 / 167",
           "description": "任务源文件",
@@ -16665,6 +18746,18 @@
       "english_names": [],
       "collection_modes": [],
       "demand_sources": [
+        {
+          "name": "",
+          "file": "千觉-UMI视触觉平行夹爪数据采集任务规划.xlsx",
+          "reference": "113项任务清单 / 36",
+          "description": "任务源文件",
+          "url": ""
+        }
+      ],
+      "source_candidates": [
+        "xinyi"
+      ],
+      "demand_source_candidates": [
         {
           "name": "",
           "file": "星依智能/UMI视触觉泛化采集任务1021（蓝字挑选50任务）.xlsx",
@@ -16779,6 +18872,18 @@
       "demand_sources": [
         {
           "name": "",
+          "file": "千觉-UMI视触觉平行夹爪数据采集任务规划.xlsx",
+          "reference": "113项任务清单 / 116",
+          "description": "任务源文件",
+          "url": ""
+        }
+      ],
+      "source_candidates": [
+        "xinyi"
+      ],
+      "demand_source_candidates": [
+        {
+          "name": "",
           "file": "星依智能/UMI视触觉泛化采集任务1021（蓝字挑选50任务）.xlsx",
           "reference": "246项任务汇总 / 169",
           "description": "任务源文件",
@@ -16891,6 +18996,18 @@
       "english_names": [],
       "collection_modes": [],
       "demand_sources": [
+        {
+          "name": "",
+          "file": "千觉-UMI视触觉平行夹爪数据采集任务规划.xlsx",
+          "reference": "113项任务清单 / 5",
+          "description": "任务源文件",
+          "url": ""
+        }
+      ],
+      "source_candidates": [
+        "xinyi"
+      ],
+      "demand_source_candidates": [
         {
           "name": "",
           "file": "星依智能/UMI视触觉泛化采集任务1021（蓝字挑选50任务）.xlsx",
@@ -17008,6 +19125,18 @@
       "demand_sources": [
         {
           "name": "",
+          "file": "千觉-UMI视触觉平行夹爪数据采集任务规划.xlsx",
+          "reference": "113项任务清单 / 30",
+          "description": "任务源文件",
+          "url": ""
+        }
+      ],
+      "source_candidates": [
+        "xinyi"
+      ],
+      "demand_source_candidates": [
+        {
+          "name": "",
           "file": "星依智能/UMI视触觉泛化采集任务1021（蓝字挑选50任务）.xlsx",
           "reference": "246项任务汇总 / 171",
           "description": "任务源文件",
@@ -17120,6 +19249,18 @@
       "english_names": [],
       "collection_modes": [],
       "demand_sources": [
+        {
+          "name": "",
+          "file": "千觉-UMI视触觉平行夹爪数据采集任务规划.xlsx",
+          "reference": "113项任务清单 / 104",
+          "description": "任务源文件",
+          "url": ""
+        }
+      ],
+      "source_candidates": [
+        "xinyi"
+      ],
+      "demand_source_candidates": [
         {
           "name": "",
           "file": "星依智能/UMI视触觉泛化采集任务1021（蓝字挑选50任务）.xlsx",
@@ -17237,6 +19378,18 @@
       "demand_sources": [
         {
           "name": "",
+          "file": "千觉-UMI视触觉平行夹爪数据采集任务规划.xlsx",
+          "reference": "113项任务清单 / 105",
+          "description": "任务源文件",
+          "url": ""
+        }
+      ],
+      "source_candidates": [
+        "xinyi"
+      ],
+      "demand_source_candidates": [
+        {
+          "name": "",
           "file": "星依智能/UMI视触觉泛化采集任务1021（蓝字挑选50任务）.xlsx",
           "reference": "246项任务汇总 / 173",
           "description": "任务源文件",
@@ -17349,6 +19502,18 @@
       "english_names": [],
       "collection_modes": [],
       "demand_sources": [
+        {
+          "name": "",
+          "file": "千觉-UMI视触觉平行夹爪数据采集任务规划.xlsx",
+          "reference": "113项任务清单 / 53",
+          "description": "任务源文件",
+          "url": ""
+        }
+      ],
+      "source_candidates": [
+        "xinyi"
+      ],
+      "demand_source_candidates": [
         {
           "name": "",
           "file": "星依智能/UMI视触觉泛化采集任务1021（蓝字挑选50任务）.xlsx",
@@ -17465,6 +19630,18 @@
       "demand_sources": [
         {
           "name": "",
+          "file": "千觉-UMI视触觉平行夹爪数据采集任务规划.xlsx",
+          "reference": "113项任务清单 / 33",
+          "description": "任务源文件",
+          "url": ""
+        }
+      ],
+      "source_candidates": [
+        "xinyi"
+      ],
+      "demand_source_candidates": [
+        {
+          "name": "",
           "file": "星依智能/UMI视触觉泛化采集任务1021（蓝字挑选50任务）.xlsx",
           "reference": "246项任务汇总 / 175",
           "description": "任务源文件",
@@ -17579,6 +19756,18 @@
       "demand_sources": [
         {
           "name": "",
+          "file": "千觉-UMI视触觉平行夹爪数据采集任务规划.xlsx",
+          "reference": "113项任务清单 / 40",
+          "description": "任务源文件",
+          "url": ""
+        }
+      ],
+      "source_candidates": [
+        "xinyi"
+      ],
+      "demand_source_candidates": [
+        {
+          "name": "",
           "file": "星依智能/UMI视触觉泛化采集任务1021（蓝字挑选50任务）.xlsx",
           "reference": "246项任务汇总 / 176",
           "description": "任务源文件",
@@ -17688,6 +19877,18 @@
       "english_names": [],
       "collection_modes": [],
       "demand_sources": [
+        {
+          "name": "",
+          "file": "千觉-UMI视触觉平行夹爪数据采集任务规划.xlsx",
+          "reference": "113项任务清单 / 44",
+          "description": "任务源文件",
+          "url": ""
+        }
+      ],
+      "source_candidates": [
+        "xinyi"
+      ],
+      "demand_source_candidates": [
         {
           "name": "",
           "file": "星依智能/UMI视触觉泛化采集任务1021（蓝字挑选50任务）.xlsx",
@@ -17801,6 +20002,18 @@
       "english_names": [],
       "collection_modes": [],
       "demand_sources": [
+        {
+          "name": "",
+          "file": "千觉-UMI视触觉平行夹爪数据采集任务规划.xlsx",
+          "reference": "113项任务清单 / 37",
+          "description": "任务源文件",
+          "url": ""
+        }
+      ],
+      "source_candidates": [
+        "xinyi"
+      ],
+      "demand_source_candidates": [
         {
           "name": "",
           "file": "星依智能/UMI视触觉泛化采集任务1021（蓝字挑选50任务）.xlsx",
@@ -17918,6 +20131,18 @@
       "demand_sources": [
         {
           "name": "",
+          "file": "千觉-UMI视触觉平行夹爪数据采集任务规划.xlsx",
+          "reference": "113项任务清单 / 47",
+          "description": "任务源文件",
+          "url": ""
+        }
+      ],
+      "source_candidates": [
+        "xinyi"
+      ],
+      "demand_source_candidates": [
+        {
+          "name": "",
           "file": "星依智能/UMI视触觉泛化采集任务1021（蓝字挑选50任务）.xlsx",
           "reference": "246项任务汇总 / 179",
           "description": "任务源文件",
@@ -18031,6 +20256,18 @@
       "demand_sources": [
         {
           "name": "",
+          "file": "千觉-UMI视触觉平行夹爪数据采集任务规划.xlsx",
+          "reference": "113项任务清单 / 38",
+          "description": "任务源文件",
+          "url": ""
+        }
+      ],
+      "source_candidates": [
+        "xinyi"
+      ],
+      "demand_source_candidates": [
+        {
+          "name": "",
           "file": "星依智能/UMI视触觉泛化采集任务1021（蓝字挑选50任务）.xlsx",
           "reference": "246项任务汇总 / 180",
           "description": "任务源文件",
@@ -18141,6 +20378,18 @@
       "english_names": [],
       "collection_modes": [],
       "demand_sources": [
+        {
+          "name": "",
+          "file": "千觉-UMI视触觉平行夹爪数据采集任务规划.xlsx",
+          "reference": "113项任务清单 / 9",
+          "description": "任务源文件",
+          "url": ""
+        }
+      ],
+      "source_candidates": [
+        "xinyi"
+      ],
+      "demand_source_candidates": [
         {
           "name": "",
           "file": "星依智能/UMI视触觉泛化采集任务1021（蓝字挑选50任务）.xlsx",
@@ -18256,6 +20505,18 @@
       "english_names": [],
       "collection_modes": [],
       "demand_sources": [
+        {
+          "name": "",
+          "file": "千觉-UMI视触觉平行夹爪数据采集任务规划.xlsx",
+          "reference": "113项任务清单 / 51",
+          "description": "任务源文件",
+          "url": ""
+        }
+      ],
+      "source_candidates": [
+        "xinyi"
+      ],
+      "demand_source_candidates": [
         {
           "name": "",
           "file": "星依智能/UMI视触觉泛化采集任务1021（蓝字挑选50任务）.xlsx",
@@ -18374,6 +20635,18 @@
       "demand_sources": [
         {
           "name": "",
+          "file": "千觉-UMI视触觉平行夹爪数据采集任务规划.xlsx",
+          "reference": "113项任务清单 / 41",
+          "description": "任务源文件",
+          "url": ""
+        }
+      ],
+      "source_candidates": [
+        "xinyi"
+      ],
+      "demand_source_candidates": [
+        {
+          "name": "",
           "file": "星依智能/UMI视触觉泛化采集任务1021（蓝字挑选50任务）.xlsx",
           "reference": "246项任务汇总 / 183",
           "description": "任务源文件",
@@ -18486,6 +20759,18 @@
       "demand_sources": [
         {
           "name": "",
+          "file": "千觉-UMI视触觉平行夹爪数据采集任务规划.xlsx",
+          "reference": "113项任务清单 / 8",
+          "description": "任务源文件",
+          "url": ""
+        }
+      ],
+      "source_candidates": [
+        "xinyi"
+      ],
+      "demand_source_candidates": [
+        {
+          "name": "",
           "file": "星依智能/UMI视触觉泛化采集任务1021（蓝字挑选50任务）.xlsx",
           "reference": "246项任务汇总 / 184",
           "description": "任务源文件",
@@ -18595,6 +20880,18 @@
       "english_names": [],
       "collection_modes": [],
       "demand_sources": [
+        {
+          "name": "",
+          "file": "千觉-UMI视触觉平行夹爪数据采集任务规划.xlsx",
+          "reference": "113项任务清单 / 23",
+          "description": "任务源文件",
+          "url": ""
+        }
+      ],
+      "source_candidates": [
+        "xinyi"
+      ],
+      "demand_source_candidates": [
         {
           "name": "",
           "file": "星依智能/UMI视触觉泛化采集任务1021（蓝字挑选50任务）.xlsx",
@@ -18711,6 +21008,18 @@
       "demand_sources": [
         {
           "name": "",
+          "file": "千觉-UMI视触觉平行夹爪数据采集任务规划.xlsx",
+          "reference": "113项任务清单 / 24",
+          "description": "任务源文件",
+          "url": ""
+        }
+      ],
+      "source_candidates": [
+        "xinyi"
+      ],
+      "demand_source_candidates": [
+        {
+          "name": "",
           "file": "星依智能/UMI视触觉泛化采集任务1021（蓝字挑选50任务）.xlsx",
           "reference": "246项任务汇总 / 186",
           "description": "任务源文件",
@@ -18811,6 +21120,18 @@
           "description": "任务源文件",
           "url": ""
         }
+      ],
+      "source_candidates": [
+        "xinyi"
+      ],
+      "demand_source_candidates": [
+        {
+          "name": "",
+          "file": "星依智能/UMI视触觉泛化采集任务1021（蓝字挑选50任务）.xlsx",
+          "reference": "246项任务汇总 / 187",
+          "description": "任务源文件",
+          "url": ""
+        }
       ]
     },
     {
@@ -18890,6 +21211,18 @@
       "english_names": [],
       "collection_modes": [],
       "demand_sources": [
+        {
+          "name": "",
+          "file": "星依智能/UMI视触觉泛化采集任务1021（蓝字挑选50任务）.xlsx",
+          "reference": "246项任务汇总 / 188",
+          "description": "任务源文件",
+          "url": ""
+        }
+      ],
+      "source_candidates": [
+        "xinyi"
+      ],
+      "demand_source_candidates": [
         {
           "name": "",
           "file": "星依智能/UMI视触觉泛化采集任务1021（蓝字挑选50任务）.xlsx",
@@ -18996,6 +21329,18 @@
       "english_names": [],
       "collection_modes": [],
       "demand_sources": [
+        {
+          "name": "",
+          "file": "千觉-UMI视触觉平行夹爪数据采集任务规划.xlsx",
+          "reference": "113项任务清单 / 62",
+          "description": "任务源文件",
+          "url": ""
+        }
+      ],
+      "source_candidates": [
+        "xinyi"
+      ],
+      "demand_source_candidates": [
         {
           "name": "",
           "file": "星依智能/UMI视触觉泛化采集任务1021（蓝字挑选50任务）.xlsx",
@@ -19112,6 +21457,18 @@
       "demand_sources": [
         {
           "name": "",
+          "file": "千觉-UMI视触觉平行夹爪数据采集任务规划.xlsx",
+          "reference": "113项任务清单 / 16",
+          "description": "任务源文件",
+          "url": ""
+        }
+      ],
+      "source_candidates": [
+        "xinyi"
+      ],
+      "demand_source_candidates": [
+        {
+          "name": "",
           "file": "星依智能/UMI视触觉泛化采集任务1021（蓝字挑选50任务）.xlsx",
           "reference": "246项任务汇总 / 190",
           "description": "任务源文件",
@@ -19215,6 +21572,18 @@
       "demand_sources": [
         {
           "name": "",
+          "file": "千觉-UMI视触觉平行夹爪数据采集任务规划.xlsx",
+          "reference": "113项任务清单 / 112",
+          "description": "任务源文件",
+          "url": ""
+        }
+      ],
+      "source_candidates": [
+        "xinyi"
+      ],
+      "demand_source_candidates": [
+        {
+          "name": "",
           "file": "星依智能/UMI视触觉泛化采集任务1021（蓝字挑选50任务）.xlsx",
           "reference": "246项任务汇总 / 191",
           "description": "任务源文件",
@@ -19305,6 +21674,18 @@
           "description": "任务源文件",
           "url": ""
         }
+      ],
+      "source_candidates": [
+        "xinyi"
+      ],
+      "demand_source_candidates": [
+        {
+          "name": "",
+          "file": "星依智能/UMI视触觉泛化采集任务1021（蓝字挑选50任务）.xlsx",
+          "reference": "246项任务汇总 / 192",
+          "description": "任务源文件",
+          "url": ""
+        }
       ]
     },
     {
@@ -19376,6 +21757,18 @@
       "english_names": [],
       "collection_modes": [],
       "demand_sources": [
+        {
+          "name": "",
+          "file": "星依智能/UMI视触觉泛化采集任务1021（蓝字挑选50任务）.xlsx",
+          "reference": "246项任务汇总 / 193",
+          "description": "任务源文件",
+          "url": ""
+        }
+      ],
+      "source_candidates": [
+        "xinyi"
+      ],
+      "demand_source_candidates": [
         {
           "name": "",
           "file": "星依智能/UMI视触觉泛化采集任务1021（蓝字挑选50任务）.xlsx",
@@ -19461,6 +21854,18 @@
           "description": "任务源文件",
           "url": ""
         }
+      ],
+      "source_candidates": [
+        "xinyi"
+      ],
+      "demand_source_candidates": [
+        {
+          "name": "",
+          "file": "星依智能/UMI视触觉泛化采集任务1021（蓝字挑选50任务）.xlsx",
+          "reference": "246项任务汇总 / 194",
+          "description": "任务源文件",
+          "url": ""
+        }
       ]
     },
     {
@@ -19532,6 +21937,18 @@
       "english_names": [],
       "collection_modes": [],
       "demand_sources": [
+        {
+          "name": "",
+          "file": "星依智能/UMI视触觉泛化采集任务1021（蓝字挑选50任务）.xlsx",
+          "reference": "246项任务汇总 / 195",
+          "description": "任务源文件",
+          "url": ""
+        }
+      ],
+      "source_candidates": [
+        "xinyi"
+      ],
+      "demand_source_candidates": [
         {
           "name": "",
           "file": "星依智能/UMI视触觉泛化采集任务1021（蓝字挑选50任务）.xlsx",
@@ -19630,6 +22047,18 @@
       "demand_sources": [
         {
           "name": "",
+          "file": "千觉-UMI视触觉平行夹爪数据采集任务规划.xlsx",
+          "reference": "113项任务清单 / 68",
+          "description": "任务源文件",
+          "url": ""
+        }
+      ],
+      "source_candidates": [
+        "xinyi"
+      ],
+      "demand_source_candidates": [
+        {
+          "name": "",
           "file": "星依智能/UMI视触觉泛化采集任务1021（蓝字挑选50任务）.xlsx",
           "reference": "246项任务汇总 / 196",
           "description": "任务源文件",
@@ -19720,6 +22149,18 @@
           "description": "任务源文件",
           "url": ""
         }
+      ],
+      "source_candidates": [
+        "xinyi"
+      ],
+      "demand_source_candidates": [
+        {
+          "name": "",
+          "file": "星依智能/UMI视触觉泛化采集任务1021（蓝字挑选50任务）.xlsx",
+          "reference": "246项任务汇总 / 197",
+          "description": "任务源文件",
+          "url": ""
+        }
       ]
     },
     {
@@ -19791,6 +22232,18 @@
       "english_names": [],
       "collection_modes": [],
       "demand_sources": [
+        {
+          "name": "",
+          "file": "星依智能/UMI视触觉泛化采集任务1021（蓝字挑选50任务）.xlsx",
+          "reference": "246项任务汇总 / 198",
+          "description": "任务源文件",
+          "url": ""
+        }
+      ],
+      "source_candidates": [
+        "xinyi"
+      ],
+      "demand_source_candidates": [
         {
           "name": "",
           "file": "星依智能/UMI视触觉泛化采集任务1021（蓝字挑选50任务）.xlsx",
@@ -19876,6 +22329,18 @@
           "description": "任务源文件",
           "url": ""
         }
+      ],
+      "source_candidates": [
+        "xinyi"
+      ],
+      "demand_source_candidates": [
+        {
+          "name": "",
+          "file": "星依智能/UMI视触觉泛化采集任务1021（蓝字挑选50任务）.xlsx",
+          "reference": "246项任务汇总 / 199",
+          "description": "任务源文件",
+          "url": ""
+        }
       ]
     },
     {
@@ -19947,6 +22412,18 @@
       "english_names": [],
       "collection_modes": [],
       "demand_sources": [
+        {
+          "name": "",
+          "file": "星依智能/UMI视触觉泛化采集任务1021（蓝字挑选50任务）.xlsx",
+          "reference": "246项任务汇总 / 200",
+          "description": "任务源文件",
+          "url": ""
+        }
+      ],
+      "source_candidates": [
+        "xinyi"
+      ],
+      "demand_source_candidates": [
         {
           "name": "",
           "file": "星依智能/UMI视触觉泛化采集任务1021（蓝字挑选50任务）.xlsx",
@@ -20032,6 +22509,18 @@
           "description": "任务源文件",
           "url": ""
         }
+      ],
+      "source_candidates": [
+        "xinyi"
+      ],
+      "demand_source_candidates": [
+        {
+          "name": "",
+          "file": "星依智能/UMI视触觉泛化采集任务1021（蓝字挑选50任务）.xlsx",
+          "reference": "246项任务汇总 / 201",
+          "description": "任务源文件",
+          "url": ""
+        }
       ]
     },
     {
@@ -20103,6 +22592,18 @@
       "english_names": [],
       "collection_modes": [],
       "demand_sources": [
+        {
+          "name": "",
+          "file": "星依智能/UMI视触觉泛化采集任务1021（蓝字挑选50任务）.xlsx",
+          "reference": "246项任务汇总 / 202",
+          "description": "任务源文件",
+          "url": ""
+        }
+      ],
+      "source_candidates": [
+        "xinyi"
+      ],
+      "demand_source_candidates": [
         {
           "name": "",
           "file": "星依智能/UMI视触觉泛化采集任务1021（蓝字挑选50任务）.xlsx",
@@ -20188,6 +22689,18 @@
           "description": "任务源文件",
           "url": ""
         }
+      ],
+      "source_candidates": [
+        "xinyi"
+      ],
+      "demand_source_candidates": [
+        {
+          "name": "",
+          "file": "星依智能/UMI视触觉泛化采集任务1021（蓝字挑选50任务）.xlsx",
+          "reference": "246项任务汇总 / 203",
+          "description": "任务源文件",
+          "url": ""
+        }
       ]
     },
     {
@@ -20259,6 +22772,18 @@
       "english_names": [],
       "collection_modes": [],
       "demand_sources": [
+        {
+          "name": "",
+          "file": "星依智能/UMI视触觉泛化采集任务1021（蓝字挑选50任务）.xlsx",
+          "reference": "246项任务汇总 / 204",
+          "description": "任务源文件",
+          "url": ""
+        }
+      ],
+      "source_candidates": [
+        "xinyi"
+      ],
+      "demand_source_candidates": [
         {
           "name": "",
           "file": "星依智能/UMI视触觉泛化采集任务1021（蓝字挑选50任务）.xlsx",
@@ -20378,6 +22903,18 @@
           "reference": "246项任务汇总 / 205",
           "description": "任务源文件",
           "url": ""
+        }
+      ],
+      "source_candidates": [
+        "boden"
+      ],
+      "demand_source_candidates": [
+        {
+          "name": "",
+          "file": "博登/博登5个一级场景50任务清单.xlsx",
+          "reference": "246项任务汇总 / 205",
+          "description": "任务源文件",
+          "url": ""
         },
         {
           "name": "",
@@ -20485,6 +23022,18 @@
       "english_names": [],
       "collection_modes": [],
       "demand_sources": [
+        {
+          "name": "",
+          "file": "博登/博登5个一级场景50任务清单.xlsx",
+          "reference": "246项任务汇总 / 206",
+          "description": "任务源文件",
+          "url": ""
+        }
+      ],
+      "source_candidates": [
+        "boden"
+      ],
+      "demand_source_candidates": [
         {
           "name": "",
           "file": "博登/博登5个一级场景50任务清单.xlsx",
@@ -20606,6 +23155,18 @@
           "reference": "246项任务汇总 / 207",
           "description": "任务源文件",
           "url": ""
+        }
+      ],
+      "source_candidates": [
+        "boden"
+      ],
+      "demand_source_candidates": [
+        {
+          "name": "",
+          "file": "博登/博登5个一级场景50任务清单.xlsx",
+          "reference": "246项任务汇总 / 207",
+          "description": "任务源文件",
+          "url": ""
         },
         {
           "name": "",
@@ -20717,6 +23278,18 @@
       "english_names": [],
       "collection_modes": [],
       "demand_sources": [
+        {
+          "name": "",
+          "file": "博登/博登5个一级场景50任务清单.xlsx",
+          "reference": "246项任务汇总 / 208",
+          "description": "任务源文件",
+          "url": ""
+        }
+      ],
+      "source_candidates": [
+        "boden"
+      ],
+      "demand_source_candidates": [
         {
           "name": "",
           "file": "博登/博登5个一级场景50任务清单.xlsx",
@@ -20841,6 +23414,18 @@
           "reference": "246项任务汇总 / 209",
           "description": "任务源文件",
           "url": ""
+        }
+      ],
+      "source_candidates": [
+        "boden"
+      ],
+      "demand_source_candidates": [
+        {
+          "name": "",
+          "file": "博登/博登5个一级场景50任务清单.xlsx",
+          "reference": "246项任务汇总 / 209",
+          "description": "任务源文件",
+          "url": ""
         },
         {
           "name": "",
@@ -20954,6 +23539,18 @@
       "english_names": [],
       "collection_modes": [],
       "demand_sources": [
+        {
+          "name": "",
+          "file": "博登/博登5个一级场景50任务清单.xlsx",
+          "reference": "246项任务汇总 / 210",
+          "description": "任务源文件",
+          "url": ""
+        }
+      ],
+      "source_candidates": [
+        "boden"
+      ],
+      "demand_source_candidates": [
         {
           "name": "",
           "file": "博登/博登5个一级场景50任务清单.xlsx",
@@ -21081,6 +23678,18 @@
           "reference": "246项任务汇总 / 211",
           "description": "任务源文件",
           "url": ""
+        }
+      ],
+      "source_candidates": [
+        "boden"
+      ],
+      "demand_source_candidates": [
+        {
+          "name": "",
+          "file": "博登/博登5个一级场景50任务清单.xlsx",
+          "reference": "246项任务汇总 / 211",
+          "description": "任务源文件",
+          "url": ""
         },
         {
           "name": "",
@@ -21202,6 +23811,18 @@
           "reference": "246项任务汇总 / 212",
           "description": "任务源文件",
           "url": ""
+        }
+      ],
+      "source_candidates": [
+        "boden"
+      ],
+      "demand_source_candidates": [
+        {
+          "name": "",
+          "file": "博登/博登5个一级场景50任务清单.xlsx",
+          "reference": "246项任务汇总 / 212",
+          "description": "任务源文件",
+          "url": ""
         },
         {
           "name": "",
@@ -21313,6 +23934,18 @@
       "english_names": [],
       "collection_modes": [],
       "demand_sources": [
+        {
+          "name": "",
+          "file": "博登/博登5个一级场景50任务清单.xlsx",
+          "reference": "246项任务汇总 / 213",
+          "description": "任务源文件",
+          "url": ""
+        }
+      ],
+      "source_candidates": [
+        "boden"
+      ],
+      "demand_source_candidates": [
         {
           "name": "",
           "file": "博登/博登5个一级场景50任务清单.xlsx",
@@ -21439,6 +24072,18 @@
           "reference": "246项任务汇总 / 214",
           "description": "任务源文件",
           "url": ""
+        }
+      ],
+      "source_candidates": [
+        "boden"
+      ],
+      "demand_source_candidates": [
+        {
+          "name": "",
+          "file": "博登/博登5个一级场景50任务清单.xlsx",
+          "reference": "246项任务汇总 / 214",
+          "description": "任务源文件",
+          "url": ""
         },
         {
           "name": "",
@@ -21552,6 +24197,18 @@
       "english_names": [],
       "collection_modes": [],
       "demand_sources": [
+        {
+          "name": "",
+          "file": "博登/博登5个一级场景50任务清单.xlsx",
+          "reference": "246项任务汇总 / 215",
+          "description": "任务源文件",
+          "url": ""
+        }
+      ],
+      "source_candidates": [
+        "boden"
+      ],
+      "demand_source_candidates": [
         {
           "name": "",
           "file": "博登/博登5个一级场景50任务清单.xlsx",
@@ -21679,6 +24336,18 @@
           "reference": "246项任务汇总 / 216",
           "description": "任务源文件",
           "url": ""
+        }
+      ],
+      "source_candidates": [
+        "boden"
+      ],
+      "demand_source_candidates": [
+        {
+          "name": "",
+          "file": "博登/博登5个一级场景50任务清单.xlsx",
+          "reference": "246项任务汇总 / 216",
+          "description": "任务源文件",
+          "url": ""
         },
         {
           "name": "",
@@ -21799,6 +24468,18 @@
           "reference": "246项任务汇总 / 217",
           "description": "任务源文件",
           "url": ""
+        }
+      ],
+      "source_candidates": [
+        "boden"
+      ],
+      "demand_source_candidates": [
+        {
+          "name": "",
+          "file": "博登/博登5个一级场景50任务清单.xlsx",
+          "reference": "246项任务汇总 / 217",
+          "description": "任务源文件",
+          "url": ""
         },
         {
           "name": "",
@@ -21912,6 +24593,18 @@
       "english_names": [],
       "collection_modes": [],
       "demand_sources": [
+        {
+          "name": "",
+          "file": "博登/博登5个一级场景50任务清单.xlsx",
+          "reference": "246项任务汇总 / 218",
+          "description": "任务源文件",
+          "url": ""
+        }
+      ],
+      "source_candidates": [
+        "boden"
+      ],
+      "demand_source_candidates": [
         {
           "name": "",
           "file": "博登/博登5个一级场景50任务清单.xlsx",
@@ -22038,6 +24731,18 @@
           "reference": "246项任务汇总 / 219",
           "description": "任务源文件",
           "url": ""
+        }
+      ],
+      "source_candidates": [
+        "boden"
+      ],
+      "demand_source_candidates": [
+        {
+          "name": "",
+          "file": "博登/博登5个一级场景50任务清单.xlsx",
+          "reference": "246项任务汇总 / 219",
+          "description": "任务源文件",
+          "url": ""
         },
         {
           "name": "",
@@ -22149,6 +24854,18 @@
       "english_names": [],
       "collection_modes": [],
       "demand_sources": [
+        {
+          "name": "",
+          "file": "博登/博登5个一级场景50任务清单.xlsx",
+          "reference": "246项任务汇总 / 220",
+          "description": "任务源文件",
+          "url": ""
+        }
+      ],
+      "source_candidates": [
+        "boden"
+      ],
+      "demand_source_candidates": [
         {
           "name": "",
           "file": "博登/博登5个一级场景50任务清单.xlsx",
@@ -22275,6 +24992,18 @@
           "reference": "246项任务汇总 / 221",
           "description": "任务源文件",
           "url": ""
+        }
+      ],
+      "source_candidates": [
+        "boden"
+      ],
+      "demand_source_candidates": [
+        {
+          "name": "",
+          "file": "博登/博登5个一级场景50任务清单.xlsx",
+          "reference": "246项任务汇总 / 221",
+          "description": "任务源文件",
+          "url": ""
         },
         {
           "name": "",
@@ -22395,6 +25124,18 @@
           "reference": "246项任务汇总 / 222",
           "description": "任务源文件",
           "url": ""
+        }
+      ],
+      "source_candidates": [
+        "boden"
+      ],
+      "demand_source_candidates": [
+        {
+          "name": "",
+          "file": "博登/博登5个一级场景50任务清单.xlsx",
+          "reference": "246项任务汇总 / 222",
+          "description": "任务源文件",
+          "url": ""
         },
         {
           "name": "",
@@ -22506,6 +25247,18 @@
       "english_names": [],
       "collection_modes": [],
       "demand_sources": [
+        {
+          "name": "",
+          "file": "博登/博登5个一级场景50任务清单.xlsx",
+          "reference": "246项任务汇总 / 223",
+          "description": "任务源文件",
+          "url": ""
+        }
+      ],
+      "source_candidates": [
+        "boden"
+      ],
+      "demand_source_candidates": [
         {
           "name": "",
           "file": "博登/博登5个一级场景50任务清单.xlsx",
@@ -22633,6 +25386,18 @@
           "reference": "246项任务汇总 / 224",
           "description": "任务源文件",
           "url": ""
+        }
+      ],
+      "source_candidates": [
+        "boden"
+      ],
+      "demand_source_candidates": [
+        {
+          "name": "",
+          "file": "博登/博登5个一级场景50任务清单.xlsx",
+          "reference": "246项任务汇总 / 224",
+          "description": "任务源文件",
+          "url": ""
         },
         {
           "name": "",
@@ -22747,6 +25512,18 @@
       "english_names": [],
       "collection_modes": [],
       "demand_sources": [
+        {
+          "name": "",
+          "file": "博登/博登5个一级场景50任务清单.xlsx",
+          "reference": "246项任务汇总 / 225",
+          "description": "任务源文件",
+          "url": ""
+        }
+      ],
+      "source_candidates": [
+        "boden"
+      ],
+      "demand_source_candidates": [
         {
           "name": "",
           "file": "博登/博登5个一级场景50任务清单.xlsx",
@@ -22873,6 +25650,18 @@
           "reference": "246项任务汇总 / 226",
           "description": "任务源文件",
           "url": ""
+        }
+      ],
+      "source_candidates": [
+        "boden"
+      ],
+      "demand_source_candidates": [
+        {
+          "name": "",
+          "file": "博登/博登5个一级场景50任务清单.xlsx",
+          "reference": "246项任务汇总 / 226",
+          "description": "任务源文件",
+          "url": ""
         },
         {
           "name": "",
@@ -22984,6 +25773,18 @@
       "english_names": [],
       "collection_modes": [],
       "demand_sources": [
+        {
+          "name": "",
+          "file": "博登/博登5个一级场景50任务清单.xlsx",
+          "reference": "246项任务汇总 / 227",
+          "description": "任务源文件",
+          "url": ""
+        }
+      ],
+      "source_candidates": [
+        "boden"
+      ],
+      "demand_source_candidates": [
         {
           "name": "",
           "file": "博登/博登5个一级场景50任务清单.xlsx",
@@ -23102,6 +25903,18 @@
       "english_names": [],
       "collection_modes": [],
       "demand_sources": [
+        {
+          "name": "",
+          "file": "博登/博登5个一级场景50任务清单.xlsx",
+          "reference": "246项任务汇总 / 228",
+          "description": "任务源文件",
+          "url": ""
+        }
+      ],
+      "source_candidates": [
+        "boden"
+      ],
+      "demand_source_candidates": [
         {
           "name": "",
           "file": "博登/博登5个一级场景50任务清单.xlsx",
@@ -23250,6 +26063,18 @@
       "demand_sources": [
         {
           "name": "",
+          "file": "[32] 博登/博登5个一级场景50任务清单.xlsx",
+          "reference": "246项任务汇总 / 229",
+          "description": "任务源文件",
+          "url": ""
+        }
+      ],
+      "source_candidates": [
+        "boden"
+      ],
+      "demand_source_candidates": [
+        {
+          "name": "",
           "file": "[25] 博登/博登5个一级场景50任务清单.xlsx\n[32] 博登/博登5个一级场景50任务清单.xlsx",
           "reference": "246项任务汇总 / 229",
           "description": "任务源文件",
@@ -23259,6 +26084,13 @@
           "name": "",
           "file": "博登5个一级场景50任务清单.xlsx",
           "reference": "任务清单 / 33",
+          "description": "任务源文件",
+          "url": ""
+        },
+        {
+          "name": "",
+          "file": "[32] 博登/博登5个一级场景50任务清单.xlsx",
+          "reference": "246项任务汇总 / 229",
           "description": "任务源文件",
           "url": ""
         }
@@ -23367,6 +26199,18 @@
       "english_names": [],
       "collection_modes": [],
       "demand_sources": [
+        {
+          "name": "",
+          "file": "博登/博登5个一级场景50任务清单.xlsx",
+          "reference": "246项任务汇总 / 230",
+          "description": "任务源文件",
+          "url": ""
+        }
+      ],
+      "source_candidates": [
+        "boden"
+      ],
+      "demand_source_candidates": [
         {
           "name": "",
           "file": "博登/博登5个一级场景50任务清单.xlsx",
@@ -23486,6 +26330,18 @@
       "english_names": [],
       "collection_modes": [],
       "demand_sources": [
+        {
+          "name": "",
+          "file": "博登/博登5个一级场景50任务清单.xlsx",
+          "reference": "246项任务汇总 / 231",
+          "description": "任务源文件",
+          "url": ""
+        }
+      ],
+      "source_candidates": [
+        "boden"
+      ],
+      "demand_source_candidates": [
         {
           "name": "",
           "file": "博登/博登5个一级场景50任务清单.xlsx",
@@ -23613,6 +26469,18 @@
           "reference": "246项任务汇总 / 232",
           "description": "任务源文件",
           "url": ""
+        }
+      ],
+      "source_candidates": [
+        "boden"
+      ],
+      "demand_source_candidates": [
+        {
+          "name": "",
+          "file": "博登/博登5个一级场景50任务清单.xlsx",
+          "reference": "246项任务汇总 / 232",
+          "description": "任务源文件",
+          "url": ""
         },
         {
           "name": "",
@@ -23728,6 +26596,18 @@
       "english_names": [],
       "collection_modes": [],
       "demand_sources": [
+        {
+          "name": "",
+          "file": "博登/博登5个一级场景50任务清单.xlsx",
+          "reference": "246项任务汇总 / 233",
+          "description": "任务源文件",
+          "url": ""
+        }
+      ],
+      "source_candidates": [
+        "boden"
+      ],
+      "demand_source_candidates": [
         {
           "name": "",
           "file": "博登/博登5个一级场景50任务清单.xlsx",
@@ -23855,6 +26735,18 @@
           "reference": "246项任务汇总 / 234",
           "description": "任务源文件",
           "url": ""
+        }
+      ],
+      "source_candidates": [
+        "boden"
+      ],
+      "demand_source_candidates": [
+        {
+          "name": "",
+          "file": "博登/博登5个一级场景50任务清单.xlsx",
+          "reference": "246项任务汇总 / 234",
+          "description": "任务源文件",
+          "url": ""
         },
         {
           "name": "",
@@ -23968,6 +26860,18 @@
       "english_names": [],
       "collection_modes": [],
       "demand_sources": [
+        {
+          "name": "",
+          "file": "博登/博登5个一级场景50任务清单.xlsx",
+          "reference": "246项任务汇总 / 235",
+          "description": "任务源文件",
+          "url": ""
+        }
+      ],
+      "source_candidates": [
+        "boden"
+      ],
+      "demand_source_candidates": [
         {
           "name": "",
           "file": "博登/博登5个一级场景50任务清单.xlsx",
@@ -24095,6 +26999,18 @@
           "reference": "246项任务汇总 / 236",
           "description": "任务源文件",
           "url": ""
+        }
+      ],
+      "source_candidates": [
+        "boden"
+      ],
+      "demand_source_candidates": [
+        {
+          "name": "",
+          "file": "博登/博登5个一级场景50任务清单.xlsx",
+          "reference": "246项任务汇总 / 236",
+          "description": "任务源文件",
+          "url": ""
         },
         {
           "name": "",
@@ -24206,6 +27122,18 @@
       "english_names": [],
       "collection_modes": [],
       "demand_sources": [
+        {
+          "name": "",
+          "file": "博登/博登5个一级场景50任务清单.xlsx",
+          "reference": "246项任务汇总 / 237",
+          "description": "任务源文件",
+          "url": ""
+        }
+      ],
+      "source_candidates": [
+        "boden"
+      ],
+      "demand_source_candidates": [
         {
           "name": "",
           "file": "博登/博登5个一级场景50任务清单.xlsx",
@@ -24332,6 +27260,18 @@
           "reference": "246项任务汇总 / 238",
           "description": "任务源文件",
           "url": ""
+        }
+      ],
+      "source_candidates": [
+        "boden"
+      ],
+      "demand_source_candidates": [
+        {
+          "name": "",
+          "file": "博登/博登5个一级场景50任务清单.xlsx",
+          "reference": "246项任务汇总 / 238",
+          "description": "任务源文件",
+          "url": ""
         },
         {
           "name": "",
@@ -24439,6 +27379,18 @@
       "english_names": [],
       "collection_modes": [],
       "demand_sources": [
+        {
+          "name": "",
+          "file": "博登/博登5个一级场景50任务清单.xlsx",
+          "reference": "246项任务汇总 / 239",
+          "description": "任务源文件",
+          "url": ""
+        }
+      ],
+      "source_candidates": [
+        "boden"
+      ],
+      "demand_source_candidates": [
         {
           "name": "",
           "file": "博登/博登5个一级场景50任务清单.xlsx",
@@ -24564,6 +27516,18 @@
           "reference": "246项任务汇总 / 240",
           "description": "任务源文件",
           "url": ""
+        }
+      ],
+      "source_candidates": [
+        "boden"
+      ],
+      "demand_source_candidates": [
+        {
+          "name": "",
+          "file": "博登/博登5个一级场景50任务清单.xlsx",
+          "reference": "246项任务汇总 / 240",
+          "description": "任务源文件",
+          "url": ""
         },
         {
           "name": "",
@@ -24679,6 +27643,18 @@
       "english_names": [],
       "collection_modes": [],
       "demand_sources": [
+        {
+          "name": "",
+          "file": "博登/博登5个一级场景50任务清单.xlsx",
+          "reference": "246项任务汇总 / 241",
+          "description": "任务源文件",
+          "url": ""
+        }
+      ],
+      "source_candidates": [
+        "boden"
+      ],
+      "demand_source_candidates": [
         {
           "name": "",
           "file": "博登/博登5个一级场景50任务清单.xlsx",
@@ -24807,6 +27783,18 @@
           "reference": "246项任务汇总 / 242",
           "description": "任务源文件",
           "url": ""
+        }
+      ],
+      "source_candidates": [
+        "boden"
+      ],
+      "demand_source_candidates": [
+        {
+          "name": "",
+          "file": "博登/博登5个一级场景50任务清单.xlsx",
+          "reference": "246项任务汇总 / 242",
+          "description": "任务源文件",
+          "url": ""
         },
         {
           "name": "",
@@ -24921,6 +27909,18 @@
       "english_names": [],
       "collection_modes": [],
       "demand_sources": [
+        {
+          "name": "",
+          "file": "博登/博登5个一级场景50任务清单.xlsx",
+          "reference": "246项任务汇总 / 243",
+          "description": "任务源文件",
+          "url": ""
+        }
+      ],
+      "source_candidates": [
+        "boden"
+      ],
+      "demand_source_candidates": [
         {
           "name": "",
           "file": "博登/博登5个一级场景50任务清单.xlsx",
@@ -25045,6 +28045,18 @@
           "reference": "246项任务汇总 / 244",
           "description": "任务源文件",
           "url": ""
+        }
+      ],
+      "source_candidates": [
+        "boden"
+      ],
+      "demand_source_candidates": [
+        {
+          "name": "",
+          "file": "博登/博登5个一级场景50任务清单.xlsx",
+          "reference": "246项任务汇总 / 244",
+          "description": "任务源文件",
+          "url": ""
         },
         {
           "name": "",
@@ -25157,6 +28169,18 @@
       "english_names": [],
       "collection_modes": [],
       "demand_sources": [
+        {
+          "name": "",
+          "file": "博登/博登5个一级场景50任务清单.xlsx",
+          "reference": "246项任务汇总 / 245",
+          "description": "任务源文件",
+          "url": ""
+        }
+      ],
+      "source_candidates": [
+        "boden"
+      ],
+      "demand_source_candidates": [
         {
           "name": "",
           "file": "博登/博登5个一级场景50任务清单.xlsx",
@@ -25281,6 +28305,18 @@
           "reference": "246项任务汇总 / 246",
           "description": "任务源文件",
           "url": ""
+        }
+      ],
+      "source_candidates": [
+        "boden"
+      ],
+      "demand_source_candidates": [
+        {
+          "name": "",
+          "file": "博登/博登5个一级场景50任务清单.xlsx",
+          "reference": "246项任务汇总 / 246",
+          "description": "任务源文件",
+          "url": ""
         },
         {
           "name": "",
@@ -25392,6 +28428,18 @@
       "english_names": [],
       "collection_modes": [],
       "demand_sources": [
+        {
+          "name": "",
+          "file": "博登/博登5个一级场景50任务清单.xlsx",
+          "reference": "246项任务汇总 / 247",
+          "description": "任务源文件",
+          "url": ""
+        }
+      ],
+      "source_candidates": [
+        "boden"
+      ],
+      "demand_source_candidates": [
         {
           "name": "",
           "file": "博登/博登5个一级场景50任务清单.xlsx",
@@ -25515,6 +28563,18 @@
           "reference": "246项任务汇总 / 248",
           "description": "任务源文件",
           "url": ""
+        }
+      ],
+      "source_candidates": [
+        "boden"
+      ],
+      "demand_source_candidates": [
+        {
+          "name": "",
+          "file": "博登/博登5个一级场景50任务清单.xlsx",
+          "reference": "246项任务汇总 / 248",
+          "description": "任务源文件",
+          "url": ""
         },
         {
           "name": "",
@@ -25627,6 +28687,18 @@
       "english_names": [],
       "collection_modes": [],
       "demand_sources": [
+        {
+          "name": "",
+          "file": "博登/博登5个一级场景50任务清单.xlsx",
+          "reference": "246项任务汇总 / 249",
+          "description": "任务源文件",
+          "url": ""
+        }
+      ],
+      "source_candidates": [
+        "boden"
+      ],
+      "demand_source_candidates": [
         {
           "name": "",
           "file": "博登/博登5个一级场景50任务清单.xlsx",
@@ -25754,6 +28826,18 @@
           "reference": "246项任务汇总 / 250",
           "description": "任务源文件",
           "url": ""
+        }
+      ],
+      "source_candidates": [
+        "boden"
+      ],
+      "demand_source_candidates": [
+        {
+          "name": "",
+          "file": "博登/博登5个一级场景50任务清单.xlsx",
+          "reference": "246项任务汇总 / 250",
+          "description": "任务源文件",
+          "url": ""
         },
         {
           "name": "",
@@ -25861,6 +28945,18 @@
       "english_names": [],
       "collection_modes": [],
       "demand_sources": [
+        {
+          "name": "",
+          "file": "博登/博登5个一级场景50任务清单.xlsx",
+          "reference": "246项任务汇总 / 251",
+          "description": "任务源文件",
+          "url": ""
+        }
+      ],
+      "source_candidates": [
+        "boden"
+      ],
+      "demand_source_candidates": [
         {
           "name": "",
           "file": "博登/博登5个一级场景50任务清单.xlsx",
@@ -25986,6 +29082,18 @@
           "reference": "246项任务汇总 / 252",
           "description": "任务源文件",
           "url": ""
+        }
+      ],
+      "source_candidates": [
+        "boden"
+      ],
+      "demand_source_candidates": [
+        {
+          "name": "",
+          "file": "博登/博登5个一级场景50任务清单.xlsx",
+          "reference": "246项任务汇总 / 252",
+          "description": "任务源文件",
+          "url": ""
         },
         {
           "name": "",
@@ -26105,6 +29213,18 @@
           "reference": "246项任务汇总 / 253",
           "description": "任务源文件",
           "url": ""
+        }
+      ],
+      "source_candidates": [
+        "boden"
+      ],
+      "demand_source_candidates": [
+        {
+          "name": "",
+          "file": "博登/博登5个一级场景50任务清单.xlsx",
+          "reference": "246项任务汇总 / 253",
+          "description": "任务源文件",
+          "url": ""
         },
         {
           "name": "",
@@ -26194,6 +29314,18 @@
           "description": "任务源文件",
           "url": ""
         }
+      ],
+      "source_candidates": [
+        "xinyi"
+      ],
+      "demand_source_candidates": [
+        {
+          "name": "",
+          "file": "千觉-UMI视触觉平行夹爪数据采集任务规划.xlsx",
+          "reference": "113项任务清单 / 12",
+          "description": "任务源文件",
+          "url": ""
+        }
       ]
     },
     {
@@ -26256,6 +29388,18 @@
       "english_names": [],
       "collection_modes": [],
       "demand_sources": [
+        {
+          "name": "",
+          "file": "千觉-UMI视触觉平行夹爪数据采集任务规划.xlsx",
+          "reference": "113项任务清单 / 13",
+          "description": "任务源文件",
+          "url": ""
+        }
+      ],
+      "source_candidates": [
+        "xinyi"
+      ],
+      "demand_source_candidates": [
         {
           "name": "",
           "file": "千觉-UMI视触觉平行夹爪数据采集任务规划.xlsx",
@@ -26334,6 +29478,18 @@
       "english_names": [],
       "collection_modes": [],
       "demand_sources": [
+        {
+          "name": "",
+          "file": "千觉-UMI视触觉平行夹爪数据采集任务规划.xlsx",
+          "reference": "113项任务清单 / 19",
+          "description": "任务源文件",
+          "url": ""
+        }
+      ],
+      "source_candidates": [
+        "xinyi"
+      ],
+      "demand_source_candidates": [
         {
           "name": "",
           "file": "千觉-UMI视触觉平行夹爪数据采集任务规划.xlsx",
@@ -26422,6 +29578,18 @@
           "description": "任务源文件",
           "url": ""
         }
+      ],
+      "source_candidates": [
+        "xinyi"
+      ],
+      "demand_source_candidates": [
+        {
+          "name": "",
+          "file": "千觉-UMI视触觉平行夹爪数据采集任务规划.xlsx",
+          "reference": "113项任务清单 / 20",
+          "description": "任务源文件",
+          "url": ""
+        }
       ]
     },
     {
@@ -26494,6 +29662,18 @@
       "english_names": [],
       "collection_modes": [],
       "demand_sources": [
+        {
+          "name": "",
+          "file": "千觉-UMI视触觉平行夹爪数据采集任务规划.xlsx",
+          "reference": "113项任务清单 / 26",
+          "description": "任务源文件",
+          "url": ""
+        }
+      ],
+      "source_candidates": [
+        "xinyi"
+      ],
+      "demand_source_candidates": [
         {
           "name": "",
           "file": "千觉-UMI视触觉平行夹爪数据采集任务规划.xlsx",
@@ -26582,6 +29762,18 @@
           "description": "任务源文件",
           "url": ""
         }
+      ],
+      "source_candidates": [
+        "xinyi"
+      ],
+      "demand_source_candidates": [
+        {
+          "name": "",
+          "file": "千觉-UMI视触觉平行夹爪数据采集任务规划.xlsx",
+          "reference": "113项任务清单 / 27",
+          "description": "任务源文件",
+          "url": ""
+        }
       ]
     },
     {
@@ -26663,6 +29855,18 @@
           "description": "任务源文件",
           "url": ""
         }
+      ],
+      "source_candidates": [
+        "xinyi"
+      ],
+      "demand_source_candidates": [
+        {
+          "name": "",
+          "file": "千觉-UMI视触觉平行夹爪数据采集任务规划.xlsx",
+          "reference": "113项任务清单 / 28",
+          "description": "任务源文件",
+          "url": ""
+        }
       ]
     },
     {
@@ -26736,6 +29940,18 @@
       "english_names": [],
       "collection_modes": [],
       "demand_sources": [
+        {
+          "name": "",
+          "file": "千觉-UMI视触觉平行夹爪数据采集任务规划.xlsx",
+          "reference": "113项任务清单 / 34",
+          "description": "任务源文件",
+          "url": ""
+        }
+      ],
+      "source_candidates": [
+        "xinyi"
+      ],
+      "demand_source_candidates": [
         {
           "name": "",
           "file": "千觉-UMI视触觉平行夹爪数据采集任务规划.xlsx",
@@ -26826,6 +30042,18 @@
           "description": "任务源文件",
           "url": ""
         }
+      ],
+      "source_candidates": [
+        "xinyi"
+      ],
+      "demand_source_candidates": [
+        {
+          "name": "",
+          "file": "千觉-UMI视触觉平行夹爪数据采集任务规划.xlsx",
+          "reference": "113项任务清单 / 35",
+          "description": "任务源文件",
+          "url": ""
+        }
       ]
     },
     {
@@ -26897,6 +30125,18 @@
       "english_names": [],
       "collection_modes": [],
       "demand_sources": [
+        {
+          "name": "",
+          "file": "千觉-UMI视触觉平行夹爪数据采集任务规划.xlsx",
+          "reference": "113项任务清单 / 39",
+          "description": "任务源文件",
+          "url": ""
+        }
+      ],
+      "source_candidates": [
+        "xinyi"
+      ],
+      "demand_source_candidates": [
         {
           "name": "",
           "file": "千觉-UMI视触觉平行夹爪数据采集任务规划.xlsx",
@@ -26976,6 +30216,18 @@
       "english_names": [],
       "collection_modes": [],
       "demand_sources": [
+        {
+          "name": "",
+          "file": "千觉-UMI视触觉平行夹爪数据采集任务规划.xlsx",
+          "reference": "113项任务清单 / 42",
+          "description": "任务源文件",
+          "url": ""
+        }
+      ],
+      "source_candidates": [
+        "xinyi"
+      ],
+      "demand_source_candidates": [
         {
           "name": "",
           "file": "千觉-UMI视触觉平行夹爪数据采集任务规划.xlsx",
@@ -27063,6 +30315,18 @@
           "description": "任务源文件",
           "url": ""
         }
+      ],
+      "source_candidates": [
+        "xinyi"
+      ],
+      "demand_source_candidates": [
+        {
+          "name": "",
+          "file": "千觉-UMI视触觉平行夹爪数据采集任务规划.xlsx",
+          "reference": "113项任务清单 / 43",
+          "description": "任务源文件",
+          "url": ""
+        }
       ]
     },
     {
@@ -27143,6 +30407,18 @@
           "description": "任务源文件",
           "url": ""
         }
+      ],
+      "source_candidates": [
+        "xinyi"
+      ],
+      "demand_source_candidates": [
+        {
+          "name": "",
+          "file": "千觉-UMI视触觉平行夹爪数据采集任务规划.xlsx",
+          "reference": "113项任务清单 / 48",
+          "description": "任务源文件",
+          "url": ""
+        }
       ]
     },
     {
@@ -27214,6 +30490,18 @@
       "english_names": [],
       "collection_modes": [],
       "demand_sources": [
+        {
+          "name": "",
+          "file": "千觉-UMI视触觉平行夹爪数据采集任务规划.xlsx",
+          "reference": "113项任务清单 / 50",
+          "description": "任务源文件",
+          "url": ""
+        }
+      ],
+      "source_candidates": [
+        "xinyi"
+      ],
+      "demand_source_candidates": [
         {
           "name": "",
           "file": "千觉-UMI视触觉平行夹爪数据采集任务规划.xlsx",
@@ -27303,6 +30591,18 @@
           "description": "任务源文件",
           "url": ""
         }
+      ],
+      "source_candidates": [
+        "xinyi"
+      ],
+      "demand_source_candidates": [
+        {
+          "name": "",
+          "file": "千觉-UMI视触觉平行夹爪数据采集任务规划.xlsx",
+          "reference": "113项任务清单 / 52",
+          "description": "任务源文件",
+          "url": ""
+        }
       ]
     },
     {
@@ -27374,6 +30674,18 @@
       "english_names": [],
       "collection_modes": [],
       "demand_sources": [
+        {
+          "name": "",
+          "file": "千觉-UMI视触觉平行夹爪数据采集任务规划.xlsx",
+          "reference": "113项任务清单 / 54",
+          "description": "任务源文件",
+          "url": ""
+        }
+      ],
+      "source_candidates": [
+        "xinyi"
+      ],
+      "demand_source_candidates": [
         {
           "name": "",
           "file": "千觉-UMI视触觉平行夹爪数据采集任务规划.xlsx",
@@ -27459,6 +30771,18 @@
           "description": "任务源文件",
           "url": ""
         }
+      ],
+      "source_candidates": [
+        "xinyi"
+      ],
+      "demand_source_candidates": [
+        {
+          "name": "",
+          "file": "千觉-UMI视触觉平行夹爪数据采集任务规划.xlsx",
+          "reference": "113项任务清单 / 60",
+          "description": "任务源文件",
+          "url": ""
+        }
       ]
     },
     {
@@ -27531,6 +30855,18 @@
       "english_names": [],
       "collection_modes": [],
       "demand_sources": [
+        {
+          "name": "",
+          "file": "千觉-UMI视触觉平行夹爪数据采集任务规划.xlsx",
+          "reference": "113项任务清单 / 61",
+          "description": "任务源文件",
+          "url": ""
+        }
+      ],
+      "source_candidates": [
+        "xinyi"
+      ],
+      "demand_source_candidates": [
         {
           "name": "",
           "file": "千觉-UMI视触觉平行夹爪数据采集任务规划.xlsx",
@@ -27619,6 +30955,18 @@
           "description": "任务源文件",
           "url": ""
         }
+      ],
+      "source_candidates": [
+        "xinyi"
+      ],
+      "demand_source_candidates": [
+        {
+          "name": "",
+          "file": "千觉-UMI视触觉平行夹爪数据采集任务规划.xlsx",
+          "reference": "113项任务清单 / 63",
+          "description": "任务源文件",
+          "url": ""
+        }
       ]
     },
     {
@@ -27699,6 +31047,18 @@
           "description": "任务源文件",
           "url": ""
         }
+      ],
+      "source_candidates": [
+        "xinyi"
+      ],
+      "demand_source_candidates": [
+        {
+          "name": "",
+          "file": "千觉-UMI视触觉平行夹爪数据采集任务规划.xlsx",
+          "reference": "113项任务清单 / 64",
+          "description": "任务源文件",
+          "url": ""
+        }
       ]
     },
     {
@@ -27770,6 +31130,18 @@
       "english_names": [],
       "collection_modes": [],
       "demand_sources": [
+        {
+          "name": "",
+          "file": "千觉-UMI视触觉平行夹爪数据采集任务规划.xlsx",
+          "reference": "113项任务清单 / 65",
+          "description": "任务源文件",
+          "url": ""
+        }
+      ],
+      "source_candidates": [
+        "xinyi"
+      ],
+      "demand_source_candidates": [
         {
           "name": "",
           "file": "千觉-UMI视触觉平行夹爪数据采集任务规划.xlsx",
@@ -27857,6 +31229,18 @@
           "description": "任务源文件",
           "url": ""
         }
+      ],
+      "source_candidates": [
+        "xinyi"
+      ],
+      "demand_source_candidates": [
+        {
+          "name": "",
+          "file": "千觉-UMI视触觉平行夹爪数据采集任务规划.xlsx",
+          "reference": "113项任务清单 / 67",
+          "description": "任务源文件",
+          "url": ""
+        }
       ]
     },
     {
@@ -27919,6 +31303,18 @@
       "english_names": [],
       "collection_modes": [],
       "demand_sources": [
+        {
+          "name": "",
+          "file": "千觉-UMI视触觉平行夹爪数据采集任务规划.xlsx",
+          "reference": "113项任务清单 / 69",
+          "description": "任务源文件",
+          "url": ""
+        }
+      ],
+      "source_candidates": [
+        "xinyi"
+      ],
+      "demand_source_candidates": [
         {
           "name": "",
           "file": "千觉-UMI视触觉平行夹爪数据采集任务规划.xlsx",
@@ -27995,6 +31391,18 @@
           "description": "任务源文件",
           "url": ""
         }
+      ],
+      "source_candidates": [
+        "xinyi"
+      ],
+      "demand_source_candidates": [
+        {
+          "name": "",
+          "file": "千觉-UMI视触觉平行夹爪数据采集任务规划.xlsx",
+          "reference": "113项任务清单 / 70",
+          "description": "任务源文件",
+          "url": ""
+        }
       ]
     },
     {
@@ -28064,6 +31472,18 @@
           "description": "任务源文件",
           "url": ""
         }
+      ],
+      "source_candidates": [
+        "xinyi"
+      ],
+      "demand_source_candidates": [
+        {
+          "name": "",
+          "file": "千觉-UMI视触觉平行夹爪数据采集任务规划.xlsx",
+          "reference": "113项任务清单 / 71",
+          "description": "任务源文件",
+          "url": ""
+        }
       ]
     },
     {
@@ -28126,6 +31546,18 @@
       "english_names": [],
       "collection_modes": [],
       "demand_sources": [
+        {
+          "name": "",
+          "file": "千觉-UMI视触觉平行夹爪数据采集任务规划.xlsx",
+          "reference": "113项任务清单 / 72",
+          "description": "任务源文件",
+          "url": ""
+        }
+      ],
+      "source_candidates": [
+        "xinyi"
+      ],
+      "demand_source_candidates": [
         {
           "name": "",
           "file": "千觉-UMI视触觉平行夹爪数据采集任务规划.xlsx",
@@ -28216,6 +31648,18 @@
           "description": "任务源文件",
           "url": ""
         }
+      ],
+      "source_candidates": [
+        "xinyi"
+      ],
+      "demand_source_candidates": [
+        {
+          "name": "",
+          "file": "千觉-UMI视触觉平行夹爪数据采集任务规划.xlsx",
+          "reference": "113项任务清单 / 73",
+          "description": "任务源文件",
+          "url": ""
+        }
       ]
     },
     {
@@ -28286,6 +31730,18 @@
       "english_names": [],
       "collection_modes": [],
       "demand_sources": [
+        {
+          "name": "",
+          "file": "千觉-UMI视触觉平行夹爪数据采集任务规划.xlsx",
+          "reference": "113项任务清单 / 75",
+          "description": "任务源文件",
+          "url": ""
+        }
+      ],
+      "source_candidates": [
+        "xinyi"
+      ],
+      "demand_source_candidates": [
         {
           "name": "",
           "file": "千觉-UMI视触觉平行夹爪数据采集任务规划.xlsx",
@@ -28373,6 +31829,18 @@
           "description": "任务源文件",
           "url": ""
         }
+      ],
+      "source_candidates": [
+        "xinyi"
+      ],
+      "demand_source_candidates": [
+        {
+          "name": "",
+          "file": "千觉-UMI视触觉平行夹爪数据采集任务规划.xlsx",
+          "reference": "113项任务清单 / 76",
+          "description": "任务源文件",
+          "url": ""
+        }
       ]
     },
     {
@@ -28446,6 +31914,18 @@
       "english_names": [],
       "collection_modes": [],
       "demand_sources": [
+        {
+          "name": "",
+          "file": "千觉-UMI视触觉平行夹爪数据采集任务规划.xlsx",
+          "reference": "113项任务清单 / 78",
+          "description": "任务源文件",
+          "url": ""
+        }
+      ],
+      "source_candidates": [
+        "xinyi"
+      ],
+      "demand_source_candidates": [
         {
           "name": "",
           "file": "千觉-UMI视触觉平行夹爪数据采集任务规划.xlsx",
@@ -28532,6 +32012,18 @@
           "description": "任务源文件",
           "url": ""
         }
+      ],
+      "source_candidates": [
+        "xinyi"
+      ],
+      "demand_source_candidates": [
+        {
+          "name": "",
+          "file": "千觉-UMI视触觉平行夹爪数据采集任务规划.xlsx",
+          "reference": "113项任务清单 / 79",
+          "description": "任务源文件",
+          "url": ""
+        }
       ]
     },
     {
@@ -28603,6 +32095,18 @@
       "english_names": [],
       "collection_modes": [],
       "demand_sources": [
+        {
+          "name": "",
+          "file": "千觉-UMI视触觉平行夹爪数据采集任务规划.xlsx",
+          "reference": "113项任务清单 / 80",
+          "description": "任务源文件",
+          "url": ""
+        }
+      ],
+      "source_candidates": [
+        "xinyi"
+      ],
+      "demand_source_candidates": [
         {
           "name": "",
           "file": "千觉-UMI视触觉平行夹爪数据采集任务规划.xlsx",
@@ -28688,6 +32192,18 @@
           "description": "任务源文件",
           "url": ""
         }
+      ],
+      "source_candidates": [
+        "xinyi"
+      ],
+      "demand_source_candidates": [
+        {
+          "name": "",
+          "file": "千觉-UMI视触觉平行夹爪数据采集任务规划.xlsx",
+          "reference": "113项任务清单 / 83",
+          "description": "任务源文件",
+          "url": ""
+        }
       ]
     },
     {
@@ -28759,6 +32275,18 @@
       "english_names": [],
       "collection_modes": [],
       "demand_sources": [
+        {
+          "name": "",
+          "file": "千觉-UMI视触觉平行夹爪数据采集任务规划.xlsx",
+          "reference": "113项任务清单 / 84",
+          "description": "任务源文件",
+          "url": ""
+        }
+      ],
+      "source_candidates": [
+        "xinyi"
+      ],
+      "demand_source_candidates": [
         {
           "name": "",
           "file": "千觉-UMI视触觉平行夹爪数据采集任务规划.xlsx",
@@ -28839,6 +32367,18 @@
       "english_names": [],
       "collection_modes": [],
       "demand_sources": [
+        {
+          "name": "",
+          "file": "千觉-UMI视触觉平行夹爪数据采集任务规划.xlsx",
+          "reference": "113项任务清单 / 85",
+          "description": "任务源文件",
+          "url": ""
+        }
+      ],
+      "source_candidates": [
+        "xinyi"
+      ],
+      "demand_source_candidates": [
         {
           "name": "",
           "file": "千觉-UMI视触觉平行夹爪数据采集任务规划.xlsx",
@@ -28927,6 +32467,18 @@
           "description": "任务源文件",
           "url": ""
         }
+      ],
+      "source_candidates": [
+        "xinyi"
+      ],
+      "demand_source_candidates": [
+        {
+          "name": "",
+          "file": "千觉-UMI视触觉平行夹爪数据采集任务规划.xlsx",
+          "reference": "113项任务清单 / 86",
+          "description": "任务源文件",
+          "url": ""
+        }
       ]
     },
     {
@@ -29007,6 +32559,18 @@
           "description": "任务源文件",
           "url": ""
         }
+      ],
+      "source_candidates": [
+        "xinyi"
+      ],
+      "demand_source_candidates": [
+        {
+          "name": "",
+          "file": "千觉-UMI视触觉平行夹爪数据采集任务规划.xlsx",
+          "reference": "113项任务清单 / 87",
+          "description": "任务源文件",
+          "url": ""
+        }
       ]
     },
     {
@@ -29079,6 +32643,18 @@
       "english_names": [],
       "collection_modes": [],
       "demand_sources": [
+        {
+          "name": "",
+          "file": "千觉-UMI视触觉平行夹爪数据采集任务规划.xlsx",
+          "reference": "113项任务清单 / 88",
+          "description": "任务源文件",
+          "url": ""
+        }
+      ],
+      "source_candidates": [
+        "xinyi"
+      ],
+      "demand_source_candidates": [
         {
           "name": "",
           "file": "千觉-UMI视触觉平行夹爪数据采集任务规划.xlsx",
@@ -29167,6 +32743,18 @@
           "description": "任务源文件",
           "url": ""
         }
+      ],
+      "source_candidates": [
+        "xinyi"
+      ],
+      "demand_source_candidates": [
+        {
+          "name": "",
+          "file": "千觉-UMI视触觉平行夹爪数据采集任务规划.xlsx",
+          "reference": "113项任务清单 / 89",
+          "description": "任务源文件",
+          "url": ""
+        }
       ]
     },
     {
@@ -29229,6 +32817,18 @@
       "english_names": [],
       "collection_modes": [],
       "demand_sources": [
+        {
+          "name": "",
+          "file": "千觉-UMI视触觉平行夹爪数据采集任务规划.xlsx",
+          "reference": "113项任务清单 / 90",
+          "description": "任务源文件",
+          "url": ""
+        }
+      ],
+      "source_candidates": [
+        "xinyi"
+      ],
+      "demand_source_candidates": [
         {
           "name": "",
           "file": "千觉-UMI视触觉平行夹爪数据采集任务规划.xlsx",
@@ -29305,6 +32905,18 @@
           "description": "任务源文件",
           "url": ""
         }
+      ],
+      "source_candidates": [
+        "xinyi"
+      ],
+      "demand_source_candidates": [
+        {
+          "name": "",
+          "file": "千觉-UMI视触觉平行夹爪数据采集任务规划.xlsx",
+          "reference": "113项任务清单 / 91",
+          "description": "任务源文件",
+          "url": ""
+        }
       ]
     },
     {
@@ -29367,6 +32979,18 @@
       "english_names": [],
       "collection_modes": [],
       "demand_sources": [
+        {
+          "name": "",
+          "file": "千觉-UMI视触觉平行夹爪数据采集任务规划.xlsx",
+          "reference": "113项任务清单 / 92",
+          "description": "任务源文件",
+          "url": ""
+        }
+      ],
+      "source_candidates": [
+        "xinyi"
+      ],
+      "demand_source_candidates": [
         {
           "name": "",
           "file": "千觉-UMI视触觉平行夹爪数据采集任务规划.xlsx",
@@ -29443,6 +33067,18 @@
           "description": "任务源文件",
           "url": ""
         }
+      ],
+      "source_candidates": [
+        "xinyi"
+      ],
+      "demand_source_candidates": [
+        {
+          "name": "",
+          "file": "千觉-UMI视触觉平行夹爪数据采集任务规划.xlsx",
+          "reference": "113项任务清单 / 93",
+          "description": "任务源文件",
+          "url": ""
+        }
       ]
     },
     {
@@ -29505,6 +33141,18 @@
       "english_names": [],
       "collection_modes": [],
       "demand_sources": [
+        {
+          "name": "",
+          "file": "千觉-UMI视触觉平行夹爪数据采集任务规划.xlsx",
+          "reference": "113项任务清单 / 94",
+          "description": "任务源文件",
+          "url": ""
+        }
+      ],
+      "source_candidates": [
+        "xinyi"
+      ],
+      "demand_source_candidates": [
         {
           "name": "",
           "file": "千觉-UMI视触觉平行夹爪数据采集任务规划.xlsx",
@@ -29581,6 +33229,18 @@
           "description": "任务源文件",
           "url": ""
         }
+      ],
+      "source_candidates": [
+        "xinyi"
+      ],
+      "demand_source_candidates": [
+        {
+          "name": "",
+          "file": "千觉-UMI视触觉平行夹爪数据采集任务规划.xlsx",
+          "reference": "113项任务清单 / 95",
+          "description": "任务源文件",
+          "url": ""
+        }
       ]
     },
     {
@@ -29650,6 +33310,18 @@
           "description": "任务源文件",
           "url": ""
         }
+      ],
+      "source_candidates": [
+        "xinyi"
+      ],
+      "demand_source_candidates": [
+        {
+          "name": "",
+          "file": "千觉-UMI视触觉平行夹爪数据采集任务规划.xlsx",
+          "reference": "113项任务清单 / 96",
+          "description": "任务源文件",
+          "url": ""
+        }
       ]
     },
     {
@@ -29712,6 +33384,18 @@
       "english_names": [],
       "collection_modes": [],
       "demand_sources": [
+        {
+          "name": "",
+          "file": "千觉-UMI视触觉平行夹爪数据采集任务规划.xlsx",
+          "reference": "113项任务清单 / 97",
+          "description": "任务源文件",
+          "url": ""
+        }
+      ],
+      "source_candidates": [
+        "xinyi"
+      ],
+      "demand_source_candidates": [
         {
           "name": "",
           "file": "千觉-UMI视触觉平行夹爪数据采集任务规划.xlsx",
@@ -29798,6 +33482,18 @@
           "description": "任务源文件",
           "url": ""
         }
+      ],
+      "source_candidates": [
+        "xinyi"
+      ],
+      "demand_source_candidates": [
+        {
+          "name": "",
+          "file": "千觉-UMI视触觉平行夹爪数据采集任务规划.xlsx",
+          "reference": "113项任务清单 / 99",
+          "description": "任务源文件",
+          "url": ""
+        }
       ]
     },
     {
@@ -29869,6 +33565,18 @@
       "english_names": [],
       "collection_modes": [],
       "demand_sources": [
+        {
+          "name": "",
+          "file": "千觉-UMI视触觉平行夹爪数据采集任务规划.xlsx",
+          "reference": "113项任务清单 / 100",
+          "description": "任务源文件",
+          "url": ""
+        }
+      ],
+      "source_candidates": [
+        "xinyi"
+      ],
+      "demand_source_candidates": [
         {
           "name": "",
           "file": "千觉-UMI视触觉平行夹爪数据采集任务规划.xlsx",
@@ -29957,6 +33665,18 @@
           "description": "任务源文件",
           "url": ""
         }
+      ],
+      "source_candidates": [
+        "xinyi"
+      ],
+      "demand_source_candidates": [
+        {
+          "name": "",
+          "file": "千觉-UMI视触觉平行夹爪数据采集任务规划.xlsx",
+          "reference": "113项任务清单 / 102",
+          "description": "任务源文件",
+          "url": ""
+        }
       ]
     },
     {
@@ -30029,6 +33749,18 @@
       "english_names": [],
       "collection_modes": [],
       "demand_sources": [
+        {
+          "name": "",
+          "file": "千觉-UMI视触觉平行夹爪数据采集任务规划.xlsx",
+          "reference": "113项任务清单 / 106",
+          "description": "任务源文件",
+          "url": ""
+        }
+      ],
+      "source_candidates": [
+        "xinyi"
+      ],
+      "demand_source_candidates": [
         {
           "name": "",
           "file": "千觉-UMI视触觉平行夹爪数据采集任务规划.xlsx",
@@ -30114,6 +33846,18 @@
           "description": "任务源文件",
           "url": ""
         }
+      ],
+      "source_candidates": [
+        "xinyi"
+      ],
+      "demand_source_candidates": [
+        {
+          "name": "",
+          "file": "千觉-UMI视触觉平行夹爪数据采集任务规划.xlsx",
+          "reference": "113项任务清单 / 107",
+          "description": "任务源文件",
+          "url": ""
+        }
       ]
     },
     {
@@ -30176,6 +33920,18 @@
       "english_names": [],
       "collection_modes": [],
       "demand_sources": [
+        {
+          "name": "",
+          "file": "千觉-UMI视触觉平行夹爪数据采集任务规划.xlsx",
+          "reference": "113项任务清单 / 108",
+          "description": "任务源文件",
+          "url": ""
+        }
+      ],
+      "source_candidates": [
+        "xinyi"
+      ],
+      "demand_source_candidates": [
         {
           "name": "",
           "file": "千觉-UMI视触觉平行夹爪数据采集任务规划.xlsx",
@@ -30264,6 +34020,18 @@
           "description": "任务源文件",
           "url": ""
         }
+      ],
+      "source_candidates": [
+        "xinyi"
+      ],
+      "demand_source_candidates": [
+        {
+          "name": "",
+          "file": "千觉-UMI视触觉平行夹爪数据采集任务规划.xlsx",
+          "reference": "113项任务清单 / 109",
+          "description": "任务源文件",
+          "url": ""
+        }
       ]
     },
     {
@@ -30344,6 +34112,18 @@
           "description": "任务源文件",
           "url": ""
         }
+      ],
+      "source_candidates": [
+        "xinyi"
+      ],
+      "demand_source_candidates": [
+        {
+          "name": "",
+          "file": "千觉-UMI视触觉平行夹爪数据采集任务规划.xlsx",
+          "reference": "113项任务清单 / 110",
+          "description": "任务源文件",
+          "url": ""
+        }
       ]
     },
     {
@@ -30413,6 +34193,18 @@
           "description": "任务源文件",
           "url": ""
         }
+      ],
+      "source_candidates": [
+        "xinyi"
+      ],
+      "demand_source_candidates": [
+        {
+          "name": "",
+          "file": "千觉-UMI视触觉平行夹爪数据采集任务规划.xlsx",
+          "reference": "113项任务清单 / 111",
+          "description": "任务源文件",
+          "url": ""
+        }
       ]
     },
     {
@@ -30475,6 +34267,18 @@
       "english_names": [],
       "collection_modes": [],
       "demand_sources": [
+        {
+          "name": "",
+          "file": "千觉-UMI视触觉平行夹爪数据采集任务规划.xlsx",
+          "reference": "113项任务清单 / 113",
+          "description": "任务源文件",
+          "url": ""
+        }
+      ],
+      "source_candidates": [
+        "xinyi"
+      ],
+      "demand_source_candidates": [
         {
           "name": "",
           "file": "千觉-UMI视触觉平行夹爪数据采集任务规划.xlsx",
@@ -30552,6 +34356,18 @@
       "english_names": [],
       "collection_modes": [],
       "demand_sources": [
+        {
+          "name": "",
+          "file": "千觉-UMI视触觉平行夹爪数据采集任务规划.xlsx",
+          "reference": "113项任务清单 / 114",
+          "description": "任务源文件",
+          "url": ""
+        }
+      ],
+      "source_candidates": [
+        "xinyi"
+      ],
+      "demand_source_candidates": [
         {
           "name": "",
           "file": "千觉-UMI视触觉平行夹爪数据采集任务规划.xlsx",
@@ -96562,8 +100378,7 @@
       "task_name": "拼插积木组件",
       "task_source": "qianjue",
       "task_sources": [
-        "qianjue",
-        "xinyi"
+        "qianjue"
       ],
       "datasets": [
         {
@@ -96810,8 +100625,7 @@
       "task_name": "取出薯片",
       "task_source": "qianjue",
       "task_sources": [
-        "qianjue",
-        "xinyi"
+        "qianjue"
       ],
       "datasets": [
         {
@@ -97204,8 +101018,7 @@
       "task_name": "插入USB设备",
       "task_source": "qianjue",
       "task_sources": [
-        "qianjue",
-        "xinyi"
+        "qianjue"
       ],
       "datasets": [
         {
@@ -97466,8 +101279,7 @@
       "task_name": "翻阅装订文件",
       "task_source": "qianjue",
       "task_sources": [
-        "qianjue",
-        "xinyi"
+        "qianjue"
       ],
       "datasets": [
         {
@@ -97678,8 +101490,7 @@
       "task_name": "折叠衣服",
       "task_source": "qianjue",
       "task_sources": [
-        "qianjue",
-        "xinyi"
+        "qianjue"
       ],
       "datasets": [
         {
@@ -97851,8 +101662,7 @@
       "task_name": "擦拭桌面",
       "task_source": "qianjue",
       "task_sources": [
-        "qianjue",
-        "xinyi"
+        "qianjue"
       ],
       "datasets": [
         {
@@ -97884,8 +101694,7 @@
       "task_name": "折叠毛巾",
       "task_source": "qianjue",
       "task_sources": [
-        "qianjue",
-        "xinyi"
+        "qianjue"
       ],
       "datasets": [
         {
@@ -98185,8 +101994,7 @@
       "task_name": "插入隔板到双侧导槽",
       "task_source": "qianjue",
       "task_sources": [
-        "qianjue",
-        "xinyi"
+        "qianjue"
       ],
       "datasets": [
         {
@@ -98478,8 +102286,7 @@
       "task_name": "文具插入笔筒",
       "task_source": "qianjue",
       "task_sources": [
-        "qianjue",
-        "xinyi"
+        "qianjue"
       ],
       "datasets": [
         {
@@ -99330,8 +103137,7 @@
       "task_name": "打开自封袋",
       "task_source": "qianjue",
       "task_sources": [
-        "qianjue",
-        "xinyi"
+        "qianjue"
       ],
       "datasets": [
         {
@@ -99998,8 +103804,7 @@
       "task_name": "夹取面包",
       "task_source": "qianjue",
       "task_sources": [
-        "qianjue",
-        "xinyi"
+        "qianjue"
       ],
       "datasets": [
         {
@@ -102276,8 +106081,7 @@
       "task_name": "挤牙膏",
       "task_source": "qianjue",
       "task_sources": [
-        "qianjue",
-        "xinyi"
+        "qianjue"
       ],
       "datasets": [
         {
@@ -102316,8 +106120,7 @@
       "task_name": "堆叠纸杯",
       "task_source": "qianjue",
       "task_sources": [
-        "qianjue",
-        "xinyi"
+        "qianjue"
       ],
       "datasets": [
         {
@@ -102494,8 +106297,7 @@
       "task_name": "抽屉开合收纳物品",
       "task_source": "qianjue",
       "task_sources": [
-        "qianjue",
-        "xinyi"
+        "qianjue"
       ],
       "datasets": [
         {
@@ -102878,8 +106680,7 @@
       "task_name": "擦拭镜面",
       "task_source": "qianjue",
       "task_sources": [
-        "qianjue",
-        "xinyi"
+        "qianjue"
       ],
       "datasets": [
         {
@@ -103208,8 +107009,7 @@
       "task_name": "插入橡胶塞",
       "task_source": "qianjue",
       "task_sources": [
-        "qianjue",
-        "xinyi"
+        "qianjue"
       ],
       "datasets": [
         {
@@ -103407,8 +107207,7 @@
       "task_name": "堆叠三块积木",
       "task_source": "qianjue",
       "task_sources": [
-        "qianjue",
-        "xinyi"
+        "qianjue"
       ],
       "datasets": [
         {
@@ -106251,7 +110050,7 @@
   },
   "metadata": {
     "version": "2.0.0",
-    "generated_at": "2026-11-24T09:04:32.904Z",
+    "generated_at": "2026-11-24T13:52:44.034Z",
     "aggregator_version": "2.0.0",
     "statistics": {
       "total_tasks": 304,
@@ -106264,7 +110063,7 @@
       "stock_records": 189,
       "source_counts": {
         "qianjue": 148,
-        "xinyi": 124,
+        "xinyi": 107,
         "boden": 49
       },
       "stock_reported_hours": 2395.837074074074

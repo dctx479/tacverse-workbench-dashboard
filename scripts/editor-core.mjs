@@ -34,9 +34,11 @@ function tags(value, snapshot, dataset = false) {
   if ('custom' in value) result.custom = strings(value.custom, '自定义标签')
   return result
 }
-export function validateTaskPatch(value, snapshot) {
-  fields(value, ['name', 'status', 'sources', 'scene_primary', 'scene_secondary', 'config', 'notes', 'priority', 'tags','english_names','demand_sources'], '任务')
+export function validateTaskPatch(value, snapshot, existing) {
+  fields(value, ['name', 'status', 'sources', 'scene_primary', 'scene_secondary', 'config', 'notes', 'priority', 'tags','english_names','demand_sources','allow_multiple_sources'], '任务')
   const result = {}
+  if('allow_multiple_sources' in value){if(typeof value.allow_multiple_sources!=='boolean')fail('多来源许可必须为布尔值');result.allow_multiple_sources=value.allow_multiple_sources}
+  const multiple='allow_multiple_sources' in value?value.allow_multiple_sources:existing?.allow_multiple_sources===true
   for (const field of ['name', 'scene_primary', 'scene_secondary', 'config', 'notes']) {
     if (field in value) result[field] = text(value[field], field, field !== 'name')
   }
@@ -47,6 +49,7 @@ export function validateTaskPatch(value, snapshot) {
   if ('sources' in value) {
     result.sources = strings(value.sources, '任务来源', taskSources)
     if (!result.sources.length) fail('至少选择一个任务来源')
+    if(result.sources.length>1&&!multiple)fail('未允许多来源，每个任务只能有一个采集方')
   }
   if ('priority' in value) {
     if (value.priority !== null && !['S', 'A', 'B', 'C'].includes(value.priority)) fail('优先级无效')
@@ -57,6 +60,7 @@ export function validateTaskPatch(value, snapshot) {
   if('demand_sources' in value){
     if(!Array.isArray(value.demand_sources)||value.demand_sources.length>50)fail('需求来源格式错误')
     result.demand_sources=value.demand_sources.map(v=>{fields(v,['name','file','reference','description','url'],'需求来源');return Object.fromEntries(['name','file','reference','description','url'].map(k=>[k,text(v[k]??'',k)]))})
+    if(!multiple&&(result.demand_sources.length>1||result.demand_sources.some(source=>source.file.split(/\r?\n/).filter(file=>file.trim()).length>1)))fail('未允许多来源，每个任务只能有一个需求来源文件或引用')
   }
   return result
 }
@@ -103,7 +107,7 @@ export function applyEdits(base, edits = emptyEdits()) {
   for (const [id, value] of Object.entries(edits.tasks || {})) {
     const task = tasks.get(id)
     if (!task) fail(`编辑引用的任务已不存在：${id}`)
-    const patch = validateTaskPatch(value, snapshot)
+    const patch = validateTaskPatch(value, snapshot, task)
     if (patch.name && patch.name !== task.name) task.aliases = [...new Set([...task.aliases, task.name])]
     Object.assign(task, { ...patch, tags: { ...task.tags, ...patch.tags } })
     if('english_names' in patch)task.english_names_mode='manual'
@@ -171,7 +175,7 @@ export function editSummary(base, edits) {
   for (const [section, beforeRows, afterRows] of [['tasks', base.tasks, after.tasks], ['datasets', base.datasets, after.datasets]]) {
     const before = new Map(beforeRows.map(row => [row.id, row]))
     for (const row of afterRows) {
-      const fields = section === 'tasks' ? ['name', 'status', 'sources', 'scene_primary', 'scene_secondary', 'config', 'notes', 'priority', 'tags','english_names','demand_sources'] : ['name', 'notes', 'tags']
+      const fields = section === 'tasks' ? ['name', 'status', 'sources', 'scene_primary', 'scene_secondary', 'config', 'notes', 'priority', 'tags','english_names','demand_sources','allow_multiple_sources'] : ['name', 'notes', 'tags']
       for (const field of fields) {
         const previous = before.get(row.id)?.[field] ?? null
         const next = row[field] ?? null

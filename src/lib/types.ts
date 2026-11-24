@@ -10,6 +10,9 @@ export type TaskStatus = 'planned' | 'in_progress' | 'completed' | 'failed' | 'm
 export type TaskSource = 'qianjue' | 'xinyi' | 'boden' | 'custom' | 'inventory'
 
 export interface Task {
+  allow_multiple_sources?:boolean
+  source_candidates?:TaskSource[]
+  demand_source_candidates?:{name:string;file:string;reference:string;description:string;url:string}[]
   english_names?:string[]
   english_names_mode?:'auto'|'manual'
   collection_modes?:string[]

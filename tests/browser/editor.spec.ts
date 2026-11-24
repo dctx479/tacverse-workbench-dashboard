@@ -31,6 +31,8 @@ test('本地面板保存磁盘草稿、预览、确认写入，再清空草稿',
   await page.getByLabel('编辑优先级').selectOption('S')
   await page.getByLabel('编辑任务族').selectOption(['精密插接'])
   await page.getByLabel('编辑任务备注').fill('本地管理备注测试')
+  await expect(page.getByRole('button',{name:'添加需求来源',exact:true})).toBeDisabled()
+  await page.getByLabel('允许本任务多来源',{exact:true}).check()
   await page.getByRole('button',{name:'添加需求来源',exact:true}).click()
   const demandInputs=page.locator('input[aria-label^="需求方"]')
   await demandInputs.last().fill('需求单位测试')

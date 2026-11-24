@@ -37,29 +37,29 @@ export function TaskTable({ tasks, onTaskClick, loading, mode='all', platform='a
 
   const columns = useMemo<ColumnDef<TableTask>[]>(
     () => [
-      {accessorKey:'sources',header:'采集方',cell:({row})=><div className="flex flex-wrap gap-1">{row.original.sources.map(s=><SourceBadge key={s} source={s} showIcon={false}/>)}</div>,enableSorting:false,size:130},
-      {id:'demand',header:'需求来源',cell:({row})=>{const sources=resolveDemandSources(row.original);return <div className="max-w-48 text-xs break-all" title={sources.map(s=>s.file).join('\n')}>{[...new Set(sources.map(s=>s.name).filter(Boolean))].join(' / ')}{sources.some(s=>s.defaulted)&&<p className="text-gray-500">默认采集方</p>}<p className="text-gray-500 mt-1">{row.original.demand_sources?.length||0} 个来源文件/引用</p></div>},enableSorting:false,size:160},
+      {accessorKey:'sources',header:'采集方',cell:({row})=><div className="flex flex-wrap gap-1">{row.original.sources.map(s=><SourceBadge key={s} source={s} showIcon={false}/>)}</div>,enableSorting:false,size:140},
+      {id:'demand',header:'需求来源',cell:({row})=>{const sources=resolveDemandSources(row.original);return <div className="text-xs leading-relaxed" title={sources.map(s=>s.file).join('\n')}>{[...new Set(sources.map(s=>s.name).filter(Boolean))].join(' / ')}{sources.some(s=>s.defaulted)&&<p className="text-gray-500">默认采集方</p>}<p className="text-gray-500 mt-1">{row.original.demand_sources?.length||0} 个当前来源</p></div>},enableSorting:false,size:210},
       {
         accessorKey: 'code',
         header: '内部标识',
         cell: ({ row }) => (
           <span className="font-mono text-xs whitespace-nowrap">{row.original.code}</span>
         ),
-        size: 180,
+        size: 220,
       },
       {
         accessorKey: 'name',
         header: '任务名称',
         cell: ({ row }) => (
-          <div className="max-w-xs" title={row.original.name}>
+          <div className="min-w-0 whitespace-normal leading-relaxed" title={row.original.name}>
             {row.original.name}
-            <p className="text-xs text-blue-700 break-all mt-1">{row.original.english_names?.join(' / ')||'英文数据名未关联'}</p>
+            <p className="text-xs font-mono text-blue-700 whitespace-nowrap truncate mt-1" title={row.original.english_names?.join(' / ')}>{row.original.english_names?.join(' / ')||'英文数据名未关联'}</p>
           </div>
         ),
-        size: 250,
+        size: 340,
       },
-      {id:'modes',header:'采集模式',cell:({row})=><div className="text-xs space-y-1">{row.original.collection_modes?.map(m=><p key={m}>{COLLECTION_MODES[m]}<br/><span className="font-mono text-gray-500">{m}</span></p>)}</div>,enableSorting:false,size:150},
-      {accessorKey:'data_hours',header:'数据时长(小时)',cell:({getValue})=>{const hours=getValue<number|null>();return hours===null?'未统计':hours.toFixed(2)},size:120},
+      {id:'modes',header:'采集模式',cell:({row})=><div className="text-xs space-y-1">{row.original.collection_modes?.map(m=><p key={m}>{COLLECTION_MODES[m]}<br/><span className="font-mono text-gray-500">{m}</span></p>)}</div>,enableSorting:false,size:180},
+      {accessorKey:'data_hours',header:'数据时长(小时)',cell:({getValue})=>{const hours=getValue<number|null>();return hours===null?'未统计':hours.toFixed(2)},size:160},
       {
         accessorKey: 'scene_primary',
         header: '主场景',
@@ -91,12 +91,12 @@ export function TaskTable({ tasks, onTaskClick, loading, mode='all', platform='a
             }
           }
           return (
-            <span className={cn('px-2 py-1 text-xs font-medium rounded-full', getStatusColor())}>
+            <span className={cn('inline-flex whitespace-nowrap px-2 py-1 text-xs font-medium rounded-full', getStatusColor())}>
               {getTaskStatusText(status)}
             </span>
           )
         },
-        size: 100,
+        size: 110,
       },
       {
         accessorKey: 'duration.value',
@@ -105,7 +105,7 @@ export function TaskTable({ tasks, onTaskClick, loading, mode='all', platform='a
           const duration = row.original.duration
           return duration.value !== null ? `${duration.value} ${duration.unit}` : '未标注'
         },
-        size: 100,
+        size: 130,
       },
       {
         accessorKey: 'tags.capability',
@@ -118,7 +118,7 @@ export function TaskTable({ tasks, onTaskClick, loading, mode='all', platform='a
               {capabilities.slice(0, 2).map((cap, idx) => (
                 <span
                   key={idx}
-                  className="px-1.5 py-0.5 text-xs bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-300 rounded"
+                  className="whitespace-nowrap px-1.5 py-0.5 text-xs bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-300 rounded"
                 >
                   {cap}
                 </span>
@@ -130,7 +130,7 @@ export function TaskTable({ tasks, onTaskClick, loading, mode='all', platform='a
           )
         },
         enableSorting: false,
-        size: 200,
+        size: 220,
       },
     ],
     []
@@ -176,15 +176,16 @@ export function TaskTable({ tasks, onTaskClick, loading, mode='all', platform='a
 
   return (
     <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm border border-gray-200 dark:border-gray-700 overflow-hidden">
-      <div className="overflow-x-auto">
-        <table className="w-full">
+      <div className="overflow-x-auto" data-testid="task-table-scroll">
+        <table className="w-full table-fixed" style={{minWidth:table.getTotalSize()}}>
+          <colgroup>{table.getAllLeafColumns().map(column=><col key={column.id} style={{width:column.getSize()}}/>)}</colgroup>
           <thead className="bg-gray-50 dark:bg-gray-900/50 border-b border-gray-200 dark:border-gray-700">
             {table.getHeaderGroups().map((headerGroup) => (
               <tr key={headerGroup.id}>
                 {headerGroup.headers.map((header) => (
                   <th
                     key={header.id}
-                    className="px-4 py-3 text-left text-xs font-medium text-gray-700 dark:text-gray-300 uppercase tracking-wider"
+                    className="px-4 py-3 text-left text-xs font-medium text-gray-700 dark:text-gray-300 whitespace-nowrap"
                     style={{ width: header.getSize() }}
                   >
                     {header.isPlaceholder ? null : (
@@ -197,7 +198,7 @@ export function TaskTable({ tasks, onTaskClick, loading, mode='all', platform='a
                       >
                         {flexRender(header.column.columnDef.header, header.getContext())}
                         {header.column.getCanSort() && (
-                          <span className="text-gray-400">
+                          <span className="text-gray-400 shrink-0">
                             {{
                               asc: <ChevronUp className="w-4 h-4" />,
                               desc: <ChevronDown className="w-4 h-4" />,
@@ -223,7 +224,7 @@ export function TaskTable({ tasks, onTaskClick, loading, mode='all', platform='a
                 {row.getVisibleCells().map((cell) => (
                   <td
                     key={cell.id}
-                    className="px-4 py-3 text-sm text-gray-900 dark:text-gray-100"
+                    className="px-4 py-3 text-sm text-gray-900 dark:text-gray-100 whitespace-nowrap align-top"
                   >
                     {flexRender(cell.column.columnDef.cell, cell.getContext())}
                   </td>

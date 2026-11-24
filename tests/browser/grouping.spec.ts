@@ -85,3 +85,23 @@ test('cucumber task shows one logical data item with three expandable bindings',
   await dialog.getByRole('button',{name:'查看来源记录 add-cucumber-slices-to-petri-dish',exact:true}).click()
   await expect(page.getByRole('dialog',{name:'数据集详情'})).toBeVisible()
 })
+test('Xinyi task has one current authoritative demand source and preserves previous references in history',async({page})=>{
+  await page.goto(`${prefix}/tasks/?task=task-cee29c082f952f19`)
+  const dialog=page.getByRole('dialog',{name:'任务详情'})
+  const demand=dialog.locator('section').filter({has:page.getByRole('heading',{name:'需求来源（数据需求方）',exact:true})})
+  await expect(demand).toContainText('千觉-UMI视触觉平行夹爪数据采集任务规划.xlsx')
+  await expect(demand).not.toContainText('蓝字挑选50任务')
+  await dialog.locator('summary').filter({hasText:'历史来源与原始任务记录'}).click()
+  await expect(dialog).toContainText('蓝字挑选50任务')
+})
+test('table keeps labels on one line and shows complete English names through their title',async({page})=>{
+  await page.goto(`${prefix}/tasks/`)
+  await expect(page.locator('tbody tr')).toHaveCount(20)
+  const measurements=await page.evaluate(()=>{
+    const table=document.querySelector('table')!,scroll=document.querySelector('[data-testid="task-table-scroll"]')!,slug=document.querySelector('tbody tr td:nth-child(4) p')!
+    return {tableWidth:table.getBoundingClientRect().width,containerWidth:scroll.getBoundingClientRect().width,header: getComputedStyle(document.querySelector('thead th')!).whiteSpace,slug:getComputedStyle(slug).whiteSpace,title:slug.getAttribute('title')}
+  })
+  expect(measurements.tableWidth).toBeGreaterThan(measurements.containerWidth)
+  expect(measurements.header).toBe('nowrap');expect(measurements.slug).toBe('nowrap')
+  expect(measurements.title).toContain('add-cucumber-slices-to-petri-dish')
+})

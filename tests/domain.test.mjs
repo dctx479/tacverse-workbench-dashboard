@@ -85,7 +85,7 @@ test('same Chinese name aggregates multiple English sources, with independent he
   assert.equal(JSON.stringify(records),before)
 })
 test('demand source defaults follow collectors while explicit requester names and raw fields are preserved',()=>{
-  const task={sources:['qianjue','boden'],demand_sources:[{name:'',file:'request.xlsx',description:'任务源文件'}]},before=JSON.stringify(task)
+  const task={sources:['qianjue','boden'],allow_multiple_sources:true,demand_sources:[{name:'',file:'request.xlsx',description:'任务源文件'}]},before=JSON.stringify(task)
   assert.equal(resolveDemandSources(task)[0].name,'千觉 / 博登');assert.equal(resolveDemandSources(task)[0].defaulted,true)
   task.sources=['xinyi'];assert.equal(resolveDemandSources(task)[0].name,'星依智能')
   task.sources=['qianjue','boden'];assert.equal(JSON.stringify(task),before)

@@ -8,7 +8,7 @@ import {getSourceName,getTaskStatusText} from '@/lib/utils'
 import type {Task,Dataset} from '@/lib/types'
 import {resolveDemandSources} from '@/lib/data-domain.mjs'
 
-const labels:Record<string,string>={name:'名称',status:'状态',sources:'采集方',scene_primary:'主场景',scene_secondary:'次场景',config:'配置',notes:'备注',priority:'优先级',tags:'标签',dataset_ids:'关联数据',english_names:'英文数据名',demand_sources:'需求来源'}
+const labels:Record<string,string>={name:'名称',status:'状态',sources:'采集方',scene_primary:'主场景',scene_secondary:'次场景',config:'配置',notes:'备注',priority:'优先级',tags:'标签',dataset_ids:'关联数据',english_names:'英文数据名',demand_sources:'需求来源',allow_multiple_sources:'多来源许可'}
 function display(value:unknown){return value===null||value===''?'未填写':typeof value==='object'?JSON.stringify(value,null,2):String(value)}
 export default function Manager(){
   const {data,error,loading,editorState,saving,publishDraft,discardDraft,editError}=useWorkbench()

@@ -108,10 +108,23 @@ export function inventorySummaryHours(datasets) {
   }
   return [...groups.values()].reduce((sum,d)=>sum+(d.duration?.total_hours||0),0)
 }
+export function selectTaskDemandSources(task) {
+  const sources=(task.demand_sources||[]).flatMap(source=>{
+    const files=(source.file||'').split(/\r?\n/).map(file=>file.trim()).filter(Boolean)
+    return (files.length?files:['']).map(file=>({...source,file}))
+  })
+  const unique=[...new Map(sources.map(source=>[[source.name||'',source.file.replace(/\\/g,'/').replace(/^\[\d+\]\s*/,''),source.url||''].join('|'),source])).values()]
+  if(task.allow_multiple_sources===true)return unique
+  const primary=task.source||task.sources?.[0]
+  const score=source=>Number(Boolean(source.name?.trim()))*1000+Number(primary==='xinyi'&&source.file.includes('千觉-UMI视触觉平行夹爪数据采集任务规划.xlsx'))*100
+  return unique.length?[unique.reduce((best,source)=>score(source)>score(best)?source:best)]:[]
+}
 export function resolveDemandSources(task) {
   const labels={qianjue:'千觉',xinyi:'星依智能',boden:'博登',custom:'自定义',inventory:'存量记录'}
-  const collector=(task.sources||[task.source]).filter(Boolean).map(source=>labels[source]||source).join(' / ')
-  const sources=task.demand_sources?.length?task.demand_sources:[{name:'',file:'',reference:'',description:'',url:''}]
+  const collectors=task.allow_multiple_sources===true?task.sources||[task.source]:[task.source||task.sources?.[0]]
+  const collector=collectors.filter(Boolean).map(source=>labels[source]||source).join(' / ')
+  const selected=selectTaskDemandSources(task)
+  const sources=selected.length?selected:[{name:'',file:'',reference:'',description:'',url:''}]
   const explicit=sources.some(source=>source.name?.trim())
   return sources.map(source=>({...source,file:source.file||'',reference:source.reference||'',description:source.description||'',url:source.url||'',name:source.name?.trim()||(explicit?'':collector||'未标注'),defaulted:!explicit}))
 }
@@ -209,6 +222,9 @@ export function enrichSnapshot(snapshot) {
     }
   }
   for(const task of snapshot.tasks){
+    task.source_candidates=[...new Set([...(task.source_candidates||[]),...task.sources])]
+    if(task.allow_multiple_sources!==true)task.sources=[task.sources.includes(task.source)?task.source:task.sources[0]]
+    task.source=task.sources[0]
     task.code=task.code.replace(/^TV-/,'XR-')
     if(task.english_names_mode==='manual'){
       task.english_names=[...new Set((task.english_names||[]).map(name=>datasets.find(d=>d.source_english_name===name)?.english_name||name))]
@@ -236,6 +252,10 @@ export function enrichSnapshot(snapshot) {
       const file=p.details?.['来源文件']||p.file
       return [file,{name:'',file,reference:`${p.sheet} / ${p.row}`,description:'任务源文件',url:''}]
     })).values()]
+    task.demand_source_candidates=[...new Map([...(task.demand_source_candidates||[]),...task.demand_sources].map(source=>[JSON.stringify(source),source])).values()]
+    task.demand_sources=selectTaskDemandSources(task)
+    const mapping=snapshot.mappings.find(m=>m.task_id===task.id)
+    if(mapping){mapping.task_source=task.source;mapping.task_sources=task.sources}
   }
   for(const d of datasets){
     const tasks=snapshot.tasks.filter(t=>t.related_datasets?.includes(d.id))
@@ -251,5 +271,7 @@ export function enrichSnapshot(snapshot) {
   snapshot.metadata.statistics.stock_reported_hours=datasets.filter(d=>d.platform==='inventory').reduce((n,d)=>n+(d.reported_duration?.total_hours||0),0)
   snapshot.metadata.statistics.total_mappings=snapshot.tasks.filter(t=>t.related_datasets?.length).length
   snapshot.metadata.statistics.coverage_rate=Number((snapshot.tasks.length?snapshot.metadata.statistics.total_mappings/snapshot.tasks.length*100:0).toFixed(2))
+  snapshot.metadata.statistics.source_counts={}
+  for(const task of snapshot.tasks)for(const source of task.sources)snapshot.metadata.statistics.source_counts[source]=(snapshot.metadata.statistics.source_counts[source]||0)+1
   return snapshot
 }

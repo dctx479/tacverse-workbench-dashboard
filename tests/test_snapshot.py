@@ -74,6 +74,13 @@ class SnapshotTests(unittest.TestCase):
         inventory_hours = sum(inventory_groups.values())
         self.assertAlmostEqual(stats['inventory_hours'], inventory_hours, places=7)
         self.assertTrue(self.data['metadata']['generated_at'].startswith('2026-'))
+    def test_unapproved_tasks_have_one_active_source_and_keep_historical_candidates(self):
+        for task in self.tasks:
+            if not task.get('allow_multiple_sources'):
+                self.assertEqual(len(task['sources']),1)
+                self.assertLessEqual(len(task.get('demand_sources',[])),1)
+                self.assertTrue(all(len(source['file'].splitlines())<=1 for source in task.get('demand_sources',[])))
+            self.assertLessEqual(set(task['sources']),set(task.get('source_candidates',task['sources'])))
 
     def test_tags_use_individual_authoritative_options(self):
         dims = self.data['taxonomy']['dimensions']
@@ -141,15 +148,18 @@ class SnapshotTests(unittest.TestCase):
                     approved_sources=self.approved.get('tasks',{}).get(task['id'],{}).get('sources')
                     if approved_sources is not None:
                         self.assertEqual(set(task['sources']),set(approved_sources))
-                    else:
+                    elif task.get('allow_multiple_sources'):
                         self.assertLessEqual(expected, set(task['sources']))
+                    else:
+                        self.assertEqual(len(task['sources']),1)
+                        self.assertLessEqual(expected,set(task.get('source_candidates',[])))
             self.assertEqual(seen, set(baseline_rows))
             fold = [t for t in self.tasks if any(p.get('file') == BASELINE.name and p.get('row') == 47
                                                for p in t['provenance'])]
             self.assertEqual(len(fold), 1)
             if 'sources' not in self.approved.get('tasks',{}).get(fold[0]['id'],{}):
                 self.assertIn('qianjue', fold[0]['sources'])
-                self.assertIn('xinyi', fold[0]['sources'])
+                self.assertIn('xinyi', fold[0]['source_candidates'])
         finally:
             wb.close()
 

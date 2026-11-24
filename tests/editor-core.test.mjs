@@ -6,7 +6,7 @@ import {applyEdits,combineEdits,editSummary,emptyEdits} from '../scripts/editor-
 const base=JSON.parse(await fs.readFile(new URL('../public/data/workbench.json',import.meta.url),'utf8'))
 test('editing task name/source/tags keeps source provenance and recalculates every related view',()=>{
   const task=base.tasks[0], edits=emptyEdits()
-  edits.tasks[task.id]={name:'面板调整名称',sources:['qianjue','boden'],status:'in_progress',tags:{capability:['精密插接']}}
+  edits.tasks[task.id]={name:'面板调整名称',sources:['qianjue','boden'],allow_multiple_sources:true,status:'in_progress',tags:{capability:['精密插接']}}
   const before=JSON.stringify(base)
   const result=applyEdits(base,edits)
   const updated=result.tasks.find(t=>t.id===task.id)
@@ -86,4 +86,17 @@ test('reviewed B alias survives source regeneration while explicit dataset selec
   assert.deepEqual(updated.tags.capability,task.tags.capability)
   const selected=emptyEdits();selected.mappings[task.id]={dataset_ids:task.related_datasets}
   assert.ok(!applyEdits(fresh,selected).tasks.find(t=>t.id===task.id).related_datasets.includes(variant.id))
+})
+test('multiple collectors and demand references require explicit per-task permission',()=>{
+  const id=base.tasks[0].id
+  for(const patch of [{sources:['qianjue','boden']},{demand_sources:[{name:'A'},{name:'B'}]},{demand_sources:[{file:'a.xlsx\nb.xlsx'}]}]){
+    const edits=emptyEdits();edits.tasks[id]=patch;assert.throws(()=>applyEdits(base,edits),/未允许多来源/)
+  }
+  const edits=emptyEdits();edits.tasks[id]={allow_multiple_sources:true,sources:['qianjue','boden'],demand_sources:[{name:'A',file:'a.xlsx'},{name:'B',file:'b.xlsx'}]}
+  const allowed=applyEdits(base,edits),task=allowed.tasks.find(t=>t.id===id)
+  assert.equal(task.sources.length,2);assert.equal(task.demand_sources.length,2)
+  const revoke=emptyEdits();revoke.tasks[id]={allow_multiple_sources:false}
+  const revoked=applyEdits(allowed,revoke).tasks.find(t=>t.id===id)
+  assert.equal(revoked.sources.length,1);assert.equal(revoked.demand_sources.length,1)
+  assert.ok(revoked.demand_source_candidates.some(s=>s.file==='b.xlsx'))
 })
