@@ -1,0 +1,57 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import fs from 'node:fs/promises'
+import {applyEdits,combineEdits,editSummary,emptyEdits} from '../scripts/editor-core.mjs'
+
+const base=JSON.parse(await fs.readFile(new URL('../public/data/workbench.json',import.meta.url),'utf8'))
+test('editing task name/source/tags keeps source provenance and recalculates every related view',()=>{
+  const task=base.tasks[0], edits=emptyEdits()
+  edits.tasks[task.id]={name:'面板调整名称',sources:['qianjue','boden'],status:'in_progress',tags:{capability:['精密插接']}}
+  const before=JSON.stringify(base)
+  const result=applyEdits(base,edits)
+  const updated=result.tasks.find(t=>t.id===task.id)
+  assert.deepEqual(updated.provenance,task.provenance)
+  assert.ok(updated.aliases.includes(task.name))
+  assert.equal(result.mappings.find(m=>m.task_id===task.id).task_name,updated.name)
+  assert.deepEqual(result.mappings.find(m=>m.task_id===task.id).task_sources,updated.sources)
+  assert.equal(result.metadata.statistics.source_counts.boden,(base.metadata.statistics.source_counts.boden||0)+(task.sources.includes('boden')?0:1))
+  for(const id of updated.related_datasets)assert.ok(result.datasets.find(d=>d.id===id).tags.capability.includes('精密插接'))
+  assert.equal(JSON.stringify(base),before)
+  assert.ok(editSummary(base,edits).changes.some(c=>c.field==='name'&&c.before===task.name&&c.after==='面板调整名称'))
+})
+test('mapping edits rebuild symmetric links and update unmapped inventory without changing raw statistics',()=>{
+  const row=base.metadata.unmatched_inventory[0], task=base.tasks.find(t=>!t.related_datasets.length)
+  const edits=emptyEdits();edits.mappings[task.id]={dataset_ids:[row.dataset_id]}
+  const result=applyEdits(base,edits)
+  assert.ok(result.datasets.find(d=>d.id===row.dataset_id).related_tasks.includes(task.id))
+  assert.equal(result.metadata.statistics.total_mappings,base.metadata.statistics.total_mappings+1)
+  assert.equal(result.metadata.unmatched_inventory.length,base.metadata.unmatched_inventory.length-1)
+  assert.equal(result.metadata.statistics.inventory_hours,base.metadata.statistics.inventory_hours)
+})
+test('new custom tasks and edits remain idempotent when approved overrides are reapplied',()=>{
+  const edits=emptyEdits(),id='task-custom-test-123'
+  edits.created_tasks[id]={name:'人工规划',tags:{capability:['精密插接']}}
+  edits.tasks[id]={notes:'确认后保留',tags:{custom:['验收']}}
+  const result=applyEdits(base,edits)
+  const again=applyEdits(result,edits)
+  assert.equal(again.tasks.length,base.tasks.length+1)
+  const task=again.tasks.find(t=>t.id===id)
+  assert.deepEqual(task.tags.capability,['精密插接'])
+  assert.deepEqual(task.tags.custom,['验收'])
+  assert.equal(task.notes,'确认后保留')
+  assert.equal(task.source_location.file,'data/overrides/editor.json')
+})
+test('immutable statistics and identities, unknown tags, bad sources and dangling links fail',()=>{
+  for(const [section,id,value] of [
+    ['tasks',base.tasks[0].id,{sources:[]}],['tasks',base.tasks[0].id,{tags:{capability:['虚构分类']}}],
+    ['datasets',base.datasets[0].id,{platform:'huggingface'}],['datasets',base.datasets[0].id,{duration:{total_hours:999}}],
+    ['mappings',base.tasks[0].id,{dataset_ids:['does-not-exist']}],['tasks','missing',{name:'test'}],
+  ]){const edits=emptyEdits();edits[section][id]=value;assert.throws(()=>applyEdits(base,edits))}
+})
+test('later partial task label edits merge with previous approved fields',()=>{
+  const approved=emptyEdits(),draft=emptyEdits(),id=base.tasks[0].id
+  approved.tasks[id]={status:'in_progress',tags:{capability:['精密插接']}}
+  draft.tasks[id]={notes:'备注',tags:{custom:['采集批次A']}}
+  const task=applyEdits(base,combineEdits(approved,draft)).tasks.find(t=>t.id===id)
+  assert.equal(task.status,'in_progress');assert.deepEqual(task.tags.capability,['精密插接']);assert.deepEqual(task.tags.custom,['采集批次A'])
+})

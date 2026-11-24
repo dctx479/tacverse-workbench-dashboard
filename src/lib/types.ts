@@ -57,6 +57,7 @@ export type DatasetPlatform = 'huggingface' | 'modelscope' | 'local' | 'inventor
 export type DatasetStatus = 'valid' | 'error' | 'processing' | 'unknown'
 
 export interface Dataset {
+  notes?: string
   platform: DatasetPlatform
   collection_type?: string
   scene_primary?: string

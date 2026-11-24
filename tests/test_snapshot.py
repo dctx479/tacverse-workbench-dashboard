@@ -21,6 +21,8 @@ class SnapshotTests(unittest.TestCase):
         cls.datasets = cls.data['datasets']
         cls.task_by_id = {t['id']: t for t in cls.tasks}
         cls.dataset_by_id = {d['id']: d for d in cls.datasets}
+        editor=ROOT/'data/overrides/editor.json'
+        cls.approved=json.loads(editor.read_text(encoding='utf8')) if editor.is_file() else {}
 
     def test_unique_identifiers_and_cross_references(self):
         self.assertEqual(len(self.tasks), len(self.task_by_id))
@@ -56,7 +58,10 @@ class SnapshotTests(unittest.TestCase):
             for key in ('capability', 'object', 'custom'):
                 self.assertIsInstance(task['tags'][key], list)
             self.assertIsInstance(task['tags']['scene_domain'], str)
-            self.assertGreater(task['source_location']['row'], 0)
+            if task['id'] in self.approved.get('created_tasks',{}):
+                self.assertEqual(task['source_location']['file'],'data/overrides/editor.json')
+            else:
+                self.assertGreater(task['source_location']['row'], 0)
 
     def test_metadata_reconciles_to_records(self):
         stats = self.data['metadata']['statistics']
@@ -132,13 +137,18 @@ class SnapshotTests(unittest.TestCase):
                     self.assertEqual(origin['original_name'], row[4])
                     expected = {code for name, code in companies.items() if name in row[1]}
                     self.assertIn(origin['company'], expected)
-                    self.assertLessEqual(expected, set(task['sources']))
+                    approved_sources=self.approved.get('tasks',{}).get(task['id'],{}).get('sources')
+                    if approved_sources is not None:
+                        self.assertEqual(set(task['sources']),set(approved_sources))
+                    else:
+                        self.assertLessEqual(expected, set(task['sources']))
             self.assertEqual(seen, set(baseline_rows))
             fold = [t for t in self.tasks if any(p.get('file') == BASELINE.name and p.get('row') == 47
                                                for p in t['provenance'])]
             self.assertEqual(len(fold), 1)
-            self.assertIn('qianjue', fold[0]['sources'])
-            self.assertIn('xinyi', fold[0]['sources'])
+            if 'sources' not in self.approved.get('tasks',{}).get(fold[0]['id'],{}):
+                self.assertIn('qianjue', fold[0]['sources'])
+                self.assertIn('xinyi', fold[0]['sources'])
         finally:
             wb.close()
 

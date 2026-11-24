@@ -3,6 +3,9 @@ import fs from 'node:fs/promises'
 import snapshot from '../../public/data/workbench.json'
 const prefix=process.env.TEST_BASE_PATH||''
 const url=(route:string)=>`${prefix}${route}`
+const readOnly=process.env.TEST_READ_ONLY==='true'
+const statePattern=readOnly?'**/data/workbench.json':'**/api/editor/state/'
+const stateBody=(value:unknown)=>readOnly?value:{snapshot:value,revision:'fixture',base_revision:'fixture',stale:false,draft_count:0,changes:[],approved_file:'data/overrides/editor.json'}
 test.beforeEach(async({page})=>{await page.addInitScript(()=>localStorage.clear())})
 
 test('all routes render real snapshot without JavaScript errors',async({page})=>{
@@ -70,22 +73,21 @@ test('JSON and CSV export contain only filtered real records',async({page})=>{
   await page.goto(url('/tasks/'));await page.getByPlaceholder('搜索任务名称、代码、场景...').fill('黄瓜片放入培养皿')
   await page.getByRole('button',{name:'导出',exact:true}).click()
   const jp=page.waitForEvent('download');await page.getByRole('button',{name:'导出为 JSON'}).click()
-  const jd=await jp,j=JSON.parse(await fs.readFile((await jd.path())!,'utf8'));expect(j).toHaveLength(1);expect(j[0].name).toBe('黄瓜片放入培养皿');expect(j[0].provenance.length).toBeGreaterThan(0)
+  const jd=await jp,j=JSON.parse(await fs.readFile((await jd.path())!,'utf8'));expect(j).toHaveLength(1);expect(j[0].name).toBe(snapshot.tasks.find(t=>t.name==='黄瓜片放入培养皿'||t.aliases.includes('黄瓜片放入培养皿'))!.name);expect(j[0].provenance.length).toBeGreaterThan(0)
   await page.getByRole('button',{name:'导出',exact:true}).click();const cp=page.waitForEvent('download');await page.getByRole('button',{name:'导出为 CSV'}).click()
   const cd=await cp,csv=await fs.readFile((await cd.path())!,'utf8');expect(csv).toContain('黄瓜片放入培养皿');expect(csv).toContain('三家公司246项任务汇总.xlsx');expect(csv).not.toContain('[object Object]')
 })
 
 test('mapping draft persists after reload and updates gaps and overview',async({page})=>{
+  test.skip(readOnly,'正式版无编辑操作')
   const task=snapshot.tasks.find(t=>t.related_datasets.length===0)!
   await page.goto(url('/mappings/'));await page.getByLabel('搜索关联任务').fill(task.name)
   await page.getByRole('button',{name:'编辑关联',exact:true}).first().click()
   await page.getByLabel('选择关联数据').selectOption(snapshot.datasets[0].id)
-  await page.getByRole('button',{name:'添加关联',exact:true}).click();await page.getByRole('button',{name:'保存草稿'}).click()
-  // clear-on-init applies only once per document, so remove it for persistence.
-  await page.evaluate(()=>sessionStorage.setItem('draft-test',localStorage.getItem('tacverse-mappings-v2')!))
-  await page.addInitScript(()=>{const value=sessionStorage.getItem('draft-test');if(value)localStorage.setItem('tacverse-mappings-v2',value)})
+  await page.getByRole('button',{name:'添加关联',exact:true}).click();await page.getByRole('button',{name:'保存关联草稿'}).click()
+  await expect(page.getByRole('dialog')).toHaveCount(0)
   await page.reload();await page.getByLabel('搜索关联任务').fill(task.name)
-  await expect(page.locator('main')).toContainText('手工草稿')
+  await expect(page.locator('main')).toContainText('手工关联')
   await page.getByRole('link',{name:'总览',exact:true}).click();await expect(page.getByTestId('metric-已有关联')).toContainText(String(snapshot.metadata.statistics.total_mappings+1))
   await page.getByRole('link',{name:'缺口分析',exact:true}).click();await page.getByLabel('搜索未关联任务').fill(task.name);await expect(page.getByText('没有匹配的未关联任务')).toBeVisible()
   await page.getByRole('link',{name:'关联矩阵',exact:true}).click();await page.getByRole('button',{name:'清除本地关联草稿'}).click();await page.getByLabel('搜索关联任务').fill(task.name);await expect(page.locator('main')).toContainText('暂无确定关联')
@@ -95,20 +97,21 @@ test('sparse mapping matrix paginates columns and opens editor',async({page})=>{
   await page.goto(url('/mappings/'));await page.getByRole('button',{name:'矩阵视图'}).click()
   await expect(page.locator('tbody tr')).toHaveCount(20);await expect(page.locator('thead th')).toHaveCount(13)
   await page.getByRole('button',{name:'后一组数据'}).click();await expect(page.getByText(/数据列 2/)).toBeVisible()
-  await page.locator('tbody button').first().click();await expect(page.getByRole('dialog',{name:'编辑关联'})).toBeVisible()
+  if(!readOnly){await page.locator('tbody button').first().click();await expect(page.getByRole('dialog',{name:'编辑关联'})).toBeVisible()}
+  else await expect(page.locator('tbody button')).toHaveCount(0)
 })
 
 test('missing or malformed JSON shows actionable error and retry works',async({page})=>{
-  await page.route('**/data/workbench.json',r=>r.fulfill({status:404,body:'missing'}))
+  await page.route(statePattern,r=>r.fulfill({status:404,body:'missing'}))
   await page.goto(url('/tasks/'));await expect(page.locator('main').getByRole('alert')).toContainText('HTTP 404')
-  await page.unroute('**/data/workbench.json');await page.getByRole('button',{name:'重试加载'}).click();await expect(page.locator('tbody tr')).toHaveCount(20)
-  await page.route('**/data/workbench.json',r=>r.fulfill({json:{...snapshot,tasks:[{...snapshot.tasks[0],tags:null}]}}))
+  await page.unroute(statePattern);await page.getByRole('button',{name:'重试加载'}).click();await expect(page.locator('tbody tr')).toHaveCount(20)
+  await page.route(statePattern,r=>r.fulfill({json:stateBody({...snapshot,tasks:[{...snapshot.tasks[0],tags:null}]})}))
   await page.reload();await expect(page.locator('main').getByRole('alert')).toContainText('格式不兼容')
 })
 
 test('empty snapshot renders empty states without invented fallback data',async({page})=>{
   const empty={...snapshot,tasks:[],datasets:[],mappings:[],metadata:{...snapshot.metadata,statistics:{...snapshot.metadata.statistics,total_tasks:0,total_datasets:0,total_mappings:0,stock_records:0,inventory_hours:0,coverage_rate:0}}}
-  await page.route('**/data/workbench.json',r=>r.fulfill({json:empty}))
+  await page.route(statePattern,r=>r.fulfill({json:stateBody(empty)}))
   await page.goto(url('/'));await expect(page.getByTestId('metric-规划任务')).toHaveText('0')
   await page.getByRole('link',{name:'任务管理',exact:true}).click();await expect(page.getByText('没有找到匹配的任务')).toBeVisible()
   await page.getByRole('link',{name:'缺口分析',exact:true}).click();await expect(page.getByText('没有匹配的未关联任务')).toBeVisible();await expect(page.locator('body')).not.toContainText('NaN')

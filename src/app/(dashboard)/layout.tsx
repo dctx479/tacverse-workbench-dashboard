@@ -3,6 +3,7 @@ import Link from '@/components/shared/StaticLink'
 import {usePathname} from 'next/navigation'
 import {WorkbenchProvider} from '@/lib/workbench'
 import {AuthGuard} from '@/components/auth/AuthGuard'
+import {EditorBanner} from '@/components/editor/EditorBanner'
 const nav=[['/','总览'],['/tasks','任务管理'],['/datasets','数据集'],['/mappings','关联矩阵'],['/ontology','本体标签'],['/gaps','缺口分析']]
 export default function DashboardLayout({children}:{children:React.ReactNode}) {
   const pathname=usePathname()
@@ -12,6 +13,6 @@ export default function DashboardLayout({children}:{children:React.ReactNode}) {
         <Link href="/" className="text-xl font-bold text-blue-800">TacVerse Workbench</Link>
         <div className="flex flex-wrap gap-1">{nav.map(([href,label])=><Link key={href} href={href} aria-current={pathname.replace(/\/$/,'')===href.replace(/\/$/,'')?'page':undefined} className={`px-3 py-2 rounded-lg text-sm ${pathname.replace(/\/$/,'')===href.replace(/\/$/,'')?'bg-blue-50 text-blue-800 font-semibold':'text-gray-600 hover:bg-gray-100'}`}>{label}</Link>)}</div>
       </div>
-    </nav><main className="max-w-[1920px] mx-auto">{children}</main>
+    </nav><EditorBanner/><main className="max-w-[1920px] mx-auto">{children}</main>
   </div></WorkbenchProvider></AuthGuard>
 }

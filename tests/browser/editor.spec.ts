@@ -1,0 +1,72 @@
+import {test,expect} from '@playwright/test'
+import fs from 'node:fs/promises'
+import path from 'node:path'
+import snapshot from '../../public/data/workbench.json'
+const readOnly=process.env.TEST_READ_ONLY==='true'
+const prefix=process.env.TEST_BASE_PATH||''
+const url=(route:string)=>`${prefix}${route}`
+test('正式版不显示编辑入口且忽略旧浏览器草稿',async({page,request})=>{
+  test.skip(!readOnly,'仅验证正式静态产物')
+  await page.addInitScript(value=>localStorage.setItem('tacverse-mappings-v2',JSON.stringify(value)),[{task_id:snapshot.tasks[0].id,datasets:[]}])
+  await page.goto(url('/mappings/'))
+  await expect(page.getByRole('heading',{name:'任务与数据关联'})).toBeVisible()
+  await expect(page.getByRole('button',{name:'编辑关联'})).toHaveCount(0)
+  await expect(page.getByText('本地编辑版',{exact:true})).toHaveCount(0)
+  await page.goto(url('/manage/'));await expect(page.getByRole('heading',{name:'正式展示版'})).toBeVisible()
+  await expect(page.getByRole('button',{name:'新增任务'})).toHaveCount(0)
+  expect((await request.get(url('/api/editor/state/'))).status()).toBe(404)
+  expect((await request.post(url('/api/editor/publish/'),{data:{}})).status()).toBeGreaterThanOrEqual(400)
+  await page.goto(url('/'));await expect(page.getByTestId('metric-已有关联')).toContainText(String(snapshot.metadata.statistics.total_mappings))
+})
+
+test('本地面板保存磁盘草稿、预览、确认写入，再清空草稿',async({page,request})=>{
+  test.skip(readOnly,'仅验证开发版编辑')
+  const root=path.resolve('.cache/e2e-editor'),publishedPath=path.join(root,'public/data/workbench.json')
+  const original=await fs.readFile(publishedPath,'utf8')
+  await page.goto(url('/manage/'));await expect(page.getByRole('heading',{name:'本地管理面板'})).toBeVisible()
+  await page.getByLabel('搜索管理记录').fill(snapshot.tasks[0].name)
+  await page.getByRole('button',{name:'编辑任务',exact:true}).first().click()
+  await page.getByLabel('编辑任务名称').fill('已确认的面板任务名称')
+  await page.getByLabel('编辑任务状态').selectOption('in_progress')
+  await page.getByLabel('编辑优先级').selectOption('S')
+  await page.getByLabel('编辑任务族').selectOption(['精密插接'])
+  await page.getByLabel('编辑任务备注').fill('本地管理备注测试')
+  await page.getByRole('button',{name:'保存任务草稿'}).click();await expect(page.getByRole('dialog')).toHaveCount(0)
+  expect(await fs.readFile(publishedPath,'utf8')).toBe(original)
+  await page.reload();await page.getByLabel('搜索管理记录').fill('已确认的面板任务名称')
+  await expect(page.getByRole('heading',{name:'已确认的面板任务名称',exact:true})).toBeVisible()
+  await page.getByRole('button',{name:'数据备注',exact:true}).click()
+  await page.getByLabel('搜索管理记录').fill(snapshot.datasets[0].repo_id)
+  await page.getByRole('button',{name:'编辑备注',exact:true}).first().click()
+  await page.getByRole('textbox',{name:'编辑数据备注',exact:true}).fill('数据验收管理备注')
+  await page.getByRole('button',{name:'保存数据草稿'}).click();await expect(page.getByRole('dialog')).toHaveCount(0)
+  await page.getByRole('button',{name:/变更预览/}).click()
+  await expect(page.locator('main')).toContainText('本地管理备注测试')
+  await expect(page.locator('main')).toContainText('数据验收管理备注')
+  await page.getByRole('button',{name:'确认并写入展示数据'}).click()
+  await page.getByRole('button',{name:'确认写入',exact:true}).click()
+  await expect(page.getByText('已写入展示数据与编辑文件，可检查 Git 变更后提交。')).toBeVisible()
+  await expect(page.getByText('没有待确认的变更')).toBeVisible()
+  const approved=JSON.parse(await fs.readFile(path.join(root,'data/overrides/editor.json'),'utf8'))
+  expect(approved.tasks[snapshot.tasks[0].id].notes).toBe('本地管理备注测试')
+  const state=await (await request.get(url('/api/editor/state/'))).json()
+  expect(state.snapshot.tasks.find((t:{id:string})=>t.id===snapshot.tasks[0].id).name).toBe('已确认的面板任务名称')
+  // Restore only this isolated test workspace for the next test.
+  await fs.writeFile(publishedPath,original)
+  await fs.unlink(path.join(root,'data/overrides/editor.json'))
+  const restored=await (await request.get(url('/api/editor/state/'))).json()
+  await request.post(url('/api/editor/discard/'),{data:{revision:restored.revision}})
+})
+
+test('本地新增任务能预览与丢弃，原展示记录保留',async({page})=>{
+  test.skip(readOnly,'仅验证开发版编辑')
+  await page.goto(url('/manage/'))
+  await page.getByRole('button',{name:'新增任务'}).click()
+  await page.getByLabel('编辑任务名称').fill('人工新增规划测试')
+  await page.getByRole('button',{name:'保存任务草稿'}).click();await expect(page.getByRole('dialog')).toHaveCount(0)
+  await page.getByLabel('搜索管理记录').fill('人工新增规划测试')
+  await expect(page.getByRole('heading',{name:'人工新增规划测试',exact:true})).toBeVisible()
+  await page.getByRole('button',{name:/变更预览/}).click()
+  await page.getByRole('button',{name:'丢弃全部草稿'}).click();await page.getByRole('button',{name:'确认丢弃',exact:true}).click()
+  await expect(page.getByText('没有待确认的变更')).toBeVisible()
+})

@@ -4,7 +4,9 @@ import { Clock, Tag, Calendar, FileText, X } from 'lucide-react'
 import { cn, formatDate, getTaskStatusText } from '@/lib/utils'
 import type { Task } from '@/lib/types'
 import {SourceBadge} from '@/components/shared/SourceBadge'
-import {useEffect} from 'react'
+import {useEffect,useState} from 'react'
+import {useWorkbench} from '@/lib/workbench'
+import {TaskForm} from '@/components/editor/TaskForm'
 
 interface TaskDetailProps {
   task: Task | null
@@ -15,14 +17,17 @@ interface TaskDetailProps {
 /**
  * 任务详情模态框组件
  */
-export function TaskDetail({ task, isOpen, onClose }: TaskDetailProps) {
+export function TaskDetail({ task: sourceTask, isOpen, onClose }: TaskDetailProps) {
+  const {data,editable}=useWorkbench()
+  const [editing,setEditing]=useState(false)
   useEffect(()=>{
-    if(!isOpen)return
+    if(!isOpen){setEditing(false);return}
     const listener=(event:KeyboardEvent)=>{if(event.key==='Escape')onClose()}
     document.addEventListener('keydown',listener)
     return ()=>document.removeEventListener('keydown',listener)
   },[isOpen,onClose])
-  if (!isOpen || !task) return null
+  if (!isOpen || !sourceTask) return null
+  const task=data?.tasks.find(t=>t.id===sourceTask.id)||sourceTask
 
   const getStatusColor = () => {
     switch (task.status) {
@@ -81,6 +86,7 @@ export function TaskDetail({ task, isOpen, onClose }: TaskDetailProps) {
 
             {/* 内容 */}
             <div className="p-6 space-y-6">
+              {editable&&<button onClick={()=>setEditing(true)} className="border border-blue-300 text-blue-800 rounded px-4 py-2">编辑这项任务</button>}
               <div className="flex flex-wrap gap-2">{task.sources.map(s=><SourceBadge key={s} source={s}/>)}</div>
               {/* 基本信息 */}
               <section>
@@ -239,6 +245,7 @@ export function TaskDetail({ task, isOpen, onClose }: TaskDetailProps) {
           </div>
         </div>
       </div>
+      {editable&&editing&&<TaskForm key={task.id} task={task} onClose={()=>setEditing(false)}/>}
     </>
   )
 }

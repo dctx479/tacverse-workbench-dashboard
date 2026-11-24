@@ -1,0 +1,36 @@
+'use client'
+import {useState} from 'react'
+import {useWorkbench} from '@/lib/workbench'
+import {getSourceName,getTaskStatusText} from '@/lib/utils'
+import type {Task,TaskSource,TaskStatus,PriorityLevel} from '@/lib/types'
+
+export function TaskForm({task,onClose}:{task:Task|null;onClose:()=>void}){
+  const {data,saveChange,saving,editError}=useWorkbench()
+  const [name,setName]=useState(task?.name||''),[status,setStatus]=useState<TaskStatus>(task?.status||'planned')
+  const [sources,setSources]=useState<TaskSource[]>(task?.sources||['custom'])
+  const [primary,setPrimary]=useState(task?.scene_primary||''),[secondary,setSecondary]=useState(task?.scene_secondary||'')
+  const [config,setConfig]=useState(task?.config||''),[notes,setNotes]=useState(task?.notes||''),[priority,setPriority]=useState(task?.priority||'')
+  const [scene,setScene]=useState(task?.tags.scene_domain||''),[capabilities,setCapabilities]=useState(task?.tags.capability||[]),[objects,setObjects]=useState(task?.tags.object||[]),[custom,setCustom]=useState(task?.tags.custom.join('\n')||'')
+  if(!data)return null
+  const inputClass='border rounded-lg p-2 w-full bg-white'
+  const save=async()=>{
+    const values={name,status,sources,scene_primary:primary,scene_secondary:secondary,config,notes,priority:priority?priority as PriorityLevel:null,
+      tags:{scene_domain:scene,capability:capabilities,object:objects,custom:custom.split('\n').map(v=>v.trim()).filter(Boolean)}}
+    if(await saveChange({kind:task?'task':'create-task',id:task?.id,values}))onClose()
+  }
+  return <div className="fixed inset-0 bg-black/50 z-50 p-4 flex items-center justify-center"><form role="dialog" aria-modal="true" aria-label="编辑任务" onSubmit={e=>{e.preventDefault();void save()}} className="bg-white rounded-xl p-6 max-w-3xl w-full max-h-[90vh] overflow-y-auto space-y-4">
+    <div className="flex justify-between items-center"><h2 className="font-bold text-xl">{task?'编辑任务':'新增规划任务'}</h2><button type="button" onClick={onClose}>关闭</button></div>
+    <p className="text-sm text-gray-600">保存到本地草稿，确认变更后再写入正式展示数据。原始编号和来源记录保留。</p>
+    <label className="block">任务名称<input aria-label="编辑任务名称" required value={name} onChange={e=>setName(e.target.value)} className={inputClass}/></label>
+    <div className="grid sm:grid-cols-2 gap-4"><label>任务状态<select aria-label="编辑任务状态" value={status} onChange={e=>setStatus(e.target.value as TaskStatus)} className={inputClass}>{(['planned','in_progress','completed','failed','merged'] as TaskStatus[]).map(s=><option key={s} value={s}>{getTaskStatusText(s)}</option>)}</select></label><label>优先级<select aria-label="编辑优先级" value={priority} onChange={e=>setPriority(e.target.value)} className={inputClass}><option value="">未标注</option>{['S','A','B','C'].map(p=><option key={p}>{p}</option>)}</select></label></div>
+    <fieldset><legend className="mb-2">任务来源（可多选）</legend><div className="flex flex-wrap gap-4">{(['qianjue','xinyi','boden','custom'] as TaskSource[]).map(s=><label key={s} className="flex gap-2 items-center"><input type="checkbox" checked={sources.includes(s)} onChange={e=>setSources(e.target.checked?[...sources,s]:sources.filter(v=>v!==s))}/>{getSourceName(s)}</label>)}</div></fieldset>
+    <div className="grid sm:grid-cols-2 gap-4"><label>业务主场景<input aria-label="编辑主场景" value={primary} onChange={e=>setPrimary(e.target.value)} className={inputClass}/></label><label>业务次场景<input aria-label="编辑次场景" value={secondary} onChange={e=>setSecondary(e.target.value)} className={inputClass}/></label></div>
+    <label className="block">采集配置说明<input aria-label="编辑配置" value={config} onChange={e=>setConfig(e.target.value)} className={inputClass}/></label>
+    <label className="block">本体场景域<select aria-label="编辑场景域" value={scene} onChange={e=>setScene(e.target.value)} className={inputClass}><option value="">未标注</option>{data.taxonomy.dimensions.scenes.domains.map(s=><option key={s.id}>{s.name}</option>)}</select></label>
+    <div className="grid sm:grid-cols-2 gap-4"><label>任务族（可多选）<select multiple aria-label="编辑任务族" value={capabilities} onChange={e=>setCapabilities(Array.from(e.target.selectedOptions,o=>o.value))} className={`${inputClass} h-36`}>{data.taxonomy.dimensions.capabilities.families.map(c=><option key={c.id}>{c.name}</option>)}</select></label><label>操作物体（可多选）<select multiple aria-label="编辑操作物体" value={objects} onChange={e=>setObjects(Array.from(e.target.selectedOptions,o=>o.value))} className={`${inputClass} h-36`}>{data.taxonomy.dimensions.objects.categories.map(o=><option key={o.id}>{o.name}</option>)}</select></label></div>
+    <label className="block">补充标签（每行一个）<textarea aria-label="编辑补充标签" value={custom} onChange={e=>setCustom(e.target.value)} className={inputClass} rows={3}/></label>
+    <label className="block">任务备注<textarea aria-label="编辑任务备注" value={notes} onChange={e=>setNotes(e.target.value)} className={inputClass} rows={4}/></label>
+    {editError&&<p role="alert" className="text-red-700">{editError}</p>}
+    <div className="flex justify-end gap-3"><button type="button" onClick={onClose} className="border rounded px-4 py-2">取消</button><button disabled={saving||!name.trim()||!sources.length} className="bg-blue-700 text-white rounded px-4 py-2 disabled:opacity-40">{saving?'保存中…':'保存任务草稿'}</button></div>
+  </form></div>
+}

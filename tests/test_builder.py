@@ -43,4 +43,23 @@ class BuilderTests(unittest.TestCase):
             self.assertNotEqual(subprocess.run(cmd,cwd=ROOT,capture_output=True).returncode,0)
             self.assertEqual(before,output.read_bytes(),'Failed import must preserve the previous snapshot')
 
+    @unittest.skipUnless(builder.TASK_BASE.is_dir(),'Authorized source Excel unavailable')
+    def test_approved_panel_edits_survive_regeneration_and_bad_edits_do_not_overwrite(self):
+        snapshot=json.loads((ROOT/'public/data/workbench.json').read_text(encoding='utf8'))
+        tid=snapshot['tasks'][0]['id']
+        with tempfile.TemporaryDirectory() as directory:
+            output=Path(directory)/'snapshot.json'; editor=Path(directory)/'editor.json'
+            edits={'version':1,'tasks':{tid:{'notes':'经面板确认的备注','tags':{'custom':['面板标签']}}},'datasets':{},'mappings':{},'created_tasks':{}}
+            editor.write_text(json.dumps(edits,ensure_ascii=False),encoding='utf8')
+            cmd=[sys.executable,str(ROOT/'scripts/build_snapshot.py'),'--catalog',str(ROOT/'data/catalogs/viewer.json'),'--dsh',str(ROOT/'data/catalogs/dsh.json'),'--editor',str(editor),'--output',str(output)]
+            result=subprocess.run(cmd,cwd=ROOT,capture_output=True)
+            self.assertEqual(result.returncode,0,result.stderr.decode('utf8',errors='replace'))
+            data=json.loads(output.read_text(encoding='utf8')); task=next(t for t in data['tasks'] if t['id']==tid)
+            self.assertEqual(task['notes'],'经面板确认的备注');self.assertEqual(task['tags']['custom'],['面板标签'])
+            before=output.read_bytes()
+            edits['tasks'][tid]={'tags':{'capability':['未定义标签']}}
+            editor.write_text(json.dumps(edits),encoding='utf8')
+            self.assertNotEqual(subprocess.run(cmd,cwd=ROOT,capture_output=True).returncode,0)
+            self.assertEqual(output.read_bytes(),before)
+
 if __name__=='__main__':unittest.main()

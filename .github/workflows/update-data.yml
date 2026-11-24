@@ -3,9 +3,9 @@ name: Validate committed data snapshot
 # Refresh locally, review and commit the regenerated snapshot before deployment.
 on:
   push:
-    paths: ['public/data/**', 'data/catalogs/**', 'scripts/**', 'tests/test_*.py']
+    paths: ['public/data/**', 'data/catalogs/**', 'data/overrides/**', 'scripts/**', 'tests/test_*.py']
   pull_request:
-    paths: ['public/data/**', 'data/catalogs/**', 'scripts/**', 'tests/test_*.py']
+    paths: ['public/data/**', 'data/catalogs/**', 'data/overrides/**', 'scripts/**', 'tests/test_*.py']
   workflow_dispatch:
 permissions:
   contents: read
@@ -17,5 +17,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
       - run: python -m pip install -r scripts/requirements.txt
       - run: python -m unittest discover -s tests -p 'test_*.py' -v

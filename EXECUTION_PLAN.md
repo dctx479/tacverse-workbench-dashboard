@@ -51,22 +51,23 @@ HF/MS缓存不从本项目自动调用平台API刷新。先在viewer更新目录
 
 源进度与数据关联分开：星依原表完成标记可显示已完成，但存在仓库不自动证明完成目标。没有目标时长/轨迹数时，映射仅为已有关联，不能宣称完全覆盖。
 
-在关联页保存的草稿只影响当前浏览器；跨页的任务、数据和缺口同步使用同一份草稿关系。刷新时校验草稿ID和数据身份，错误或过时记录不会引入无效引用。
+本地开发版通过面板编辑任务、数据备注和关联，保存到`.cache/editor/draft.json`磁盘草稿，刷新与重启后保留。变更预览显示原值和草稿值，确认后写入`data/overrides/editor.json`与展示快照。正式静态版没有编辑入口，也不读取浏览器草稿。详细流程见LOCAL_EDITING.md。
 
-审核后将导出的映射JSON保存在 `data/overrides/mappings.json`，执行：
+面板确认的编辑默认在源聚合后重新应用，不会被重新导入冲掉。也可另行将导出的映射JSON保存在 `data/overrides/mappings.json`，执行：
 
 ```powershell
 python scripts/build_snapshot.py --catalog data/catalogs/viewer.json --dsh data/catalogs/dsh.json --mappings data/overrides/mappings.json
 npm run test:data
+npm run test:editor
 ```
 
 脚本拒绝未知/重复ID，按真实数据身份重建映射并标记manual。提交映射文件和生成快照，审阅diff中的任务关系与统计变化。
 
 ## 4. 前端契约
 
-前端统一读取schema_version=2的workbench.json。snapshot.ts验证任务必需字段、嵌套标签、数据身份、引用、统计总数和矩阵维度。加载失败、格式不符或缺少文件时显示可重试错误，不返回模拟数据。
+正式版统一读取schema_version=2的workbench.json。开发版从本机编辑服务取得已确认快照及磁盘草稿。snapshot.ts验证任务必需字段、嵌套标签、数据身份、引用、统计总数和矩阵维度。加载失败、格式不符或缺少文件时显示可重试错误，不返回模拟数据。
 
-WorkbenchProvider为六个功能页面提供同一个快照和本地关联草稿。名称/编号搜索涵盖别名与原始VT编号；来源筛选按数组会员判断。表格分页和排序、看板、任务详情、数据详情、CSV/JSON导出均使用标准模型。
+WorkbenchProvider为六个功能页面提供统一快照，开发模式共享磁盘草稿；正式模式始终只展示合并后的文件。名称/编号搜索涵盖别名与原始VT编号；来源筛选按数组会员判断。表格分页和排序、看板、任务详情、数据详情、CSV/JSON导出均使用标准模型。
 
 本体页面只读取原表分类，三份矩阵保留数值、○和空白。SVG三维投影按需加载，只显示真实非空组合，支持旋转、缩放与点选；不依赖WebGL、外部字体或几千Mesh。
 

@@ -14,6 +14,7 @@ from pathlib import Path
 import re
 import unicodedata
 import openpyxl
+import subprocess
 
 TASK_BASE = Path(r'\\wsl.localhost\Ubuntu-24.04\home\ubuntu\xense\xense-task')
 COMPANIES = {'千觉':'qianjue', '星依智能':'xinyi', '博登':'boden'}
@@ -71,6 +72,7 @@ def main():
     parser.add_argument('--catalog',type=Path,help='Verified offline HF/ModelScope normalized catalog JSON')
     parser.add_argument('--dsh',type=Path,help='Read-only DSH export JSON; enrich existing tasks only')
     parser.add_argument('--mappings',type=Path,help='Reviewed browser-exported mapping JSON array')
+    parser.add_argument('--editor',type=Path,default=Path(__file__).resolve().parents[1]/'data/overrides/editor.json',help='Approved local panel edits, applied after source aggregation')
     args=parser.parse_args()
     base=args.task_root
     baseline=base/'outputs/selected-277-20261109/三家公司246项任务汇总.xlsx'
@@ -297,6 +299,13 @@ def main():
     args.output.parent.mkdir(parents=True,exist_ok=True)
     temp=args.output.with_suffix('.tmp')
     temp.write_text(json.dumps(snapshot,ensure_ascii=False,indent=2,allow_nan=False),encoding='utf8')
+    if args.editor.is_file():
+        try:
+            subprocess.run(['node',str(Path(__file__).with_name('apply_editor_overrides.mjs')),str(temp),str(args.editor)],check=True)
+            snapshot=json.loads(temp.read_text(encoding='utf8'))
+        except Exception:
+            temp.unlink(missing_ok=True)
+            raise
     temp.replace(args.output)
     print(json.dumps(snapshot['metadata']['statistics'],ensure_ascii=False))
 
