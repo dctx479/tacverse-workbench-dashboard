@@ -1,0 +1,152 @@
+# Dependabot 配置文件
+# 自动化依赖更新 - npm 和 pip
+
+version: 2
+
+updates:
+  # npm 依赖更新（前端）
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "02:00"
+      timezone: "Asia/Shanghai"
+
+    # 自动合并策略
+    open-pull-requests-limit: 5
+
+    # PR 配置
+    pull-request-branch-name:
+      separator: "-"
+
+    commit-message:
+      prefix: "chore(deps)"
+      prefix-development: "chore(deps-dev)"
+      include: "scope"
+
+    # 标签
+    labels:
+      - "dependencies"
+      - "npm"
+      - "automated"
+
+    # 审阅者（可选，根据团队配置）
+    # reviewers:
+    #   - "team/frontend"
+
+    # 允许的更新类型
+    # - version-update:semver-minor  # 仅次要版本
+    # - version-update:semver-patch  # 仅补丁版本
+
+    # 忽略特定依赖（可选）
+    # ignore:
+    #   - dependency-name: "next"
+    #     versions: ["15.x"]
+
+    # 分组更新（将相关依赖放在同一个 PR）
+    groups:
+      # React 生态
+      react:
+        patterns:
+          - "react*"
+
+      # Next.js 生态
+      nextjs:
+        patterns:
+          - "next*"
+
+      # 类型定义
+      types:
+        patterns:
+          - "@types/*"
+
+      # Tailwind CSS 生态
+      tailwind:
+        patterns:
+          - "tailwindcss"
+          - "autoprefixer"
+          - "postcss"
+
+      # ESLint 生态
+      eslint:
+        patterns:
+          - "eslint*"
+
+      # 开发依赖（非关键）
+      dev-dependencies:
+        dependency-type: "development"
+        update-types:
+          - "minor"
+          - "patch"
+
+  # pip 依赖更新（Python 脚本）
+  - package-ecosystem: "pip"
+    directory: "/scripts"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "03:00"
+      timezone: "Asia/Shanghai"
+
+    open-pull-requests-limit: 3
+
+    commit-message:
+      prefix: "chore(deps)"
+      include: "scope"
+
+    labels:
+      - "dependencies"
+      - "python"
+      - "automated"
+
+    # 审阅者（可选）
+    # reviewers:
+    #   - "team/backend"
+
+    # 分组更新
+    groups:
+      # 数据处理相关
+      data-processing:
+        patterns:
+          - "pandas"
+          - "openpyxl"
+
+      # API 相关
+      api-clients:
+        patterns:
+          - "huggingface-hub"
+          - "requests"
+
+      # 工具类
+      utilities:
+        patterns:
+          - "tqdm"
+          - "python-dotenv"
+          - "typing-extensions"
+
+  # GitHub Actions 更新
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "04:00"
+      timezone: "Asia/Shanghai"
+
+    open-pull-requests-limit: 2
+
+    commit-message:
+      prefix: "chore(ci)"
+      include: "scope"
+
+    labels:
+      - "dependencies"
+      - "github-actions"
+      - "automated"
+
+    # 分组所有 GitHub Actions 更新
+    groups:
+      github-actions:
+        patterns:
+          - "*"

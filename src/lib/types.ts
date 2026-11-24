@@ -1,0 +1,333 @@
+/**
+ * TacVerse Workbench Dashboard - TypeScript 类型定义
+ * 定义所有数据模型和接口
+ */
+
+// ========== 任务相关类型 ==========
+
+export type TaskStatus = 'planned' | 'in_progress' | 'completed' | 'failed' | 'merged'
+
+export type TaskSource = 'qianjue' | 'xinyi' | 'boden' | 'custom' | 'inventory'
+
+export interface Task {
+  source: TaskSource
+  sources: TaskSource[]
+  aliases: string[]
+  provenance: { file: string; sheet: string; row: number; company: TaskSource; original_name: string; original_code: string; details: Record<string, string> }[]
+  priority?: PriorityLevel | null
+  id: string
+  name: string
+  code: string
+  scene_primary: string
+  scenes_primary?: string[]
+  scenes_secondary?: string[]
+  scene_secondary: string
+  config: string
+  status: TaskStatus
+  workflow_bucket?: string
+  duration: {
+    value: number | null
+    unit: string
+  }
+  quantity: {
+    value: number | null
+    unit: string
+  }
+  tags: {
+    scene_domain: string
+    capability: string[]
+    object: string[]
+    custom: string[]
+  }
+  source_location: {
+    file: string
+    sheet: string
+    row: number
+  }
+  related_datasets?: string[]
+  notes?: string
+  created_at?: string
+  updated_at?: string
+}
+
+// ========== 数据集相关类型 ==========
+
+export type DatasetPlatform = 'huggingface' | 'modelscope' | 'local' | 'inventory'
+
+export type DatasetStatus = 'valid' | 'error' | 'processing' | 'unknown'
+
+export interface Dataset {
+  platform: DatasetPlatform
+  collection_type?: string
+  scene_primary?: string
+  scene_secondary?: string
+  provenance: {file: string; sheet?: string; row?: number}[]
+  id: string
+  repo_id: string
+  name: string
+  layout: string
+  status: DatasetStatus
+  episodes: number | null
+  total_frames?: number
+  duration?: {
+    total_seconds: number
+    total_hours: number
+  }
+  size_bytes: number | null
+  size_gb?: number
+  config?: {
+    robot: string
+    fps: number
+    cameras: string[]
+  }
+  tags: {
+    scene: string[]
+    capability: string[]
+    object: string[]
+    custom: string[]
+  }
+  related_tasks?: string[]
+  metadata: {
+    created_at: string
+    last_modified: string
+    uploader?: string
+  }
+  urls: {
+    hub: string
+    viewer?: string
+  }
+}
+
+// ========== 本体标签相关类型 ==========
+
+export interface SceneDomain {
+  id: string
+  name: string
+  level: string
+  task_count: number
+  coverage: {
+    capabilities: number
+    objects: number
+  }
+}
+
+export interface CapabilityFamily {
+  id: string
+  name: string
+  task_count: number
+  scenes: string[]
+}
+
+export interface ObjectCategory {
+  id: string
+  name: string
+  examples: string[]
+  task_count: number
+}
+
+export interface Taxonomy {
+  version: string
+  description: string
+  last_updated: string
+  dimensions: {
+    scenes: {
+      total: number
+      levels: string[]
+      domains: SceneDomain[]
+    }
+    capabilities: {
+      total: number
+      families: CapabilityFamily[]
+    }
+    objects: {
+      total: number
+      categories: ObjectCategory[]
+    }
+  }
+  coverage_matrix: {
+    total_cells: number
+    occupied_cells: number
+    coverage_rate: number
+    gap_candidates: number
+    priority_gaps: {
+      S_level: number
+      A_level: number
+      B_level: number
+      C_level?: number
+    }
+  }
+}
+
+// ========== 映射关系相关类型 ==========
+
+export type CoverageStatus = 'complete' | 'partial' | 'gap'
+
+export type MatchType = 'auto' | 'manual' | 'inferred'
+
+export type PriorityLevel = 'S' | 'A' | 'B' | 'C'
+
+export interface DatasetMapping {
+  dataset_id: string
+  platform: DatasetPlatform
+  repo_id: string
+  match_type: MatchType
+  match_confidence: number
+}
+
+export interface GapAnalysis {
+  priority: PriorityLevel
+  reason: string
+  estimated_hours: number
+  suggested_config: string
+}
+
+export interface Mapping {
+  task_sources?: TaskSource[]
+  task_id: string
+  task_name: string
+  task_source: TaskSource
+  datasets: DatasetMapping[]
+  coverage_status: CoverageStatus
+  gap_analysis?: GapAnalysis
+}
+
+// ========== 来源配置相关类型 ==========
+
+export interface TaskSourceConfig {
+  id: TaskSource
+  name: string
+  type: string
+  org: string
+  description: string
+  task_count: number
+  files: string[]
+  color: string
+  last_sync: string
+}
+
+export interface DatasetPlatformConfig {
+  id: DatasetPlatform
+  name: string
+  type: string
+  endpoint?: string
+  org?: string
+  dataset_count: number
+  total_size_gb?: number
+  icon: string
+  color: string
+  last_sync: string
+}
+
+export interface WorkflowBucket {
+  id: string
+  name: string
+  description: string
+  color: string
+}
+
+export interface Source {
+  version: string
+  categories: {
+    task_sources: TaskSourceConfig[]
+    dataset_platforms: DatasetPlatformConfig[]
+    workflow_buckets: WorkflowBucket[]
+  }
+}
+
+// ========== 元数据类型 ==========
+
+export interface Metadata {
+  version: string
+  generated_at: string
+  aggregator_version: string
+  statistics: {
+    total_tasks: number
+    total_datasets: number
+    total_mappings: number
+    coverage_rate: number
+    last_update: string
+  }
+  sources: {
+    task_files: number
+    dataset_platforms: number
+  }
+}
+
+// ========== UI 相关类型 ==========
+
+export interface FilterState {
+  sources: TaskSource[]
+  platforms: DatasetPlatform[]
+  scenes: string[]
+  capabilities: string[]
+  objects: string[]
+  status: TaskStatus[]
+  coverage: CoverageStatus[]
+  search: string
+}
+
+export interface ViewMode {
+  type: 'board' | 'table' | 'grid'
+  sortBy: string
+  sortOrder: 'asc' | 'desc'
+  groupBy?: string
+}
+
+export interface StatsCard {
+  title: string
+  value: number | string
+  description: string
+  color: string
+  trend?: {
+    value: number
+    direction: 'up' | 'down' | 'stable'
+  }
+}
+
+// ========== 认证相关类型 ==========
+
+export interface AuthState {
+  isAuthenticated: boolean
+  token: string | null
+  timestamp: number
+  login: (password: string) => Promise<boolean>
+  logout: () => void
+  checkAuth: () => boolean
+}
+
+// ========== API 响应类型 ==========
+
+export interface TasksResponse {
+  tasks: Task[]
+  total: number
+  page?: number
+  per_page?: number
+}
+
+export interface DatasetsResponse {
+  datasets: Dataset[]
+  total: number
+  page?: number
+  per_page?: number
+}
+
+export interface MappingsResponse {
+  mappings: Mapping[]
+  total: number
+  statistics: {
+    complete: number
+    partial: number
+    gap: number
+    coverage_rate: number
+  }
+}
+
+// ========== 工具类型 ==========
+
+export type DeepPartial<T> = {
+  [P in keyof T]?: T[P] extends object ? DeepPartial<T[P]> : T[P]
+}
+
+export type ReadonlyDeep<T> = {
+  readonly [P in keyof T]: T[P] extends object ? ReadonlyDeep<T[P]> : T[P]
+}

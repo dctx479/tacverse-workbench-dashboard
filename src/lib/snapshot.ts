@@ -1,0 +1,51 @@
+import type { Task, Dataset, Mapping, Taxonomy } from './types'
+export interface MatrixData { rows: string[]; columns: string[]; values: (number | string | null)[][] }
+export interface WorkbenchSnapshot {
+  schema_version: 2
+  tasks: Task[]
+  datasets: Dataset[]
+  mappings: Mapping[]
+  taxonomy: Taxonomy & { matrices: { scene_capability: MatrixData; capability_object: MatrixData; scene_object: MatrixData } }
+  metadata: {
+    generated_at: string
+    statistics: {total_tasks: number; total_datasets: number; total_mappings: number; coverage_rate: number; inventory_hours: number; baseline_records: number; xinyi_records: number; stock_records: number; source_counts: Record<string, number>}
+    inputs: {file: string; sha256: string}[]
+    catalog_sources?: {file:string;platform:string;refreshed_at:string;source_records:number;included_repositories:number}[]
+    dsh_source?: {file:string;records:number;matched_records:number;sha256:string}|null
+    warnings: string[]
+    unmatched_inventory: {dataset_id: string; task_name: string; row: number}[]
+  }
+}
+export function validateSnapshot(value: unknown): WorkbenchSnapshot {
+  const d = value as WorkbenchSnapshot
+  const invalid = () => { throw new Error('数据快照格式不兼容或不完整，请重新生成 workbench.json') }
+  if (!d || d.schema_version !== 2 || !Array.isArray(d.tasks) || !Array.isArray(d.datasets) || !Array.isArray(d.mappings)) invalid()
+  const tids = new Set<string>(), dids = new Set<string>()
+  for (const t of d.tasks) {
+    if (!t || !t.id || tids.has(t.id) || typeof t.name !== 'string' || !Array.isArray(t.sources) || !Array.isArray(t.aliases) || !t.duration || !t.quantity || !t.source_location || !Array.isArray(t.provenance) || !t.tags || !Array.isArray(t.tags.capability) || !Array.isArray(t.tags.object) || !Array.isArray(t.tags.custom) || !Array.isArray(t.related_datasets)) invalid()
+    if (typeof t.code !== 'string' || typeof t.scene_primary !== 'string' || typeof t.scene_secondary !== 'string' || typeof t.tags.scene_domain !== 'string' || !['planned','in_progress','completed','failed','merged'].includes(t.status) || t.provenance.some(p=>!p||!p.details||typeof p.original_name!=='string')) invalid()
+    tids.add(t.id)
+  }
+  for (const ds of d.datasets) {
+    if (!ds || !ds.id || dids.has(ds.id) || typeof ds.name !== 'string' || typeof ds.repo_id !== 'string' || !['inventory','huggingface','modelscope','local'].includes(ds.platform) || !ds.tags || !Array.isArray(ds.tags.scene) || !Array.isArray(ds.tags.capability) || !ds.metadata || !ds.urls || !Array.isArray(ds.provenance)) invalid()
+    if (ds.duration && (!Number.isFinite(ds.duration.total_hours) || !Number.isFinite(ds.duration.total_seconds) || ds.duration.total_hours < 0 || ds.duration.total_seconds < 0)) invalid()
+    dids.add(ds.id)
+  }
+  if (d.mappings.length !== d.tasks.length || d.mappings.some(m => !tids.has(m.task_id) || !Array.isArray(m.datasets) || m.datasets.some(ds => !dids.has(ds.dataset_id)))) invalid()
+  if (d.tasks.some(t => t.related_datasets!.some(id => !dids.has(id)))) invalid()
+  if (!d.taxonomy?.dimensions || !d.taxonomy.matrices || !d.metadata?.statistics || !Array.isArray(d.metadata.warnings) || d.metadata.statistics.total_tasks !== d.tasks.length || d.metadata.statistics.total_datasets !== d.datasets.length) invalid()
+  if (!Array.isArray(d.taxonomy.dimensions.scenes?.domains) || !Array.isArray(d.taxonomy.dimensions.capabilities?.families) || !Array.isArray(d.taxonomy.dimensions.objects?.categories) || !d.taxonomy.coverage_matrix || !Array.isArray(d.metadata.inputs) || !Array.isArray(d.metadata.unmatched_inventory)) invalid()
+  for (const name of ['scene_capability','capability_object','scene_object'] as const) {
+    const m=d.taxonomy.matrices[name]
+    if (!m || !Array.isArray(m.rows) || !Array.isArray(m.columns) || !Array.isArray(m.values) || m.values.length !== m.rows.length || m.values.some(row=>!Array.isArray(row) || row.length!==m.columns.length || row.some(v=>v!==null && v!=='○' && !(typeof v==='number' && Number.isFinite(v) && v>=0)))) invalid()
+  }
+  return d
+}
+let cached: Promise<WorkbenchSnapshot> | undefined
+export function clearSnapshotCache() { cached = undefined }
+export function loadSnapshot(): Promise<WorkbenchSnapshot> {
+  if (!cached) cached = fetch(`${process.env.NEXT_PUBLIC_BASE_PATH || ''}/data/workbench.json`, {cache:'no-store'})
+    .then(r => { if (!r.ok) throw new Error(`数据加载失败（HTTP ${r.status}）`); return r.json() })
+    .then(validateSnapshot).catch(e => { cached = undefined; throw e })
+  return cached
+}
