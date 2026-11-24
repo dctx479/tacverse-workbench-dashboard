@@ -9,7 +9,7 @@ import {TaskDetail} from '@/components/tasks/TaskDetail'
 import {TaskFilters} from '@/components/tasks/TaskFilters'
 import {ExportButton} from '@/components/shared/ExportButton'
 import type {Task,TaskSource,TaskStatus} from '@/lib/types'
-import {taskDataRows,taskDataHours,COLLECTION_MODES} from '@/lib/data-domain.mjs'
+import {taskDataRows,taskDataHours,COLLECTION_MODES,resolveDemandSources} from '@/lib/data-domain.mjs'
 import {TaskStatistics} from '@/components/tasks/TaskStatistics'
 import {getSourceName,getTaskStatusText} from '@/lib/utils'
 export default function TasksPage(){return <Suspense fallback={<DataState/>}><Tasks/></Suspense>}
@@ -29,12 +29,12 @@ function Tasks(){
     if(coverage==='linked' && !t.related_datasets!.length)return false
     if(coverage==='gap' && t.related_datasets!.length)return false
     if(mode!=='all'&&!t.collection_modes?.includes(mode))return false
-    const text=[t.name,t.code,...t.aliases,...(t.english_names||[]),...(t.demand_sources||[]).flatMap(s=>[s.name,s.file,s.description]),t.scene_primary,t.scene_secondary,...t.tags.capability,...t.tags.object,...t.provenance.map(p=>p.original_code)].join(' ').toLowerCase()
+    const text=[t.name,t.code,...t.aliases,...(t.english_names||[]),...resolveDemandSources(t).flatMap(s=>[s.name,s.file,s.description]),t.scene_primary,t.scene_secondary,...t.tags.capability,...t.tags.object,...t.provenance.map(p=>p.original_code)].join(' ').toLowerCase()
     return text.includes(query.toLowerCase().trim())
   }),[tasks,sources,statuses,scenes,tags,query,coverage,mode])
   const statisticRows=useMemo(()=>filtered.flatMap(task=>taskDataRows(task,data?.datasets||[],{mode,platform,split})),[filtered,data,mode,platform,split])
   const excelSheets=useMemo(()=>[
-    {name:'任务汇总',rows:filtered.map(t=>{const stats=taskDataRows(t,data?.datasets||[],{mode,platform});return {'内部标识':t.code,'任务名称':t.name,'英文数据名':t.english_names?.join('\n'),'采集方':t.sources.map(getSourceName).join('\n'),'需求方':t.demand_sources?.map(s=>s.name).filter(Boolean).join('\n'),'需求来源文件':t.demand_sources?.map(s=>s.file).join('\n'),'需求说明':t.demand_sources?.map(s=>s.description).join('\n'),'采集模式':t.collection_modes?.filter(m=>mode==='all'||mode===m).map(m=>`${COLLECTION_MODES[m]} (${m})`).join('\n'),'状态':getTaskStatusText(t.status),'数据时长(小时)':taskDataHours(stats),'主场景':t.scene_primary,'任务族':t.tags.capability.join('\n'),'操作物体':t.tags.object.join('\n'),'备注':t.notes||''}})},
+    {name:'任务汇总',rows:filtered.map(t=>{const stats=taskDataRows(t,data?.datasets||[],{mode,platform}),demands=resolveDemandSources(t);return {'内部标识':t.code,'任务名称':t.name,'英文数据名':t.english_names?.join('\n'),'采集方':t.sources.map(getSourceName).join('\n'),'需求方':[...new Set(demands.map(s=>s.name))].join('\n'),'需求来源文件':demands.map(s=>s.file).join('\n'),'需求说明':demands.map(s=>(s.defaulted?'默认采集方；':'')+s.description).join('\n'),'采集模式':t.collection_modes?.filter(m=>mode==='all'||mode===m).map(m=>`${COLLECTION_MODES[m]} (${m})`).join('\n'),'状态':getTaskStatusText(t.status),'数据时长(小时)':taskDataHours(stats),'主场景':t.scene_primary,'任务族':t.tags.capability.join('\n'),'操作物体':t.tags.object.join('\n'),'备注':t.notes||''}})},
     {name:'按来源统计',rows:filtered.flatMap(t=>taskDataRows(t,data?.datasets||[],{mode,platform,split:true})).map(r=>({'内部标识':r.task_code,'任务名称':r.task_name,'英文数据名':r.english_name,'采集模式':r.mode_label,'模式前缀':r.collection_mode,'来源平台':r.platform,'数据时长(小时)':r.hours,'轨迹数':r.episodes,'帧数':r.frames,'采用的数据记录':r.dataset_ids.join('\n'),'统计口径':r.basis}))},
   ],[filtered,data,mode,platform])
   if(!data || error || loading)return <div className="p-6"><DataState/></div>

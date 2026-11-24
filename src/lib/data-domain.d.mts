@@ -8,4 +8,8 @@ export function selectRecords(records:Dataset[],platform?:string,knownNames?:Set
 export function taskDataRows(task:Task,datasets:Dataset[],options?:{mode?:string;platform?:string;split?:boolean}):TaskDataRow[]
 export function taskDataHours(rows:TaskDataRow[]):number|null
 export function inventorySummaryHours(datasets:Dataset[]):number
+export interface ResolvedDemandSource {name:string;file:string;reference:string;description:string;url:string;defaulted:boolean}
+export function resolveDemandSources(task:Task):ResolvedDemandSource[]
+export interface DatasetGroup {id:string;name:string;records:Dataset[];english_names:string[];collection_modes:string[];related_tasks:string[];member_ids:string[];used_dataset_ids:string[];rows:TaskDataRow[];hours:number|null;episodes:number|null;frames:number|null;size_bytes:number|null;mode_rows:{collection_mode:string;mode_label:string;hours:number|null;episodes:number|null;frames:number|null}[]}
+export function groupDatasets(datasets:Dataset[],tasks:Task[],options?:{platform?:string;mode?:string;query?:string}):DatasetGroup[]
 export function enrichSnapshot(snapshot:WorkbenchSnapshot):WorkbenchSnapshot

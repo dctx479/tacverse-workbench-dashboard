@@ -15,7 +15,7 @@ import { ChevronUp, ChevronDown, ChevronsUpDown, ChevronLeft, ChevronRight } fro
 import { cn, getTaskStatusText } from '@/lib/utils'
 import type { Task } from '@/lib/types'
 import {SourceBadge} from '@/components/shared/SourceBadge'
-import {taskDataRows,taskDataHours,COLLECTION_MODES} from '@/lib/data-domain.mjs'
+import {taskDataRows,taskDataHours,COLLECTION_MODES,resolveDemandSources} from '@/lib/data-domain.mjs'
 import {useWorkbench} from '@/lib/workbench'
 
 interface TaskTableProps {
@@ -38,7 +38,7 @@ export function TaskTable({ tasks, onTaskClick, loading, mode='all', platform='a
   const columns = useMemo<ColumnDef<TableTask>[]>(
     () => [
       {accessorKey:'sources',header:'采集方',cell:({row})=><div className="flex flex-wrap gap-1">{row.original.sources.map(s=><SourceBadge key={s} source={s} showIcon={false}/>)}</div>,enableSorting:false,size:130},
-      {id:'demand',header:'需求来源',cell:({row})=><div className="max-w-48 text-xs break-all" title={row.original.demand_sources?.map(s=>s.file).join('\n')}>{row.original.demand_sources?.some(s=>s.name)?row.original.demand_sources.filter(s=>s.name).map(s=>s.name).join(' / '):'需求方未标注'}<p className="text-gray-500 mt-1">{row.original.demand_sources?.length||0} 个来源文件/引用</p></div>,enableSorting:false,size:160},
+      {id:'demand',header:'需求来源',cell:({row})=>{const sources=resolveDemandSources(row.original);return <div className="max-w-48 text-xs break-all" title={sources.map(s=>s.file).join('\n')}>{[...new Set(sources.map(s=>s.name).filter(Boolean))].join(' / ')}{sources.some(s=>s.defaulted)&&<p className="text-gray-500">默认采集方</p>}<p className="text-gray-500 mt-1">{row.original.demand_sources?.length||0} 个来源文件/引用</p></div>},enableSorting:false,size:160},
       {
         accessorKey: 'code',
         header: '内部标识',

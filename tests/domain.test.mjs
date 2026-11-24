@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {datasetIdentity,selectRecords,taskDataRows,taskDataHours,knownEnglishNames,inventorySummaryHours} from '../src/lib/data-domain.mjs'
+import {datasetIdentity,selectRecords,taskDataRows,taskDataHours,knownEnglishNames,inventorySummaryHours,groupDatasets,resolveDemandSources} from '../src/lib/data-domain.mjs'
 const record=(id,repo,platform,hours)=>({id,repo_id:repo,platform,duration:{total_hours:hours},episodes:10,total_frames:100})
 test('prefixes distinguish UMI head view and taccap without head display',()=>{
   assert.equal(datasetIdentity(record('a','TacVerse/xtac-umi-g1-arrange-desk-items-260916','huggingface',1)).collection_mode,'xtac-umi-g1')
@@ -68,4 +68,28 @@ test('reviewed alias and canonical records form one group, prefer canonical publ
   const rows=taskDataRows(task,records)
   assert.equal(rows.length,1);assert.equal(rows[0].english_name,'insert-locating-pin')
   assert.equal(rows[0].hours,3);assert.deepEqual(rows[0].dataset_ids,['base']);assert.equal(rows[0].source_count,3)
+})
+test('same Chinese name aggregates multiple English sources, with independent head-display mode filters',()=>{
+  const dataset=(id,repo,platform,hours,extra={})=>({...record(id,repo,platform,hours),name:repo.split('/').at(-1),related_tasks:['task'],...extra})
+  const records=[dataset('summary-a','paper-stack','inventory',4.4,{name:'整理打印纸堆',collection_type:'不带头显'}),dataset('summary-b','papers-stack','inventory',2.2,{name:'整理打印纸堆',collection_type:'不带头显'}),
+    dataset('pub-a','TacVerse/taccap-g1-paper-stack','huggingface',4.4),dataset('raw-a','TacVerse/taccap-g1-paper-stack-261101','huggingface',3),dataset('pub-b','TacVerse/taccap-g1-papers-stack','huggingface',2.2),
+    dataset('summary-head','paper-stack','inventory',1,{name:'整理打印纸堆',collection_type:'带头显'}),dataset('pub-head','TacVerse/xtac-umi-g1-paper-stack','huggingface',1)]
+  const tasks=[{id:'task',name:'整理打印纸堆'}],before=JSON.stringify(records)
+  const groups=groupDatasets(records,tasks,{query:'papers-stack'})
+  assert.equal(groups.length,1);assert.equal(groups[0].records.length,3);assert.equal(groups[0].mode_rows.length,2)
+  assert.equal(Number(groups[0].hours.toFixed(2)),7.6)
+  assert.ok(!groups[0].used_dataset_ids.includes('raw-a'))
+  assert.equal(groupDatasets(records,tasks,{mode:'xtac-umi-g1'})[0].hours,1)
+  assert.equal(Number(groupDatasets(records,tasks,{mode:'taccap-g1'})[0].hours.toFixed(2)),6.6)
+  assert.equal(groupDatasets(records,tasks,{platform:'huggingface'})[0].name,'整理打印纸堆')
+  assert.equal(JSON.stringify(records),before)
+})
+test('demand source defaults follow collectors while explicit requester names and raw fields are preserved',()=>{
+  const task={sources:['qianjue','boden'],demand_sources:[{name:'',file:'request.xlsx',description:'任务源文件'}]},before=JSON.stringify(task)
+  assert.equal(resolveDemandSources(task)[0].name,'千觉 / 博登');assert.equal(resolveDemandSources(task)[0].defaulted,true)
+  task.sources=['xinyi'];assert.equal(resolveDemandSources(task)[0].name,'星依智能')
+  task.sources=['qianjue','boden'];assert.equal(JSON.stringify(task),before)
+  assert.equal(resolveDemandSources({...task,demand_sources:[{name:'研发组'}]})[0].name,'研发组')
+  assert.deepEqual(resolveDemandSources({...task,demand_sources:[{name:'',file:'reference.xlsx'},{name:'研发组'}]}).map(s=>s.name).filter(Boolean),['研发组'])
+  assert.equal(resolveDemandSources({sources:['boden'],demand_sources:[]})[0].name,'博登')
 })

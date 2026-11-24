@@ -108,6 +108,56 @@ export function inventorySummaryHours(datasets) {
   }
   return [...groups.values()].reduce((sum,d)=>sum+(d.duration?.total_hours||0),0)
 }
+export function resolveDemandSources(task) {
+  const labels={qianjue:'千觉',xinyi:'星依智能',boden:'博登',custom:'自定义',inventory:'存量记录'}
+  const collector=(task.sources||[task.source]).filter(Boolean).map(source=>labels[source]||source).join(' / ')
+  const sources=task.demand_sources?.length?task.demand_sources:[{name:'',file:'',reference:'',description:'',url:''}]
+  const explicit=sources.some(source=>source.name?.trim())
+  return sources.map(source=>({...source,file:source.file||'',reference:source.reference||'',description:source.description||'',url:source.url||'',name:source.name?.trim()||(explicit?'':collector||'未标注'),defaulted:!explicit}))
+}
+function sumRows(rows,field) {
+  return rows.length&&rows.every(row=>typeof row[field]==='number'&&Number.isFinite(row[field]))?rows.reduce((sum,row)=>sum+row[field],0):null
+}
+export function groupDatasets(datasets,tasks,{platform='inventory',mode='all',query=''}={}) {
+  const names=knownEnglishNames(datasets,tasks),taskIndex=new Map(tasks.map(task=>[task.id,task]))
+  const identitiesByRecord=new Map(datasets.map(dataset=>[dataset,datasetIdentity(dataset,names)]))
+  const identify=dataset=>identitiesByRecord.get(dataset)
+  const displayName=dataset=>{
+    if(/[\u3400-\u9fff]/.test(dataset.name))return dataset.name
+    const linked=[...new Set((dataset.related_tasks||[]).map(id=>taskIndex.get(id)?.name).filter(Boolean))]
+    return linked.length===1?linked[0]:identify(dataset).english_name||dataset.name
+  }
+  const groups=new Map()
+  for(const record of datasets){
+    if(record.platform!==platform||(mode!=='all'&&identify(record).collection_mode!==mode))continue
+    const name=displayName(record),key=name.normalize('NFKC').replace(/\s+/g,'').toLowerCase()
+    if(!groups.has(key))groups.set(key,{id:key,name,records:[]})
+    groups.get(key).records.push(record)
+  }
+  const result=[]
+  for(const group of groups.values()){
+    const text=[group.name,...group.records.flatMap(d=>[d.name,d.repo_id,d.english_name||'',d.scene_primary||'',...(d.tags?.scene||[]),...(d.tags?.capability||[])])].join(' ').toLowerCase()
+    if(!text.includes(query.toLowerCase().trim()))continue
+    const identities=new Set(group.records.map(d=>{const id=identify(d);return id.collection_mode+'|'+id.english_name}))
+    const members=platform==='inventory'?datasets.filter(d=>group.records.includes(d)||(d.platform!=='inventory'&&identities.has(identify(d).collection_mode+'|'+identify(d).english_name))):group.records
+    const fakeTask={id:group.id,name:group.name,code:'',english_names:group.records.map(d=>identify(d).english_name),related_datasets:members.map(d=>d.id)}
+    let rows=taskDataRows(fakeTask,members,{platform:platform==='inventory'?'all':platform,mode})
+    if(platform==='inventory')rows=rows.map(row=>{
+      if(row.hours!==null)return row
+      const summary=group.records.find(d=>identify(d).collection_mode===row.collection_mode&&identify(d).english_name===row.english_name)
+      return summary?.duration?{...row,hours:summary.duration.total_hours,episodes:null,frames:null,basis:'stock_snapshot',dataset_ids:[summary.id],platforms:[]}:row
+    })
+    const modeGroups=new Map()
+    for(const row of rows){if(!modeGroups.has(row.collection_mode))modeGroups.set(row.collection_mode,[]);modeGroups.get(row.collection_mode).push(row)}
+    const used=[...new Set(rows.flatMap(row=>row.dataset_ids))]
+    const selected=members.filter(d=>used.includes(d.id))
+    result.push({...group,english_names:[...new Set(group.records.map(d=>identify(d).english_name))],collection_modes:[...new Set(group.records.map(d=>identify(d).collection_mode))],
+      related_tasks:[...new Set(group.records.flatMap(d=>d.related_tasks||[]))],member_ids:members.map(d=>d.id),used_dataset_ids:used,
+      rows,hours:sumRows(rows,'hours'),episodes:sumRows(rows,'episodes'),frames:sumRows(rows,'frames'),size_bytes:sumRows(selected,'size_bytes'),
+      mode_rows:[...modeGroups.entries()].map(([collection_mode,rows])=>({collection_mode,mode_label:COLLECTION_MODES[collection_mode],hours:sumRows(rows,'hours'),episodes:sumRows(rows,'episodes'),frames:sumRows(rows,'frames')}))})
+  }
+  return result
+}
 export function enrichSnapshot(snapshot) {
   const datasets=snapshot.datasets
   const names=knownEnglishNames(datasets,snapshot.tasks)

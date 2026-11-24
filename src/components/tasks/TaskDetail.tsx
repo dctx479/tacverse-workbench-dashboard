@@ -7,7 +7,10 @@ import {SourceBadge} from '@/components/shared/SourceBadge'
 import {useEffect,useState} from 'react'
 import {useWorkbench} from '@/lib/workbench'
 import {TaskForm} from '@/components/editor/TaskForm'
-import {taskDataRows,COLLECTION_MODES} from '@/lib/data-domain.mjs'
+import {taskDataRows,COLLECTION_MODES,resolveDemandSources} from '@/lib/data-domain.mjs'
+import type {Dataset} from '@/lib/types'
+import {DatasetDetail} from '@/components/datasets/DatasetDetail'
+import {RelatedDatasetList} from '@/components/datasets/RelatedDatasetList'
 
 interface TaskDetailProps {
   task: Task | null
@@ -21,14 +24,16 @@ interface TaskDetailProps {
 export function TaskDetail({ task: sourceTask, isOpen, onClose }: TaskDetailProps) {
   const {data,editable}=useWorkbench()
   const [editing,setEditing]=useState(false)
+  const [selectedDataset,setSelectedDataset]=useState<Dataset|null>(null)
   useEffect(()=>{
-    if(!isOpen){setEditing(false);return}
-    const listener=(event:KeyboardEvent)=>{if(event.key==='Escape')onClose()}
+    if(!isOpen){setEditing(false);setSelectedDataset(null);return}
+    const listener=(event:KeyboardEvent)=>{if(event.key==='Escape'){if(selectedDataset)setSelectedDataset(null);else onClose()}}
     document.addEventListener('keydown',listener)
     return ()=>document.removeEventListener('keydown',listener)
-  },[isOpen,onClose])
+  },[isOpen,onClose,selectedDataset])
   if (!isOpen || !sourceTask) return null
   const task=data?.tasks.find(t=>t.id===sourceTask.id)||sourceTask
+  if(selectedDataset)return <DatasetDetail dataset={selectedDataset} onClose={()=>setSelectedDataset(null)}/>
 
   const getStatusColor = () => {
     switch (task.status) {
@@ -90,7 +95,7 @@ export function TaskDetail({ task: sourceTask, isOpen, onClose }: TaskDetailProp
               {editable&&<button onClick={()=>setEditing(true)} className="border border-blue-300 text-blue-800 rounded px-4 py-2">编辑这项任务</button>}
               <div className="flex flex-wrap gap-2">{task.sources.map(s=><SourceBadge key={s} source={s}/>)}</div>
               <section><h3 className="font-semibold mb-2">英文数据名与采集模式</h3><p className="text-blue-700 font-mono text-sm break-all">{task.english_names?.join(' / ')||'未关联'}</p>{task.collection_modes?.map(m=><p key={m} className="text-sm">{COLLECTION_MODES[m]} · {m}</p>)}{taskDataRows(task,data?.datasets||[]).map((r,i)=><p key={i} className="text-sm mt-1">{r.english_name} · {r.mode_label} · {r.hours===null?'时长未统计':`${r.hours.toFixed(2)} 小时`}</p>)}</section>
-              <section><h3 className="font-semibold mb-2">需求来源（数据需求方）</h3>{task.demand_sources?.map((s,i)=><div key={i} className="border rounded p-3 text-sm mb-2"><p>{s.name||'需求方未标注'}</p>{/^https?:\/\//.test(s.file)?<a href={s.file} target="_blank" rel="noopener noreferrer" className="text-blue-700 underline break-all">{s.file}</a>:<p className="break-all">{s.file}</p>}<p>{s.reference}</p><p className="whitespace-pre-wrap">{s.description}</p></div>)}</section>
+              <section><h3 className="font-semibold mb-2">需求来源（数据需求方）</h3>{resolveDemandSources(task).map((s,i)=><div key={i} className="border rounded p-3 text-sm mb-2"><p>{s.name}{s.defaulted&&<span className="text-gray-500 ml-2">默认采集方</span>}</p>{/^https?:\/\//.test(s.file)?<a href={s.file} target="_blank" rel="noopener noreferrer" className="text-blue-700 underline break-all">{s.file}</a>:<p className="break-all">{s.file}</p>}<p>{s.reference}</p><p className="whitespace-pre-wrap">{s.description}</p></div>)}</section>
               {/* 基本信息 */}
               <section>
                 <h3 className="text-lg font-semibold text-gray-900 dark:text-gray-100 mb-3">
@@ -202,16 +207,8 @@ export function TaskDetail({ task: sourceTask, isOpen, onClose }: TaskDetailProp
                   <h3 className="text-lg font-semibold text-gray-900 dark:text-gray-100 mb-3">
                     关联数据集
                   </h3>
-                  <div className="space-y-2">
-                    {task.related_datasets.map((dataset, index) => (
-                      <div
-                        key={index}
-                        className="px-3 py-2 bg-gray-50 dark:bg-gray-900/50 rounded text-sm text-gray-900 dark:text-gray-100"
-                      >
-                        {dataset}
-                      </div>
-                    ))}
-                  </div>
+                  <p className="text-sm text-gray-600 mb-3">关联表示任务与数据的对应关系，包括汇总来源、发布库和原始批次。标记“用于统计”的记录参与当前去重统计，其余记录保留追溯；有关联不代表采集目标已达标。</p>
+                  <RelatedDatasetList datasets={(data?.datasets||[]).filter(dataset=>task.related_datasets?.includes(dataset.id))} usedIds={taskDataRows(task,data?.datasets||[]).flatMap(row=>row.dataset_ids)} onSelect={setSelectedDataset}/>
                 </section>
               )}
 

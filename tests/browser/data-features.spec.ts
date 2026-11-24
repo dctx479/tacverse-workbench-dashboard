@@ -27,7 +27,7 @@ test('other letter variants share their main task while original names stay sear
     await expect(page.locator('tbody')).toContainText(slug.replace(/^(xtac-umi-g1-|taccap-g1-)/,'').replace(/-[ab]$/,''))
   }
   await page.goto(`${prefix}/datasets/`)
-  await page.getByLabel('采集类型').selectOption('带头显')
+  await page.getByLabel('采集模式',{exact:true}).selectOption('xtac-umi-g1')
   await page.getByLabel('搜索数据集').fill('clean-test-tube-turn-upside-down')
   const summaries=snapshot.datasets.filter(d=>d.platform==='inventory'&&d.collection_type==='带头显'&&d.repo_id.startsWith('clean-test-tube-turn-upside-down'))
   expect(summaries).toHaveLength(2)
@@ -70,6 +70,7 @@ test('Excel export opens as a real workbook with typed hours and demand/mode fie
   expect(headers).toContain('需求来源文件');expect(headers).toContain('采集模式');expect(headers).toContain('英文数据名')
   expect(sheet.getRow(2).getCell(headers.indexOf('内部标识')).value).toMatch(/^XR-/)
   expect(typeof sheet.getRow(2).getCell(headers.indexOf('数据时长(小时)')).value).toBe('number')
+  expect(sheet.getRow(2).getCell(headers.indexOf('需求方')).value).toBe('千觉')
   const exportedHours=sheet.getRow(2).getCell(headers.indexOf('数据时长(小时)')).value as number
   const selected=snapshot.datasets.filter(d=>d.platform==='huggingface'&&(/^TacVerse\/xtac-umi-g1-arrange-desk-items-[ab]$/.test(d.repo_id)||d.repo_id==='TacVerse/taccap-g1-arrange-desk-items'))
   expect(exportedHours).toBeCloseTo(selected.reduce((sum,d)=>sum+d.duration!.total_hours,0),6)
