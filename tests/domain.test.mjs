@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {datasetIdentity,selectRecords,taskDataRows,taskDataHours,knownEnglishNames,inventorySummaryHours,groupDatasets,resolveDemandSources} from '../src/lib/data-domain.mjs'
+import {datasetIdentity,selectRecords,taskDataRows,taskDataHours,knownEnglishNames,inventorySummaryHours,groupDatasets,resolveDemandSources,groupDatasetBindings} from '../src/lib/data-domain.mjs'
 const record=(id,repo,platform,hours)=>({id,repo_id:repo,platform,duration:{total_hours:hours},episodes:10,total_frames:100})
 test('prefixes distinguish UMI head view and taccap without head display',()=>{
   assert.equal(datasetIdentity(record('a','TacVerse/xtac-umi-g1-arrange-desk-items-260916','huggingface',1)).collection_mode,'xtac-umi-g1')
@@ -92,4 +92,15 @@ test('demand source defaults follow collectors while explicit requester names an
   assert.equal(resolveDemandSources({...task,demand_sources:[{name:'研发组'}]})[0].name,'研发组')
   assert.deepEqual(resolveDemandSources({...task,demand_sources:[{name:'',file:'reference.xlsx'},{name:'研发组'}]}).map(s=>s.name).filter(Boolean),['研发组'])
   assert.equal(resolveDemandSources({sources:['boden'],demand_sources:[]})[0].name,'博登')
+})
+test('one logical dataset presents multiple source bindings and purposes without duplicate titles or statistics',()=>{
+  const pub=record('pub','TacVerse/taccap-g1-add-cucumber-slices-to-petri-dish','huggingface',1.61)
+  const summary={...record('summary','add-cucumber-slices-to-petri-dish','inventory',1.61),collection_type:'不带头显'}
+  const batch=record('batch','TacVerse/taccap-g1-add-cucumber-slices-to-petri-dish-0713','huggingface',1.63)
+  const groups=groupDatasetBindings([pub,summary,batch,pub],['pub'])
+  assert.equal(groups.length,1);assert.equal(groups[0].records.length,3)
+  assert.equal(groups[0].hours,1.61);assert.equal(groups[0].primary_id,'pub')
+  assert.deepEqual(new Set(groups[0].purposes),new Set(['用于统计','汇总来源记录','来源追溯']))
+  const head=record('head','TacVerse/xtac-umi-g1-add-cucumber-slices-to-petri-dish','huggingface',2)
+  assert.equal(groupDatasetBindings([pub,head],['pub','head']).length,2)
 })

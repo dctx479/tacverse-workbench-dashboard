@@ -115,6 +115,26 @@ export function resolveDemandSources(task) {
   const explicit=sources.some(source=>source.name?.trim())
   return sources.map(source=>({...source,file:source.file||'',reference:source.reference||'',description:source.description||'',url:source.url||'',name:source.name?.trim()||(explicit?'':collector||'未标注'),defaulted:!explicit}))
 }
+export function groupDatasetBindings(datasets,usedIds=[]) {
+  const records=[...new Map(datasets.map(dataset=>[dataset.id,dataset])).values()]
+  const names=knownEnglishNames(records),used=new Set(usedIds),groups=new Map()
+  for(const dataset of records){
+    const identity=datasetIdentity(dataset,names),key=identity.collection_mode+'|'+identity.english_name
+    if(!groups.has(key))groups.set(key,{id:key,english_name:identity.english_name,collection_mode:identity.collection_mode,records:[]})
+    groups.get(key).records.push(dataset)
+  }
+  return [...groups.values()].map(group=>{
+    const selected=group.records.filter(dataset=>used.has(dataset.id)),purposes=new Set()
+    for(const dataset of group.records){
+      if(used.has(dataset.id))purposes.add('用于统计')
+      if(dataset.platform==='inventory')purposes.add('汇总来源记录')
+      else if(!used.has(dataset.id))purposes.add('来源追溯')
+    }
+    return {...group,primary_id:(selected[0]||group.records[0]).id,used_ids:selected.map(dataset=>dataset.id),
+      platforms:[...new Set(group.records.map(dataset=>dataset.platform))],purposes:[...purposes],
+      hours:sumKnown(selected,'hours'),episodes:sumKnown(selected,'episodes')}
+  }).sort((a,b)=>Number(b.used_ids.length>0)-Number(a.used_ids.length>0))
+}
 function sumRows(rows,field) {
   return rows.length&&rows.every(row=>typeof row[field]==='number'&&Number.isFinite(row[field]))?rows.reduce((sum,row)=>sum+row[field],0):null
 }

@@ -7,7 +7,7 @@ import {SourceBadge} from '@/components/shared/SourceBadge'
 import {useEffect,useState} from 'react'
 import {useWorkbench} from '@/lib/workbench'
 import {TaskForm} from '@/components/editor/TaskForm'
-import {taskDataRows,COLLECTION_MODES,resolveDemandSources} from '@/lib/data-domain.mjs'
+import {taskDataRows,resolveDemandSources} from '@/lib/data-domain.mjs'
 import type {Dataset} from '@/lib/types'
 import {DatasetDetail} from '@/components/datasets/DatasetDetail'
 import {RelatedDatasetList} from '@/components/datasets/RelatedDatasetList'
@@ -34,6 +34,8 @@ export function TaskDetail({ task: sourceTask, isOpen, onClose }: TaskDetailProp
   if (!isOpen || !sourceTask) return null
   const task=data?.tasks.find(t=>t.id===sourceTask.id)||sourceTask
   if(selectedDataset)return <DatasetDetail dataset={selectedDataset} onClose={()=>setSelectedDataset(null)}/>
+  const related=(data?.datasets||[]).filter(dataset=>task.related_datasets?.includes(dataset.id))
+  const pendingNames=(task.english_names||[]).filter(name=>!related.some(dataset=>dataset.english_name===name))
 
   const getStatusColor = () => {
     switch (task.status) {
@@ -94,7 +96,7 @@ export function TaskDetail({ task: sourceTask, isOpen, onClose }: TaskDetailProp
             <div className="p-6 space-y-6">
               {editable&&<button onClick={()=>setEditing(true)} className="border border-blue-300 text-blue-800 rounded px-4 py-2">编辑这项任务</button>}
               <div className="flex flex-wrap gap-2">{task.sources.map(s=><SourceBadge key={s} source={s}/>)}</div>
-              <section><h3 className="font-semibold mb-2">英文数据名与采集模式</h3><p className="text-blue-700 font-mono text-sm break-all">{task.english_names?.join(' / ')||'未关联'}</p>{task.collection_modes?.map(m=><p key={m} className="text-sm">{COLLECTION_MODES[m]} · {m}</p>)}{taskDataRows(task,data?.datasets||[]).map((r,i)=><p key={i} className="text-sm mt-1">{r.english_name} · {r.mode_label} · {r.hours===null?'时长未统计':`${r.hours.toFixed(2)} 小时`}</p>)}</section>
+              {pendingNames.length>0&&<section><h3 className="font-semibold mb-2">待匹配英文数据名</h3><p className="text-blue-700 font-mono text-sm break-all">{pendingNames.join(' / ')}</p></section>}
               <section><h3 className="font-semibold mb-2">需求来源（数据需求方）</h3>{resolveDemandSources(task).map((s,i)=><div key={i} className="border rounded p-3 text-sm mb-2"><p>{s.name}{s.defaulted&&<span className="text-gray-500 ml-2">默认采集方</span>}</p>{/^https?:\/\//.test(s.file)?<a href={s.file} target="_blank" rel="noopener noreferrer" className="text-blue-700 underline break-all">{s.file}</a>:<p className="break-all">{s.file}</p>}<p>{s.reference}</p><p className="whitespace-pre-wrap">{s.description}</p></div>)}</section>
               {/* 基本信息 */}
               <section>
@@ -208,7 +210,7 @@ export function TaskDetail({ task: sourceTask, isOpen, onClose }: TaskDetailProp
                     关联数据集
                   </h3>
                   <p className="text-sm text-gray-600 mb-3">关联表示任务与数据的对应关系，包括汇总来源、发布库和原始批次。标记“用于统计”的记录参与当前去重统计，其余记录保留追溯；有关联不代表采集目标已达标。</p>
-                  <RelatedDatasetList datasets={(data?.datasets||[]).filter(dataset=>task.related_datasets?.includes(dataset.id))} usedIds={taskDataRows(task,data?.datasets||[]).flatMap(row=>row.dataset_ids)} onSelect={setSelectedDataset}/>
+                  <RelatedDatasetList datasets={related} usedIds={taskDataRows(task,data?.datasets||[]).flatMap(row=>row.dataset_ids)} onSelect={setSelectedDataset}/>
                 </section>
               )}
 
