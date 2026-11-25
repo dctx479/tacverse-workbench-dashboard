@@ -1,3 +1,4 @@
+import {hideSourceFilePaths,sourceFileName} from './source-files.mjs'
 export const COLLECTION_MODES = {
   'xtac-umi-g1': '带头显',
   'taccap-g1': '不带头显',
@@ -126,7 +127,11 @@ export function resolveDemandSources(task) {
   const selected=selectTaskDemandSources(task)
   const sources=selected.length?selected:[{name:'',file:'',reference:'',description:'',url:''}]
   const explicit=sources.some(source=>source.name?.trim())
-  return sources.map(source=>({...source,file:source.file||'',reference:source.reference||'',description:source.description||'',url:source.url||'',name:source.name?.trim()||(explicit?'':collector||'未标注'),defaulted:!explicit}))
+  return sources.map(source=>({...source,file:sourceFileName(source.file),reference:source.reference||'',description:source.description||'',url:/^https?:\/\//i.test(source.url||'')?source.url:'',name:source.name?.trim()||(explicit?'':collector||'未标注'),defaulted:!explicit}))
+}
+export function datasetRecordType(dataset) {
+  const identity=datasetIdentity(dataset)
+  return dataset.platform==='inventory'?'历史表记录':identity.batch?'采集批次':identity.source_english_name?'发布分库':'发布汇总'
 }
 export function groupDatasetBindings(datasets,usedIds=[]) {
   const records=[...new Map(datasets.map(dataset=>[dataset.id,dataset])).values()]
@@ -139,12 +144,12 @@ export function groupDatasetBindings(datasets,usedIds=[]) {
   return [...groups.values()].map(group=>{
     const selected=group.records.filter(dataset=>used.has(dataset.id)),purposes=new Set()
     for(const dataset of group.records){
-      if(used.has(dataset.id))purposes.add('用于统计')
-      if(dataset.platform==='inventory')purposes.add('汇总来源记录')
-      else if(!used.has(dataset.id))purposes.add('来源追溯')
+      if(used.has(dataset.id))purposes.add('计入统计')
+      if(dataset.platform==='inventory')purposes.add('历史表记录')
+      else if(!used.has(dataset.id))purposes.add('仅供追溯')
     }
     return {...group,primary_id:(selected[0]||group.records[0]).id,used_ids:selected.map(dataset=>dataset.id),
-      platforms:[...new Set(group.records.map(dataset=>dataset.platform))],purposes:[...purposes],
+      platforms:[...new Set(group.records.filter(dataset=>dataset.platform!=='inventory').map(dataset=>dataset.platform))],purposes:[...purposes],
       hours:sumKnown(selected,'hours'),episodes:sumKnown(selected,'episodes')}
   }).sort((a,b)=>Number(b.used_ids.length>0)-Number(a.used_ids.length>0))
 }
@@ -250,7 +255,9 @@ export function enrichSnapshot(snapshot) {
     task.collection_modes=[...new Set(datasets.filter(d=>task.related_datasets?.includes(d.id)).map(d=>d.collection_mode))]
     task.demand_sources=task.demand_sources||[...new Map(task.provenance.map(p=>{
       const file=p.details?.['来源文件']||p.file
-      return [file,{name:'',file,reference:`${p.sheet} / ${p.row}`,description:'任务源文件',url:''}]
+      const sheet=p.details?.['来源文件']?(p.details['来源工作表']||p.sheet):p.sheet
+      const row=p.details?.['来源文件']?(p.details['来源行号']||p.row):p.row
+      return [file,{name:'',file,reference:`${sheet} / ${row}`,description:'任务源文件',url:''}]
     })).values()]
     task.demand_source_candidates=[...new Map([...(task.demand_source_candidates||[]),...task.demand_sources].map(source=>[JSON.stringify(source),source])).values()]
     task.demand_sources=selectTaskDemandSources(task)
@@ -273,5 +280,5 @@ export function enrichSnapshot(snapshot) {
   snapshot.metadata.statistics.coverage_rate=Number((snapshot.tasks.length?snapshot.metadata.statistics.total_mappings/snapshot.tasks.length*100:0).toFixed(2))
   snapshot.metadata.statistics.source_counts={}
   for(const task of snapshot.tasks)for(const source of task.sources)snapshot.metadata.statistics.source_counts[source]=(snapshot.metadata.statistics.source_counts[source]||0)+1
-  return snapshot
+  return hideSourceFilePaths(snapshot)
 }

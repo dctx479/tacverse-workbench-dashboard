@@ -11,6 +11,7 @@ import {taskDataRows,resolveDemandSources} from '@/lib/data-domain.mjs'
 import type {Dataset} from '@/lib/types'
 import {DatasetDetail} from '@/components/datasets/DatasetDetail'
 import {RelatedDatasetList} from '@/components/datasets/RelatedDatasetList'
+import {sourceFileName} from '@/lib/source-files.mjs'
 
 interface TaskDetailProps {
   task: Task | null
@@ -97,7 +98,7 @@ export function TaskDetail({ task: sourceTask, isOpen, onClose }: TaskDetailProp
               {editable&&<button onClick={()=>setEditing(true)} className="border border-blue-300 text-blue-800 rounded px-4 py-2">编辑这项任务</button>}
               <div className="flex flex-wrap gap-2">{task.sources.map(s=><SourceBadge key={s} source={s}/>)}</div>
               {pendingNames.length>0&&<section><h3 className="font-semibold mb-2">待匹配英文数据名</h3><p className="text-blue-700 font-mono text-sm break-all">{pendingNames.join(' / ')}</p></section>}
-              <section><h3 className="font-semibold mb-2">需求来源（数据需求方）</h3>{resolveDemandSources(task).map((s,i)=><div key={i} className="border rounded p-3 text-sm mb-2"><p>{s.name}{s.defaulted&&<span className="text-gray-500 ml-2">默认采集方</span>}</p>{/^https?:\/\//.test(s.file)?<a href={s.file} target="_blank" rel="noopener noreferrer" className="text-blue-700 underline break-all">{s.file}</a>:<p className="break-all">{s.file}</p>}<p>{s.reference}</p><p className="whitespace-pre-wrap">{s.description}</p></div>)}</section>
+              <section><h3 className="font-semibold mb-2">需求来源（数据需求方）</h3>{resolveDemandSources(task).map((s,i)=><div key={i} className="border rounded p-3 text-sm mb-2"><p>{s.name}{s.defaulted&&<span className="text-gray-500 ml-2">默认采集方</span>}</p><p className="break-words mt-2">需求文件：{s.file||'未绑定'}</p>{s.reference&&<p className="text-gray-500">文件内位置：{s.reference}</p>}{s.description&&<p className="whitespace-pre-wrap">{s.description}</p>}</div>)}</section>
               {/* 基本信息 */}
               <section>
                 <h3 className="text-lg font-semibold text-gray-900 dark:text-gray-100 mb-3">
@@ -176,13 +177,13 @@ export function TaskDetail({ task: sourceTask, isOpen, onClose }: TaskDetailProp
               </section>
 
               {/* 关联数据集 */}
-              <details><summary className="cursor-pointer font-semibold">历史来源与原始任务记录（{task.provenance.length} 条）</summary><div className="space-y-3 mt-3">{task.provenance.map((p,i)=><div key={i} className="p-3 border rounded text-sm"><p className="font-semibold">{p.original_name} · {p.original_code}</p><p className="text-gray-600 break-all">{p.file} / {p.sheet} / 第 {p.row} 行</p>{Object.entries(p.details).filter(([,v])=>v).map(([k,v])=><p key={k} className="whitespace-pre-wrap mt-1"><span className="text-gray-500">{k}：</span>{v}</p>)}</div>)}</div></details>
+              <details><summary className="cursor-pointer font-semibold">历史来源与原始任务记录（{task.provenance.length} 条）</summary><div className="space-y-3 mt-3">{task.provenance.map((p,i)=><div key={i} className="p-3 border rounded text-sm"><p className="font-semibold">{p.original_name} · {p.original_code}</p><p className="text-gray-600 break-words">{sourceFileName(p.file)} / {p.sheet} / 第 {p.row} 行</p>{Object.entries(p.details).filter(([,v])=>v).map(([k,v])=><p key={k} className="whitespace-pre-wrap mt-1"><span className="text-gray-500">{k}：</span>{k==='来源文件'?sourceFileName(v):v}</p>)}</div>)}</div></details>
               {task.related_datasets && task.related_datasets.length > 0 && (
                 <section>
                   <h3 className="text-lg font-semibold text-gray-900 dark:text-gray-100 mb-3">
                     关联数据集
                   </h3>
-                  <p className="text-sm text-gray-600 mb-3">关联表示任务与数据的对应关系，包括汇总来源、发布库和原始批次。标记“用于统计”的记录参与当前去重统计，其余记录保留追溯；有关联不代表采集目标已达标。</p>
+                  <p className="text-sm text-gray-600 mb-3">按英文数据名与采集模式归为一个数据项。HF / ModelScope 提供平台记录，历史汇总表提供统计凭据；这些记录与任务需求来源分别管理。“计入统计”表示当前采用的记录，有关联不代表采集目标已达标。</p>
                   <RelatedDatasetList datasets={related} usedIds={taskDataRows(task,data?.datasets||[]).flatMap(row=>row.dataset_ids)} onSelect={setSelectedDataset}/>
                 </section>
               )}

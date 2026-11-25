@@ -3,6 +3,7 @@ import fs from 'node:fs/promises'
 import path from 'node:path'
 import { randomUUID } from 'node:crypto'
 import { applyEdits, combineEdits, digest, editSummary, emptyEdits } from './editor-core.mjs'
+import {hideSourceFilePaths} from '../src/lib/source-files.mjs'
 
 export async function startEditor({ root, port = 0, mode = 'development' }) {
   if (mode !== 'development') throw new Error('正式展示模式不提供编辑服务')
@@ -30,8 +31,8 @@ export async function startEditor({ root, port = 0, mode = 'development' }) {
       draft_count: stale ? Object.values(draft.edits).filter(v => v && typeof v === 'object').reduce((n, v) => n + Object.keys(v).length, 0) : summary.changes.length,
       base, draft, approved_file: 'data/overrides/editor.json' }
   }
-  const output = s => ({ snapshot: s.snapshot, revision: s.revision, base_revision: s.base_revision,
-    stale: s.stale, draft_count: s.draft_count, changes: s.changes, approved_file: s.approved_file })
+  const output = s => hideSourceFilePaths(structuredClone({ snapshot: s.snapshot, revision: s.revision, base_revision: s.base_revision,
+    stale: s.stale, draft_count: s.draft_count, changes: s.changes, approved_file: s.approved_file }))
   let queue = Promise.resolve()
   const server = http.createServer((request, response) => {
     const send = (status, value) => {
@@ -78,7 +79,7 @@ export async function startEditor({ root, port = 0, mode = 'development' }) {
       }
       if (!current.changes.length) return send(400, { error: '没有需要写入的变更' })
       const previousApproved = await readJSON(approvedPath, null)
-      const approved = combineEdits(previousApproved || emptyEdits(), current.draft.edits)
+      const approved = hideSourceFilePaths(combineEdits(previousApproved || emptyEdits(), current.draft.edits))
       const snapshot = applyEdits(current.base, current.draft.edits)
       snapshot.metadata.editor = { source: 'data/overrides/editor.json', sha256: digest(JSON.stringify(approved,null,2)+'\n'), approved_at: new Date().toISOString() }
       snapshot.metadata.generated_at = snapshot.metadata.editor.approved_at

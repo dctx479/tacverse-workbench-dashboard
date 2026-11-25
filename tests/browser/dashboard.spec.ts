@@ -11,6 +11,7 @@ test.beforeEach(async({page})=>{await page.addInitScript(()=>localStorage.clear(
 
 test('all routes render real snapshot without JavaScript errors',async({page})=>{
   const errors:string[]=[];page.on('pageerror',e=>errors.push(e.message))
+  page.on('console',message=>{if(message.text().includes('same key'))errors.push(message.text())})
   page.on('response',r=>{if(r.status()>=400)errors.push(`HTTP ${r.status()} ${r.url()}`)})
   for(const [route,title] of [['/','仪表盘总览'],['/tasks/','任务管理'],['/datasets/','数据集统计'],['/mappings/','任务与数据关联'],['/ontology/','本体标签体系'],['/gaps/','缺口分析']]){
     await page.goto(url(route));await expect(page.getByRole('heading',{name:title,exact:true})).toBeVisible()
@@ -58,7 +59,7 @@ test('dataset platform/config filters, unknown size and traceable details',async
   const headGroups=new Map(snapshot.datasets.filter(d=>d.platform==='inventory'&&d.collection_type==='带头显').map(d=>[d.english_name,d.duration?.total_hours||0]))
   await expect(page.getByTestId('dataset-count')).toContainText([...headGroups.values()].reduce((n,h)=>n+h,0).toFixed(2))
   await page.getByTestId('dataset-card').first().click()
-  await page.getByRole('dialog').locator('summary').filter({hasText:'来源与用途'}).first().click()
+  await page.getByRole('dialog').locator('summary').filter({hasText:'展开记录明细'}).first().click()
   await page.getByRole('button',{name:'查看来源记录 arrange-desk-items',exact:true}).click()
   await expect(page.getByRole('dialog')).toContainText('第')
   await page.getByRole('button',{name:'关闭数据集详情'}).click()
@@ -67,7 +68,8 @@ test('dataset platform/config filters, unknown size and traceable details',async
   await expect(page.getByTestId('dataset-count')).toContainText(`${platformCount('modelscope')} 条`)
   await expect(page.getByTestId('dataset-card').first()).toContainText('未统计')
   await page.getByTestId('dataset-card').first().click()
-  await expect(page.getByRole('link',{name:'访问数据平台'}).first()).toHaveAttribute('href',/^https:\/\/modelscope.cn\/datasets\/XenseRobotics\/TacVerse-Raw/)
+  await page.getByRole('dialog').locator('summary').filter({hasText:'展开记录明细'}).first().click()
+  await expect(page.getByRole('link',{name:'打开平台仓库'}).first()).toHaveAttribute('href',/^https:\/\/modelscope.cn\/datasets\/XenseRobotics\/TacVerse-Raw/)
   await page.getByRole('button',{name:'关闭数据聚合详情'}).click()
   await page.getByRole('button',{name:`HuggingFace (${platformCount('huggingface')})`,exact:true}).click();await expect(page.getByTestId('dataset-count')).toContainText(`${platformCount('huggingface')} 条`)
   await page.getByRole('button',{name:'本地 (0)',exact:true}).click();await expect(page.getByText('该来源尚未导入已核验的统计快照')).toBeVisible()

@@ -39,7 +39,16 @@ test('new custom tasks and edits remain idempotent when approved overrides are r
   assert.deepEqual(task.tags.capability,['精密插接'])
   assert.deepEqual(task.tags.custom,['验收'])
   assert.equal(task.notes,'确认后保留')
-  assert.equal(task.source_location.file,'data/overrides/editor.json')
+  assert.equal(task.source_location.file,'editor.json')
+})
+
+test('imported demand file references use the original document sheet and row, while manual references persist',()=>{
+  const imported=structuredClone(base),task=imported.tasks[0],origin=task.provenance[0]
+  delete task.demand_sources
+  const reference=`${origin.details['来源工作表']} / ${origin.details['来源行号']}`
+  assert.equal(applyEdits(imported).tasks[0].demand_sources[0].reference,reference)
+  const edits=emptyEdits();edits.tasks[task.id]={demand_sources:[{file:'需求文件.pdf',reference:'第3页',description:'人工需求'}]}
+  assert.equal(applyEdits(imported,edits).tasks[0].demand_sources[0].reference,'第3页')
 })
 test('immutable statistics and identities, unknown tags, bad sources and dangling links fail',()=>{
   for(const [section,id,value] of [

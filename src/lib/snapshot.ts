@@ -1,4 +1,5 @@
 import type { Task, Dataset, Mapping, Taxonomy } from './types'
+import {hideSourceFilePaths} from './source-files.mjs'
 export interface MatrixData { rows: string[]; columns: string[]; values: (number | string | null)[][] }
 export interface WorkbenchSnapshot {
   schema_version: 2
@@ -40,7 +41,7 @@ export function validateSnapshot(value: unknown): WorkbenchSnapshot {
     const m=d.taxonomy.matrices[name]
     if (!m || !Array.isArray(m.rows) || !Array.isArray(m.columns) || !Array.isArray(m.values) || m.values.length !== m.rows.length || m.values.some(row=>!Array.isArray(row) || row.length!==m.columns.length || row.some(v=>v!==null && v!=='○' && !(typeof v==='number' && Number.isFinite(v) && v>=0)))) invalid()
   }
-  return d
+  return hideSourceFilePaths(d)
 }
 let cached: Promise<WorkbenchSnapshot> | undefined
 export function clearSnapshotCache() { cached = undefined }

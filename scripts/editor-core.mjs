@@ -1,5 +1,6 @@
 import { createHash } from 'node:crypto'
 import {enrichSnapshot} from '../src/lib/data-domain.mjs'
+import {sourceFileName} from '../src/lib/source-files.mjs'
 
 export const emptyEdits = () => ({ version: 1, tasks: {}, datasets: {}, mappings: {}, created_tasks: {} })
 export const digest = value => createHash('sha256').update(typeof value === 'string' ? value : JSON.stringify(value)).digest('hex')
@@ -61,6 +62,7 @@ export function validateTaskPatch(value, snapshot, existing) {
     if(!Array.isArray(value.demand_sources)||value.demand_sources.length>50)fail('需求来源格式错误')
     result.demand_sources=value.demand_sources.map(v=>{fields(v,['name','file','reference','description','url'],'需求来源');return Object.fromEntries(['name','file','reference','description','url'].map(k=>[k,text(v[k]??'',k)]))})
     if(!multiple&&(result.demand_sources.length>1||result.demand_sources.some(source=>source.file.split(/\r?\n/).filter(file=>file.trim()).length>1)))fail('未允许多来源，每个任务只能有一个需求来源文件或引用')
+    result.demand_sources=result.demand_sources.map(source=>({...source,file:sourceFileName(source.file),url:/^https?:\/\//i.test(source.url)?source.url:''}))
   }
   return result
 }

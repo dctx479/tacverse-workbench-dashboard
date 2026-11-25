@@ -3,6 +3,7 @@ import {useState} from 'react'
 import {useWorkbench} from '@/lib/workbench'
 import {getSourceName,getTaskStatusText} from '@/lib/utils'
 import type {Task,TaskSource,TaskStatus,PriorityLevel} from '@/lib/types'
+import {sourceFileName,sourceFileOptions} from '@/lib/source-files.mjs'
 
 export function TaskForm({task,onClose}:{task:Task|null;onClose:()=>void}){
   const {data,saveChange,saving,editError}=useWorkbench()
@@ -12,10 +13,12 @@ export function TaskForm({task,onClose}:{task:Task|null;onClose:()=>void}){
   const [primary,setPrimary]=useState(task?.scene_primary||''),[secondary,setSecondary]=useState(task?.scene_secondary||'')
   const [config,setConfig]=useState(task?.config||''),[notes,setNotes]=useState(task?.notes||''),[priority,setPriority]=useState(task?.priority||'')
   const [english,setEnglish]=useState(task?.english_names?.join('\n')||'')
-  const [demands,setDemands]=useState(task?.demand_sources||[])
+  const [demands,setDemands]=useState((task?.demand_sources||[]).map(source=>({...source,file:sourceFileName(source.file)})))
   const [scene,setScene]=useState(task?.tags.scene_domain||''),[capabilities,setCapabilities]=useState(task?.tags.capability||[]),[objects,setObjects]=useState(task?.tags.object||[]),[custom,setCustom]=useState(task?.tags.custom.join('\n')||'')
   if(!data)return null
   const inputClass='border rounded-lg p-2 w-full bg-white'
+  const fileOptions=[...new Set([...sourceFileOptions(data,task),...demands.map(source=>source.file).filter(Boolean)])]
+  const bindFile=(index:number,file:string)=>setDemands(demands.map((source,i)=>i===index?{...source,file:sourceFileName(file),reference:'',url:''}:source))
   const save=async()=>{
     const names=english.split('\n').map(v=>v.trim()).filter(Boolean)
     const values={name,status,sources,allow_multiple_sources:multiple,scene_primary:primary,scene_secondary:secondary,config,notes,priority:priority?priority as PriorityLevel:null,
@@ -31,7 +34,20 @@ export function TaskForm({task,onClose}:{task:Task|null;onClose:()=>void}){
     <p className="text-sm text-gray-600">需求来源未填写时默认使用采集方：{sources.map(getSourceName).join(' / ')}。填写需求方名称后优先采用填写值。</p>
     <label className="flex items-center gap-2"><input aria-label="允许本任务多来源" type="checkbox" checked={multiple} onChange={e=>{setMultiple(e.target.checked);if(!e.target.checked)setSources(sources.slice(0,1))}}/>允许本任务多来源（需明确确认）</label>
     <p className="text-sm text-gray-600">默认只允许一个采集方、一个需求来源；历史文件保留溯源。多来源许可保存后会进入变更预览。</p>
-    <fieldset className="border rounded-lg p-3 space-y-3"><legend>需求来源（独立于数据采集方）</legend>{demands.map((d,i)=><div key={i} className="border rounded p-3 space-y-2"><input aria-label={`需求方${i+1}`} placeholder="需求方名称，留空使用采集方" value={d.name} onChange={e=>setDemands(demands.map((v,n)=>n===i?{...v,name:e.target.value}:v))} className={inputClass}/><input aria-label={`需求来源文件${i+1}`} placeholder="来源文件名、链接或本地路径" value={d.file} onChange={e=>setDemands(demands.map((v,n)=>n===i?{...v,file:e.target.value}:v))} className={inputClass}/><input aria-label={`需求来源说明${i+1}`} placeholder="来源说明或需求背景" value={d.description} onChange={e=>setDemands(demands.map((v,n)=>n===i?{...v,description:e.target.value}:v))} className={inputClass}/><button type="button" className="text-red-700 text-sm" onClick={()=>setDemands(demands.filter((_,n)=>n!==i))}>移除这条需求来源</button></div>)}<button type="button" disabled={!multiple&&demands.length>=1} onClick={()=>setDemands([...demands,{name:'',file:'',reference:'',description:'',url:''}])} className="border rounded px-3 py-2">添加需求来源</button></fieldset>
+    <fieldset className="border rounded-lg p-3 space-y-3">
+      <legend>需求来源（需求方与凭据文件）</legend>
+      <p className="text-sm text-gray-600">绑定文件用于说明任务需求从哪里来。仅保存文件名，原路径与文件内容留在本机。</p>
+      {demands.map((d,i)=><div key={i} className="border rounded p-3 space-y-2">
+        <input aria-label={`需求方${i+1}`} placeholder="需求方名称，留空使用采集方" value={d.name} onChange={e=>setDemands(demands.map((v,n)=>n===i?{...v,name:e.target.value}:v))} className={inputClass}/>
+        <label className="block text-sm">绑定已导入文件<select aria-label={`需求来源文件${i+1}`} value={d.file} onChange={e=>bindFile(i,e.target.value)} className={inputClass}><option value="">未绑定文件</option>{fileOptions.map(file=><option key={file} value={file}>{file}</option>)}</select></label>
+        <label className="block text-sm">或选择本机文件<input aria-label={`选择本机需求文件${i+1}`} type="file" onChange={e=>{const file=e.target.files?.[0];if(file)bindFile(i,file.name);e.target.value=''}} className="block mt-1 max-w-full"/></label>
+        {d.file&&<p className="text-sm text-blue-700 break-words" data-testid="bound-demand-file">已绑定：{d.file}</p>}
+        <input aria-label={`需求文件位置说明${i+1}`} placeholder="工作表、任务编号或页码（可选）" value={d.reference} onChange={e=>setDemands(demands.map((v,n)=>n===i?{...v,reference:e.target.value}:v))} className={inputClass}/>
+        <input aria-label={`需求来源说明${i+1}`} placeholder="来源说明或需求背景（可选）" value={d.description} onChange={e=>setDemands(demands.map((v,n)=>n===i?{...v,description:e.target.value}:v))} className={inputClass}/>
+        <button type="button" className="text-red-700 text-sm" onClick={()=>setDemands(demands.filter((_,n)=>n!==i))}>移除这条需求来源</button>
+      </div>)}
+      <button type="button" disabled={!multiple&&demands.length>=1} onClick={()=>setDemands([...demands,{name:'',file:'',reference:'',description:'',url:''}])} className="border rounded px-3 py-2 disabled:opacity-40">添加需求来源</button>
+    </fieldset>
     <div className="grid sm:grid-cols-2 gap-4"><label>任务状态<select aria-label="编辑任务状态" value={status} onChange={e=>setStatus(e.target.value as TaskStatus)} className={inputClass}>{(['planned','in_progress','completed','failed','merged'] as TaskStatus[]).map(s=><option key={s} value={s}>{getTaskStatusText(s)}</option>)}</select></label><label>优先级<select aria-label="编辑优先级" value={priority} onChange={e=>setPriority(e.target.value)} className={inputClass}><option value="">未标注</option>{['S','A','B','C'].map(p=><option key={p}>{p}</option>)}</select></label></div>
     <fieldset><legend className="mb-2">数据采集方（{multiple?'已允许多选':'单选'}）</legend><div className="flex flex-wrap gap-4">{(['qianjue','xinyi','boden','custom'] as TaskSource[]).map(s=><label key={s} className="flex gap-2 items-center"><input type={multiple?'checkbox':'radio'} name="task-collector" checked={sources.includes(s)} onChange={e=>setSources(multiple?(e.target.checked?[...sources,s]:sources.filter(v=>v!==s)):[s])}/>{getSourceName(s)}</label>)}</div></fieldset>
     <div className="grid sm:grid-cols-2 gap-4"><label>业务主场景<input aria-label="编辑主场景" value={primary} onChange={e=>setPrimary(e.target.value)} className={inputClass}/></label><label>业务次场景<input aria-label="编辑次场景" value={secondary} onChange={e=>setSecondary(e.target.value)} className={inputClass}/></label></div>

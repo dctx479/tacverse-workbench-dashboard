@@ -38,7 +38,7 @@ export function TaskTable({ tasks, onTaskClick, loading, mode='all', platform='a
   const columns = useMemo<ColumnDef<TableTask>[]>(
     () => [
       {accessorKey:'sources',header:'采集方',cell:({row})=><div className="flex flex-wrap gap-1">{row.original.sources.map(s=><SourceBadge key={s} source={s} showIcon={false}/>)}</div>,enableSorting:false,size:140},
-      {id:'demand',header:'需求来源',cell:({row})=>{const sources=resolveDemandSources(row.original);return <div className="text-xs leading-relaxed" title={sources.map(s=>s.file).join('\n')}>{[...new Set(sources.map(s=>s.name).filter(Boolean))].join(' / ')}{sources.some(s=>s.defaulted)&&<p className="text-gray-500">默认采集方</p>}<p className="text-gray-500 mt-1">{row.original.demand_sources?.length||0} 个当前来源</p></div>},enableSorting:false,size:210},
+      {id:'demand',header:'需求来源',cell:({row})=>{const sources=resolveDemandSources(row.original),files=sources.map(s=>s.file).filter(Boolean);return <div className="text-xs leading-relaxed" title={files.join('\n')}>{[...new Set(sources.map(s=>s.name).filter(Boolean))].join(' / ')}{sources.some(s=>s.defaulted)&&<p className="text-gray-500">默认采集方</p>}<p className="text-gray-500 mt-1">{files.length?`已绑定 ${files.length} 个需求文件`:'未绑定需求文件'}</p></div>},enableSorting:false,size:210},
       {
         accessorKey: 'code',
         header: '内部标识',

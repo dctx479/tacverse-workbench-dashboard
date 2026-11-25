@@ -5,7 +5,7 @@
   "overrides": {"exceljs":{"uuid":"^11.1.1"}},
   "scripts": {
     "dev": "node scripts/dev.mjs",
-    "test:editor": "node --test tests/editor-core.test.mjs tests/editor-server.test.mjs tests/domain.test.mjs",
+    "test:editor": "node --test tests/editor-core.test.mjs tests/editor-server.test.mjs tests/domain.test.mjs tests/source-files.test.mjs",
     "build": "next build --webpack",
     "start": "python scripts/serve_export.py",
     "lint": "eslint src",

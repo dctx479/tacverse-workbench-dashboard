@@ -59,7 +59,7 @@ class SnapshotTests(unittest.TestCase):
                 self.assertIsInstance(task['tags'][key], list)
             self.assertIsInstance(task['tags']['scene_domain'], str)
             if task['id'] in self.approved.get('created_tasks',{}):
-                self.assertEqual(task['source_location']['file'],'data/overrides/editor.json')
+                self.assertEqual(task['source_location']['file'],'editor.json')
             else:
                 self.assertGreater(task['source_location']['row'], 0)
 
@@ -81,6 +81,20 @@ class SnapshotTests(unittest.TestCase):
                 self.assertLessEqual(len(task.get('demand_sources',[])),1)
                 self.assertTrue(all(len(source['file'].splitlines())<=1 for source in task.get('demand_sources',[])))
             self.assertLessEqual(set(task['sources']),set(task.get('source_candidates',task['sources'])))
+
+    def test_file_bindings_publish_names_without_source_paths(self):
+        def check(value):
+            if isinstance(value, dict):
+                for key, item in value.items():
+                    if key in ('file', '来源文件', '文件路径', 'source_path') and isinstance(item,str):
+                        self.assertNotIn('\\',item)
+                        self.assertNotIn('/',item)
+                    else:
+                        check(item)
+            elif isinstance(value,list):
+                for item in value:
+                    check(item)
+        check(self.data)
 
     def test_tags_use_individual_authoritative_options(self):
         dims = self.data['taxonomy']['dimensions']

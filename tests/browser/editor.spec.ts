@@ -36,6 +36,10 @@ test('本地面板保存磁盘草稿、预览、确认写入，再清空草稿',
   await page.getByRole('button',{name:'添加需求来源',exact:true}).click()
   const demandInputs=page.locator('input[aria-label^="需求方"]')
   await demandInputs.last().fill('需求单位测试')
+  const localFile=page.getByLabel('选择本机需求文件2',{exact:true})
+  await localFile.setInputFiles({name:'本地需求说明.pdf',mimeType:'application/pdf',buffer:Buffer.from('local document')})
+  await expect(page.getByTestId('bound-demand-file').last()).toHaveText('已绑定：本地需求说明.pdf')
+  await expect(page.getByLabel('需求来源文件2',{exact:true})).toHaveValue('本地需求说明.pdf')
   await page.getByRole('button',{name:'保存任务草稿'}).click();await expect(page.getByRole('dialog')).toHaveCount(0)
   expect(await fs.readFile(publishedPath,'utf8')).toBe(original)
   await page.reload();await page.getByLabel('搜索管理记录').fill('已确认的面板任务名称')
@@ -55,6 +59,7 @@ test('本地面板保存磁盘草稿、预览、确认写入，再清空草稿',
   const approved=JSON.parse(await fs.readFile(path.join(root,'data/overrides/editor.json'),'utf8'))
   expect(approved.tasks[snapshot.tasks[0].id].notes).toBe('本地管理备注测试')
   expect(approved.tasks[snapshot.tasks[0].id].demand_sources.some((d:{name:string})=>d.name==='需求单位测试')).toBe(true)
+  expect(approved.tasks[snapshot.tasks[0].id].demand_sources.find((d:{name:string})=>d.name==='需求单位测试').file).toBe('本地需求说明.pdf')
   const state=await (await request.get(url('/api/editor/state/'))).json()
   expect(state.snapshot.tasks.find((t:{id:string})=>t.id===snapshot.tasks[0].id).name).toBe('已确认的面板任务名称')
   // Restore only this isolated test workspace for the next test.

@@ -71,6 +71,8 @@ test('Excel export opens as a real workbook with typed hours and demand/mode fie
   expect(sheet.getRow(2).getCell(headers.indexOf('内部标识')).value).toMatch(/^XR-/)
   expect(typeof sheet.getRow(2).getCell(headers.indexOf('数据时长(小时)')).value).toBe('number')
   expect(sheet.getRow(2).getCell(headers.indexOf('需求方')).value).toBe('千觉')
+  const file=sheet.getRow(2).getCell(headers.indexOf('需求来源文件')).value as string
+  expect(file).toBeTruthy();expect(file).not.toMatch(/[\\/]/)
   const exportedHours=sheet.getRow(2).getCell(headers.indexOf('数据时长(小时)')).value as number
   const selected=snapshot.datasets.filter(d=>d.platform==='huggingface'&&(/^TacVerse\/xtac-umi-g1-arrange-desk-items-[ab]$/.test(d.repo_id)||d.repo_id==='TacVerse/taccap-g1-arrange-desk-items'))
   expect(exportedHours).toBeCloseTo(selected.reduce((sum,d)=>sum+d.duration!.total_hours,0),6)

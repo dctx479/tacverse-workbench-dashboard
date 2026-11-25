@@ -56,3 +56,21 @@ test('source refresh makes an old draft stale and prevents publication until dis
 test('production mode refuses to start a write service',async()=>{
   await assert.rejects(startEditor({root:process.cwd(),mode:'production'}),/正式展示模式/)
 })
+
+test('legacy and edited file paths stay private in API state, previews and confirmed snapshots',async t=>{
+  const {root,request}=await fixture(t)
+  const raw=JSON.parse(original),id=raw.tasks[0].id
+  raw.tasks[0].demand_sources=[{name:'需求组',file:'C:\\Users\\jay\\private\\原始需求.xlsx',reference:'任务1',description:'',url:'file:///C:/private/原始需求.xlsx'}]
+  raw.tasks[0].provenance[0].details.来源文件='\\\\wsl.localhost\\Ubuntu\\home\\private\\source.xlsx'
+  await fs.writeFile(path.join(root,'public/data/workbench.json'),JSON.stringify(raw))
+  const state=await request('state')
+  assert.equal(state.snapshot.tasks[0].demand_sources[0].file,'原始需求.xlsx')
+  assert.equal(JSON.stringify(state).includes('private'),false)
+  const saved=await request('change',{revision:state.revision,operation:{kind:'task',id,values:{demand_sources:[{name:'需求组',file:'D:\\private\\新需求.xlsx'}]}}})
+  assert.equal(saved.status,200);assert.equal(JSON.stringify(saved).includes('private'),false)
+  const published=await request('publish',{revision:saved.revision});assert.equal(published.status,200)
+  const approved=JSON.parse(await fs.readFile(path.join(root,'data/overrides/editor.json'),'utf8'))
+  assert.equal(approved.tasks[id].demand_sources[0].file,'新需求.xlsx')
+  const publicData=await fs.readFile(path.join(root,'public/data/workbench.json'),'utf8')
+  assert.equal(publicData.includes('private'),false)
+})
