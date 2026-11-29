@@ -25,7 +25,13 @@ NEXT_PUBLIC_AUTH_PASSWORD_HASH=
 NEXT_PUBLIC_BASE_PATH=
 ```
 
-生成哈希可运行下面的命令，将密码通过标准输入提供，不写进命令行参数；输入结束后按 Ctrl+Z、Enter（Windows）或 Ctrl+D（Unix）：
+Windows 下运行下面的命令，隐藏输入密码，并只输出64位哈希；将输出复制到密码配置中：
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File scripts/password-hash.ps1
+```
+
+Unix 下可使用标准输入生成哈希，不把密码放进命令行参数；输入结束后按 Ctrl+D：
 
 ```powershell
 node --input-type=module -e "import {createHash} from 'node:crypto'; let text=''; process.stdin.setEncoding('utf8'); process.stdin.on('data',chunk=>text+=chunk); process.stdin.on('end',()=>console.log(createHash('sha256').update(text.replace(/\r?\n$/,'')).digest('hex')))"
@@ -78,6 +84,8 @@ python scripts/build_snapshot.py --task-root '<任务原表目录>' --stock '<�
 
 在仓库 **Settings → Secrets and variables → Actions** 配置：
 
+仓库已有工作流，直接打开 **Actions** 列表即可；`/actions/new` 是模板选择页面，无需点击 Configure 或新增 Next.js 模板。
+
 | 类型 | 名称 | 用途 |
 | --- | --- | --- |
 | Secret | `HF_TOKEN` | HF 平台访问凭证 |
@@ -85,11 +93,21 @@ python scripts/build_snapshot.py --task-root '<任务原表目录>' --stock '<�
 | Secret | `WORKBENCH_PASSWORD_HASH` | 可选前端密码哈希；未配置时入口关闭 |
 | Variable | `ENABLE_GITHUB_PAGES` | 设为 `true` 才发布 Pages；默认仅构建和验证 |
 
+`HF_TOKEN`、`MS_TOKEN` 和密码哈希在 **Secrets → New repository secret** 添加。`ENABLE_GITHUB_PAGES` 必须在 **Variables → New repository variable** 添加，值为 `true`；同名 Secret 不会被工作流读取。平台凭证使用具有目标数据仓库读取权限的访问令牌。
+
 配置或更换密码 Secret 后，手动运行 **Deploy GitHub Pages** 重新构建即可生效。平台 Secret 在每次刷新时读取；工作流不会自动续期或轮换平台凭证，也不会继承本机登录缓存。
 
 `update-data.yml` 每6小时或手动刷新、校验、提交统计；北京时间计划为02:00、08:00、14:00、20:00，实际执行可能延迟。开启 Pages 后刷新会同步构建并部署。仓库需允许工作流写入默认分支；分支保护需允许对应自动化操作。
 
 开启 Pages 前，在 **Settings → Pages** 将 Source 设为 **GitHub Actions**，并确认账号支持当前仓库可见性下的 Pages。仓库私有不等于 Pages 访问受限；访问策略由 GitHub 托管配置决定。
+
+按顺序完成验证：
+
+1. **Verify dashboard → Run workflow → main**，确认代码、数据、浏览器和静态构建检查通过。
+2. **Deploy GitHub Pages → Run workflow → main**，等待 build 和 deploy 完成，再打开 Pages 地址。
+3. **Refresh HF and ModelScope statistics → Run workflow → main**，确认两平台刷新结果；之后默认每6小时调度。
+
+若运行详情提示 `The job was not started because recent account payments have failed or your spending limit needs to be increased`，任务尚未启动，原因属于账号账单／消费额度，不是代码失败。先检查账号 **Billing & plans**；公开仓库调整或额度恢复后，可在当前默认分支启动新运行验证。历史失败记录不会自动变成成功，无需重复创建工作流。工作流已经声明所需的写入权限，通常不必把仓库默认权限从 Read 改为 Read and write。
 
 ## 静态预览与验证
 
