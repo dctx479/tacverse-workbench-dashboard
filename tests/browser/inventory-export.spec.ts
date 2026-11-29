@@ -32,7 +32,7 @@ for(const basis of ['current','publication'] as const)test(`inventory-format Exc
   await fs.copyFile((await download.path())!,`.cache/inventory-export-qa/${basis}.xlsx`)
   await workbook.xlsx.readFile((await download.path())!)
   expect(download.suggestedFilename()).toContain('TacVerse存量数据汇总表')
-  expect(workbook.worksheets.map(sheet=>sheet.name)).toEqual(sheetNames)
+  expect(workbook.worksheets.map(sheet=>sheet.name)).toEqual([...sheetNames,...(expected.mcap_files.length?['MCAP文件']:[])])
   const sheet=workbook.getWorksheet('场景分类')!
   expect((sheet.getRow(1).values as unknown[]).slice(1)).toEqual(['采集类型','一级场景','二级场景','任务名称','数据集名称','时长(小时)'])
   let count=0
@@ -56,7 +56,7 @@ for(const basis of ['current','publication'] as const)test(`inventory-format Exc
   const average=details.getCell('J2').value as ExcelJS.CellFormulaValue
   expect(average.formula).toContain('*3600/H2')
   expect(Number(average.result)).toBeCloseTo(Number(details.getCell('G2').value)*3600/Number(details.getCell('H2').value),6)
-  expect(details.getRow(1).values).toEqual(expect.arrayContaining(['轨迹数','帧数','平均轨迹时长(秒)','采用仓库']))
+  expect(details.getRow(1).values).toEqual(expect.arrayContaining(['轨迹数','帧数','平均轨迹时长(秒)','采用仓库','数据格式']))
   expect(details.getRow(1).values).not.toEqual(expect.arrayContaining(['原表历史时长(小时)']))
   expect(String(audit.getCell('A5').value)).toContain('忽略其数据量')
   const auditTotal=audit.getRow(audit.rowCount)
@@ -69,6 +69,13 @@ for(const basis of ['current','publication'] as const)test(`inventory-format Exc
   for(const row of details.getRows(2,details.rowCount-1)||[])expect(row.height).toBeLessThanOrEqual(409)
   expect(sources.getRow(1).values).toEqual(expect.arrayContaining(['当前统计采用','原始仓库或英文名','平台链接']))
   sources.eachRow((row,index)=>{if(index>1)expect(['HuggingFace','ModelScope']).toContain(row.getCell(4).value)})
+  if(expected.mcap_files.length){
+    const mcap=workbook.getWorksheet('MCAP文件')!
+    expect(mcap.rowCount).toBe(expected.mcap_files.length+1)
+    expect(mcap.getRow(1).values).toEqual(expect.arrayContaining(['消息数','录制时长(秒)','时长依据','版本']))
+    const keys=(sources.getRow(1).values as string[])
+    sources.eachRow((row,index)=>{if(index>1&&row.getCell(keys.indexOf('数据格式')).value==='MCAP / XHE')expect(row.getCell(keys.indexOf('帧数')).value).toBeNull()})
+  }
   for(const [index,key] of (['scene_capability','capability_object','scene_object'] as const).entries()){
     const exported=workbook.getWorksheet(sheetNames[index+1])!,matrix=snapshot.taxonomy.matrices[key]
     expect(exported.rowCount).toBe(matrix.rows.length+1)

@@ -65,6 +65,15 @@ export type DatasetPlatform = 'huggingface' | 'modelscope' | 'local' | 'inventor
 export type DatasetStatus = 'valid' | 'error' | 'processing' | 'unknown'
 
 export interface Dataset {
+  data_format?:'lerobot'|'mcap'
+  mcap?:{
+    known_seconds:number|null
+    message_count:number|null
+    range_body_bytes:number
+    range_requests:number
+    failed_files:{path:string;error:string}[]
+    files:{path:string;revision:string;size_bytes:number;episode_id:string;duration_ns:number;duration_basis:string;message_count:number;channel_count:number;range_body_bytes:number;range_requests:number;profile:string;metadata_sha256:string;source_sha256?:string;measured_at?:string}[]
+  }
   collector?:TaskSource
   manual_tag_fields?:('scene'|'capability'|'object')[]
   collection_mode?:string
@@ -85,7 +94,7 @@ export interface Dataset {
   layout: string
   status: DatasetStatus
   episodes: number | null
-  total_frames?: number
+  total_frames?: number|null
   duration?: {
     total_seconds: number
     total_hours: number
@@ -110,6 +119,7 @@ export interface Dataset {
     uploader?: string
     catalog_refreshed_at?:string
     stats_fps?:number
+    stats_basis?:string
     stats_source_url?:string
     info_sha256?:string
     last_refresh_status?:string

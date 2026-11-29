@@ -1,6 +1,6 @@
 import {hideSourceFilePaths,sourceFileName,TASK_REFERENCE_FILES} from './source-files.mjs'
 import {companyName,canAssignDataset} from './companies.mjs'
-import {platformMetrics,selectPlatformBatches,sumPlatformMetrics} from './platform-statistics.mjs'
+import {platformMetrics,knownPlatformHours,partialPlatformMetrics,dataFormats,selectPlatformBatches,sumPlatformMetrics} from './platform-statistics.mjs'
 // Reviewed spelling only. Company assignment is validated separately.
 const ENGLISH_NAME_ALIASES={'remove-oring':'remove-o-ring'}
 export const COLLECTION_MODES = {
@@ -53,7 +53,7 @@ export function selectRecords(records,platform='all',knownNames=knownEnglishName
   const candidates=records.filter(d=>['huggingface','modelscope'].includes(d.platform)&&d.metadata?.catalog_listing_status!=='absent'&&(platform==='all'||d.platform===platform))
   const identify=d=>datasetIdentity(d,knownNames)
   const published=candidates.filter(d=>!identify(d).batch)
-  const prefer=items=>items.find(d=>d.platform==='huggingface'&&platformMetrics(d).hours!==null)||items.find(d=>platformMetrics(d).hours!==null)||items[0]
+  const prefer=items=>items.find(d=>d.platform==='huggingface'&&platformMetrics(d).hours!==null)||items.find(d=>platformMetrics(d).hours!==null)||items.find(d=>knownPlatformHours(d)!==null)||items[0]
   if(published.length){
     const canonical=published.filter(d=>!identify(d).source_english_name)
     if(canonical.length)return [prefer(canonical)]
@@ -93,7 +93,7 @@ export function inventoryDataGroups(datasets){
 export function inventoryStatistics(datasets,basis='collection'){
   const rows=inventoryDataGroups(datasets).map(group=>{
     const selection=selectStatisticsRecords(group.records,{basis,names:knownEnglishNames(datasets)})
-    return {...group,...selection,...sumPlatformMetrics(selection.selected),known_hours:selection.selected.reduce((sum,d)=>sum+(platformMetrics(d).hours??0),0)}
+    return {...group,...selection,...sumPlatformMetrics(selection.selected),known_hours:selection.selected.reduce((sum,d)=>sum+(knownPlatformHours(d)??0),0)}
   }).filter(row=>row.selected.length)
   const known=rows.filter(row=>row.hours!==null)
   return {hours:rows.reduce((sum,row)=>sum+row.known_hours,0),items:rows.length,unknown:rows.length-known.length,records:rows.reduce((sum,row)=>sum+row.selected.length,0),issues:rows.flatMap(row=>row.issues),rows}
@@ -120,7 +120,7 @@ export function taskDataRows(task,datasets,{mode='all',platform='all',split=fals
       if(!chosen.length)continue
       rows.push({task_id:task.id,task_name:task.name,task_code:task.code,english_name:identity.english_name,collection_mode:identity.collection_mode,
         mode_label:COLLECTION_MODES[identity.collection_mode],platform:source,
-        platforms:[...new Set(selected.map(d=>d.platform))],...sumPlatformMetrics(chosen),known_hours:chosen.reduce((sum,d)=>sum+(platformMetrics(d).hours??0),0),
+        platforms:[...new Set(selected.map(d=>d.platform))],data_formats:dataFormats(chosen),...sumPlatformMetrics(chosen),...partialPlatformMetrics(chosen),
         dataset_ids:chosen.map(d=>d.id),basis:basis==='publication'?'published':'batches',issues,
         source_count:records.filter(d=>d.platform!=='inventory').length})
     }
@@ -133,17 +133,21 @@ export function taskDataHours(rows) {
 }
 export function taskDataMetrics(rows) {
   const sum=key=>rows.length&&rows.every(row=>typeof row[key]==='number'&&Number.isFinite(row[key]))?rows.reduce((total,row)=>total+row[key],0):null
-  return {hours:taskDataHours(rows),episodes:sum('episodes'),frames:sum('frames'),data_items:rows.length}
+  const partial=Object.fromEntries(['hours','episodes','frames'].flatMap(field=>{
+    const values=rows.map(row=>Object.hasOwn(row,'known_'+field)?row['known_'+field]:row[field]).filter(value=>typeof value==='number'&&Number.isFinite(value))
+    return [['known_'+field,values.length?values.reduce((sum,value)=>sum+value,0):null],['unknown_'+field,rows.reduce((sum,row)=>sum+(row['unknown_'+field]??Number(row[field]===null)),0)]]
+  }))
+  return {hours:taskDataHours(rows),episodes:sum('episodes'),frames:sum('frames'),data_items:rows.length,...partial}
 }
 export function taskCollectionSummary(tasks,datasets,options={}) {
   // Re-select the union of related data once; per-task totals cannot be added
   // because one publication can belong to more than one planning task.
   const combined={id:'summary',name:'',code:'',sources:[...new Set(tasks.flatMap(task=>task.sources||[task.source]))],english_names:[...new Set(tasks.flatMap(task=>task.english_names||[]))],related_datasets:[...new Set(tasks.flatMap(task=>task.related_datasets||[]))]}
   const rows=taskDataRows(combined,datasets,{...options,split:false})
-  const measured=datasets.filter(d=>rows.some(row=>row.dataset_ids.includes(d.id))&&platformMetrics(d).hours!==null)
-  const knownSum=key=>{const known=rows.filter(row=>typeof row[key]==='number'&&Number.isFinite(row[key]));return known.length?known.reduce((total,row)=>total+row[key],0):null}
+  const measured=datasets.filter(d=>rows.some(row=>row.dataset_ids.includes(d.id))&&knownPlatformHours(d)!==null)
+  const knownSum=key=>{const known=rows.map(row=>row['known_'+key]).filter(value=>typeof value==='number'&&Number.isFinite(value));return known.length?known.reduce((total,value)=>total+value,0):null}
   return {task_count:tasks.length,linked_tasks:tasks.filter(task=>task.related_datasets?.length).length,data_items:rows.length,
-    hours:measured.length?measured.reduce((sum,d)=>sum+platformMetrics(d).hours,0):null,episodes:knownSum('episodes'),unknown_hours:rows.filter(row=>row.hours===null).length,unknown_episodes:rows.filter(row=>row.episodes===null).length}
+    hours:measured.length?measured.reduce((sum,d)=>sum+knownPlatformHours(d),0):null,episodes:knownSum('episodes'),unknown_hours:rows.filter(row=>row.hours===null).length,unknown_episodes:rows.filter(row=>row.episodes===null).length}
 }
 export function inventorySummaryHours(datasets) {
   return inventoryStatistics(datasets).hours
@@ -189,7 +193,7 @@ export function groupDatasetBindings(datasets,usedIds=[]) {
     }
     return {...group,primary_id:(selected[0]||group.records[0]).id,used_ids:selected.map(dataset=>dataset.id),
       platforms:[...new Set(group.records.filter(dataset=>dataset.platform!=='inventory').map(dataset=>dataset.platform))],purposes:[...purposes],
-      hours:sumKnown(selected,'hours'),episodes:sumKnown(selected,'episodes')}
+      hours:sumKnown(selected,'hours'),episodes:sumKnown(selected,'episodes'),...partialPlatformMetrics(selected)}
   }).sort((a,b)=>Number(b.used_ids.length>0)-Number(a.used_ids.length>0))
 }
 function sumRows(rows,field) {
@@ -227,7 +231,7 @@ export function groupDatasets(datasets,tasks,{platform='inventory',mode='all',qu
     const selected=members.filter(d=>used.includes(d.id))
     result.push({...group,english_names:[...new Set(group.records.map(d=>identify(d).english_name))],collection_modes:[...new Set(group.records.map(d=>identify(d).collection_mode))],
       related_tasks:[...new Set(group.records.flatMap(d=>d.related_tasks||[]))],member_ids:members.map(d=>d.id),used_dataset_ids:used,
-      rows,hours:sumRows(rows,'hours'),known_hours:rows.reduce((sum,row)=>sum+row.known_hours,0),has_known_hours:selected.some(record=>platformMetrics(record).hours!==null),episodes:sumRows(rows,'episodes'),frames:sumRows(rows,'frames'),size_bytes:sumRows(selected,'size_bytes'),
+      rows,hours:sumRows(rows,'hours'),known_hours:rows.reduce((sum,row)=>sum+(row.known_hours??0),0),data_formats:dataFormats(selected),has_known_hours:selected.some(record=>knownPlatformHours(record)!==null),episodes:sumRows(rows,'episodes'),frames:sumRows(rows,'frames'),...partialPlatformMetrics(selected),size_bytes:sumRows(selected,'size_bytes'),
       mode_rows:[...modeGroups.entries()].map(([collection_mode,rows])=>({collection_mode,mode_label:COLLECTION_MODES[collection_mode],hours:sumRows(rows,'hours'),episodes:sumRows(rows,'episodes'),frames:sumRows(rows,'frames')}))})
   }
   return result

@@ -5,7 +5,12 @@ import assert from 'node:assert/strict'
 const original=JSON.parse(await readFile('out/data/workbench.json','utf8'))
 const compressed=await readFile('out/data/workbench.json.gz')
 assert.deepEqual(JSON.parse(gunzipSync(compressed).toString('utf8')),original,'Compressed snapshot must preserve every source record')
-assert.ok(compressed.length<=500000,'Compressed snapshot must remain under the 500 KB budget')
+// The base catalog keeps its 500 KB budget. Per-file MCAP audit evidence
+// adds bounded identifiers/hashes and measurements; budget 128 bytes per file
+// rather than making a growing, valid catalog fail an unrelated fixed limit.
+const mcapFiles=original.datasets.reduce((sum,dataset)=>sum+(dataset.mcap?.files.length||0),0)
+const snapshotBudget=500000+mcapFiles*128
+assert.ok(compressed.length<=snapshotBudget,`Compressed snapshot exceeds ${snapshotBudget} bytes (500 KB + 128 bytes per MCAP file)`)
 const manifest=JSON.parse(await readFile('.next/routes-manifest.json','utf8'))
 const auth=JSON.parse(await readFile('.next/workbench-auth.json','utf8'))
 const base=manifest.basePath||'',port=Number(process.env.STATIC_TEST_PORT||4174),origin=`http://127.0.0.1:${port}`

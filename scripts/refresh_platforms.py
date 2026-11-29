@@ -18,6 +18,10 @@ import time
 from urllib.error import HTTPError
 from urllib.parse import quote,urlencode
 from urllib.request import Request,urlopen
+try:
+    from mcap_metadata import refresh_modelscope_mcap
+except ImportError:
+    from scripts.mcap_metadata import refresh_modelscope_mcap
 
 class CatalogVisibilityError(ValueError):
     """A large listing reduction cannot establish deletion or complete access."""
@@ -72,7 +76,7 @@ def metadata(info,now):
     frames=info.get('total_frames');episodes=info.get('total_episodes');fps=info.get('fps')
     def number(value):return not isinstance(value,bool) and isinstance(value,(int,float)) and math.isfinite(value)
     if not number(frames) or frames<0 or not number(fps) or fps<=0:raise ValueError('Incomplete dataset metadata')
-    result={'status':'valid','total_frames':frames,'episodes':episodes if number(episodes) and episodes>=0 else None,
+    result={'data_format':'lerobot','status':'valid','total_frames':frames,'episodes':episodes if number(episodes) and episodes>=0 else None,
         'metadata':{'catalog_refreshed_at':now,'metadata_state':'ok','stats_fps':fps,'info_sha256':hashlib.sha256(json.dumps(info,sort_keys=True,separators=(',',':'),ensure_ascii=False).encode()).hexdigest(),'last_refresh_status':'ok'}}
     result['duration']={'total_hours':frames/fps/3600,'total_seconds':frames/fps}
     return result
@@ -120,20 +124,38 @@ def refresh_catalog(catalog,platform,fetch=fetch_json,limit=None,workers=6,known
         if platform=='huggingface':endpoint='https://huggingface.co/datasets/'+item['repo_id']+'/resolve/main/meta/info.json'
         else:endpoint='https://modelscope.cn/api/v1/datasets/XenseRobotics/TacVerse-Raw/repo?'+urlencode({'Revision':'master','FilePath':item['path']+'/meta/info.json'})
         try:
-            info=fetch(endpoint,token,platform=='modelscope')
-            if not isinstance(info,dict):raise ValueError('Invalid metadata')
+            try:
+                info=fetch(endpoint,token,platform=='modelscope')
+                if not isinstance(info,dict):raise ValueError('Invalid metadata')
+                measured=metadata(info,now)
+            except HTTPError as error:
+                if platform!='modelscope' or error.code!=404:raise
+                error.close()
+                measured=refresh_modelscope_mcap(item['path'],token,fetch,now,previous=(previous or {}).get('mcap'))
+                endpoint='https://modelscope.cn/api/v1/datasets/XenseRobotics/TacVerse-Raw/repo/tree?'+urlencode({'Revision':'master','Root':item['path']})
             if previous:result=json.loads(json.dumps(previous))
             else:
                 result={'id':platform+'-'+hashlib.sha256(item['repo_id'].encode()).hexdigest()[:16],'repo_id':item['repo_id'],'name':item['path'],'platform':platform,'layout':'dataset','episodes':None,'size_bytes':None,
                     'metadata':{'created_at':'','last_modified':''},'tags':{'scene':[],'capability':[],'object':[],'custom':[]},'related_tasks':[],'urls':{'hub':item['url']},'provenance':[{'file':endpoint,'sheet':'meta/info.json','row':0}]}
                 if platform=='modelscope':result.update({'hub_repo_id':'XenseRobotics/TacVerse-Raw','hub_path':item['path']})
             previous_meta=result.get('metadata',{})
-            result.update(metadata(info,now));result['metadata']={**previous_meta,**result['metadata'],'stats_source_url':endpoint,'catalog_listing_status':'present'}
+            result.pop('duration',None)
+            result.update(measured);result['metadata']={**previous_meta,**result['metadata'],'stats_source_url':endpoint,'catalog_listing_status':'present'}
             result['metadata'].pop('last_refresh_error',None)
-            result['config']={**result.get('config',{}),'robot':info.get('robot_type') or result.get('config',{}).get('robot',''),'fps':info['fps'],'cameras':result.get('config',{}).get('cameras',[])}
-            result['provenance']=[*result.get('provenance',[]),{'file':endpoint,'sheet':'meta/info.json','row':0,'refreshed_at':now}]
+            is_mcap=measured['data_format']=='mcap'
+            if is_mcap:
+                result['metadata'].pop('stats_fps',None)
+                result.pop('config',None)
+                result['provenance']=[origin for origin in result.get('provenance',[]) if origin.get('sheet')!='meta/info.json']
+            else:
+                result.pop('mcap',None)
+                result['config']={**result.get('config',{}),'robot':info.get('robot_type') or result.get('config',{}).get('robot',''),'fps':info['fps'],'cameras':result.get('config',{}).get('cameras',[])}
+            result['provenance']=[*result.get('provenance',[]),{'file':endpoint,'sheet':'MCAP indexed metadata' if is_mcap else 'meta/info.json','row':0,'refreshed_at':now}]
             result['provenance']=list({(p['file'],p.get('sheet','')):p for p in result['provenance']}.values())
-            return result,True
+            success=not is_mcap or not result['mcap']['failed_files']
+            if not success:
+                failure_details.append({'repo_id':item['repo_id'],'error':'Incomplete MCAP metadata','retained_previous':False,'files':result['mcap']['failed_files']})
+            return result,success
         except Exception as error:
             failure_details.append({'repo_id':item['repo_id'],'error':safe_error(error),'retained_previous':previous is not None})
             if not previous:
@@ -143,7 +165,7 @@ def refresh_catalog(catalog,platform,fetch=fetch_json,limit=None,workers=6,known
     with ThreadPoolExecutor(max_workers=workers) as pool:
         futures=[pool.submit(read,item) for item in identities]
         try:
-            for future in as_completed(futures,timeout=600):
+            for future in as_completed(futures,timeout=1200):
                 result,success=future.result()
                 successes+=int(success);failures+=int(not success)
                 if result:by_repo[result['repo_id']]=result

@@ -21,9 +21,9 @@ test('summary keeps modes separate and honors the selected source and mode',()=>
   assert.equal(taskCollectionSummary(tasks,datasets).linked_tasks,1)
 })
 test('unknown totals remain unknown and known zero is distinct from missing measurements',()=>{
-  assert.deepEqual(taskDataMetrics([]),{hours:null,episodes:null,frames:null,data_items:0})
-  assert.deepEqual(taskDataMetrics([{hours:0,episodes:0,frames:0}]),{hours:0,episodes:0,frames:0,data_items:1})
-  assert.deepEqual(taskDataMetrics([{hours:1,episodes:4,frames:20},{hours:null,episodes:null,frames:null}]),{hours:null,episodes:null,frames:null,data_items:2})
+  assert.deepEqual(taskDataMetrics([]),{hours:null,episodes:null,frames:null,data_items:0,known_hours:null,known_episodes:null,known_frames:null,unknown_hours:0,unknown_episodes:0,unknown_frames:0})
+  assert.deepEqual(taskDataMetrics([{hours:0,episodes:0,frames:0}]),{hours:0,episodes:0,frames:0,data_items:1,known_hours:0,known_episodes:0,known_frames:0,unknown_hours:0,unknown_episodes:0,unknown_frames:0})
+  assert.deepEqual(taskDataMetrics([{hours:1,episodes:4,frames:20},{hours:null,episodes:null,frames:null}]),{hours:null,episodes:null,frames:null,data_items:2,known_hours:1,known_episodes:4,known_frames:20,unknown_hours:1,unknown_episodes:1,unknown_frames:1})
   const datasets=[record('zero','TacVerse/taccap-g1-sort-paper-261101','huggingface',0,0),record('unknown','TacVerse/xtac-umi-g1-sort-paper-261101','huggingface',null,null)]
   const summary=taskCollectionSummary([task('first',['zero','unknown'])],datasets)
   assert.equal(summary.hours,0);assert.equal(summary.episodes,0)

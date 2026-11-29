@@ -62,7 +62,7 @@ test('unapproved task has one active collector while historical companies stay t
 })
 
 test('dataset platform/config filters, unknown size and traceable details',async({page})=>{
-  const assertCount=async(platform='inventory',mode='all')=>{const groups=groupDatasets(snapshot.datasets,snapshot.tasks,{platform,mode});const ids=new Set(groups.flatMap(g=>g.used_dataset_ids));await expect(page.getByTestId('dataset-count')).toContainText(`${ids.size} 条统计记录`);await expect(page.getByTestId('dataset-count')).toContainText(groups.reduce((sum,g)=>sum+g.known_hours,0).toFixed(2))}
+  const assertCount=async(platform='inventory',mode='all')=>{const groups=groupDatasets(snapshot.datasets,snapshot.tasks,{platform,mode});const ids=new Set(groups.flatMap(g=>g.used_dataset_ids));await expect(page.getByTestId('dataset-count')).toContainText(`${ids.size} 条统计记录`);await expect(page.getByTestId('dataset-count')).toContainText(groups.reduce((sum,g)=>sum+(g.known_hours??0),0).toFixed(2))}
   await page.goto(url('/datasets/'));await assertCount()
   await page.getByLabel('采集模式',{exact:true}).selectOption('xtac-umi-g1');await assertCount('inventory','xtac-umi-g1')
   await page.getByTestId('dataset-card').first().click()

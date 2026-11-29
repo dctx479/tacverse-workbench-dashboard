@@ -14,13 +14,13 @@ test('overview switches disjoint batch stock and publication reference totals',a
 test('dataset basis is restored from URL and all displayed rows use the selected basis',async({page})=>{
   await page.goto(`${prefix}/datasets/`)
   const collection=groupDatasets(snapshot.datasets,snapshot.tasks)
-  await expect(page.getByTestId('dataset-count')).toContainText(`${collection.reduce((sum,g)=>sum+g.known_hours,0).toFixed(2)} 小时`)
+  await expect(page.getByTestId('dataset-count')).toContainText(`${collection.reduce((sum,g)=>sum+(g.known_hours??0),0).toFixed(2)} 小时`)
   await page.getByRole('button',{name:'发布汇总参考',exact:true}).click()
   await expect(page).toHaveURL(/basis=publication/)
   await page.reload()
   await expect(page.getByRole('button',{name:'发布汇总参考',exact:true})).toHaveAttribute('aria-pressed','true')
   const published=groupDatasets(snapshot.datasets,snapshot.tasks,{basis:'publication'})
-  await expect(page.getByTestId('dataset-count')).toContainText(`${published.reduce((sum,g)=>sum+g.known_hours,0).toFixed(2)} 小时`)
+  await expect(page.getByTestId('dataset-count')).toContainText(`${published.reduce((sum,g)=>sum+(g.known_hours??0),0).toFixed(2)} 小时`)
 })
 test('task summaries and table metrics follow the same basis switch',async({page})=>{
   await page.goto(`${prefix}/tasks/?sources=qianjue`)

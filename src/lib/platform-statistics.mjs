@@ -1,7 +1,31 @@
 const numeric=value=>typeof value==='number'&&Number.isFinite(value)&&value>=0
 
+export function datasetFormat(dataset){
+  if(dataset.platform==='inventory')return null
+  if(dataset.data_format==='mcap')return 'mcap'
+  return dataset.data_format==='lerobot'||numeric(dataset.metadata?.stats_fps)?'lerobot':null
+}
+export function formatLabel(format){return {mcap:'MCAP / XHE',lerobot:'LeRobot'}[format]||'格式未确认'}
+export function dataFormats(records){return [...new Set(records.map(datasetFormat).filter(Boolean))].sort()}
+export function knownPlatformHours(dataset){
+  const hours=platformMetrics(dataset).hours
+  return hours??(datasetFormat(dataset)==='mcap'&&numeric(dataset.mcap?.known_seconds)?dataset.mcap.known_seconds/3600:null)
+}
+export function partialPlatformMetrics(records){
+  const measurements=records.map(dataset=>({...platformMetrics(dataset),hours:knownPlatformHours(dataset)}))
+  const complete=records.map(platformMetrics)
+  return Object.fromEntries(['hours','episodes','frames'].flatMap(field=>{
+    const known=measurements.map(row=>row[field]).filter(value=>value!==null)
+    return [['known_'+field,known.length?known.reduce((sum,value)=>sum+value,0):null],['unknown_'+field,complete.filter(row=>row[field]===null).length]]
+  }))
+}
+
 export function platformMetrics(dataset){
   if(!['huggingface','modelscope'].includes(dataset.platform))return {hours:null,episodes:null,frames:null}
+  if(datasetFormat(dataset)==='mcap')return {
+    hours:dataset.mcap?.failed_files?.length?null:numeric(dataset.duration?.total_hours)?dataset.duration.total_hours:null,
+    episodes:numeric(dataset.episodes)?dataset.episodes:null,frames:null,
+  }
   const frames=numeric(dataset.total_frames)?dataset.total_frames:null
   const fps=dataset.metadata?.stats_fps||dataset.config?.fps
   const hours=frames!==null&&numeric(fps)&&fps>0?frames/fps/3600:numeric(dataset.duration?.total_hours)?dataset.duration.total_hours:null
@@ -24,7 +48,7 @@ export function selectPlatformBatches(records,identity,platform='all'){
   }
   const selected=[],issues=[]
   for(const [key,items] of groups){
-    const ordered=[...items].sort((a,b)=>Number(platformMetrics(b).hours!==null)-Number(platformMetrics(a).hours!==null)||Number(b.platform==='huggingface')-Number(a.platform==='huggingface')||String(b.metadata?.catalog_refreshed_at||'').localeCompare(String(a.metadata?.catalog_refreshed_at||''))||a.id.localeCompare(b.id))
+    const ordered=[...items].sort((a,b)=>Number(platformMetrics(b).hours!==null)-Number(platformMetrics(a).hours!==null)||Number(knownPlatformHours(b)!==null)-Number(knownPlatformHours(a)!==null)||Number(b.platform==='huggingface')-Number(a.platform==='huggingface')||String(b.metadata?.catalog_refreshed_at||'').localeCompare(String(a.metadata?.catalog_refreshed_at||''))||a.id.localeCompare(b.id))
     const chosen=ordered[0];selected.push(chosen)
     const measure=platformMetrics(chosen)
     for(const other of ordered.slice(1)){

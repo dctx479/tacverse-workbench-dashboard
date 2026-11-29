@@ -14,7 +14,7 @@ import {getPlatformText,getSourceName} from '@/lib/utils'
 import {ExportButton} from '@/components/shared/ExportButton'
 import type {DatasetPlatform,Dataset,Task} from '@/lib/types'
 import {COLLECTION_MODES,resolveDemandSources,inventoryStatistics} from '@/lib/data-domain.mjs'
-import {platformMetrics} from '@/lib/platform-statistics.mjs'
+import {platformMetrics,dataFormats,formatLabel} from '@/lib/platform-statistics.mjs'
 const DatasetGroupDetail=dynamic(()=>import('@/components/datasets/DatasetGroupDetail').then(m=>m.DatasetGroupDetail))
 const emptyDatasets:Dataset[]=[],emptyTasks:Task[]=[]
 
@@ -28,13 +28,13 @@ function Datasets(){
   const excelSheets=useCallback(()=>{
     const used=new Set(groups.flatMap(group=>group.used_dataset_ids)),members=new Set(groups.flatMap(group=>group.member_ids))
     return [
-      {name:'同名任务汇总',rows:groups.map(group=>({'数据采集方':'千觉机器人','中文任务名称':group.name,'英文数据名':group.english_names.join('\n'),'采集模式':group.collection_modes.map(m=>COLLECTION_MODES[m]).join('\n'),'来源平台':getPlatformText(platform),'数据时长(小时)':group.hours,'轨迹数':group.episodes,'帧数':group.frames,'来源记录数':group.records.length,'统计采用记录数':group.used_dataset_ids.length,'需求来源':[...new Set((data?.tasks||[]).filter(t=>group.related_tasks.includes(t.id)).flatMap(t=>resolveDemandSources(t).map(s=>s.name)))].join('\n')}))},
-      {name:'来源明细',rows:(data?.datasets||[]).filter(d=>members.has(d.id)).map(d=>({'数据采集方':getSourceName(d.collector),'数据标识':d.id,'原始仓库':d.repo_id,'显示名称':d.name,'归类英文名':d.english_name,'采集模式':COLLECTION_MODES[d.collection_mode||'unknown'],'来源平台':getPlatformText(d.platform),'用于当前统计':used.has(d.id)?'是':d.platform==='inventory'?'分类参考':'来源追溯','源记录时长(小时)':platformMetrics(d).hours,'轨迹数':platformMetrics(d).episodes,'数据平台链接':d.urls.hub,'来源文件':d.provenance.map(p=>[p.file,p.sheet||'',p.row||''].join(' / ')).join('\n')}))},
+      {name:'同名任务汇总',rows:groups.map(group=>({'数据采集方':'千觉机器人','中文任务名称':group.name,'英文数据名':group.english_names.join('\n'),'采集模式':group.collection_modes.map(m=>COLLECTION_MODES[m]).join('\n'),'来源平台':getPlatformText(platform),'数据格式':group.data_formats.map(formatLabel).join(' / '),'数据时长(小时)':group.known_hours,'轨迹数':group.known_episodes,'帧数':group.known_frames,'未统计时长记录数':group.unknown_hours,'未统计轨迹记录数':group.unknown_episodes,'未统计帧数记录数':group.unknown_frames,'来源记录数':group.records.length,'统计采用记录数':group.used_dataset_ids.length,'需求来源':[...new Set((data?.tasks||[]).filter(t=>group.related_tasks.includes(t.id)).flatMap(t=>resolveDemandSources(t).map(s=>s.name)))].join('\n')}))},
+      {name:'来源明细',rows:(data?.datasets||[]).filter(d=>members.has(d.id)).map(d=>({'数据采集方':getSourceName(d.collector),'数据标识':d.id,'原始仓库':d.repo_id,'显示名称':d.name,'归类英文名':d.english_name,'采集模式':COLLECTION_MODES[d.collection_mode||'unknown'],'来源平台':getPlatformText(d.platform),'数据格式':dataFormats([d]).map(formatLabel).join(' / '),'MCAP消息数':d.mcap?.message_count??null,'用于当前统计':used.has(d.id)?'是':d.platform==='inventory'?'分类参考':'来源追溯','源记录时长(小时)':platformMetrics(d).hours,'轨迹数':platformMetrics(d).episodes,'数据平台链接':d.urls.hub,'来源文件':d.provenance.map(p=>[p.file,p.sheet||'',p.row||''].join(' / ')).join('\n')}))},
     ]
   },[groups,data,platform])
   if(!data||error||loading)return <div className="p-6"><DataState/></div>
   const pages=Math.ceil(groups.length/24),current=Math.min(page,Math.max(0,pages-1)),detail=groups.find(group=>group.id===selected)
-  const hours=groups.reduce((sum,group)=>sum+group.known_hours,0)
+  const hours=groups.reduce((sum,group)=>sum+(group.known_hours??0),0)
   const chips:FilterChip[]=[]
   if(query)chips.push({key:'query',label:'搜索：'+query,onRemove:()=>update({query:'',page:0})})
   if(mode!=='all')chips.push({key:'mode',label:'模式：'+COLLECTION_MODES[mode],onRemove:()=>update({mode:'all',page:0})})

@@ -148,6 +148,7 @@ export async function createInventoryWorkbook(data:InventoryWorkbookData,onProgr
   detailSheet(workbook,data.details)
   reconciliationSheet(workbook,data)
   detailSheet(workbook,data.source_records,'仓库记录')
+  if(data.mcap_files.length)detailSheet(workbook,data.mcap_files,'MCAP文件')
   onProgress?.(85)
   const bytes=new Uint8Array(await workbook.xlsx.writeBuffer())
   onProgress?.(100)
