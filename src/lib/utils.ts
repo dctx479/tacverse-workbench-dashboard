@@ -1,5 +1,6 @@
 import {clsx,type ClassValue} from 'clsx'
 import {twMerge} from 'tailwind-merge'
+import {companyName} from './companies.mjs'
 export function cn(...inputs:ClassValue[]){return twMerge(clsx(inputs))}
 export function formatBytes(bytes:number|null,decimals=2){
   if(bytes===null||!Number.isFinite(bytes)||bytes<0)return '未统计'
@@ -12,7 +13,7 @@ export function formatDate(value:string){const date=new Date(value);return Numbe
 export function getTaskStatusText(s:string){return ({planned:'计划中',in_progress:'进行中',completed:'已完成',merged:'已合并',failed:'失败'} as Record<string,string>)[s]||s}
 export function getPlatformText(s:string){return ({huggingface:'HuggingFace',modelscope:'ModelScope',local:'本地',inventory:'汇总（HF / MS）'} as Record<string,string>)[s]||s}
 export function getPriorityText(s:string){return ({S:'S级',A:'A级',B:'B级',C:'C级'} as Record<string,string>)[s]||s}
-export function getSourceName(s:string){return ({qianjue:'千觉',xinyi:'星依智能',boden:'博登',custom:'自定义',inventory:'存量记录'} as Record<string,string>)[s]||s}
+export const getSourceName=companyName
 export function getSourceColor(s:string){return ({qianjue:'#2563eb',xinyi:'#7c3aed',boden:'#059669',custom:'#6b7280',inventory:'#b45309'} as Record<string,string>)[s]||'#6b7280'}
 export function getSourceIcon(s:string){return ({qianjue:'QJ',xinyi:'XY',boden:'BD',custom:'自',inventory:'存'} as Record<string,string>)[s]||s}
 function download(content:string,filename:string,type:string){const url=URL.createObjectURL(new Blob([content],{type}));const link=document.createElement('a');link.href=url;link.download=filename;document.body.appendChild(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)}

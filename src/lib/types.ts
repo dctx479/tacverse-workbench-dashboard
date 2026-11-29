@@ -10,6 +10,7 @@ export type TaskStatus = 'planned' | 'in_progress' | 'completed' | 'failed' | 'm
 export type TaskSource = 'qianjue' | 'xinyi' | 'boden' | 'custom' | 'inventory'
 
 export interface Task {
+  source_key?:string
   allow_multiple_sources?:boolean
   source_candidates?:TaskSource[]
   demand_source_candidates?:{name:string;file:string;reference:string;description:string;url:string}[]
@@ -20,7 +21,7 @@ export interface Task {
   source: TaskSource
   sources: TaskSource[]
   aliases: string[]
-  provenance: { file: string; sheet: string; row: number; company: TaskSource; original_name: string; original_code: string; details: Record<string, string> }[]
+  provenance: { file: string; sheet: string; row: number; role?:'authoritative'|'reference'; company: TaskSource; original_name: string; original_code: string; details: Record<string, string> }[]
   priority?: PriorityLevel | null
   id: string
   name: string
@@ -64,12 +65,13 @@ export type DatasetPlatform = 'huggingface' | 'modelscope' | 'local' | 'inventor
 export type DatasetStatus = 'valid' | 'error' | 'processing' | 'unknown'
 
 export interface Dataset {
+  collector?:TaskSource
+  manual_tag_fields?:('scene'|'capability'|'object')[]
   collection_mode?:string
   english_name?:string
   source_english_name?:string
   record_kind?:'summary'|'published'|'batch'
   source_platforms?:string[]
-  reported_duration?:{total_hours:number;total_seconds:number}
   stats_basis?:string
   notes?: string
   platform: DatasetPlatform
@@ -106,6 +108,14 @@ export interface Dataset {
     created_at: string
     last_modified: string
     uploader?: string
+    catalog_refreshed_at?:string
+    stats_fps?:number
+    stats_source_url?:string
+    info_sha256?:string
+    last_refresh_status?:string
+    last_refresh_error?:string
+    last_refresh_attempted_at?:string
+    catalog_listing_status?:string
   }
   urls: {
     hub: string

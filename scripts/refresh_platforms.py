@@ -1,7 +1,8 @@
 """Refresh public HF/MS metadata. Failed requests preserve the last good cache.
 
-Tokens are read from HF_TOKEN/MS_TOKEN only on the server. No local Excel,
-WSL checkout, or viewer runtime is required by the scheduled GitHub job.
+Credentials come from HF_TOKEN/MS_TOKEN or the active Python environment's
+HF/MS SDK login cache, only on the server. No local Excel, WSL checkout, or
+viewer runtime is required by the scheduled GitHub job.
 """
 import argparse
 from concurrent.futures import ThreadPoolExecutor,as_completed
@@ -66,17 +67,19 @@ def metadata(info,now):
     frames=info.get('total_frames');episodes=info.get('total_episodes');fps=info.get('fps')
     def number(value):return not isinstance(value,bool) and isinstance(value,(int,float)) and math.isfinite(value)
     if not number(frames) or frames<0 or not number(fps) or fps<=0:raise ValueError('Incomplete dataset metadata')
-    result={'status':'valid','total_frames':frames,'metadata':{'catalog_refreshed_at':now,'metadata_state':'ok'}}
-    if number(episodes) and episodes>=0:result['episodes']=episodes
+    result={'status':'valid','total_frames':frames,'episodes':episodes if number(episodes) and episodes>=0 else None,
+        'metadata':{'catalog_refreshed_at':now,'metadata_state':'ok','stats_fps':fps,'info_sha256':hashlib.sha256(json.dumps(info,sort_keys=True,separators=(',',':'),ensure_ascii=False).encode()).hexdigest(),'last_refresh_status':'ok'}}
     result['duration']={'total_hours':frames/fps/3600,'total_seconds':frames/fps}
     return result
 
-def refresh_catalog(catalog,platform,fetch=fetch_json,limit=None,workers=6):
+def refresh_catalog(catalog,platform,fetch=fetch_json,limit=None,workers=6,known_only=False):
     now=datetime.now(timezone.utc).isoformat()
     old=[d for d in catalog['datasets'] if d['platform']==platform]
     by_repo={d['repo_id']:d for d in old}
     token=resolve_token(platform)
-    if platform=='huggingface':
+    if known_only:
+        identities=[{'repo_id':d['repo_id'],'url':d.get('urls',{}).get('hub',''),'path':d['repo_id'].split('/')[-1]} for d in old if d['repo_id'].split('/')[-1].startswith(('xtac-umi-g1-','taccap-g1-'))]
+    elif platform=='huggingface':
         listed=fetch('https://huggingface.co/api/datasets?'+urlencode({'author':'TacVerse','limit':1000}),token)
         if not isinstance(listed,list):raise ValueError('Invalid HF dataset list')
         identities=[{'repo_id':d['id'],'url':'https://huggingface.co/datasets/'+d['id'],'path':d['id'].split('/')[-1]} for d in listed if isinstance(d.get('id'),str) and d['id'].split('/')[-1].startswith(('xtac-umi-g1-','taccap-g1-'))]
@@ -95,7 +98,11 @@ def refresh_catalog(catalog,platform,fetch=fetch_json,limit=None,workers=6):
             page+=1
     if not identities:raise ValueError('Empty platform catalog; retained previous data')
     if limit:identities=identities[:limit]
-    successes=0;failures=0
+    successes=0;failures=0;failure_details=[]
+    if not limit and not known_only:
+        listed_repos={item['repo_id'] for item in identities}
+        for record in old:
+            record.setdefault('metadata',{})['catalog_listing_status']='present' if record['repo_id'] in listed_repos else 'absent'
     def read(item):
         previous=by_repo.get(item['repo_id'])
         if platform=='huggingface':endpoint='https://huggingface.co/datasets/'+item['repo_id']+'/resolve/main/meta/info.json'
@@ -109,9 +116,18 @@ def refresh_catalog(catalog,platform,fetch=fetch_json,limit=None,workers=6):
                     'metadata':{'created_at':'','last_modified':''},'tags':{'scene':[],'capability':[],'object':[],'custom':[]},'related_tasks':[],'urls':{'hub':item['url']},'provenance':[{'file':endpoint,'sheet':'meta/info.json','row':0}]}
                 if platform=='modelscope':result.update({'hub_repo_id':'XenseRobotics/TacVerse-Raw','hub_path':item['path']})
             previous_meta=result.get('metadata',{})
-            result.update(metadata(info,now));result['metadata']={**previous_meta,**result['metadata']}
+            result.update(metadata(info,now));result['metadata']={**previous_meta,**result['metadata'],'stats_source_url':endpoint,'catalog_listing_status':'present'}
+            result['metadata'].pop('last_refresh_error',None)
+            result['config']={**result.get('config',{}),'robot':info.get('robot_type') or result.get('config',{}).get('robot',''),'fps':info['fps'],'cameras':result.get('config',{}).get('cameras',[])}
+            result['provenance']=[*result.get('provenance',[]),{'file':endpoint,'sheet':'meta/info.json','row':0,'refreshed_at':now}]
+            result['provenance']=list({(p['file'],p.get('sheet','')):p for p in result['provenance']}.values())
             return result,True
-        except Exception:return previous,False
+        except Exception as error:
+            failure_details.append({'repo_id':item['repo_id'],'error':safe_error(error),'retained_previous':previous is not None})
+            if not previous:
+                previous={'id':platform+'-'+hashlib.sha256(item['repo_id'].encode()).hexdigest()[:16],'repo_id':item['repo_id'],'name':item['path'],'platform':platform,'layout':'dataset','episodes':None,'size_bytes':None,'metadata':{'created_at':'','last_modified':''},'tags':{'scene':[],'capability':[],'object':[],'custom':[]},'related_tasks':[],'urls':{'hub':item['url']},'provenance':[{'file':endpoint,'sheet':'meta/info.json','row':0}]}
+            previous['metadata']={**previous.get('metadata',{}),'last_refresh_status':'failed','last_refresh_attempted_at':now,'last_refresh_error':safe_error(error),'catalog_listing_status':'present'}
+            return previous,False
     with ThreadPoolExecutor(max_workers=workers) as pool:
         futures=[pool.submit(read,item) for item in identities]
         try:
@@ -119,17 +135,18 @@ def refresh_catalog(catalog,platform,fetch=fetch_json,limit=None,workers=6):
                 result,success=future.result()
                 successes+=int(success);failures+=int(not success)
                 if result:by_repo[result['repo_id']]=result
+                if fetch is fetch_json and (successes+failures)%100==0:print(f'{platform}: {successes+failures}/{len(identities)} checked, {successes} succeeded',flush=True)
         except TimeoutError:
             for future in futures:future.cancel()
             failures=len(identities)-successes
     catalog['datasets']=[d for d in catalog['datasets'] if d['platform']!=platform]+list(by_repo.values())
-    status='success' if not failures and not limit else 'partial' if successes else 'failed'
+    status='success' if not failures and not limit and not known_only else 'partial' if successes else 'failed'
     sources=catalog['metadata'].setdefault('sources',[])
     source=next((s for s in sources if s['platform']==platform),None)
     if source:
         source['included_repositories']=len(by_repo)
         if status=='success':source['refreshed_at']=now
-    return {'status':status,'refreshed_at':now if status=='success' else None,'succeeded':successes,'failed':failures}
+    return {'status':status,'refreshed_at':now if status=='success' else None,'succeeded':successes,'failed':failures,'failures':sorted(failure_details,key=lambda item:item['repo_id']),'listing_source':'known_cache' if known_only else 'platform_api'}
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
@@ -138,13 +155,16 @@ def main():
     parser.add_argument('--editor',type=Path,default=Path('data/overrides/editor.json'))
     parser.add_argument('--limit',type=int,help='Smoke-test limit; never marked a full refresh')
     parser.add_argument('--output',type=Path,help='Write a test cache only, without updating the dashboard')
+    parser.add_argument('--known-only',action='store_true',help='Refresh known repositories without claiming a complete platform listing')
+    parser.add_argument('--platform',choices=['all','huggingface','modelscope'],default='all')
+    parser.add_argument('--workers',type=int,default=6)
     args=parser.parse_args()
     def content(path):return path.read_bytes() if path.exists() else None
     original_snapshot=content(args.snapshot) if not args.output else None
     original_editor=content(args.editor) if not args.output else None
     catalog=json.loads(args.catalog.read_text(encoding='utf8'));results={}
-    for platform in ['huggingface','modelscope']:
-        try:results[platform]=refresh_catalog(catalog,platform,limit=args.limit)
+    for platform in (['huggingface','modelscope'] if args.platform=='all' else [args.platform]):
+        try:results[platform]=refresh_catalog(catalog,platform,limit=args.limit,workers=args.workers,known_only=args.known_only)
         except Exception as error:results[platform]={'status':'failed','error':safe_error(error)}
     catalog['metadata']['refresh']={'attempted_at':datetime.now(timezone.utc).isoformat(),'platforms':results}
     destination=args.output or args.catalog

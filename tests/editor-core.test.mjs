@@ -4,6 +4,40 @@ import fs from 'node:fs/promises'
 import {applyEdits,combineEdits,editSummary,emptyEdits} from '../scripts/editor-core.mjs'
 
 const base=JSON.parse(await fs.readFile(new URL('../public/data/workbench.json',import.meta.url),'utf8'))
+
+test('other company tasks cannot claim Qianjue inventory through mappings or copied English names',()=>{
+  const task=base.tasks.find(task=>task.source==='xinyi'),dataset=base.datasets.find(dataset=>dataset.platform==='inventory')
+  const mapping=emptyEdits();mapping.mappings[task.id]={dataset_ids:[dataset.id]}
+  assert.throws(()=>applyEdits(base,mapping),/采集方与任务归属不一致/)
+  const naming=emptyEdits();naming.tasks[task.id]={english_names:[dataset.english_name]}
+  assert.throws(()=>applyEdits(base,naming),/已属于其他采集方/)
+  const alias=base.datasets.find(dataset=>dataset.source_english_name)
+  naming.tasks[task.id]={english_names:[alias.source_english_name]}
+  assert.throws(()=>applyEdits(base,naming),/已属于其他采集方/)
+  naming.tasks[task.id]={english_names:['xinyi-independent-new-task']}
+  const updated=applyEdits(base,naming).tasks.find(row=>row.id===task.id)
+  assert.deepEqual(updated.english_names,['xinyi-independent-new-task'])
+  assert.deepEqual(updated.related_datasets,[])
+})
+
+test('published task tags reload without derived phantom draft changes',()=>{
+  const edits=emptyEdits();edits.tasks[base.tasks[0].id]={tags:{capability:['精密插接']}}
+  const published=applyEdits(base,edits)
+  assert.deepEqual(editSummary(published,emptyEdits()).changes,[])
+})
+test('editing dataset custom tags keeps derived task tags stable after publication',()=>{
+  const edits=emptyEdits(),task=base.tasks[0],dataset=base.datasets.find(dataset=>task.related_datasets.includes(dataset.id))
+  edits.tasks[task.id]={tags:{capability:['精密插接']}}
+  edits.datasets[dataset.id]={notes:'管理备注',tags:{custom:['验收']}}
+  const published=applyEdits(base,edits),updated=published.datasets.find(row=>row.id===dataset.id)
+  assert.ok(updated.tags.capability.includes('精密插接'))
+  assert.deepEqual(updated.tags.custom,['验收'])
+  assert.deepEqual(editSummary(published,emptyEdits()).changes,[])
+  const manual=emptyEdits();manual.datasets[dataset.id]={tags:{capability:['通用桌面整理']}}
+  const override=applyEdits(published,manual)
+  assert.deepEqual(override.datasets.find(row=>row.id===dataset.id).tags.capability,['通用桌面整理'])
+  assert.deepEqual(editSummary(override,emptyEdits()).changes,[])
+})
 test('editing task name/source/tags keeps source provenance and recalculates every related view',()=>{
   const task=base.tasks[0], edits=emptyEdits()
   edits.tasks[task.id]={name:'面板调整名称',sources:['qianjue','boden'],allow_multiple_sources:true,status:'in_progress',tags:{capability:['精密插接']}}
@@ -20,13 +54,17 @@ test('editing task name/source/tags keeps source provenance and recalculates eve
   assert.ok(editSummary(base,edits).changes.some(c=>c.field==='name'&&c.before===task.name&&c.after==='面板调整名称'))
 })
 test('mapping edits rebuild symmetric links and update unmapped inventory without changing raw statistics',()=>{
-  const row=base.metadata.unmatched_inventory[0], task=base.tasks.find(t=>!t.related_datasets.length)
-  const edits=emptyEdits();edits.mappings[task.id]={dataset_ids:[row.dataset_id]}
-  const result=applyEdits(base,edits)
+  const imported=structuredClone(base),dataset=structuredClone(base.datasets.find(d=>d.platform==='inventory'))
+  Object.assign(dataset,{id:'inventory-unmatched-test',repo_id:'unmatched-test',name:'未关联测试数据',related_tasks:[],duration:{total_hours:0,total_seconds:0},reported_duration:{total_hours:0,total_seconds:0}})
+  imported.datasets.push(dataset)
+  const original=applyEdits(imported)
+  const row=original.metadata.unmatched_inventory.find(row=>row.dataset_id===dataset.id), task=original.tasks.find(t=>t.source==='qianjue')
+  const edits=emptyEdits();edits.mappings[task.id]={dataset_ids:[...task.related_datasets,row.dataset_id]}
+  const result=applyEdits(original,edits)
   assert.ok(result.datasets.find(d=>d.id===row.dataset_id).related_tasks.includes(task.id))
-  assert.equal(result.metadata.statistics.total_mappings,base.metadata.statistics.total_mappings+1)
-  assert.equal(result.metadata.unmatched_inventory.length,base.metadata.unmatched_inventory.length-1)
-  assert.equal(result.metadata.statistics.inventory_hours,base.metadata.statistics.inventory_hours)
+  assert.equal(result.metadata.statistics.total_mappings,original.metadata.statistics.total_mappings)
+  assert.equal(result.metadata.unmatched_inventory.length,original.metadata.unmatched_inventory.length-1)
+  assert.equal(result.metadata.statistics.inventory_hours,original.metadata.statistics.inventory_hours)
 })
 test('new custom tasks and edits remain idempotent when approved overrides are reapplied',()=>{
   const edits=emptyEdits(),id='task-custom-test-123'
@@ -43,9 +81,9 @@ test('new custom tasks and edits remain idempotent when approved overrides are r
 })
 
 test('imported demand file references use the original document sheet and row, while manual references persist',()=>{
-  const imported=structuredClone(base),task=imported.tasks[0],origin=task.provenance[0]
+  const imported=structuredClone(base),task=imported.tasks[0],origin=task.source_location
   delete task.demand_sources
-  const reference=`${origin.details['来源工作表']} / ${origin.details['来源行号']}`
+  const reference=`${origin.sheet} / ${origin.row}`
   assert.equal(applyEdits(imported).tasks[0].demand_sources[0].reference,reference)
   const edits=emptyEdits();edits.tasks[task.id]={demand_sources:[{file:'需求文件.pdf',reference:'第3页',description:'人工需求'}]}
   assert.equal(applyEdits(imported,edits).tasks[0].demand_sources[0].reference,'第3页')

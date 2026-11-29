@@ -1,6 +1,7 @@
 ﻿'use client'
 
 import { useState } from 'react'
+import {SegmentedControl} from '@/components/shared/SegmentedControl'
 import type { OntologyTaxonomy, OntologySelection } from './ontology-types'
 
 type MatrixType = keyof OntologyTaxonomy['matrices']
@@ -25,14 +26,12 @@ export default function HeatmapMatrix({ taxonomy, selection, onSelect }: {
   const rows = matrix.rows.map((label, index) => ({ label, index })).filter(item => !normalizedQuery || item.label.toLocaleLowerCase().includes(normalizedQuery))
 
   return (
-    <section className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg p-5 space-y-4" aria-label="原表关联矩阵">
+    <section className="surface p-5 md:p-6 space-y-4" aria-label="原表关联矩阵">
       <div className="flex flex-wrap justify-between items-center gap-3">
-        <h2 className="text-lg font-semibold">存量汇总表关联矩阵</h2>
-        <div className="flex flex-wrap gap-2">
-          {views.map(item => <button type="button" key={item.id} aria-pressed={view === item.id} onClick={() => { setView(item.id); setQuery('') }} className={`px-3 py-2 rounded text-sm ${view === item.id ? 'bg-blue-600 text-white' : 'bg-gray-100 dark:bg-gray-700 hover:bg-gray-200'}`}>{item.label}</button>)}
-        </div>
+        <h2 className="text-lg font-medium">存量汇总表关联矩阵</h2>
+        <SegmentedControl label="本体矩阵维度" value={view} onChange={value=>{setView(value);setQuery('')}} items={views.map(item=>({value:item.id,label:item.label}))}/>
       </div>
-      <p className="text-sm text-gray-600 dark:text-gray-400">数值、○ 和空白均保留原工作表内容。○ 是原表候选标记；空白不表示任务缺口。点击单元格查看当前去重清单中的相关任务，数量可能与原表统计不同。</p>
+      <p className="text-sm text-gray-600 dark:text-gray-400">仅保留原表分类关系，忽略其数量。○ 表示关联或候选参考；空白不表示任务缺口。点击单元格查看当前清单中的相关任务。</p>
       <input aria-label="筛选矩阵行" value={query} onChange={event => setQuery(event.target.value)} placeholder="搜索矩阵行标签…" className="w-full sm:max-w-sm bg-transparent border border-gray-300 dark:border-gray-600 rounded p-2 text-sm" />
       {rows.length === 0 || matrix.columns.length === 0 ? <p className="text-gray-500 text-sm py-6">没有匹配的矩阵行</p> : <div className="overflow-auto max-h-[560px] border border-gray-200 dark:border-gray-700 rounded">
         <table className="border-collapse text-sm w-full" aria-label={configuration.label}>
@@ -54,7 +53,7 @@ export default function HeatmapMatrix({ taxonomy, selection, onSelect }: {
           </tr>)}</tbody>
         </table>
       </div>}
-      <div className="flex flex-wrap gap-5 text-xs text-gray-600 dark:text-gray-400"><span>蓝色深浅：原表数值大小</span><span>○：原表候选标记</span><span>—：原表空白</span></div>
+      <div className="flex flex-wrap gap-5 text-xs text-gray-600 dark:text-gray-400"><span>○：分类关系参考</span><span>—：原表空白</span></div>
     </section>
   )
 }

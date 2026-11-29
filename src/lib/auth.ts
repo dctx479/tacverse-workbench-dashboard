@@ -6,13 +6,12 @@
 import { create } from 'zustand'
 import { persist, createJSONStorage } from 'zustand/middleware'
 import type { AuthState } from './types'
+import {sha256} from '@noble/hashes/sha2.js'
+import {bytesToHex} from '@noble/hashes/utils.js'
+import {authConfiguration} from './auth-config.mjs'
 
 // 认证配置
-const AUTH_CONFIG = {
-  enabled: process.env.NEXT_PUBLIC_AUTH_ENABLED === 'true',
-  passwordHash: process.env.NEXT_PUBLIC_AUTH_PASSWORD_HASH || '',
-  validDays: 7, // Token 有效期（天）
-}
+const AUTH_CONFIG = authConfiguration(process.env.NEXT_PUBLIC_AUTH_PASSWORD_HASH || '')
 
 /**
  * SHA-256 密码哈希
@@ -20,9 +19,7 @@ const AUTH_CONFIG = {
 async function hashPassword(password: string): Promise<string> {
   const encoder = new TextEncoder()
   const data = encoder.encode(password)
-  const hashBuffer = await crypto.subtle.digest('SHA-256', data)
-  const hashArray = Array.from(new Uint8Array(hashBuffer))
-  return hashArray.map(b => b.toString(16).padStart(2, '0')).join('')
+  return bytesToHex(sha256(data))
 }
 
 /**
@@ -30,7 +27,8 @@ async function hashPassword(password: string): Promise<string> {
  */
 function generateToken(passwordHash: string): string {
   const timestamp = Date.now()
-  return `${timestamp}_${crypto.randomUUID()}`
+  const nonce=crypto.getRandomValues(new Uint8Array(16))
+  return `${passwordHash}_${timestamp}_${bytesToHex(nonce)}`
 }
 
 /**
@@ -101,6 +99,10 @@ export const useAuth = create<AuthState>()(
 
         // 检查是否已认证
         if (!state.isAuthenticated || !state.token) {
+          return false
+        }
+        if(!state.token.startsWith(AUTH_CONFIG.passwordHash+'_')){
+          get().logout()
           return false
         }
 

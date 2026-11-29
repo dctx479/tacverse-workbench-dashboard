@@ -1,6 +1,7 @@
 import fs from 'node:fs/promises'
 import {applyEdits,emptyEdits} from './editor-core.mjs'
 import {datasetIdentity,enrichSnapshot} from '../src/lib/data-domain.mjs'
+import {canAssignDataset} from '../src/lib/companies.mjs'
 
 const [snapshotPath,catalogPath,outputPath=snapshotPath,editorPath='data/overrides/editor.json']=process.argv.slice(2)
 const snapshot=JSON.parse(await fs.readFile(snapshotPath,'utf8'))
@@ -8,12 +9,12 @@ const catalog=JSON.parse(await fs.readFile(catalogPath,'utf8'))
 const previous=new Map(snapshot.datasets.map(d=>[d.id,d]))
 snapshot.datasets=[...snapshot.datasets.filter(d=>d.platform==='inventory'),...catalog.datasets.map(d=>{
   const old=previous.get(d.id)
-  return {...d,notes:old?.notes,tags:old?.tags||d.tags,related_tasks:[]}
+  return {...d,collector:'qianjue',notes:old?.notes,tags:old?.tags||d.tags,related_tasks:[]}
 })]
 enrichSnapshot(snapshot)
 for(const task of snapshot.tasks){
   const names=new Set(task.english_names||[])
-  task.related_datasets=snapshot.datasets.filter(d=>names.has(datasetIdentity(d).english_name)).map(d=>d.id)
+  task.related_datasets=snapshot.datasets.filter(d=>names.has(datasetIdentity(d).english_name)&&canAssignDataset(task,d)).map(d=>d.id)
 }
 snapshot.mappings=snapshot.tasks.map(t=>({task_id:t.id,task_name:t.name,task_source:t.source,task_sources:t.sources,
   coverage_status:t.related_datasets.length?'partial':'gap',datasets:t.related_datasets.map(id=>{

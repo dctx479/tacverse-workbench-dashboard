@@ -1,8 +1,8 @@
 """Build the only browser data snapshot from explicitly selected, traceable sources.
 
-246 is the baseline; Xinyi's workbook is authoritative for its task details.
-274 is used for reviewed aliases and labels, never added wholesale. Inventory
-records are datasets, not additional planning tasks. No network access occurs.
+Task ownership comes only from Qianjue inventory, Xinyi's main task workbook
+and Boden's scene list. The 246/274 workbooks enrich existing tasks, without
+creating tasks or assigning companies. No network access occurs.
 """
 from __future__ import annotations
 import argparse
@@ -64,13 +64,27 @@ def rows(path, sheet, required):
 def location(path,sheet,row):
     return {'file':path.name, 'sheet':sheet, 'row':row}
 
+def inventory_rows(path):
+    wb=openpyxl.load_workbook(path,data_only=True)
+    try:
+        ws=wb['场景分类']; merged={}
+        for region in ws.merged_cells.ranges:
+            value=ws.cell(region.min_row,region.min_col).value
+            for r in range(region.min_row,region.max_row+1):
+                for c in range(region.min_col,region.max_col+1):merged[r,c]=value
+        for n in range(2,ws.max_row+1):
+            # Read classification only; Excel quantities are not statistical inputs.
+            values=[merged.get((n,c),ws.cell(n,c).value) for c in range(1,6)]+[None]
+            if not values[3] or not values[4] or any(word in clean(values[3])+clean(values[4]) for word in ['小计','合计','总计']):continue
+            yield n,values
+    finally:wb.close()
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--task-root',type=Path,default=TASK_BASE)
     parser.add_argument('--stock',type=Path,default=Path(r'C:\Users\jay\Downloads\TacVerse存量数据汇总表-2026-07-01-2026-11-24-20261123.xlsx'))
     parser.add_argument('--output',type=Path,default=Path('public/data/workbench.json'))
     parser.add_argument('--catalog',type=Path,help='Verified offline HF/ModelScope normalized catalog JSON')
-    parser.add_argument('--dsh',type=Path,help='Read-only DSH export JSON; enrich existing tasks only')
     parser.add_argument('--mappings',type=Path,help='Reviewed browser-exported mapping JSON array')
     parser.add_argument('--editor',type=Path,default=Path(__file__).resolve().parents[1]/'data/overrides/editor.json',help='Approved local panel edits, applied after source aggregation')
     args=parser.parse_args()
@@ -82,51 +96,55 @@ def main():
     inputs=[baseline,label_file,xinyi,boden,args.stock]
     for p in inputs:
         if not p.is_file(): raise FileNotFoundError(p)
-    issues=[]
-    labels={}
+    issues=[]; unmatched_references=[]
+    labels={}; label_rows={}
     alias_group={}
     for n,d in rows(label_file,'TacVerse 任务本体核心标签总表','任务名称'):
         labels[key(d['任务名称'])]=d
+        label_rows[key(d['任务名称'])]=n
     for n,d in rows(label_file,'去重合并记录','去重后任务名称'):
         canonical=key(d['去重后任务名称'])
         for alias in lines(d['原任务名称']): alias_group[key(alias)]=canonical
 
     def canonical(name): return alias_group.get(key(name),key(name))
 
-    tasks={}
-    name_index={}
-    slug_index={}
-    def task_for(name, origin):
-        k=canonical(name)
-        if k in name_index: return tasks[name_index[k]]
-        t={'id':uid('task-',k), 'code':'', 'name':clean(name), 'aliases':[], 'sources':[],
-           'source':'custom','status':'planned', 'scene_primary':'','scene_secondary':'','config':'',
+    tasks={}; source_index={}; name_index={}; slug_index={}
+    previous_path=Path(__file__).resolve().parents[1]/'public/data/workbench.json'
+    previous=json.loads(previous_path.read_text(encoding='utf8'))['tasks'] if previous_path.is_file() else []
+    def task_for(name, origin, company, identity, original_code=''):
+        source_key=company+'|'+identity
+        if source_key in source_index:return tasks[source_index[source_key]]
+        # Keep existing IDs for the same authoritative record, including older
+        # snapshots keyed by a reference alias. References do not control membership.
+        candidates=[t for t in previous if t.get('source_key')==source_key]
+        candidates += [t for t in previous if t['source']==company and original_code and any(p['file']==origin['file'] and p['original_code']==original_code for p in t['provenance'])]
+        candidates += [t for t in previous if t['source']==company and key(name) in {key(v) for v in [t['name'],*t['aliases']]}]
+        tid=next((t['id'] for t in candidates if t['id'] not in tasks),uid('task-',source_key))
+        if tid in tasks:raise ValueError('Duplicate authoritative task identity')
+        k=key(name)
+        t={'id':tid,'source_key':source_key,'code':'', 'name':clean(name), 'aliases':[], 'sources':[company],
+           'source':company,'status':'planned', 'scene_primary':'','scene_secondary':'','config':'',
            'duration':{'value':None,'unit':'小时'},'quantity':{'value':None,'unit':'episodes'},
            'tags':{'scene_domain':'','capability':[],'object':[],'custom':[]},
            'source_location':origin,'provenance':[],'related_datasets':[], 'notes':'', 'priority':None}
         t['code']=t['id'].replace('task-','XR-')
-        tasks[t['id']]=t; name_index[k]=t['id']; return t
+        tasks[t['id']]=t; source_index[source_key]=t['id']
+        name_index.setdefault(k,set()).add(t['id']);return t
 
     def add_origin(t,company,name,origin,code='',details=None):
-        if company not in t['sources']: t['sources'].append(company)
-        t['source']=t['sources'][0]
+        if company!=t['source']:raise ValueError('An authoritative source cannot reassign another company task')
         if clean(name) not in t['aliases']:t['aliases'].append(clean(name))
-        t['provenance'].append({**origin,'company':company,'original_name':clean(name),'original_code':clean(code),'details':details or {}})
-        name_index[key(name)]=t['id']
+        t['provenance'].append({**origin,'role':'authoritative','company':company,'original_name':clean(name),'original_code':clean(code),'details':details or {}})
+        name_index.setdefault(key(name),set()).add(t['id'])
 
-    baseline_count=0
-    for n,d in rows(baseline,'246项任务汇总','汇总编号'):
-        if not clean(d.get('任务名称')) or not any(c in clean(d.get('来源公司')) for c in COMPANIES): continue
-        baseline_count+=1
-        t=task_for(d['任务名称'],location(baseline,'246项任务汇总',n))
-        for company,s in COMPANIES.items():
-            if company in clean(d['来源公司']):
-                add_origin(t,s,d['任务名称'],location(baseline,'246项任务汇总',n),d['汇总编号'],
-                    {k:clean(d.get(k)) for k in ['动作要求','对应物品准备','视觉传感器关注点','触觉传感器关注点','成功判据','去重说明','来源文件','来源工作表','来源行号','原任务编号/PDF序号','来源记录数','原任务名称']})
-        t['scenes_primary']=source_values(d.get('一级场景/任务类型'));t['scenes_secondary']=source_values(d.get('二级场景'))
-        t['scene_primary']=' / '.join(t['scenes_primary']); t['scene_secondary']=' / '.join(t['scenes_secondary'])
-        for alias in lines(d.get('原任务名称')): name_index[key(alias)]=t['id']; t['aliases'].append(alias)
-        for slug in re.findall(r'(?:taccap|xtac|xense|umi)[\w-]+',clean(d.get('数据集名称'))): slug_index[slug]=t['id']
+    stock_entries=list(inventory_rows(args.stock))
+    for n,(collection,scene,secondary,name,slug,hours) in stock_entries:
+        t=task_for(name,location(args.stock,'场景分类',n),'qianjue',key(name))
+        add_origin(t,'qianjue',name,location(args.stock,'场景分类',n),details={'采集模式':clean(collection),'一级场景':clean(scene),'二级场景':clean(secondary),'英文数据名':clean(slug)})
+        t['scenes_primary']=list(dict.fromkeys([*t.get('scenes_primary',[]),clean(scene)]))
+        t['scenes_secondary']=list(dict.fromkeys([*t.get('scenes_secondary',[]),clean(secondary)]))
+        t['scene_primary']=' / '.join(filter(None,t['scenes_primary']));t['scene_secondary']=' / '.join(filter(None,t['scenes_secondary']))
+        for candidate in [clean(slug),'taccap-g1-'+clean(slug),'xtac-umi-g1-'+clean(slug)]:slug_index.setdefault(candidate,set()).add(t['id'])
 
     # Read the authoritative Xinyi source once; ignore formatted empty rows.
     xinyi_count=0
@@ -140,33 +158,38 @@ def main():
         if n in inactive_rows:
             excluded.append({'file':xinyi.name,'row':n,'code':clean(d['任务编号']),'name':clean(d['任务名称']),'reason':'源任务名称有删除线，排除新增或详情覆盖'})
             continue
-        t=task_for(d['任务名称'],location(xinyi,'113项任务清单',n))
+        t=task_for(d['任务名称'],location(xinyi,'113项任务清单',n),'xinyi',clean(d['任务编号']),clean(d['任务编号']))
         add_origin(t,'xinyi',d['任务名称'],location(xinyi,'113项任务清单',n),d['任务编号'],
           {k:clean(d.get(k)) for k in ['任务类别','关联任务','任务进度','动作要求/操作流程','任务细化动作','对应物品准备','触觉传感器关注点','泛化变量/扰动维度']})
         if not t['scene_primary']:t['scene_primary']=clean(d.get('任务类别'))
         if d.get('任务进度')=='已完成': t['status']='completed'
         t['notes']=clean(d.get('任务细化动作')) or clean(d.get('动作要求/操作流程'))
-    # Boden details enrich matching baseline tasks; they are not blindly appended.
+    boden_count=0
     for n,d in rows(boden,'任务清单','子任务'):
-        tid=name_index.get(key(d['子任务']))
-        if tid:
-            add_origin(tasks[tid],'boden',d['子任务'],location(boden,'任务清单',n),str(n-1),
-                {'一级场景':clean(d.get('一级场景')),'二级场景':clean(d.get('二级场景'))})
-    dsh_metadata=None
-    if args.dsh:
-        dsh=json.loads(args.dsh.read_text(encoding='utf8'))
-        dsh_metadata=dsh['metadata']
-        matched=0
-        for record in dsh['records']:
-            tid=name_index.get(canonical(record['task_name']))
-            company=next((s for name,s in COMPANIES.items() if name in clean(record.get('source_name'))),'custom')
-            if not tid:continue
-            matched+=1
-            p=record['provenance']
-            add_origin(tasks[tid],company,record['task_name'],{'file':p['file'],'sheet':p.get('sheet',''), 'row':p.get('row') or 0},
-                record.get('task_code'),{'DSH记录ID':str(record['id']),'DSH来源哈希':p['source_sha256'],'来源类型':record.get('record_type',''),'备注':record.get('note','')})
-        dsh_metadata['matched_records']=matched
+        boden_count+=1
+        identity='|'.join(key(d.get(k)) for k in ['子任务','一级场景','二级场景'])
+        t=task_for(d['子任务'],location(boden,'任务清单',n),'boden',identity)
+        add_origin(t,'boden',d['子任务'],location(boden,'任务清单',n),str(n-1),{'一级场景':clean(d.get('一级场景')),'二级场景':clean(d.get('二级场景'))})
+        t['scene_primary']=clean(d.get('一级场景'));t['scene_secondary']=clean(d.get('二级场景'))
 
+    # The reference alias groups are lookup hints for enrichment only. They
+    # never collapse authoritative rows or contribute collector assignments.
+    reference_index={}
+    for name,ids in name_index.items():reference_index.setdefault(canonical(name),set()).update(ids)
+    def attach_reference(t,name,path,sheet,n,code,details):
+        t['provenance'].append({**location(path,sheet,n),'role':'reference','company':'custom','original_name':clean(name),'original_code':clean(code),'details':{**details,'参考用途':'补充内容，不作为任务归属或来源依据'}})
+    baseline_count=0
+    for n,d in rows(baseline,'246项任务汇总','汇总编号'):
+        if not clean(d.get('任务名称')):continue
+        baseline_count+=1
+        names=[d['任务名称'],*lines(d.get('原任务名称'))]
+        targets=set().union(*(reference_index.get(canonical(name),set()) for name in names))
+        if not targets:unmatched_references.append({**location(baseline,'246项任务汇总',n),'name':clean(d['任务名称']),'details':{k:clean(v) for k,v in d.items() if clean(v)}})
+        for tid in targets:
+            t=tasks[tid]
+            attach_reference(t,d['任务名称'],baseline,'246项任务汇总',n,d['汇总编号'],{k:clean(d.get(k)) for k in ['动作要求','对应物品准备','视觉传感器关注点','触觉传感器关注点','成功判据','去重说明','来源公司','来源文件','来源工作表','来源行号','原任务编号/PDF序号','原任务名称']})
+            t['aliases']=list(dict.fromkeys([*t['aliases'],*(clean(name) for name in names)]))
+            # Reference names enrich content only, never establish data ownership.
     # Split multivalue tags. Only categories defined in the stock workbook apply.
     stock_wb=openpyxl.load_workbook(args.stock,data_only=True)
     matrices={}
@@ -174,7 +197,7 @@ def main():
         values=list(stock_wb[sheet].iter_rows(values_only=True))
         matrices[name]={'rows':[clean(r[0]) for r in values[1:] if r[0]],
                         'columns':[clean(c) for c in values[0][1:] if c],
-                        'values':[list(r[1:]) for r in values[1:] if r[0]]}
+                        'values':[[('○' if v>0 else None) if isinstance(v,(int,float)) else v for v in r[1:]] for r in values[1:] if r[0]]}
     scenes=matrices['scene_capability']['rows']; caps=matrices['scene_capability']['columns']; objects=matrices['capability_object']['columns']
     for t in tasks.values():
         label=labels.get(canonical(t['name'])) or labels.get(key(t['name']))
@@ -185,37 +208,24 @@ def main():
             'custom':lines(label.get('核心难点'))+lines(label.get('信息闭环'))}
         priority=clean(label.get('任务等级'))
         t['priority']=priority if priority in ['S','A','B','C'] else None
+        attach_reference(t,label['任务名称'],label_file,'TacVerse 任务本体核心标签总表',label_rows[key(label['任务名称'])],'', {k:clean(v) for k,v in label.items() if clean(v)})
+    for name,label in labels.items():
+        if not reference_index.get(canonical(name)):unmatched_references.append({**location(label_file,'TacVerse 任务本体核心标签总表',label_rows[name]),'name':clean(label['任务名称']),'details':{k:clean(v) for k,v in label.items() if clean(v)}})
 
-    # Resolve merged cells precisely; subtotal labels must never forward-fill.
-    ws=stock_wb['场景分类']
-    merged={}
-    for region in ws.merged_cells.ranges:
-        v=ws.cell(region.min_row,region.min_col).value
-        for r in range(region.min_row,region.max_row+1):
-            for c in range(region.min_col,region.max_col+1): merged[(r,c)]=v
     datasets={}; stock_rows=0
     unmatched=[]
-    for n in range(2,ws.max_row+1):
-        row=[merged.get((n,c),ws.cell(n,c).value) for c in range(1,7)]
-        if not row[3] or not row[4] or any(word in clean(row[3])+clean(row[4]) for word in ['小计','合计','总计']):continue
+    for n,row in stock_entries:
         stock_rows+=1
         collection,scene,secondary,name,slug,hours=row
         collection=clean(collection); slug=clean(slug)
         did=uid('inventory-',collection+'|'+slug)
-        tid=name_index.get(canonical(name)) or name_index.get(key(name))
-        if not tid:
-            for candidate in ['taccap-g1-'+slug,'xtac-umi-g1-'+slug,slug]:
-                tid=slug_index.get(candidate)
-                if tid:break
+        tid=source_index['qianjue|'+key(name)]
         t=tasks.get(tid)
-        ds=datasets.setdefault(did,{'id':did,'repo_id':slug,'name':clean(name),'platform':'inventory','layout':collection,
+        ds=datasets.setdefault(did,{'id':did,'repo_id':slug,'name':clean(name),'platform':'inventory','layout':collection,'collector':'qianjue',
             'collection_type':collection,'status':'unknown','episodes':None,'size_bytes':None,
-            'duration':{'total_hours':0,'total_seconds':0},
             'tags':{'scene':[], 'capability':[], 'object':[], 'custom':[]},
             'scene_primary':clean(scene),'scene_secondary':clean(secondary), 'related_tasks':[],
             'metadata':{'created_at':'','last_modified':''},'urls':{'hub':''},'provenance':[]})
-        if not isinstance(hours,(int,float)) or hours<0:raise ValueError(f'Invalid inventory hours at row {n}: {hours}')
-        ds['duration']['total_hours']+=hours; ds['duration']['total_seconds']+=hours*3600
         ds['provenance'].append(location(args.stock,'场景分类',n))
         if t:
             if tid not in ds['related_tasks']:ds['related_tasks'].append(tid)
@@ -235,9 +245,11 @@ def main():
             candidates=repo_slug_candidates(slug)
             # Dated raw batches resolve only to an already-known exact base slug.
             matching_stock=[d for d in datasets.values() if d['platform']=='inventory' and d['repo_id'] in candidates]
-            targets=set(ds.get('related_tasks',[]))
-            targets.update(slug_index[candidate] for candidate in candidates if candidate in slug_index)
+            ds['collector']='qianjue'
+            targets={tid for tid in ds.get('related_tasks',[]) if tid in tasks and tasks[tid]['source']=='qianjue'}
+            for candidate in candidates:targets.update(slug_index.get(candidate,set()))
             for stock in matching_stock:targets.update(stock['related_tasks'])
+            targets={tid for tid in targets if tasks[tid]['source']=='qianjue'}
             ds['related_tasks']=sorted(targets)
             if targets:
                 for tag in ds['tags']:
@@ -258,6 +270,7 @@ def main():
             seen_tasks.add(tid)
             ids=[item['dataset_id'] for item in m['datasets']]
             if any(did not in datasets for did in ids) or len(ids)!=len(set(ids)):raise ValueError('Unknown or duplicate override dataset ID')
+            if any(datasets[did]['collector'] not in tasks[tid]['sources'] for did in ids):raise ValueError('Dataset collector does not match task company')
             tasks[tid]['related_datasets']=ids
             manual_edges.update((tid,did) for did in ids)
         for ds in datasets.values():
@@ -281,21 +294,26 @@ def main():
                       'objects':{'total':len(objects),'categories':[{'id':o,'name':o,'examples':[],'task_count':sum(o in t['tags']['object'] for t in tasks.values())} for o in objects]}},
         'coverage_matrix':{'total_cells':len(scenes)*len(caps)*len(objects),'occupied_cells':len(cells),'coverage_rate':round(len(cells)/(len(scenes)*len(caps)*len(objects))*100,2),'gap_candidates':0,'priority_gaps':{'S_level':0,'A_level':0,'B_level':0}},
         'matrices':matrices}
-    warnings=['存量表是 HF/ModelScope 数据的历史汇总；按英文名与采集模式关联平台目录，不作为第三份数据相加。缺失轨迹数、大小和需求方保持未知。',
-        '246为基线，星依113项按名称及已复核同义关系合并后补充；274表仅提供标签与同义关系。',
+    warnings=['存量表仅提供任务分类、名称与标签，忽略原表数据量。时长、轨迹数和帧数只使用 HF/ModelScope 平台元数据，缺失测量保持未知。',
+        '任务来源只按千觉存量表、星依UMI规划主表和博登场景清单确定；246汇总表和274本体表仅补充内容，不决定来源归属或任务数量。',
+        '同名跨公司任务分别保留；博登同名任务按原表场景区分，跨任务共享数据按英文名与采集模式去重统计。',
         '暂无目标时长/轨迹数，关联率不代表采集达标率。']
     if unmatched:warnings.append(f'{len(unmatched)}条存量记录未找到确定规划关联，保留待确认，不猜测供应方。')
     if not args.catalog:warnings.append('未载入已核验HF/ModelScope统计目录，平台页显示未导入。')
+    if excluded:warnings.append(f'星依主表{xinyi_count}条记录中，{len(excluded)}条名称有删除线，保留排除记录，不计入当前任务。')
     snapshot={'schema_version':2,'tasks':list(tasks.values()),'datasets':list(datasets.values()),'mappings':mappings,'taxonomy':taxonomy,
         'metadata':{'version':'2.0.0','generated_at':datetime.now(timezone.utc).isoformat(), 'aggregator_version':'2.0.0',
             'statistics':{'total_tasks':len(tasks),'total_datasets':len(datasets),'total_mappings':associated,'coverage_rate':round(associated/len(tasks)*100,2),
-                'inventory_hours':sum(ds['duration']['total_hours'] for ds in datasets.values() if ds['platform']=='inventory'),
-                'baseline_records':baseline_count,'xinyi_records':xinyi_count,'stock_records':stock_rows,
+                'inventory_hours':0,
+                'baseline_records':baseline_count,'xinyi_records':xinyi_count,'stock_records':stock_rows,'boden_records':boden_count,
                 'source_counts':dict(Counter(s for t in tasks.values() for s in t['sources']))},
-            'inputs':[{'file':p.name,'sha256':hashlib.sha256(p.read_bytes()).hexdigest()} for p in inputs],
+            'inputs':[{'file':p.name,'sha256':hashlib.sha256(p.read_bytes()).hexdigest(),'role':'reference' if p in [baseline,label_file] else 'authoritative','company':next((company for path,company in [(args.stock,'qianjue'),(xinyi,'xinyi'),(boden,'boden')] if path==p),None)} for p in inputs],
+            'source_policy':{'version':4,'inventory_collector':'qianjue','authoritative':{'qianjue':args.stock.name,'xinyi':xinyi.name,'boden':boden.name},'references':[baseline.name,label_file.name]},
+            'source_record_counts':{'qianjue':stock_rows,'xinyi':xinyi_count,'boden':boden_count},'unmatched_references':unmatched_references,
             'warnings':warnings + (catalog.get('metadata',{}).get('warnings',[]) if args.catalog else []),
             'catalog_sources':catalog.get('metadata',{}).get('sources',[]) if args.catalog else [],
-            'dsh_source':dsh_metadata,'excluded_xinyi':excluded,'unmatched_inventory':unmatched}}
+            'platform_refresh':catalog.get('metadata',{}).get('refresh') if args.catalog else None,
+            'excluded_xinyi':excluded,'unmatched_inventory':unmatched}}
     args.output.parent.mkdir(parents=True,exist_ok=True)
     temp=args.output.with_suffix('.tmp')
     temp.write_text(json.dumps(snapshot,ensure_ascii=False,indent=2,allow_nan=False),encoding='utf8')

@@ -5,7 +5,7 @@
 
 'use client'
 
-import { getSourceName, getSourceColor, getSourceIcon } from '@/lib/utils'
+import { getSourceName, getSourceColor } from '@/lib/utils'
 import type { TaskSource } from '@/lib/types'
 
 interface SourceBadgeProps {
@@ -17,19 +17,12 @@ interface SourceBadgeProps {
 export function SourceBadge({ source, showIcon = true, className = '' }: SourceBadgeProps) {
   const name = getSourceName(source)
   const color = getSourceColor(source)
-  const icon = getSourceIcon(source)
 
   return (
     <span
-      className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-medium whitespace-nowrap ${className}`}
-      style={{
-        backgroundColor: `${color}20`,
-        color: color,
-        borderColor: `${color}40`,
-        borderWidth: '1px',
-      }}
+      className={`inline-flex items-center gap-2 rounded border border-gray-200 bg-white px-2 py-1 text-xs text-gray-700 whitespace-nowrap ${className}`}
     >
-      {showIcon && <span>{icon}</span>}
+      {showIcon && <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full" style={{backgroundColor:color}}/>}
       <span>{name}</span>
     </span>
   )

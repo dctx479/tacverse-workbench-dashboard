@@ -1,0 +1,54 @@
+import {COLLECTION_MODES, resolveDemandSources} from './data-domain.mjs'
+
+export const taskFilterDefaults = {sources:[], statuses:[], scenes:[], tags:[], query:'', coverage:'all', mode:'all', platform:'all', split:false, view:'table',basis:'collection'}
+export const datasetFilterDefaults = {platform:'inventory', mode:'all', query:'', page:0,basis:'collection'}
+const choices = {
+  sources:['qianjue','xinyi','boden','custom','inventory'],
+  statuses:['planned','in_progress','completed','merged','failed'],
+  coverage:['all','linked','gap'], mode:['all',...Object.keys(COLLECTION_MODES)],
+  view:['table','board','stats'],
+  basis:['collection','publication'],
+}
+
+// Only known parameters are read or written; task deep links and unrelated parameters survive.
+export function readFilters(params, defaults) {
+  return Object.fromEntries(Object.entries(defaults).map(([key, fallback])=>{
+    const values=params.getAll(key), value=values[0]
+    if(Array.isArray(fallback)) return [key,[...new Set(values)].filter(v=>v && (!choices[key] || choices[key].includes(v)))]
+    if(typeof fallback==='boolean')return [key,value==='true']
+    if(typeof fallback==='number')return [key,/^\d+$/.test(value||'') ? Math.min(Number(value),100000) : fallback]
+    const allowed=key==='platform' ? (defaults===taskFilterDefaults ? ['all','huggingface','modelscope'] : ['inventory','huggingface','modelscope','local']) : choices[key]
+    return [key,value!==undefined && (!allowed || allowed.includes(value)) ? value : fallback]
+  }))
+}
+export function writeFilters(params, filters, defaults) {
+  const next=new URLSearchParams(params)
+  for(const [key,fallback] of Object.entries(defaults)){
+    next.delete(key)
+    const value=filters[key]
+    if(Array.isArray(value))value.forEach(v=>next.append(key,v))
+    else if(value!==fallback)next.set(key,String(value))
+  }
+  return next
+}
+export function taskSearchText(task) {
+  return [task.name,task.code,...task.aliases,...(task.english_names||[]),
+    ...resolveDemandSources(task).flatMap(s=>[s.name,s.file,s.description]),
+    ...(task.scenes_primary||[]),task.scene_primary,task.scene_secondary,task.tags.scene_domain,
+    ...task.tags.capability,...task.tags.object,...task.tags.custom,
+    ...task.provenance.map(p=>p.original_code)].join(' ').normalize('NFKC').toLowerCase()
+}
+export function filterTasks(tasks, filters, searchIndex) {
+  const {sources,statuses,scenes,tags,query,coverage,mode}=filters
+  const search=query.normalize('NFKC').toLowerCase().trim()
+  return tasks.filter(task=>{
+    if(sources.length && !task.sources.some(s=>sources.includes(s)))return false
+    if(statuses.length && !statuses.includes(task.status))return false
+    if(scenes.length && !(task.scenes_primary?.length?task.scenes_primary:[task.scene_primary]).some(s=>scenes.includes(s)))return false
+    if(tags.length && !tags.some(tag=>[task.tags.scene_domain,...task.tags.capability,...task.tags.object,...task.tags.custom].includes(tag)))return false
+    if(coverage==='linked' && !task.related_datasets?.length)return false
+    if(coverage==='gap' && task.related_datasets?.length)return false
+    if(mode!=='all' && !task.collection_modes?.includes(mode))return false
+    return !search || (searchIndex?.get(task.id) ?? taskSearchText(task)).includes(search)
+  })
+}

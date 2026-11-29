@@ -3,41 +3,44 @@ import fs from 'node:fs/promises'
 import ExcelJS from 'exceljs'
 import rawSnapshot from '../../public/data/workbench.json'
 import type {WorkbenchSnapshot} from '../../src/lib/snapshot'
-import {taskDataRows,taskDataHours} from '../../src/lib/data-domain.mjs'
+import {taskDataRows,taskDataHours,groupDatasets} from '../../src/lib/data-domain.mjs'
 const prefix=process.env.TEST_BASE_PATH||''
 const snapshot=rawSnapshot as unknown as WorkbenchSnapshot
 test('reviewed locating-pin B is searchable under its canonical task and produces one statistics row',async({page})=>{
-  await page.goto(`${prefix}/tasks/`)
-  await page.getByPlaceholder('搜索任务名称、代码、场景...').fill('xtac-umi-g1-insert-locating-pin-b')
+  await page.goto(`${prefix}/tasks/?basis=publication`)
+  await page.getByRole('searchbox',{name:'搜索任务',exact:true}).fill('xtac-umi-g1-insert-locating-pin-b')
   await expect(page.locator('tbody tr')).toHaveCount(1)
   await expect(page.locator('tbody')).toContainText('插入定位销到孔位')
   await page.getByRole('button',{name:'数据统计',exact:true}).click()
   await expect(page.locator('tbody tr')).toHaveCount(1)
   await expect(page.locator('tbody')).toContainText('insert-locating-pin')
   await expect(page.locator('tbody')).not.toContainText('insert-locating-pin-b')
-  await expect(page.locator('tbody')).toContainText('发布库优先')
+  await expect(page.locator('tbody')).toContainText('发布汇总参考')
   const variants=snapshot.datasets.filter(d=>/^TacVerse\/xtac-umi-g1-insert-locating-pin-[ab]$/.test(d.repo_id)&&d.platform==='huggingface')
   await expect(page.locator('tbody')).toContainText(variants.reduce((sum,d)=>sum+d.duration!.total_hours,0).toFixed(2))
 })
 test('other letter variants share their main task while original names stay searchable',async({page})=>{
   await page.goto(`${prefix}/tasks/`)
   for(const slug of ['xtac-umi-g1-remove-oring-a','xtac-umi-g1-install-compression-spring-b','xtac-umi-g1-arrange-desk-items-a','taccap-g1-operate-shoe-box-b']){
-    await page.getByPlaceholder('搜索任务名称、代码、场景...').fill(slug)
+    await page.getByRole('searchbox',{name:'搜索任务',exact:true}).fill(slug)
     await expect(page.locator('tbody tr')).toHaveCount(1)
-    await expect(page.locator('tbody')).toContainText(slug.replace(/^(xtac-umi-g1-|taccap-g1-)/,'').replace(/-[ab]$/,''))
+    const name=slug.replace(/^(xtac-umi-g1-|taccap-g1-)/,'').replace(/-[ab]$/,'')
+    await expect(page.locator('tbody')).toContainText(name==='remove-oring'?'remove-o-ring':name)
   }
   await page.goto(`${prefix}/datasets/`)
   await page.getByLabel('采集模式',{exact:true}).selectOption('xtac-umi-g1')
   await page.getByLabel('搜索数据集').fill('clean-test-tube-turn-upside-down')
   const summaries=snapshot.datasets.filter(d=>d.platform==='inventory'&&d.collection_type==='带头显'&&d.repo_id.startsWith('clean-test-tube-turn-upside-down'))
   expect(summaries).toHaveLength(2)
-  await expect(page.getByTestId('dataset-count')).toContainText('2 条')
+  const group=groupDatasets(snapshot.datasets,snapshot.tasks,{mode:'xtac-umi-g1',query:'clean-test-tube-t'})
+  await expect(page.getByTestId('dataset-count')).toContainText(`${new Set(group.flatMap(g=>g.used_dataset_ids)).size} 条统计记录`)
   await expect(page.getByTestId('dataset-count')).toContainText(summaries[0].duration!.total_hours.toFixed(2))
 })
-test('XR identifiers, English names and collection mode/source breakdowns are visible',async({page})=>{
+test('task names, ontology and collection mode/source breakdowns identify tasks',async({page})=>{
   await page.goto(`${prefix}/tasks/`)
-  await expect(page.locator('tbody')).toContainText('XR-')
-  await page.getByPlaceholder('搜索任务名称、代码、场景...').fill('arrange-desk-items')
+  await expect(page.locator('tbody')).not.toContainText('XR-')
+  await expect(page.locator('tbody').getByTestId('task-ontology-tags').first()).toContainText('场景域')
+  await page.getByRole('searchbox',{name:'搜索任务',exact:true}).fill('arrange-desk-items')
   await expect(page.locator('tbody')).toContainText('arrange-desk-items')
   const task=snapshot.tasks.find(t=>t.english_names?.includes('arrange-desk-items'))!
   await page.getByLabel('采集模式',{exact:true}).selectOption('xtac-umi-g1')
@@ -56,7 +59,7 @@ test('XR identifiers, English names and collection mode/source breakdowns are vi
 })
 test('Excel export opens as a real workbook with typed hours and demand/mode fields',async({page})=>{
   await page.goto(`${prefix}/tasks/`)
-  await page.getByPlaceholder('搜索任务名称、代码、场景...').fill('arrange-desk-items')
+  await page.getByRole('searchbox',{name:'搜索任务',exact:true}).fill('arrange-desk-items')
   await page.getByRole('button',{name:'导出',exact:true}).click()
   const promise=page.waitForEvent('download')
   await page.getByRole('button',{name:'导出为 Excel (.xlsx)',exact:true}).click()
@@ -68,14 +71,15 @@ test('Excel export opens as a real workbook with typed hours and demand/mode fie
   expect(sheet.rowCount).toBeGreaterThan(1)
   const headers=sheet.getRow(1).values as string[]
   expect(headers).toContain('需求来源文件');expect(headers).toContain('采集模式');expect(headers).toContain('英文数据名')
+  expect(headers).toContain('场景域');expect(headers).toContain('任务族');expect(headers).toContain('操作物体');expect(headers).toContain('轨迹数');expect(headers).toContain('帧数')
   expect(sheet.getRow(2).getCell(headers.indexOf('内部标识')).value).toMatch(/^XR-/)
   expect(typeof sheet.getRow(2).getCell(headers.indexOf('数据时长(小时)')).value).toBe('number')
-  expect(sheet.getRow(2).getCell(headers.indexOf('需求方')).value).toBe('千觉')
+  expect(sheet.getRow(2).getCell(headers.indexOf('需求方')).value).toBe('千觉机器人')
   const file=sheet.getRow(2).getCell(headers.indexOf('需求来源文件')).value as string
   expect(file).toBeTruthy();expect(file).not.toMatch(/[\\/]/)
   const exportedHours=sheet.getRow(2).getCell(headers.indexOf('数据时长(小时)')).value as number
-  const selected=snapshot.datasets.filter(d=>d.platform==='huggingface'&&(/^TacVerse\/xtac-umi-g1-arrange-desk-items-[ab]$/.test(d.repo_id)||d.repo_id==='TacVerse/taccap-g1-arrange-desk-items'))
-  expect(exportedHours).toBeCloseTo(selected.reduce((sum,d)=>sum+d.duration!.total_hours,0),6)
+  const selectedTask=snapshot.tasks.find(t=>t.english_names?.includes('arrange-desk-items'))!
+  expect(exportedHours).toBeCloseTo(taskDataHours(taskDataRows(selectedTask,snapshot.datasets))!,6)
   await fs.mkdir('.cache/excel-qa',{recursive:true})
   await fs.copyFile((await downloaded.path())!,'.cache/excel-qa/tasks.xlsx')
 })

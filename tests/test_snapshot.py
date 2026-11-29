@@ -50,6 +50,13 @@ class SnapshotTests(unittest.TestCase):
             self.assertEqual(mapping['coverage_status'] == 'gap', not bool(mapping['datasets']))
         self.assertEqual(mapping_ids, set(self.task_by_id))
 
+    def test_retired_dsh_source_is_not_in_the_snapshot(self):
+        self.assertNotIn('dsh_source',self.data['metadata'])
+        for task in self.tasks:
+            for origin in task['provenance']:
+                self.assertNotIn('DSH记录ID',origin['details'])
+                self.assertNotIn('DSH来源哈希',origin['details'])
+
     def test_task_shapes_are_complete(self):
         for task in self.tasks:
             for key in ('duration', 'quantity'):
@@ -63,6 +70,18 @@ class SnapshotTests(unittest.TestCase):
             else:
                 self.assertGreater(task['source_location']['row'], 0)
 
+    def test_current_inventory_belongs_only_to_qianjue_without_copied_english_names(self):
+        self.assertEqual(self.data['metadata']['source_policy']['inventory_collector'],'qianjue')
+        for dataset in self.datasets:
+            self.assertEqual(dataset['collector'],'qianjue')
+            for tid in dataset.get('related_tasks',[]):self.assertIn('qianjue',self.task_by_id[tid]['sources'])
+        seen={}
+        for task in self.tasks:
+            if task['source'] in ['xinyi','boden']:self.assertEqual(task['related_datasets'],[])
+            for name in task.get('english_names',[]):
+                self.assertNotIn(name,seen,f'{name}: {seen.get(name)} / {task["name"]}')
+                seen[name]=task['name']
+
     def test_metadata_reconciles_to_records(self):
         stats = self.data['metadata']['statistics']
         self.assertEqual(stats['total_tasks'], len(self.tasks))
@@ -70,8 +89,12 @@ class SnapshotTests(unittest.TestCase):
         associated = sum(bool(t['related_datasets']) for t in self.tasks)
         self.assertEqual(stats['total_mappings'], associated)
         self.assertAlmostEqual(stats['coverage_rate'], round(associated / len(self.tasks) * 100, 2))
-        inventory_groups={(d['collection_mode'],d['english_name']):d['duration']['total_hours'] for d in self.datasets if d['platform']=='inventory'}
-        inventory_hours = sum(inventory_groups.values())
+        batches={}
+        for d in self.datasets:
+            if d['platform'] not in ('huggingface','modelscope') or d.get('record_kind')!='batch' or d.get('metadata',{}).get('catalog_listing_status')=='absent':continue
+            key=(d['collection_mode'],d.get('source_english_name',d['english_name']),d['batch'])
+            if key not in batches or (d.get('duration') and (not batches[key].get('duration') or d['platform']=='huggingface')):batches[key]=d
+        inventory_hours=sum(d.get('duration',{}).get('total_hours',0) for d in batches.values())
         self.assertAlmostEqual(stats['inventory_hours'], inventory_hours, places=7)
         self.assertTrue(self.data['metadata']['generated_at'].startswith('2026-'))
     def test_unapproved_tasks_have_one_active_source_and_keep_historical_candidates(self):
@@ -130,25 +153,20 @@ class SnapshotTests(unittest.TestCase):
                         self.assertIn(origin['row'], source_rows)
             self.assertCountEqual(actual_rows, source_rows)
             self.assertEqual(len(inventory), 189, 'Configuration is part of inventory identity')
-            self.assertAlmostEqual(sum(row[5] for row in source_rows.values()),
-                                   sum(d.get('reported_duration',d['duration'])['total_hours'] for d in inventory), places=7)
-            totals = {d['collection_type']: 0.0 for d in inventory}
-            for d in inventory:
-                totals[d['collection_type']] += d.get('reported_duration',d['duration'])['total_hours']
-            self.assertAlmostEqual(totals['带头显'], 649.1241018518517, places=7)
-            self.assertAlmostEqual(totals['不带头显'], 1746.712972222222, places=7)
+            self.assertTrue(all('reported_duration' not in d for d in inventory))
+            self.assertNotIn('stock_reported_hours',self.data['metadata']['statistics'])
+            self.assertEqual(self.data['metadata']['statistics_policy']['excel_quantities'],'ignored')
         finally:
             wb.close()
 
     @unittest.skipUnless(BASELINE.is_file(), 'Original task baseline unavailable in this environment')
-    def test_all_baseline_rows_have_correct_company_provenance(self):
+    def test_reference_rows_enrich_content_without_assigning_companies(self):
         import openpyxl
         wb = openpyxl.load_workbook(BASELINE, data_only=True)
         try:
             baseline_rows = {i: row for i, row in enumerate(wb.active.iter_rows(values_only=True), 1)
                              if i > 7 and row[0] is not None and row[4] is not None}
             self.assertEqual(len(baseline_rows), 246)
-            companies = {'千觉': 'qianjue', '星依智能': 'xinyi', '博登': 'boden'}
             seen = set()
             for task in self.tasks:
                 for origin in task['provenance']:
@@ -157,28 +175,75 @@ class SnapshotTests(unittest.TestCase):
                     row = baseline_rows[origin['row']]
                     seen.add(origin['row'])
                     self.assertEqual(origin['original_name'], row[4])
-                    expected = {code for name, code in companies.items() if name in row[1]}
-                    self.assertIn(origin['company'], expected)
-                    approved_sources=self.approved.get('tasks',{}).get(task['id'],{}).get('sources')
-                    if approved_sources is not None:
-                        self.assertEqual(set(task['sources']),set(approved_sources))
-                    elif task.get('allow_multiple_sources'):
-                        self.assertLessEqual(expected, set(task['sources']))
-                    else:
-                        self.assertEqual(len(task['sources']),1)
-                        self.assertLessEqual(expected,set(task.get('source_candidates',[])))
+                    self.assertEqual(origin['role'],'reference')
+                    self.assertEqual(origin['company'],'custom')
+                    self.assertNotIn(BASELINE.name,[source['file'] for source in task.get('demand_sources',[])])
+            seen.update(reference['row'] for reference in self.data['metadata'].get('unmatched_references',[]) if reference['file']==BASELINE.name)
             self.assertEqual(seen, set(baseline_rows))
-            fold = [t for t in self.tasks if any(p.get('file') == BASELINE.name and p.get('row') == 47
-                                               for p in t['provenance'])]
-            self.assertEqual(len(fold), 1)
-            if 'sources' not in self.approved.get('tasks',{}).get(fold[0]['id'],{}):
-                self.assertIn('qianjue', fold[0]['sources'])
-                self.assertIn('xinyi', fold[0]['source_candidates'])
         finally:
             wb.close()
 
+    def test_task_ownership_comes_only_from_authoritative_source_files(self):
+        policy=self.data['metadata']['source_policy']
+        self.assertEqual(policy['version'],4)
+        for task in self.tasks:
+            if task['source']=='custom':continue
+            origins=[p for p in task['provenance'] if p.get('role')=='authoritative']
+            self.assertTrue(origins,task['name'])
+            original_company=next(company for company,file in policy['authoritative'].items() if file==task['source_location']['file'])
+            self.assertTrue(all(p['file']==policy['authoritative'][original_company] for p in origins))
+            for source in task.get('demand_sources',[]):self.assertNotIn(source['file'],policy['references'])
+            if 'sources' not in self.approved.get('tasks',{}).get(task['id'],{}):self.assertEqual(task['sources'],[original_company])
+
+    @unittest.skipUnless(STOCK.is_file(),'Original Qianjue workbook unavailable')
+    def test_qianjue_tasks_cover_every_original_inventory_task_name(self):
+        import openpyxl
+        wb=openpyxl.load_workbook(STOCK,data_only=True)
+        try:
+            rows={n:row for n,row in enumerate(wb['场景分类'].iter_rows(values_only=True),1) if n>1 and row[3] and row[4]}
+            tasks=[task for task in self.tasks if task['source_location']['file']==STOCK.name]
+            self.assertEqual({task['name'] for task in tasks},{str(row[3]).strip() for row in rows.values()})
+            origins=[origin['row'] for task in tasks for origin in task['provenance'] if origin.get('role')=='authoritative' and origin['file']==STOCK.name]
+            self.assertCountEqual(origins,rows)
+        finally:wb.close()
+
+    @unittest.skipUnless((TASK_ROOT/'星依智能/千觉-UMI视触觉平行夹爪数据采集任务规划.xlsx').is_file(),'Original Xinyi workbook unavailable')
+    def test_xinyi_original_task_codes_stay_independent_and_struck_rows_stay_excluded(self):
+        import openpyxl
+        path=TASK_ROOT/'星依智能/千觉-UMI视触觉平行夹爪数据采集任务规划.xlsx'
+        wb=openpyxl.load_workbook(path,data_only=True)
+        try:
+            ws=wb['113项任务清单']
+            active={n:str(ws.cell(n,2).value).strip() for n in range(4,ws.max_row+1) if str(ws.cell(n,2).value).startswith('VT') and not ws.cell(n,5).font.strike}
+            tasks=[task for task in self.tasks if task['source_location']['file']==path.name]
+            origins=[origin for task in tasks for origin in task['provenance'] if origin.get('role')=='authoritative' and origin['file']==path.name]
+            self.assertEqual(len(tasks),len(active))
+            self.assertEqual({origin['row']:origin['original_code'] for origin in origins},active)
+        finally:wb.close()
+
+    @unittest.skipUnless((TASK_ROOT/'博登/博登5个一级场景50任务清单.xlsx').is_file(),'Original Boden workbook unavailable')
+    def test_boden_source_rows_keep_same_named_tasks_in_different_scenes(self):
+        import openpyxl
+        path=TASK_ROOT/'博登/博登5个一级场景50任务清单.xlsx'
+        wb=openpyxl.load_workbook(path,data_only=True)
+        try:
+            rows={n:row for n,row in enumerate(wb['任务清单'].iter_rows(values_only=True),1) if n>1 and row[2]}
+            self.assertEqual(len(rows),50)
+            imported={}
+            for task in self.tasks:
+                for origin in task['provenance']:
+                    if origin.get('role')=='authoritative' and origin['file']==path.name:
+                        self.assertNotIn(origin['row'],imported)
+                        imported[origin['row']]=task
+                        self.assertEqual(task['name'],rows[origin['row']][2])
+                        self.assertEqual(task['scene_secondary'],rows[origin['row']][1])
+            self.assertEqual(set(imported),set(rows))
+            self.assertNotEqual(imported[26]['id'],imported[33]['id'])
+            self.assertEqual(imported[26]['name'],imported[33]['name'])
+        finally:wb.close()
+
     @unittest.skipUnless(STOCK.is_file(), 'Original ontology workbook unavailable in this environment')
-    def test_heatmap_cells_preserve_excel_values(self):
+    def test_heatmap_cells_preserve_relations_without_excel_counts(self):
         import openpyxl
         wb = openpyxl.load_workbook(STOCK, data_only=True)
         try:
@@ -189,7 +254,8 @@ class SnapshotTests(unittest.TestCase):
                 matrix = self.data['taxonomy']['matrices'][key]
                 self.assertEqual(matrix['rows'], [row[0] for row in values[1:] if row[0]])
                 self.assertEqual(matrix['columns'], [v for v in values[0][1:] if v])
-                self.assertEqual(matrix['values'], [list(row[1:]) for row in values[1:] if row[0]])
+                expected=[[('○' if value>0 else None) if isinstance(value,(int,float)) else value for value in row[1:]] for row in values[1:] if row[0]]
+                self.assertEqual(matrix['values'],expected)
         finally:
             wb.close()
 
