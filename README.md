@@ -99,6 +99,8 @@ python scripts/build_snapshot.py --task-root '<任务原表目录>' --stock '<�
 
 `update-data.yml` 每6小时或手动刷新、校验、提交统计；北京时间计划为02:00、08:00、14:00、20:00，实际执行可能延迟。开启 Pages 后刷新会同步构建并部署。仓库需允许工作流写入默认分支；分支保护需允许对应自动化操作。
 
+仓库只保留 `main`，版本依赖升级由人工安排，不自动生成版本更新 PR。
+
 开启 Pages 前，在 **Settings → Pages** 将 Source 设为 **GitHub Actions**，并确认账号支持当前仓库可见性下的 Pages。仓库私有不等于 Pages 访问受限；访问策略由 GitHub 托管配置决定。
 
 按顺序完成验证：
