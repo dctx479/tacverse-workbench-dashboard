@@ -9,13 +9,16 @@ export interface WorkbenchSnapshot {
   taxonomy: Taxonomy & { matrices: { scene_capability: MatrixData; capability_object: MatrixData; scene_object: MatrixData } }
   metadata: {
     generated_at: string
-    statistics: {total_tasks: number; total_datasets: number; total_mappings: number; coverage_rate: number; inventory_hours: number; stock_reported_hours?:number; baseline_records: number; xinyi_records: number; stock_records: number; source_counts: Record<string, number>}
-    inputs: {file: string; sha256: string}[]
+    statistics: {total_tasks: number; total_datasets: number; total_mappings: number; coverage_rate: number; inventory_hours: number; collection_items?:number;collection_records?:number;collection_unknown?:number;publication_hours?:number;publication_items?:number;publication_unknown?:number; baseline_records: number; xinyi_records: number; stock_records: number; source_counts: Record<string, number>}
+    statistics_policy?:{version:number;default_basis:string;date_suffix:string;reference_basis:string;historical_fallback:boolean;excel_quantities?:'ignored';mirror_priority:string[];conflicts:import('./data-domain.mjs').StatisticsIssue[]}
+    inputs: {file: string; sha256: string;role?:'authoritative'|'reference';company?:string|null}[]
+    source_policy?:{version:number;inventory_collector?:string;authoritative:Record<string,string>;references:string[]}
+    source_record_counts?:Record<string,number>
+    unmatched_references?:{file:string;sheet:string;row:number;name:string;details:Record<string,string>}[]
     catalog_sources?: {file:string;platform:string;refreshed_at:string;source_records:number;included_repositories:number}[]
-    dsh_source?: {file:string;records:number;matched_records:number;sha256:string}|null
     warnings: string[]
     unmatched_inventory: {dataset_id: string; task_name: string; row: number}[]
-    platform_refresh?:{attempted_at:string;platforms:Record<string,{status:string;refreshed_at?:string;error?:string;succeeded?:number;failed?:number}>}
+    platform_refresh?:{attempted_at:string;platforms:Record<string,{status:string;refreshed_at?:string;error?:string;succeeded?:number;failed?:number;failures?:{repo_id:string;error:string;retained_previous:boolean}[]}>}
   }
 }
 export function validateSnapshot(value: unknown): WorkbenchSnapshot {
@@ -45,9 +48,20 @@ export function validateSnapshot(value: unknown): WorkbenchSnapshot {
 }
 let cached: Promise<WorkbenchSnapshot> | undefined
 export function clearSnapshotCache() { cached = undefined }
+export async function fetchSnapshot():Promise<WorkbenchSnapshot> {
+  const base=`${process.env.NEXT_PUBLIC_BASE_PATH||''}/data/workbench.json`
+  const compressed=process.env.NODE_ENV==='production'&&typeof DecompressionStream!=='undefined'
+  const options:RequestInit={cache:'no-cache',signal:AbortSignal.timeout(30000)}
+  let response=await fetch(base+(compressed?'.gz':''),options)
+  if(compressed&&!response.ok)response=await fetch(base,options)
+  if(!response.ok)throw new Error(`数据加载失败（HTTP ${response.status}）`)
+  // JSON responses also support test fixtures and hosts that decompress automatically.
+  const value=compressed&&!response.headers.get('content-type')?.includes('json')&&response.url.endsWith('.gz')
+    ? await new Response(response.body!.pipeThrough(new DecompressionStream('gzip'))).json()
+    : await response.json()
+  return validateSnapshot(value)
+}
 export function loadSnapshot(): Promise<WorkbenchSnapshot> {
-  if (!cached) cached = fetch(`${process.env.NEXT_PUBLIC_BASE_PATH || ''}/data/workbench.json`, {cache:'no-store'})
-    .then(r => { if (!r.ok) throw new Error(`数据加载失败（HTTP ${r.status}）`); return r.json() })
-    .then(validateSnapshot).catch(e => { cached = undefined; throw e })
+  if (!cached) cached = fetchSnapshot().catch(e => { cached = undefined; throw e })
   return cached
 }

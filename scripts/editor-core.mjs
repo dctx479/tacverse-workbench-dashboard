@@ -1,6 +1,7 @@
 import { createHash } from 'node:crypto'
 import {enrichSnapshot} from '../src/lib/data-domain.mjs'
 import {sourceFileName} from '../src/lib/source-files.mjs'
+import {canAssignDataset} from '../src/lib/companies.mjs'
 
 export const emptyEdits = () => ({ version: 1, tasks: {}, datasets: {}, mappings: {}, created_tasks: {} })
 export const digest = value => createHash('sha256').update(typeof value === 'string' ? value : JSON.stringify(value)).digest('hex')
@@ -116,12 +117,14 @@ export function applyEdits(base, edits = emptyEdits()) {
     if ('scene_primary' in patch) task.scenes_primary = patch.scene_primary ? [patch.scene_primary] : []
     if ('scene_secondary' in patch) task.scenes_secondary = patch.scene_secondary ? [patch.scene_secondary] : []
     task.source = task.sources[0]
+    if('english_names' in patch&&snapshot.datasets.some(d=>[d.english_name,d.source_english_name,d.repo_id.split('/').at(-1)].some(name=>patch.english_names.includes(name))&&!canAssignDataset(task,d)))fail('英文数据名已属于其他采集方，请使用独立命名；当前存量由千觉机器人采集')
   }
   for (const [id, value] of Object.entries(edits.datasets || {})) {
     const dataset = datasets.get(id)
     if (!dataset) fail(`编辑引用的数据已不存在：${id}`)
     const patch = datasetPatch(value, snapshot)
     Object.assign(dataset, { ...patch, tags: { ...dataset.tags, ...patch.tags } })
+    if(patch.tags)dataset.manual_tag_fields=[...new Set([...(dataset.manual_tag_fields||[]),...Object.keys(patch.tags).filter(field=>field!=='custom')])]
   }
   const links = new Map(snapshot.mappings.map(m => [m.task_id, m.datasets]))
   for (const [id, value] of Object.entries(edits.mappings || {})) {
@@ -130,6 +133,7 @@ export function applyEdits(base, edits = emptyEdits()) {
     const ids = strings(value.dataset_ids, '关联数据ID')
     if (ids.length !== value.dataset_ids.length) fail('关联数据ID重复')
     if (ids.some(id => !datasets.has(id))) fail('关联引用了不存在的数据')
+    if(ids.some(did=>!canAssignDataset(tasks.get(id),datasets.get(did))))fail('数据采集方与任务归属不一致；当前存量由千觉机器人采集')
     links.set(id, ids.map(id => { const d = datasets.get(id); return { dataset_id: id, platform: d.platform, repo_id: d.repo_id, match_type: 'manual', match_confidence: 1 } }))
     tasks.get(id).english_names_mode='auto'
   }
@@ -143,10 +147,6 @@ export function applyEdits(base, edits = emptyEdits()) {
   for (const d of snapshot.datasets) {
     const linkedTasks = snapshot.tasks.filter(t => t.related_datasets.includes(d.id))
     d.related_tasks = linkedTasks.map(t => t.id)
-    if (linkedTasks.length && !edits.datasets?.[d.id]?.tags) {
-      d.tags = { ...d.tags, scene: [...new Set(linkedTasks.map(t => t.tags.scene_domain).filter(Boolean))],
-        capability: [...new Set(linkedTasks.flatMap(t => t.tags.capability))], object: [...new Set(linkedTasks.flatMap(t => t.tags.object))] }
-    }
   }
   const s = snapshot.metadata.statistics
   s.total_tasks = snapshot.tasks.length
@@ -169,7 +169,17 @@ export function applyEdits(base, edits = emptyEdits()) {
   snapshot.metadata.warnings = snapshot.metadata.warnings.filter(w => !/^\d+条存量记录未找到/.test(w))
   const remaining = snapshot.metadata.unmatched_inventory.length
   if (remaining) snapshot.metadata.warnings.push(`${remaining}条存量记录未找到确定规划关联，保留待确认，不猜测供应方。`)
-  return enrichSnapshot(snapshot)
+  const result=enrichSnapshot(snapshot)
+  // Alias enrichment can add associations. Derive dataset tags after those
+  // final links, so publishing and reloading do not create phantom changes.
+  for(const dataset of result.datasets){
+    const linked=result.tasks.filter(task=>task.related_datasets.includes(dataset.id))
+    if(linked.length){
+      const derived={scene:[...new Set(linked.map(task=>task.tags.scene_domain).filter(Boolean))],capability:[...new Set(linked.flatMap(task=>task.tags.capability))],object:[...new Set(linked.flatMap(task=>task.tags.object))]}
+      for(const [field,values] of Object.entries(derived))if(!dataset.manual_tag_fields?.includes(field))dataset.tags[field]=values
+    }
+  }
+  return result
 }
 export function editSummary(base, edits) {
   const after = applyEdits(base, edits)

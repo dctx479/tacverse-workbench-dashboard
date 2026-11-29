@@ -2,6 +2,7 @@ import {test,expect} from '@playwright/test'
 import ExcelJS from 'exceljs'
 import fs from 'node:fs/promises'
 import rawSnapshot from '../../public/data/workbench.json'
+import {taskDataRows} from '../../src/lib/data-domain.mjs'
 import type {WorkbenchSnapshot} from '../../src/lib/snapshot'
 const snapshot=rawSnapshot as unknown as WorkbenchSnapshot
 const prefix=process.env.TEST_BASE_PATH||''
@@ -30,15 +31,16 @@ test('same Chinese name shares one card with both English names and mode filteri
 })
 test('association details show readable sources, selected statistics and collector demand defaults',async({page})=>{
   await page.goto(`${prefix}/tasks/`)
-  await page.getByPlaceholder('搜索任务名称、代码、场景...').fill('调整投影仪支架位置并拧紧旋钮')
+  await page.getByRole('searchbox',{name:'搜索任务',exact:true}).fill('调整投影仪支架位置并拧紧旋钮')
   await expect(page.locator('tbody tr')).toHaveCount(1)
-  await expect(page.locator('tbody td').nth(1)).toContainText('千觉')
-  await expect(page.locator('tbody td').nth(1)).toContainText('默认采集方')
+  await expect(page.locator('tbody td').nth(2)).toContainText('千觉')
+  await expect(page.locator('tbody td').nth(2)).toContainText('默认采集方')
   await page.locator('tbody tr').click()
   const dialog=page.getByRole('dialog',{name:'任务详情'})
   await expect(dialog).toContainText('计入统计')
   await expect(dialog).toContainText('仅供追溯')
-  const dataset=snapshot.datasets.find(d=>d.repo_id==='TacVerse/taccap-g1-adjust-projector-stand')!
+  const planning=snapshot.tasks.find(task=>task.name==='调整投影仪支架位置并拧紧旋钮')!
+  const dataset=snapshot.datasets.find(d=>taskDataRows(planning,snapshot.datasets).flatMap(row=>row.dataset_ids).includes(d.id))!
   await expect(dialog.getByText(dataset.id,{exact:true})).toHaveCount(0)
   await dialog.getByRole('button',{name:'查看数据集 '+dataset.repo_id,exact:true}).click()
   await expect(page.getByRole('dialog')).toHaveCount(1)
@@ -75,7 +77,7 @@ test('cucumber task shows one logical data item with three expandable bindings',
   await expect(dialog.getByTestId('association-name')).toHaveText('add-cucumber-slices-to-petri-dish')
   await expect(dialog.getByTestId('association-name')).toHaveCount(1)
   await expect(dialog.getByTestId('association-group')).toContainText('当前统计')
-  await expect(dialog.getByTestId('association-group')).toContainText('发布数据')
+  await expect(dialog.getByTestId('association-group')).toContainText('带日期采集批次')
   await expect(dialog.getByTestId('association-group')).toContainText('平台副本不重复累计')
   const bindings=dialog.getByTestId('association-binding')
   await expect(bindings.first()).not.toBeVisible()
@@ -84,12 +86,12 @@ test('cucumber task shows one logical data item with three expandable bindings',
   await expect(bindings.first()).toBeVisible()
   await expect(dialog.getByTestId('association-group')).toContainText('2 条平台记录 · 1 条历史表记录')
   await expect(bindings.nth(0)).toContainText('发布汇总')
-  await expect(bindings.nth(0)).toContainText('计入统计')
+  await expect(bindings.nth(0)).toContainText('仅供追溯')
   await expect(bindings.nth(1)).toContainText('采集批次')
-  await expect(bindings.nth(1)).toContainText('仅供追溯')
+  await expect(bindings.nth(1)).toContainText('计入统计')
   await expect(bindings.nth(2)).toContainText('历史汇总表')
   await expect(dialog).not.toContainText('来源与用途')
-  await expect(dialog).toContainText('原始任务明细 / 6')
+  await expect(dialog).toContainText('任务来源原始记录')
   await dialog.getByRole('button',{name:'查看来源记录 add-cucumber-slices-to-petri-dish',exact:true}).click()
   await expect(page.getByRole('dialog',{name:'数据集详情'})).toBeVisible()
 })
@@ -105,14 +107,15 @@ test('Xinyi task has one current authoritative demand source and preserves previ
   await expect(dialog).toContainText('蓝字挑选50任务')
   await expect(dialog).not.toContainText('outputs/')
 })
-test('table keeps labels on one line and shows complete English names through their title',async({page})=>{
+test('default table fits a desktop and English names remain visible without truncation',async({page})=>{
+  await page.setViewportSize({width:1920,height:1080})
   await page.goto(`${prefix}/tasks/`)
   await expect(page.locator('tbody tr')).toHaveCount(20)
   const measurements=await page.evaluate(()=>{
-    const table=document.querySelector('table')!,scroll=document.querySelector('[data-testid="task-table-scroll"]')!,slug=document.querySelector('tbody tr td:nth-child(4) p')!
-    return {tableWidth:table.getBoundingClientRect().width,containerWidth:scroll.getBoundingClientRect().width,header: getComputedStyle(document.querySelector('thead th')!).whiteSpace,slug:getComputedStyle(slug).whiteSpace,title:slug.getAttribute('title')}
+    const table=document.querySelector('table')!,scroll=document.querySelector('[data-testid="task-table-scroll"]')!,slug=document.querySelector('tbody tr td:first-child div span')!
+    return {tableWidth:table.getBoundingClientRect().width,containerWidth:scroll.getBoundingClientRect().width,header:getComputedStyle(document.querySelector('thead th')!).whiteSpace,slug:getComputedStyle(slug).whiteSpace,text:slug.textContent}
   })
-  expect(measurements.tableWidth).toBeGreaterThan(measurements.containerWidth)
-  expect(measurements.header).toBe('nowrap');expect(measurements.slug).toBe('nowrap')
-  expect(measurements.title).toContain('add-cucumber-slices-to-petri-dish')
+  expect(measurements.tableWidth).toBeLessThanOrEqual(measurements.containerWidth+1)
+  expect(measurements.header).toBe('nowrap');expect(measurements.slug).toBe('normal')
+  expect(measurements.text).toContain(snapshot.tasks[0].english_names![0])
 })

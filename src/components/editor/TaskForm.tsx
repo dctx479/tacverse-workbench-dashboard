@@ -31,6 +31,7 @@ export function TaskForm({task,onClose}:{task:Task|null;onClose:()=>void}){
     <p className="text-sm text-gray-600">保存到本地草稿，确认变更后再写入正式展示数据。原始编号和来源记录保留。</p>
     <label className="block">任务名称<input aria-label="编辑任务名称" required value={name} onChange={e=>setName(e.target.value)} className={inputClass}/></label>
     <label className="block">关联英文数据名（每行一个，不带采集模式前缀）<textarea aria-label="编辑英文数据名" rows={3} value={english} onChange={e=>setEnglish(e.target.value)} placeholder="arrange-desk-items" className={inputClass}/></label>
+    <p className="text-sm text-gray-600">现有存量由千觉机器人采集。其他公司的任务需使用独立英文名，不能通过同名认领千觉机器人的数据。</p>
     <p className="text-sm text-gray-600">需求来源未填写时默认使用采集方：{sources.map(getSourceName).join(' / ')}。填写需求方名称后优先采用填写值。</p>
     <label className="flex items-center gap-2"><input aria-label="允许本任务多来源" type="checkbox" checked={multiple} onChange={e=>{setMultiple(e.target.checked);if(!e.target.checked)setSources(sources.slice(0,1))}}/>允许本任务多来源（需明确确认）</label>
     <p className="text-sm text-gray-600">默认只允许一个采集方、一个需求来源；历史文件保留溯源。多来源许可保存后会进入变更预览。</p>

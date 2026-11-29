@@ -1,4 +1,5 @@
 // A document binding identifies a file, never its location on someone's machine.
+export const TASK_REFERENCE_FILES=['三家公司246项任务汇总.xlsx','274项任务-TacVerse任务本体核心标签总表-去重版.xlsx']
 export function sourceFileName(value = '') {
   return String(value).split(/\r?\n/).map(line => {
     let name = line.trim().replace(/^\[\d+\]\s*/, '')
@@ -11,10 +12,11 @@ export function sourceFileName(value = '') {
 
 export function sourceFileOptions(snapshot, task) {
   const names = new Set()
-  const add = value => sourceFileName(value).split('\n').filter(Boolean).forEach(name => names.add(name))
-  for (const item of snapshot?.metadata.inputs || []) add(item.file)
+  const add = value => sourceFileName(value).split('\n').filter(name=>name&&!TASK_REFERENCE_FILES.includes(name)).forEach(name => names.add(name))
+  for (const item of snapshot?.metadata.inputs || []) if(item.role!=='reference')add(item.file)
   for (const row of [...(snapshot?.tasks || []), ...(task ? [task] : [])]) {
     for (const source of [...(row.demand_sources || []), ...(row.demand_source_candidates || []), ...(row.provenance || [])]) {
+      if(source.role==='reference')continue
       add(source.file)
       if (source.details?.['来源文件']) add(source.details['来源文件'])
     }
