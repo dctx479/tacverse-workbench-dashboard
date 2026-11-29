@@ -25,7 +25,7 @@ test('platform timestamps reflect successful record updates in Beijing time even
     await expect(source).toContainText(`最近元数据更新：${format(times[0])}（北京时间）`)
     await expect(source).toContainText(`${records.length} 条当前目录`)
     const result=snapshot.metadata.platform_refresh.platforms[platform]
-    await expect(source).toContainText(`${result.succeeded} 成功 / ${result.failed} 失败`)
+    await expect(source).toContainText(`${result.succeeded||0} 成功 / ${result.failed||0} 失败`)
     if(result.status==='partial'){
       const original=snapshot.metadata.catalog_sources.find(s=>s.platform===platform)!
       await expect(source).toContainText(`缓存基准时间：${format(original.refreshed_at)}`)

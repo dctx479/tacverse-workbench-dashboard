@@ -6,6 +6,7 @@ from pathlib import Path
 import tempfile
 import unittest
 from unittest.mock import patch
+from http.client import IncompleteRead
 from urllib.error import HTTPError
 
 spec=importlib.util.spec_from_file_location('refresh',Path(__file__).resolve().parents[1]/'scripts/refresh_platforms.py')
@@ -24,6 +25,20 @@ class RefreshTests(unittest.TestCase):
         with patch.object(module,'urlopen',side_effect=HTTPError('https://example.com',403,'denied',{},None)) as request,patch.object(module.time,'sleep') as sleep:
             with self.assertRaises(HTTPError):module.fetch_json('https://example.com/info.json')
             self.assertEqual(request.call_count,1);sleep.assert_not_called()
+    def test_truncated_metadata_is_retried_before_preserving_a_failed_cache(self):
+        with patch.object(module,'urlopen',side_effect=[IncompleteRead(b'{',10),io.StringIO('{"total_frames":108000}')]) as request,patch.object(module.time,'sleep'):
+            self.assertEqual(module.fetch_json('https://example.com/info.json')['total_frames'],108000)
+            self.assertEqual(request.call_count,2)
+    def test_single_platform_refresh_preserves_the_other_platform_result_and_time(self):
+        with tempfile.TemporaryDirectory() as directory:
+            cache=Path(directory)/'catalog.json';output=Path(directory)/'out.json'
+            catalog=self.fixture();catalog['metadata']['refresh']={'attempted_at':'old-attempt','platforms':{'huggingface':{'status':'success','succeeded':1,'failed':0}}}
+            cache.write_text(json.dumps(catalog),encoding='utf8')
+            with patch('sys.argv',['refresh','--catalog',str(cache),'--output',str(output),'--platform','modelscope']),patch.object(module,'refresh_catalog',return_value={'status':'partial','succeeded':1,'failed':1}),contextlib.redirect_stdout(io.StringIO()):module.main()
+            platforms=json.loads(output.read_text(encoding='utf8'))['metadata']['refresh']['platforms']
+            self.assertEqual(platforms['huggingface']['status'],'success')
+            self.assertEqual(platforms['huggingface']['attempted_at'],'old-attempt')
+            self.assertNotEqual(platforms['modelscope']['attempted_at'],'old-attempt')
     def fixture(self):
         return {'datasets':[{'repo_id':'TacVerse/taccap-g1-task','platform':'huggingface','duration':{'total_hours':10},'metadata':{'catalog_refreshed_at':'old'},'id':'hf-1'}],
                 'metadata':{'sources':[{'platform':'huggingface','refreshed_at':'old'}]}}
@@ -55,12 +70,29 @@ class RefreshTests(unittest.TestCase):
         catalog=self.fixture()
         with self.assertRaises(ValueError):module.refresh_catalog(catalog,'huggingface',lambda *args:[])
         self.assertEqual(len(catalog['datasets']),1)
+    def test_restricted_listing_does_not_hide_previously_confirmed_private_data(self):
+        catalog=self.fixture()
+        template=catalog['datasets'][0]
+        catalog['datasets']=[{**template,'id':f'hf-{i}','repo_id':f'TacVerse/taccap-g1-task-{i}'} for i in range(40)]
+        before=json.loads(json.dumps(catalog))
+        with self.assertRaises(module.CatalogVisibilityError) as error:
+            module.refresh_catalog(catalog,'huggingface',lambda *args:[{'id':'TacVerse/taccap-g1-task-0'}])
+        self.assertEqual(catalog,before)
+        self.assertIn('40 to 1',module.safe_error(error.exception))
+    def test_verified_catalog_reduction_requires_an_explicit_option(self):
+        catalog=self.fixture();template=catalog['datasets'][0]
+        catalog['datasets']=[{**template,'id':f'hf-{i}','repo_id':f'TacVerse/taccap-g1-task-{i}'} for i in range(40)]
+        def fetch(url,*args):
+            return [{'id':'TacVerse/taccap-g1-task-0'}] if '/api/datasets?' in url else {'total_frames':108000,'total_episodes':10,'fps':30}
+        status=module.refresh_catalog(catalog,'huggingface',fetch,allow_catalog_shrink=True)
+        self.assertEqual(status['status'],'success')
+        self.assertEqual(catalog['datasets'][1]['metadata']['catalog_listing_status'],'absent')
     def test_new_repository_without_info_stays_visible_as_missing_and_is_not_a_success(self):
         catalog=self.fixture()
         def fetch(url,*args):
             if '/api/datasets?' in url:return [{'id':'TacVerse/taccap-g1-new-task-261126'}]
             raise HTTPError(url,404,'missing',{},None)
-        status=module.refresh_catalog(catalog,'huggingface',fetch)
+        status=module.refresh_catalog(catalog,'huggingface',fetch,allow_catalog_shrink=True)
         missing=next(d for d in catalog['datasets'] if d['repo_id'].endswith('261126'))
         self.assertNotIn('duration',missing)
         self.assertEqual(missing['metadata']['last_refresh_error'],'HTTP 404')

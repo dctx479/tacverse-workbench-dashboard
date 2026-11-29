@@ -8,6 +8,7 @@ import argparse
 from concurrent.futures import ThreadPoolExecutor,as_completed
 from datetime import datetime,timezone
 import hashlib
+from http.client import IncompleteRead
 import json
 import math
 import os
@@ -18,6 +19,9 @@ from urllib.error import HTTPError
 from urllib.parse import quote,urlencode
 from urllib.request import Request,urlopen
 
+class CatalogVisibilityError(ValueError):
+    """A large listing reduction cannot establish deletion or complete access."""
+
 def fetch_json(url,token=None,modelscope=False,timeout=20):
     headers={'User-Agent':'TacVerse-Workbench/1.0'}
     if token:
@@ -27,19 +31,20 @@ def fetch_json(url,token=None,modelscope=False,timeout=20):
         try:
             with urlopen(Request(url,headers=headers),timeout=timeout) as response:
                 return json.load(response)
-        except (OSError,TimeoutError) as error:
+        except (OSError,TimeoutError,IncompleteRead) as error:
             if isinstance(error,HTTPError):error.close()
             if isinstance(error,HTTPError) and error.code not in (408,429,500,502,503,504):raise
             if attempt==2:raise
             time.sleep(attempt+1)
 
 def safe_error(error):
+    if isinstance(error,CatalogVisibilityError):return str(error)
     if isinstance(error,HTTPError):return 'HTTP '+str(error.code)
     return type(error).__name__
 
 def resolve_token(platform):
     value=os.environ.get('HF_TOKEN' if platform=='huggingface' else 'MS_TOKEN')
-    if value:return value
+    if value and value.strip():return value.strip()
     if platform=='huggingface':
         try:
             from huggingface_hub import get_token
@@ -72,7 +77,7 @@ def metadata(info,now):
     result['duration']={'total_hours':frames/fps/3600,'total_seconds':frames/fps}
     return result
 
-def refresh_catalog(catalog,platform,fetch=fetch_json,limit=None,workers=6,known_only=False):
+def refresh_catalog(catalog,platform,fetch=fetch_json,limit=None,workers=6,known_only=False,allow_catalog_shrink=False):
     now=datetime.now(timezone.utc).isoformat()
     old=[d for d in catalog['datasets'] if d['platform']==platform]
     by_repo={d['repo_id']:d for d in old}
@@ -97,6 +102,13 @@ def refresh_catalog(catalog,platform,fetch=fetch_json,limit=None,workers=6,known
             if len(files)<50:break
             page+=1
     if not identities:raise ValueError('Empty platform catalog; retained previous data')
+    if platform=='huggingface' and not limit and not known_only and not allow_catalog_shrink:
+        known_count=len(old)
+        listed_count=len({item['repo_id'] for item in identities})
+        listed_repos={item['repo_id'] for item in identities}
+        missing_confirmed=[record for record in old if record.get('metadata',{}).get('catalog_listing_status')!='absent' and record['repo_id'] not in listed_repos]
+        if missing_confirmed or (known_count>=20 and listed_count<known_count/2):
+            raise CatalogVisibilityError(f'HuggingFace catalog shrank from {known_count} to {listed_count}; verify token access to private TacVerse datasets before replacing the confirmed catalog')
     if limit:identities=identities[:limit]
     successes=0;failures=0;failure_details=[]
     if not limit and not known_only:
@@ -156,6 +168,7 @@ def main():
     parser.add_argument('--limit',type=int,help='Smoke-test limit; never marked a full refresh')
     parser.add_argument('--output',type=Path,help='Write a test cache only, without updating the dashboard')
     parser.add_argument('--known-only',action='store_true',help='Refresh known repositories without claiming a complete platform listing')
+    parser.add_argument('--allow-catalog-shrink',action='store_true',help='Explicitly accept a verified large reduction in the HuggingFace catalog')
     parser.add_argument('--platform',choices=['all','huggingface','modelscope'],default='all')
     parser.add_argument('--workers',type=int,default=6)
     args=parser.parse_args()
@@ -163,10 +176,14 @@ def main():
     original_snapshot=content(args.snapshot) if not args.output else None
     original_editor=content(args.editor) if not args.output else None
     catalog=json.loads(args.catalog.read_text(encoding='utf8'));results={}
+    previous_refresh=catalog['metadata'].get('refresh',{})
+    previous_results={platform:{**result,'attempted_at':result.get('attempted_at') or previous_refresh.get('attempted_at')} for platform,result in previous_refresh.get('platforms',{}).items()}
     for platform in (['huggingface','modelscope'] if args.platform=='all' else [args.platform]):
-        try:results[platform]=refresh_catalog(catalog,platform,limit=args.limit,workers=args.workers,known_only=args.known_only)
-        except Exception as error:results[platform]={'status':'failed','error':safe_error(error)}
-    catalog['metadata']['refresh']={'attempted_at':datetime.now(timezone.utc).isoformat(),'platforms':results}
+        attempted_at=datetime.now(timezone.utc).isoformat()
+        try:results[platform]=dict(refresh_catalog(catalog,platform,limit=args.limit,workers=args.workers,known_only=args.known_only,allow_catalog_shrink=args.allow_catalog_shrink))
+        except Exception as error:results[platform]={'status':'failed','error':safe_error(error),'succeeded':0,'failed':0,'failures':[],'listing_source':'known_cache' if args.known_only else 'platform_api'}
+        results[platform]['attempted_at']=attempted_at
+    catalog['metadata']['refresh']={'attempted_at':datetime.now(timezone.utc).isoformat(),'platforms':{**previous_results,**results}}
     destination=args.output or args.catalog
     temporary=destination.with_suffix('.refresh.tmp')
     temporary.parent.mkdir(parents=True,exist_ok=True)

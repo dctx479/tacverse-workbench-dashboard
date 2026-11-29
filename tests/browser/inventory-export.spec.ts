@@ -44,8 +44,9 @@ for(const basis of ['current','publication'] as const)test(`inventory-format Exc
     }
   })
   expect(count).toBe(expected.rows.length)
-  const total=sheet.getRow(sheet.rowCount).getCell(6).value as ExcelJS.CellFormulaValue
+  const total=sheet.getRow(sheet.rowCount).getCell(6)
   expect(Number(total.result)).toBeCloseTo(expected.rows.reduce((total,row)=>total+(row.hours||0),0),6)
+  if(expected.metadata.unknown_items)expect(sheet.getRow(sheet.rowCount).getCell(1).value).toBe('已知总计')
   expect(sheet.views[0]).toMatchObject({state:'frozen',ySplit:1})
   expect(sheet.getRow(dataRows[0]).getCell(6).numFmt).toBe('0.00')
   expect(sheet.model.merges?.length).toBeGreaterThan(10)

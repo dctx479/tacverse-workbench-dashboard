@@ -21,7 +21,7 @@ function groups<T>(items:T[],key:(item:T)=>string):Map<string,T[]> {
   return result
 }
 function sumHours(rows:InventoryRow[]):number|null {
-  return rows.length&&rows.every(row=>row.hours!==null)?rows.reduce((sum,row)=>sum+row.hours!,0):null
+  return rows.some(row=>row.hours!==null)?rows.reduce((sum,row)=>sum+(row.hours??0),0):null
 }
 function detailSheet(workbook:import('exceljs').Workbook,records:InventoryWorkbookData['details'],name='统计明细'){
   const sheet=workbook.addWorksheet(name,{views:[{state:'frozen',xSplit:name==='统计明细'?6:3,ySplit:1,showGridLines:false}]})
@@ -83,8 +83,7 @@ function subtotal(sheet:Worksheet,label:string,startColumn:number,references:str
   row.getCell(startColumn).value=label
   sheet.mergeCells(row.number,startColumn,row.number,5)
   const args=references.join(',')
-  const count=references.length===1&&references[0].includes(':')?`ROWS(${args})`:String(references.length)
-  row.getCell(6).value={formula:`IF(COUNT(${args})=${count},SUM(${args}),"未统计")`,result:hours===null?'未统计':hours}
+  row.getCell(6).value={formula:`IF(COUNT(${args})>0,SUM(${args}),"未统计")`,result:hours===null?'未统计':hours}
   styleRow(row)
   for(let column=startColumn;column<=6;column++){row.getCell(column).fill=fill(color);row.getCell(column).font={...font,bold:true}}
   return row.number
@@ -116,17 +115,17 @@ export async function createInventoryWorkbook(data:InventoryWorkbookData,onProgr
         }
         const last=sheet.rowCount
         if(last>first)sheet.mergeCells(first,3,last,3)
-        secondaryTotals.push(subtotal(sheet,secondary+'小计',3,[`F${first}:F${last}`],sumHours(secondaryRows),'FFDDEBF7'))
+        secondaryTotals.push(subtotal(sheet,secondary+(secondaryRows.some(row=>row.partial)?'已知小计':'小计'),3,[`F${first}:F${last}`],sumHours(secondaryRows),'FFDDEBF7'))
       }
       const sceneEnd=sheet.rowCount
       if(sceneEnd>sceneStart)sheet.mergeCells(sceneStart,2,sceneEnd,2)
-      sceneTotals.push(subtotal(sheet,scene+'小计',2,secondaryTotals.map(row=>'F'+row),sumHours(sceneRows),'FFC6E0B4'))
+      sceneTotals.push(subtotal(sheet,scene+(sceneRows.some(row=>row.partial)?'已知小计':'小计'),2,secondaryTotals.map(row=>'F'+row),sumHours(sceneRows),'FFC6E0B4'))
     }
     const collectionEnd=sheet.rowCount
     if(collectionEnd>collectionStart)sheet.mergeCells(collectionStart,1,collectionEnd,1)
-    collectionTotals.push(subtotal(sheet,collection+'合计',1,sceneTotals.map(row=>'F'+row),sumHours(collectionRows),'FFFFE699'))
+    collectionTotals.push(subtotal(sheet,collection+(collectionRows.some(row=>row.partial)?'已知合计':'合计'),1,sceneTotals.map(row=>'F'+row),sumHours(collectionRows),'FFFFE699'))
   }
-  if(collectionTotals.length)subtotal(sheet,'总计',1,collectionTotals.map(row=>'F'+row),sumHours(data.rows),'FFFFD966')
+  if(collectionTotals.length)subtotal(sheet,data.rows.some(row=>row.partial)?'已知总计':'总计',1,collectionTotals.map(row=>'F'+row),sumHours(data.rows),'FFFFD966')
   sheet.pageSetup.printArea=`A1:F${sheet.rowCount}`
   onProgress?.(70)
   for(const matrix of data.matrices){

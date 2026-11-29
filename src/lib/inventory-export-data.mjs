@@ -23,7 +23,7 @@ export function prepareInventoryWorkbook(snapshot,basis='current') {
     const name=references.length?summary.name:taskNames.length===1?taskNames[0]:group.english_name
     const collection=COLLECTION_MODES[group.collection_mode]||'采集模式未标注'
     const measured=selected.filter(record=>platformMetrics(record).hours!==null),known=measured.length?measured.reduce((sum,record)=>sum+platformMetrics(record).hours,0):null
-    rows.push({collection,scene:summary.scene_primary||'未标注',secondary:summary.scene_secondary||'未标注',name:metrics.hours===null?name+'（部分批次未统计）':name,english_name:group.english_name,hours:known})
+    rows.push({collection,scene:summary.scene_primary||'未标注',secondary:summary.scene_secondary||'未标注',name:metrics.hours===null?name+'（部分批次未统计）':name,english_name:group.english_name,hours:known,partial:metrics.hours===null})
     const evidenceText=(statisticsBasis==='publication'?'无日期发布库（参考）':'带日期采集批次')+(selected.length?'；平台元数据':'；平台测量缺失')+(issues.length?`；${issues.length} 处平台冲突，HF 优先`:'')
     details.push({'采集方':companyName(summary.collector||'qianjue'),'采集类型':collection,'一级场景':summary.scene_primary||'未标注','二级场景':summary.scene_secondary||'未标注','任务名称':name,'英文数据名':group.english_name,
       '当前时长(小时)':metrics.hours,'轨迹数':metrics.episodes,'帧数':metrics.frames,'平均轨迹时长(秒)':metrics.hours!==null&&metrics.episodes>0?metrics.hours*3600/metrics.episodes:null,

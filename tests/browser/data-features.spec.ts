@@ -16,8 +16,9 @@ test('reviewed locating-pin B is searchable under its canonical task and produce
   await expect(page.locator('tbody')).toContainText('insert-locating-pin')
   await expect(page.locator('tbody')).not.toContainText('insert-locating-pin-b')
   await expect(page.locator('tbody')).toContainText('发布汇总参考')
-  const variants=snapshot.datasets.filter(d=>/^TacVerse\/xtac-umi-g1-insert-locating-pin-[ab]$/.test(d.repo_id)&&d.platform==='huggingface')
-  await expect(page.locator('tbody')).toContainText(variants.reduce((sum,d)=>sum+d.duration!.total_hours,0).toFixed(2))
+  const task=snapshot.tasks.find(task=>task.english_names?.includes('insert-locating-pin'))!
+  const rows=taskDataRows(task,snapshot.datasets,{basis:'publication'})
+  await expect(page.locator('tbody')).toContainText(taskDataHours(rows)!.toFixed(2))
 })
 test('other letter variants share their main task while original names stay searchable',async({page})=>{
   await page.goto(`${prefix}/tasks/`)

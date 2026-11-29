@@ -20,7 +20,8 @@ export function PlatformSourceStatus({data}:{data:WorkbenchSnapshot}) {
       return <div key={source.platform+'|'+source.file} data-testid={`platform-source-${source.platform}`} className="space-y-1 text-sm leading-6">
         <p><span className="font-medium">{getPlatformText(source.platform)}</span> · {current.length} 条当前目录{historical>0&&<span className="text-gray-500"> · 另保留 {historical} 条历史目录，未计入统计</span>}</p>
         <p>最近元数据更新：{beijingTime(latest)}（北京时间）{result&&<span> · {result.status==='success'?'刷新成功':result.status==='partial'?'部分更新':'刷新失败'}：{result.succeeded||0} 成功 / {result.failed||0} 失败</span>}</p>
-        <p className="text-xs text-gray-500">最近刷新检查：{beijingTime(data.metadata.platform_refresh?.attempted_at)}（北京时间）</p>
+        <p className="text-xs text-gray-500">最近刷新检查：{beijingTime(result?.attempted_at||data.metadata.platform_refresh?.attempted_at)}（北京时间）</p>
+        {result?.error&&<p className="text-xs text-amber-800">{result.error}</p>}
         {(!latest||result?.status!=='success')&&<p className="text-xs text-gray-500">缓存基准时间：{beijingTime(source.refreshed_at)}（北京时间）；部分更新或失败不会将缓存基准标记为全量成功。</p>}
       </div>
     })}

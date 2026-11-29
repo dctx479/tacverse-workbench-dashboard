@@ -18,7 +18,7 @@ export interface WorkbenchSnapshot {
     catalog_sources?: {file:string;platform:string;refreshed_at:string;source_records:number;included_repositories:number}[]
     warnings: string[]
     unmatched_inventory: {dataset_id: string; task_name: string; row: number}[]
-    platform_refresh?:{attempted_at:string;platforms:Record<string,{status:string;refreshed_at?:string;error?:string;succeeded?:number;failed?:number;failures?:{repo_id:string;error:string;retained_previous:boolean}[]}>}
+    platform_refresh?:{attempted_at:string;platforms:Record<string,{status:string;attempted_at?:string;refreshed_at?:string;error?:string;succeeded?:number;failed?:number;failures?:{repo_id:string;error:string;retained_previous:boolean}[]}>}
   }
 }
 export function validateSnapshot(value: unknown): WorkbenchSnapshot {
