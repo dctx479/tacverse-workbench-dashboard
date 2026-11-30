@@ -1,6 +1,6 @@
 import {hideSourceFilePaths,sourceFileName,TASK_REFERENCE_FILES} from './source-files.mjs'
 import {companyName,canAssignDataset} from './companies.mjs'
-import {platformMetrics,knownPlatformHours,partialPlatformMetrics,dataFormats,selectPlatformBatches,sumPlatformMetrics} from './platform-statistics.mjs'
+import {platformMetrics,knownPlatformHours,partialPlatformMetrics,dataFormats,isPublicationRoot,selectPlatformBatches,sumPlatformMetrics} from './platform-statistics.mjs'
 // Reviewed spelling only. Company assignment is validated separately.
 const ENGLISH_NAME_ALIASES={'remove-oring':'remove-o-ring'}
 export const COLLECTION_MODES = {
@@ -22,7 +22,7 @@ function rawIdentity(dataset) {
     const parsed=new Date(`${date.slice(0,4)}-${date.slice(4,6)}-${date.slice(6,8)}T00:00:00Z`)
     if(Number.isFinite(parsed.getTime())&&parsed.toISOString().slice(0,10).replaceAll('-','')===date){batch=match[1];english=english.slice(0,-match[0].length)+(match[2]?'-'+match[2]:'')}
   }
-  return {collection_mode:mode,english_name:english,batch,record_kind:dataset.platform==='inventory'?'summary':batch?'batch':'published'}
+  return {collection_mode:mode,english_name:english,batch,record_kind:dataset.platform==='inventory'?'summary':isPublicationRoot(dataset)||dataset.statistics_role==='publication'?'published':batch?'batch':'published'}
 }
 const nameIndexes=new WeakMap()
 export function knownEnglishNames(datasets,tasks=[]) {
@@ -52,18 +52,19 @@ function sumKnown(records,field) {
 export function selectRecords(records,platform='all',knownNames=knownEnglishNames(records)) {
   const candidates=records.filter(d=>['huggingface','modelscope'].includes(d.platform)&&d.metadata?.catalog_listing_status!=='absent'&&(platform==='all'||d.platform===platform))
   const identify=d=>datasetIdentity(d,knownNames)
-  const published=candidates.filter(d=>!identify(d).batch)
-  const prefer=items=>items.find(d=>d.platform==='huggingface'&&platformMetrics(d).hours!==null)||items.find(d=>platformMetrics(d).hours!==null)||items.find(d=>knownPlatformHours(d)!==null)||items[0]
+  const published=candidates.filter(d=>identify(d).record_kind==='published')
+  const prefer=items=>items.find(d=>isPublicationRoot(d)&&platformMetrics(d).hours!==null)||items.find(d=>d.platform==='huggingface'&&platformMetrics(d).hours!==null)||items.find(d=>platformMetrics(d).hours!==null)||items.find(d=>knownPlatformHours(d)!==null)||items[0]
   if(published.length){
-    const canonical=published.filter(d=>!identify(d).source_english_name)
-    if(canonical.length)return [prefer(canonical)]
+    const root=published.filter(isPublicationRoot),scope=root.length?root:published
+    const canonical=scope.filter(d=>!identify(d).source_english_name)
+    if(canonical.length)return [prefer(published.filter(d=>!identify(d).source_english_name))]
     const variants=new Map()
-    for(const d of published){
+    for(const d of scope){
       const id=identify(d),key=id.collection_mode+'|'+id.source_english_name
       if(!variants.has(key))variants.set(key,[])
       variants.get(key).push(d)
     }
-    return [...variants.values()].map(prefer)
+    return [...variants.values()].map(items=>prefer(published.filter(d=>identify(d).source_english_name===identify(items[0]).source_english_name)))
   }
   const batches=new Map()
   for(const d of candidates.sort((a,b)=>Number(b.platform==='huggingface')-Number(a.platform==='huggingface'))){
@@ -76,7 +77,7 @@ export function createTaskDataIndex(datasets) {
   return {names:knownEnglishNames(datasets),byId:new Map(datasets.map(dataset=>[dataset.id,dataset]))}
 }
 export function selectStatisticsRecords(records,{basis='collection',platform='all',names=knownEnglishNames(records)}={}){
-  return basis==='publication'?{selected:selectRecords(records.filter(d=>!datasetIdentity(d,names).batch),platform,names),issues:[]}:
+  return basis==='publication'?{selected:selectRecords(records.filter(d=>datasetIdentity(d,names).record_kind==='published'),platform,names),issues:[]}:
     selectPlatformBatches(records,d=>datasetIdentity(d,names),platform)
 }
 export function inventoryDataGroups(datasets){
@@ -174,7 +175,7 @@ export function resolveDemandSources(task) {
 }
 export function datasetRecordType(dataset) {
   const identity=datasetIdentity(dataset)
-  return dataset.platform==='inventory'?'历史表记录':identity.batch?'采集批次':identity.source_english_name?'发布分库':'发布汇总'
+  return dataset.platform==='inventory'?'历史表记录':identity.record_kind==='batch'?'采集批次':identity.source_english_name?'发布分库':'发布汇总'
 }
 export function groupDatasetBindings(datasets,usedIds=[]) {
   const records=[...new Map(datasets.map(dataset=>[dataset.id,dataset])).values()]

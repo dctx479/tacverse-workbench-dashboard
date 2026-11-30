@@ -14,7 +14,7 @@ export function RelatedDatasetList({datasets,usedIds,onSelect}:{datasets:Dataset
     const platformRecords=group.records.filter(dataset=>dataset.platform!=='inventory')
     const history=group.records.filter(dataset=>dataset.platform==='inventory')
     const selected=group.records.filter(dataset=>group.used_ids.includes(dataset.id))
-    const explanation=!selected.length?'尚无可采用的平台测量值，不回退历史表时长。':selected.every(dataset=>datasetRecordType(dataset)==='采集批次')?'当前按带日期采集批次统计；发布汇总仅供参考，同批次的平台副本不重复累计。':'当前为无日期发布汇总参考；日期批次单独统计，同一内容的平台副本不重复累计。'
+    const explanation=!selected.length?'尚无可采用的平台测量值，不回退历史表时长。':selected.every(dataset=>datasetRecordType(dataset)==='采集批次')?'当前按带日期采集批次统计；发布汇总仅供参考，同批次的平台副本不重复累计。':'当前为发布汇总参考；日期批次单独统计，同一内容的平台副本不重复累计。'
     return <section key={group.id} data-testid="association-group" className="border rounded-lg p-3 space-y-3 text-sm">
       <h4 data-testid="association-name" className="font-semibold text-blue-700 break-words">{group.english_name}</h4>
       <div className="flex flex-wrap gap-2 text-xs"><span className="bg-gray-100 rounded px-2 py-1">{COLLECTION_MODES[group.collection_mode]}</span><DataFormatBadges formats={dataFormats(selected.length?selected:platformRecords)}/>{group.platforms.map(platform=><span key={platform} className="bg-blue-50 text-blue-800 rounded px-2 py-1">{getPlatformText(platform)}</span>)}</div>

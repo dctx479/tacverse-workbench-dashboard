@@ -50,7 +50,7 @@ function reconciliationSheet(workbook:import('exceljs').Workbook,data:InventoryW
     'TacVerse 存量统计口径对账',
     `本次场景分类：${metadata.basis_label}。数据采集方：${metadata.collector}。`,
     `当前 ${metadata.current_items} 个数据项，按采集模式与英文名归并；只采用平台数据量。`,
-    `当前对账口径：${data.basis==='publication'?'无日期发布库，仅供参考':'带日期采集批次'}。HF / MS 副本不累加，日期批次与发布库不相加；${metadata.unknown_items} 项平台时长未统计，不回退原表。`,
+    `当前对账口径：${data.basis==='publication'?'统一发布目录／独立发布库，仅供参考':'带日期采集批次'}。HF / MS 副本不累加，日期批次与发布库不相加；${metadata.unknown_items} 项平台时长未统计，不回退原表。`,
     metadata.scope,
     `分类与格式参考：${metadata.source_file}。快照生成时间：${metadata.generated_at||'未标注'}。`,
     metadata.matrix_basis,

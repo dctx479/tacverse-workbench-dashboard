@@ -56,3 +56,37 @@ test('changing container format does not duplicate a mirrored acquisition',()=>{
   assert.equal(selection.selected.length,1);assert.equal(selection.selected[0].id,'hf')
   assert.equal(inventoryStatistics([hf,ms]).hours,1)
 })
+
+test('retired MCAP evidence remains traceable without contributing to current stock',()=>{
+  const retired={...record('retired','task-261129','modelscope'),data_format:'mcap',duration:{total_hours:1},mcap:{known_seconds:3600,failed_files:[]},metadata:{catalog_listing_status:'absent'}}
+  assert.deepEqual(dataFormats([retired]),['mcap'])
+  assert.equal(platformMetrics(retired).hours,1)
+  assert.equal(inventoryStatistics([retired]).records,0)
+  assert.equal(inventoryStatistics([retired]).hours,0)
+  assert.equal(taskDataRows({id:'task',name:'task',code:'XR',related_datasets:['retired']},[retired]).length,0)
+})
+
+test('unified publication directories stay out of stock even with a date suffix and deduplicate old publications',()=>{
+  const batch=record('batch','task-261129'),legacy=record('legacy','task')
+  const published={...record('publication','task-261129','huggingface',216000),repo_id:'TacVerse/TacVerse/taccap-g1/taccap-g1-task-261129',hub_repo_id:'TacVerse/TacVerse',statistics_role:'publication'}
+  const records=[batch,legacy,published]
+  assert.equal(datasetIdentity(published).record_kind,'published')
+  assert.equal(datasetIdentity(published).batch,'261129')
+  const stock=inventoryStatistics(records),reference=inventoryStatistics(records,'publication')
+  assert.equal(stock.hours,1);assert.equal(stock.records,1)
+  assert.equal(reference.hours,2);assert.equal(reference.records,1)
+  assert.equal(reference.rows[0].selected[0].id,'publication')
+})
+
+test('published root letter subsets replace a legacy aggregate and use matching fallback metadata when needed',()=>{
+  const main=record('main','task','huggingface',324000),fallback=record('fallback-b','task-b','huggingface',216000)
+  const child=(id,name,frames)=>({...record(id,name,'huggingface',frames),repo_id:'TacVerse/TacVerse/taccap-g1/taccap-g1-'+name,hub_repo_id:'TacVerse/TacVerse',statistics_role:'publication'})
+  const a=child('root-a','task-a',108000),b=child('root-b','task-b',216000)
+  let result=inventoryStatistics([main,fallback,a,b],'publication')
+  assert.equal(result.hours,3);assert.equal(result.records,2)
+  assert.deepEqual(new Set(result.rows[0].selected.map(d=>d.id)),new Set(['root-a','root-b']))
+  delete b.total_frames;delete b.duration
+  result=inventoryStatistics([main,fallback,a,b],'publication')
+  assert.equal(result.hours,3)
+  assert.deepEqual(new Set(result.rows[0].selected.map(d=>d.id)),new Set(['root-a','fallback-b']))
+})

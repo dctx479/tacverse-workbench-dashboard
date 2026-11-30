@@ -65,6 +65,9 @@ export type DatasetPlatform = 'huggingface' | 'modelscope' | 'local' | 'inventor
 export type DatasetStatus = 'valid' | 'error' | 'processing' | 'unknown'
 
 export interface Dataset {
+  hub_repo_id?:string
+  hub_path?:string
+  statistics_role?:'publication'|'collection'
   data_format?:'lerobot'|'mcap'
   mcap?:{
     known_seconds:number|null

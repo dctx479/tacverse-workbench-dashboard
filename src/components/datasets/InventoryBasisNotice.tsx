@@ -8,7 +8,7 @@ export function InventoryBasisNotice({data}:{data:WorkbenchSnapshot}){
     <details className="text-sm text-gray-600"><summary className="cursor-pointer">采集批次与发布参考有什么区别？</summary>
       <div className="mt-3 overflow-x-auto"><table className="w-full text-left text-sm"><thead><tr><th className="py-2">口径</th><th className="py-2 text-right">数据规模</th><th className="py-2 text-right">已知时长（小时）</th></tr></thead><tbody>
         <tr><td className="py-2">采集批次存量（带日期）</td><td className="py-2 text-right tabular-nums">{collection.items} 项 / {collection.records} 批次</td><td className="py-2 text-right tabular-nums">{collection.hours.toFixed(2)}</td></tr>
-        <tr><td className="py-2">发布汇总参考（无日期）</td><td className="py-2 text-right tabular-nums">{publication.items} 项</td><td className="py-2 text-right tabular-nums">{publication.hours.toFixed(2)}</td></tr>
+        <tr><td className="py-2">发布汇总参考</td><td className="py-2 text-right tabular-nums">{publication.items} 项</td><td className="py-2 text-right tabular-nums">{publication.hours.toFixed(2)}</td></tr>
       </tbody></table></div>
       <p className="mt-3">默认按带日期后缀仓库统计采集存量；不带日期后缀的发布主库和分库仅供参考，两个口径不相加。同模式、原始英文名及日期相同的 HF / MS 副本优先采用有效 HuggingFace 测量值；a/b 批次分别保留。忽略原表数据量，仅参考分类、命名和格式。</p>
       <p className="mt-2">时长由平台 meta/info.json 的帧数 ÷ 帧率计算。当前覆盖平台目录全量，不限于原表；无法获取的测量值标记未统计，失败刷新保留旧值及时间。</p>

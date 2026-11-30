@@ -1,8 +1,8 @@
 """Normalize offline viewer catalogs without network requests or credentials.
 
-Folder rows are containers and are deliberately omitted from this repository
-inventory. Their child metadata is not added to the same total: the source can
-contain published copies of those children as separate dataset repositories.
+Offline folder rows are containers and are omitted from repository inventory.
+Live refresh separately reads the approved TacVerse/TacVerse publication
+directories; those children never contribute to collection stock.
 Missing values remain unknown instead of becoming zero.
 """
 from __future__ import annotations

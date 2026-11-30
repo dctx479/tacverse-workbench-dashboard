@@ -1,5 +1,9 @@
 const numeric=value=>typeof value==='number'&&Number.isFinite(value)&&value>=0
 
+export function isPublicationRoot(dataset){
+  return dataset.platform==='huggingface'&&(dataset.hub_repo_id==='TacVerse/TacVerse'||dataset.metadata?.hub_repo_id==='TacVerse/TacVerse'||dataset.repo_id==='TacVerse/TacVerse'||dataset.repo_id?.startsWith('TacVerse/TacVerse/'))
+}
+
 export function datasetFormat(dataset){
   if(dataset.platform==='inventory')return null
   if(dataset.data_format==='mcap')return 'mcap'
@@ -41,7 +45,7 @@ export function batchKey(dataset,identity){
 export function selectPlatformBatches(records,identity,platform='all'){
   const groups=new Map()
   for(const record of records){
-    if(!['huggingface','modelscope'].includes(record.platform)||record.metadata?.catalog_listing_status==='absent'||(platform!=='all'&&record.platform!==platform)||!identity(record).batch)continue
+    if(!['huggingface','modelscope'].includes(record.platform)||record.metadata?.catalog_listing_status==='absent'||(platform!=='all'&&record.platform!==platform)||identity(record).record_kind==='published'||!identity(record).batch)continue
     const key=batchKey(record,identity)
     if(!groups.has(key))groups.set(key,[])
     groups.get(key).push(record)

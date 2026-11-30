@@ -98,6 +98,38 @@ class RefreshTests(unittest.TestCase):
         self.assertEqual(missing['metadata']['last_refresh_error'],'HTTP 404')
         self.assertFalse(status['failures'][0]['retained_previous'])
         self.assertEqual(catalog['datasets'][0]['metadata']['catalog_listing_status'],'absent')
+
+    def test_unified_publication_children_are_read_from_their_path_and_tagged(self):
+        catalog=self.fixture()
+        def fetch(url,*args):
+            if '/api/datasets?' in url:return [{'id':'TacVerse/taccap-g1-task'},{'id':'TacVerse/TacVerse','sha':'a'*40}]
+            if '/tree/' in url:
+                return [{'type':'directory','path':'taccap-g1/taccap-g1-task-261129'}] if '/taccap-g1?' in url else []
+            self.assertTrue('/resolve/main/meta/info.json' in url or ('/resolve/'+('a'*40)+'/taccap-g1/taccap-g1-task-261129/meta/info.json') in url)
+            return {'total_frames':108000,'total_episodes':10,'fps':30}
+        status=module.refresh_catalog(catalog,'huggingface',fetch)
+        child=next(d for d in catalog['datasets'] if d.get('hub_repo_id')=='TacVerse/TacVerse')
+        self.assertEqual(status['succeeded'],2)
+        self.assertEqual(child['statistics_role'],'publication')
+        self.assertEqual(child['record_kind'],'published')
+        self.assertEqual(child['hub_path'],'taccap-g1/taccap-g1-task-261129')
+        self.assertEqual(child['duration']['total_hours'],1)
+
+    def test_publication_listing_failure_does_not_stop_independent_repository_refresh(self):
+        catalog=self.fixture()
+        publication={**catalog['datasets'][0],'id':'publication','repo_id':'TacVerse/TacVerse/taccap-g1/taccap-g1-task','hub_repo_id':'TacVerse/TacVerse','hub_path':'taccap-g1/taccap-g1-task','statistics_role':'publication'}
+        catalog['datasets'].append(publication)
+        def fetch(url,*args):
+            if '/api/datasets?' in url:return [{'id':'TacVerse/taccap-g1-task'},{'id':'TacVerse/TacVerse'}]
+            if '/tree/' in url:raise TimeoutError()
+            return {'total_frames':108000,'total_episodes':10,'fps':30}
+        status=module.refresh_catalog(catalog,'huggingface',fetch)
+        self.assertEqual(status['status'],'partial')
+        self.assertEqual(status['succeeded'],1);self.assertEqual(status['failed'],1)
+        self.assertEqual(next(d for d in catalog['datasets'] if d['id']=='hf-1')['duration']['total_hours'],1)
+        retained=next(d for d in catalog['datasets'] if d['id']=='publication')
+        self.assertEqual(retained['duration']['total_hours'],10)
+        self.assertNotEqual(retained['metadata'].get('catalog_listing_status'),'absent')
     def test_refresh_reconciles_new_repositories_and_preserves_confirmed_task_edits_without_excel(self):
         root=Path(__file__).resolve().parents[1]
         original=json.loads((root/'public/data/workbench.json').read_text(encoding='utf8'))

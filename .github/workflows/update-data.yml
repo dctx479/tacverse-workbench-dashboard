@@ -4,9 +4,9 @@ on:
     - cron: '0 */6 * * *'
   workflow_dispatch:
   push:
-    paths: ['public/data/**','data/catalogs/**','data/overrides/**','scripts/**','tests/test_*.py']
+    paths: ['.github/workflows/update-data.yml','public/data/**','data/catalogs/**','data/overrides/**','scripts/**','tests/test_*.py']
   pull_request:
-    paths: ['public/data/**','data/catalogs/**','data/overrides/**','scripts/**','tests/test_*.py']
+    paths: ['.github/workflows/update-data.yml','public/data/**','data/catalogs/**','data/overrides/**','scripts/**','tests/test_*.py']
 permissions:
   contents: write
   pages: write
@@ -48,6 +48,14 @@ jobs:
       - run: npm run test:unit
       - run: npm run lint
       - run: npm run typecheck
+      - uses: actions/configure-pages@v5
+        if: vars.ENABLE_GITHUB_PAGES == 'true'
+      - run: npm run build
+        env:
+          NEXT_PUBLIC_BASE_PATH: /${{ github.event.repository.name }}
+          NEXT_PUBLIC_AUTH_PASSWORD_HASH: ${{ secrets.WORKBENCH_PASSWORD_HASH }}
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:static
       - name: Commit refreshed statistics
         run: |
           git config user.name 'github-actions[bot]'
@@ -57,14 +65,6 @@ jobs:
             git commit -m 'data: refresh HF and ModelScope statistics'
             git push
           fi
-      - uses: actions/configure-pages@v5
-        if: vars.ENABLE_GITHUB_PAGES == 'true'
-      - run: npm run build
-        env:
-          NEXT_PUBLIC_BASE_PATH: /${{ github.event.repository.name }}
-          NEXT_PUBLIC_AUTH_PASSWORD_HASH: ${{ secrets.WORKBENCH_PASSWORD_HASH }}
-      - run: npx playwright install --with-deps chromium
-      - run: npm run test:static
       - uses: actions/upload-pages-artifact@v3
         if: vars.ENABLE_GITHUB_PAGES == 'true'
         with: {path: out}

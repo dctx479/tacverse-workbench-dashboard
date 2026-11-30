@@ -2,7 +2,7 @@ import {test,expect} from '@playwright/test'
 import ExcelJS from 'exceljs'
 import fs from 'node:fs/promises'
 import rawSnapshot from '../../public/data/workbench.json'
-import {taskDataRows} from '../../src/lib/data-domain.mjs'
+import {taskDataRows,datasetRecordType} from '../../src/lib/data-domain.mjs'
 import type {WorkbenchSnapshot} from '../../src/lib/snapshot'
 const snapshot=rawSnapshot as unknown as WorkbenchSnapshot
 const prefix=process.env.TEST_BASE_PATH||''
@@ -69,8 +69,10 @@ test('dataset Excel exports one grouped row and retains both original source nam
   expect(workbook.getWorksheet('来源明细')!.rowCount).toBeGreaterThan(3)
   await fs.mkdir('.cache/excel-qa',{recursive:true});await fs.copyFile((await downloaded.path())!,'.cache/excel-qa/datasets.xlsx')
 })
-test('cucumber task shows one logical data item with three expandable bindings',async({page})=>{
+test('cucumber task shows one logical data item with expandable source bindings',async({page})=>{
   const task=snapshot.tasks.find(task=>task.name==='黄瓜片放入培养皿')!
+  const related=snapshot.datasets.filter(dataset=>task.related_datasets?.includes(dataset.id))
+  const used=new Set(taskDataRows(task,snapshot.datasets).flatMap(row=>row.dataset_ids))
   await page.goto(`${prefix}/tasks/?task=${task.id}`)
   const dialog=page.getByRole('dialog',{name:'任务详情'})
   await expect(dialog.getByTestId('association-group')).toHaveCount(1)
@@ -82,14 +84,14 @@ test('cucumber task shows one logical data item with three expandable bindings',
   const bindings=dialog.getByTestId('association-binding')
   await expect(bindings.first()).not.toBeVisible()
   await dialog.locator('summary').filter({hasText:'展开记录明细'}).click()
-  await expect(bindings).toHaveCount(3)
+  await expect(bindings).toHaveCount(related.length)
   await expect(bindings.first()).toBeVisible()
-  await expect(dialog.getByTestId('association-group')).toContainText('2 条平台记录 · 1 条历史表记录')
-  await expect(bindings.nth(0)).toContainText('发布汇总')
-  await expect(bindings.nth(0)).toContainText('仅供追溯')
-  await expect(bindings.nth(1)).toContainText('采集批次')
-  await expect(bindings.nth(1)).toContainText('计入统计')
-  await expect(bindings.nth(2)).toContainText('历史汇总表')
+  await expect(dialog.getByTestId('association-group')).toContainText(`${related.filter(dataset=>dataset.platform!=='inventory').length} 条平台记录 · ${related.filter(dataset=>dataset.platform==='inventory').length} 条历史表记录`)
+  for(const dataset of related){
+    const binding=bindings.filter({has:page.getByRole('button',{name:`查看来源记录 ${dataset.repo_id}`,exact:true})})
+    await expect(binding).toContainText(dataset.platform==='inventory'?'历史汇总表':datasetRecordType(dataset))
+    await expect(binding).toContainText(used.has(dataset.id)?'计入统计':'仅供追溯')
+  }
   await expect(dialog).not.toContainText('来源与用途')
   await expect(dialog).toContainText('任务来源原始记录')
   await dialog.getByRole('button',{name:'查看来源记录 add-cucumber-slices-to-petri-dish',exact:true}).click()

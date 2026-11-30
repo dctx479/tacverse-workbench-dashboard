@@ -9,7 +9,7 @@ test('overview switches disjoint batch stock and publication reference totals',a
   await expect(page.getByTestId('metric-存量时长')).toHaveText(`${inventoryStatistics(snapshot.datasets).hours.toFixed(2)} h`)
   await page.getByRole('button',{name:'发布汇总参考',exact:true}).click()
   await expect(page.getByTestId('metric-存量时长')).toHaveText(`${inventoryStatistics(snapshot.datasets,'publication').hours.toFixed(2)} h`)
-  await expect(page.getByText('无日期发布参考',{exact:true})).toBeVisible()
+  await expect(page.getByText('发布仓库参考',{exact:true})).toBeVisible()
 })
 test('dataset basis is restored from URL and all displayed rows use the selected basis',async({page})=>{
   await page.goto(`${prefix}/datasets/`)

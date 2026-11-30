@@ -26,6 +26,24 @@ except ImportError:
 class CatalogVisibilityError(ValueError):
     """A large listing reduction cannot establish deletion or complete access."""
 
+PUBLICATION_REPO='TacVerse/TacVerse'
+
+def publication_identities(fetch,token,revision='main'):
+    """Only the two mode folders contain published LeRobot datasets."""
+    identities=[]
+    for mode in ('taccap-g1','xtac-umi-g1'):
+        endpoint='https://huggingface.co/api/datasets/'+PUBLICATION_REPO+'/tree/'+quote(revision,safe='')+'/'+mode+'?limit=1000'
+        entries=fetch(endpoint,token)
+        if not isinstance(entries,list) or len(entries)>=1000:raise ValueError('Incomplete publication directory listing')
+        for entry in entries:
+            path=entry.get('path','')
+            if entry.get('type')!='directory' or not path.startswith(mode+'/') or path.count('/')!=1 or not path.split('/')[-1].startswith(mode+'-'):continue
+            identities.append({'repo_id':PUBLICATION_REPO+'/'+path,'path':path.split('/')[-1],
+                'url':'https://huggingface.co/datasets/'+PUBLICATION_REPO+'/tree/main/'+quote(path,safe='/'),
+                'hub_repo_id':PUBLICATION_REPO,'hub_path':path,'revision':revision,'statistics_role':'publication'})
+    if not identities:raise ValueError('Empty publication directory listing')
+    return identities
+
 def fetch_json(url,token=None,modelscope=False,timeout=20):
     headers={'User-Agent':'TacVerse-Workbench/1.0'}
     if token:
@@ -86,12 +104,21 @@ def refresh_catalog(catalog,platform,fetch=fetch_json,limit=None,workers=6,known
     old=[d for d in catalog['datasets'] if d['platform']==platform]
     by_repo={d['repo_id']:d for d in old}
     token=resolve_token(platform)
+    publication_failures=[]
     if known_only:
-        identities=[{'repo_id':d['repo_id'],'url':d.get('urls',{}).get('hub',''),'path':d['repo_id'].split('/')[-1]} for d in old if d['repo_id'].split('/')[-1].startswith(('xtac-umi-g1-','taccap-g1-'))]
+        identities=[{'repo_id':d['repo_id'],'url':d.get('urls',{}).get('hub',''),'path':d['repo_id'].split('/')[-1],
+            **({'hub_repo_id':PUBLICATION_REPO,'hub_path':d['hub_path'],'statistics_role':'publication'} if d.get('hub_repo_id')==PUBLICATION_REPO else {})} for d in old if d['repo_id'].split('/')[-1].startswith(('xtac-umi-g1-','taccap-g1-'))]
     elif platform=='huggingface':
         listed=fetch('https://huggingface.co/api/datasets?'+urlencode({'author':'TacVerse','limit':1000}),token)
         if not isinstance(listed,list):raise ValueError('Invalid HF dataset list')
         identities=[{'repo_id':d['id'],'url':'https://huggingface.co/datasets/'+d['id'],'path':d['id'].split('/')[-1]} for d in listed if isinstance(d.get('id'),str) and d['id'].split('/')[-1].startswith(('xtac-umi-g1-','taccap-g1-'))]
+        publication=next((d for d in listed if d.get('id')==PUBLICATION_REPO),None)
+        if publication:
+            try:identities.extend(publication_identities(fetch,token,publication.get('sha') or 'main'))
+            except Exception as error:publication_failures.append({'repo_id':PUBLICATION_REPO,'error':safe_error(error),'retained_previous':True})
+            if not publication_failures:
+                catalog['metadata']['excluded_folders']=[entry for entry in catalog['metadata'].get('excluded_folders',[]) if entry.get('repo_id')!=PUBLICATION_REPO]
+                catalog['metadata']['publication_roots']=[{'repo_id':PUBLICATION_REPO,'directories':sum(item.get('hub_repo_id')==PUBLICATION_REPO for item in identities),'revision':publication.get('sha') or 'main'}]
     else:
         identities=[];page=1
         while page<=100:
@@ -107,21 +134,24 @@ def refresh_catalog(catalog,platform,fetch=fetch_json,limit=None,workers=6,known
             page+=1
     if not identities:raise ValueError('Empty platform catalog; retained previous data')
     if platform=='huggingface' and not limit and not known_only and not allow_catalog_shrink:
-        known_count=len(old)
-        listed_count=len({item['repo_id'] for item in identities})
+        repositories=[d for d in old if d.get('hub_repo_id')!=PUBLICATION_REPO]
+        known_count=len(repositories)
+        listed_count=len({item['repo_id'] for item in identities if item.get('hub_repo_id')!=PUBLICATION_REPO})
         listed_repos={item['repo_id'] for item in identities}
-        missing_confirmed=[record for record in old if record.get('metadata',{}).get('catalog_listing_status')!='absent' and record['repo_id'] not in listed_repos]
+        missing_confirmed=[record for record in repositories if record.get('metadata',{}).get('catalog_listing_status')!='absent' and record['repo_id'] not in listed_repos]
         if missing_confirmed or (known_count>=20 and listed_count<known_count/2):
             raise CatalogVisibilityError(f'HuggingFace catalog shrank from {known_count} to {listed_count}; verify token access to private TacVerse datasets before replacing the confirmed catalog')
     if limit:identities=identities[:limit]
-    successes=0;failures=0;failure_details=[]
+    successes=0;failures=len(publication_failures);failure_details=list(publication_failures)
     if not limit and not known_only:
         listed_repos={item['repo_id'] for item in identities}
         for record in old:
+            if publication_failures and record.get('hub_repo_id')==PUBLICATION_REPO:continue
             record.setdefault('metadata',{})['catalog_listing_status']='present' if record['repo_id'] in listed_repos else 'absent'
     def read(item):
         previous=by_repo.get(item['repo_id'])
-        if platform=='huggingface':endpoint='https://huggingface.co/datasets/'+item['repo_id']+'/resolve/main/meta/info.json'
+        if platform=='huggingface':
+            endpoint='https://huggingface.co/datasets/'+(item.get('hub_repo_id') or item['repo_id'])+'/resolve/'+quote(item.get('revision','main'),safe='')+'/'+(quote(item['hub_path'],safe='/')+'/' if item.get('hub_repo_id')==PUBLICATION_REPO else '')+'meta/info.json'
         else:endpoint='https://modelscope.cn/api/v1/datasets/XenseRobotics/TacVerse-Raw/repo?'+urlencode({'Revision':'master','FilePath':item['path']+'/meta/info.json'})
         try:
             try:
@@ -139,6 +169,8 @@ def refresh_catalog(catalog,platform,fetch=fetch_json,limit=None,workers=6,known
                     'metadata':{'created_at':'','last_modified':''},'tags':{'scene':[],'capability':[],'object':[],'custom':[]},'related_tasks':[],'urls':{'hub':item['url']},'provenance':[{'file':endpoint,'sheet':'meta/info.json','row':0}]}
                 if platform=='modelscope':result.update({'hub_repo_id':'XenseRobotics/TacVerse-Raw','hub_path':item['path']})
             previous_meta=result.get('metadata',{})
+            if item.get('hub_repo_id')==PUBLICATION_REPO:
+                result.update({'hub_repo_id':PUBLICATION_REPO,'hub_path':item['hub_path'],'statistics_role':'publication','record_kind':'published'})
             result.pop('duration',None)
             result.update(measured);result['metadata']={**previous_meta,**result['metadata'],'stats_source_url':endpoint,'catalog_listing_status':'present'}
             result['metadata'].pop('last_refresh_error',None)
@@ -160,6 +192,7 @@ def refresh_catalog(catalog,platform,fetch=fetch_json,limit=None,workers=6,known
             failure_details.append({'repo_id':item['repo_id'],'error':safe_error(error),'retained_previous':previous is not None})
             if not previous:
                 previous={'id':platform+'-'+hashlib.sha256(item['repo_id'].encode()).hexdigest()[:16],'repo_id':item['repo_id'],'name':item['path'],'platform':platform,'layout':'dataset','episodes':None,'size_bytes':None,'metadata':{'created_at':'','last_modified':''},'tags':{'scene':[],'capability':[],'object':[],'custom':[]},'related_tasks':[],'urls':{'hub':item['url']},'provenance':[{'file':endpoint,'sheet':'meta/info.json','row':0}]}
+            if item.get('hub_repo_id')==PUBLICATION_REPO:previous.update({'hub_repo_id':PUBLICATION_REPO,'hub_path':item['hub_path'],'statistics_role':'publication','record_kind':'published'})
             previous['metadata']={**previous.get('metadata',{}),'last_refresh_status':'failed','last_refresh_attempted_at':now,'last_refresh_error':safe_error(error),'catalog_listing_status':'present'}
             return previous,False
     with ThreadPoolExecutor(max_workers=workers) as pool:

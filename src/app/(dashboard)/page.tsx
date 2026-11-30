@@ -13,7 +13,7 @@ export default function OverviewPage() {
   const [basis,setBasis]=useState<StatisticsBasis>('collection')
   if (!data || error || loading) return <div className="p-6"><DataState/></div>
   const s=data.metadata.statistics,stats=inventoryStatistics(data.datasets,basis)
-  const metrics=[['规划任务',s.total_tasks,'千觉机器人、星依智能、博登智能各自来源表的任务'],['存量记录',stats.records,`${stats.items} 项数据 · 千觉机器人采集`],['存量时长',`${stats.hours.toFixed(2)} h`,`${basis==='collection'?'带日期采集批次':'无日期发布参考'}${stats.unknown?` · ${stats.unknown} 项未统计`:''}`],['已有关联',`${s.total_mappings} / ${s.total_tasks}`,`${s.coverage_rate}% 有数据关联，不代表采集达标`]]
+  const metrics=[['规划任务',s.total_tasks,'千觉机器人、星依智能、博登智能各自来源表的任务'],['存量记录',stats.records,`${stats.items} 项数据 · 千觉机器人采集`],['存量时长',`${stats.hours.toFixed(2)} h`,`${basis==='collection'?'带日期采集批次':'发布仓库参考'}${stats.unknown?` · ${stats.unknown} 项未统计`:''}`],['已有关联',`${s.total_mappings} / ${s.total_tasks}`,`${s.coverage_rate}% 有数据关联，不代表采集达标`]]
   const companies=(['qianjue','xinyi','boden'] as const).map(source=>{
     const tasks=data.tasks.filter(task=>task.sources.includes(source))
     return {source,total:tasks.length,linked:tasks.filter(task=>task.related_datasets!.length).length}
