@@ -38,7 +38,11 @@ test('all routes render real snapshot without JavaScript errors',async({page})=>
 
 test('Samples has independent totals and keeps known measurements visible on mobile',async({page})=>{
   const data=structuredClone(snapshot)
-  const items=[{repo_id:'TacVerse/sample-known',frames:3600,episodes:2,fps:30,seconds:120},
+  const items=[{repo_id:'TacVerse/sample-known',frames:3600,episodes:2,fps:30,seconds:120,capture:{
+    capture_date:'2026-11-17',streams:[
+      {name:'observation.images.head_left',width:1280,height:960,fps:30,codec:'h264'},
+      {name:'observation.images.left_wrist',width:1920,height:1080},
+      {name:'observation.images.left_tactile_left',width:700,height:400}]}},
     {repo_id:'TacVerse/sample-missing-metadata',error:'HTTP 404'}]
   data.metadata.sample_collection={attempted_at:data.metadata.generated_at,listed_at:data.metadata.generated_at,items}
   await page.route(statePattern,route=>route.fulfill({json:stateBody(data)}))
@@ -49,6 +53,11 @@ test('Samples has independent totals and keeps known measurements visible on mob
   await expect(page.getByTestId('sample-total-frames')).toHaveText('3,600')
   await expect(page.getByTestId('sample-total-seconds')).toHaveText('2.00 分钟')
   await expect(page.getByRole('link',{name:items[0].repo_id})).toHaveAttribute('href','https://huggingface.co/datasets/'+items[0].repo_id)
+  for(const value of ['1280×960','1920×1080','700×400','2026-11-17']){
+    await expect(page.getByText(value,{exact:true}).filter({visible:true})).toBeVisible()
+  }
+  await page.getByText('采集配置详情',{exact:true}).click()
+  await expect(page.getByText('1280×960 · 30 FPS · h264',{exact:true})).toBeVisible()
   await expect(page.getByText('元数据未统计（HTTP 404）')).toBeVisible()
   expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(390)
 })

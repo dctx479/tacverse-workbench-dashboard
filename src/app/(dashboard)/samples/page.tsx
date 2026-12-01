@@ -3,7 +3,7 @@
 import {ExternalLink} from 'lucide-react'
 import {MetricCard} from '@/components/shared/MetricCard'
 import {PageHeader} from '@/components/shared/PageHeader'
-import {sampleCollectionUrl, type SampleItem} from '@/lib/samples'
+import {sampleCollectionUrl, type SampleItem, type SampleVideoStream} from '@/lib/samples'
 import {DataState, useWorkbench} from '@/lib/workbench'
 
 const number = new Intl.NumberFormat('zh-CN')
@@ -16,6 +16,49 @@ const measurements = [
   {field: 'seconds', label: '时长', format: (value: number) => minutes.format(value / 60) + ' 分钟'},
   {field: 'fps', label: '帧率', format: (value: number) => number.format(value) + ' FPS'},
 ] as const
+
+const cameraGroups = [
+  {label: '头部', match: /^observation\.images\.head(?:_|\.|$)/},
+  {label: '腕部', match: /^observation\.images\.(?:left_wrist|right_wrist|wrist)(?:_|\.|$)/},
+  {label: '触觉相机', match: /^observation\.images\..*tactile/},
+]
+
+function resolution({width, height}: SampleVideoStream) {
+  return width && height ? `${width}×${height}` : ''
+}
+
+function SampleCapture({item}: {item: SampleItem}) {
+  const capture = item.capture
+  if (!capture) return <p className="text-xs text-gray-500">采集配置未标注</p>
+
+  const streams = capture.streams ?? []
+  const cameras = cameraGroups.flatMap(({label, match}) => {
+    const sizes = [...new Set(streams.filter(stream => match.test(stream.name)).map(resolution).filter(Boolean))]
+    return sizes.length ? [{label, value: sizes.join(' / ')}] : []
+  })
+  const fields = [
+    ...cameras,
+    ...(capture.capture_date ? [{label: '采集日期', value: capture.capture_date}] : []),
+  ]
+  const hardware = [capture.robot_type && `设备 ${capture.robot_type}`, capture.tracker_mount_revision && `追踪器安装版本 ${capture.tracker_mount_revision}`].filter(Boolean)
+  return <div className="space-y-2">
+    {fields.length > 0 && <dl className="flex flex-wrap gap-x-4 gap-y-1 text-xs">
+      {fields.map(({label, value}) => <div key={label} className="flex gap-1.5">
+        <dt className="text-gray-500">{label}</dt><dd className="tabular-nums text-gray-800">{value}</dd>
+      </div>)}
+    </dl>}
+    {(streams.length > 0 || hardware.length > 0) && <details className="text-xs">
+      <summary className="w-fit cursor-pointer text-blue-800">采集配置详情</summary>
+      {hardware.length > 0 && <p className="mt-2 text-gray-600">{hardware.join(' · ')}</p>}
+      {streams.length > 0 && <dl className="mt-2 grid gap-x-5 gap-y-2 sm:grid-cols-2">
+        {streams.map(stream => <div key={stream.name} className="min-w-0 border-t border-gray-100 pt-2">
+          <dt className="break-all text-gray-600">{stream.name.replace(/^observation\./, '')}</dt>
+          <dd className="mt-0.5 tabular-nums">{[resolution(stream), stream.fps && `${stream.fps} FPS`, stream.codec].filter(Boolean).join(' · ') || '未标注'}</dd>
+        </div>)}
+      </dl>}
+    </details>}
+  </div>
+}
 
 function SampleMetrics({items}: {items: SampleItem[]}) {
   return <div className="grid grid-cols-2 gap-4 xl:grid-cols-4">
@@ -54,13 +97,14 @@ export default function SamplesPage() {
           <p className="text-xs text-gray-600">清单更新 {beijingTime.format(new Date(collection.listed_at))}（北京时间）</p>
         </div>
         {items.length ? <ul className="divide-y divide-gray-200">
-          {items.map(item => <li key={item.repo_id} className="grid gap-3 p-4 md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] md:items-center md:px-5">
-            <div className="min-w-0">
+          {items.map(item => <li key={item.repo_id} className="grid gap-3 p-4 md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] md:items-start md:px-5">
+            <div className="min-w-0 space-y-2">
               <a href={`https://huggingface.co/datasets/${item.repo_id.split('/').map(encodeURIComponent).join('/')}`} target="_blank" rel="noopener noreferrer"
                 className="break-words text-sm font-medium text-blue-800 hover:underline">{item.repo_id}</a>
               {item.error && <p className="mt-1 text-xs text-amber-800">
                 {item.measured_at ? '读取失败，保留上次统计' : '元数据未统计'}（{item.error}）
               </p>}
+              <SampleCapture item={item}/>
             </div>
             <dl className="grid grid-cols-2 gap-3 sm:grid-cols-4">
               {measurements.map(({field, label, format}) => <div key={field} className="md:text-right">

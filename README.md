@@ -55,7 +55,7 @@ ModelScope 同时读取 [`XenseRobotics/TacVerse-Raw`](https://modelscope.cn/dat
 
 - **采集批次存量（默认）**：只统计带有效日期后缀的采集仓库；统一发布目录不计入存量。
 - **发布汇总参考**：[TacVerse/TacVerse](https://huggingface.co/datasets/TacVerse/TacVerse) 下 `taccap-g1/`、`xtac-umi-g1/` 中的数据目录，以及其他无日期后缀的发布主库／分库。统一发布目录即使名称带日期也属于发布，独立展示，不计入采集存量。
-- **Samples** 在 `/samples/` 单独统计样本集合。使用仓库 `meta/info.json` 的轨迹数、帧数和 FPS，随平台定时刷新。集合中的仓库从采集存量、发布参考和任务关联中排除，同名的统一发布目录按原规则统计。[TacVerse Samples 集合](https://huggingface.co/collections/TacVerse/tacverse-samples-6a97cf6d157fe67e799a1bc7)
+- **Samples** 在 `/samples/` 单独统计样本集合。仓库 `meta/info.json` 提供轨迹数、帧数、FPS 和各路视频配置。样本列表显示头部、腕部和触觉相机分辨率，有明确采集日期时一并显示。集合中的仓库从采集存量、发布参考和任务关联中排除，同名的统一发布目录按原规则统计。[TacVerse Samples 集合](https://huggingface.co/collections/TacVerse/tacverse-samples-6a97cf6d157fe67e799a1bc7)
 - 同名数据优先采用统一发布目录的有效测量；旧独立发布库只作追溯或补充缺失的对应测量，不能与统一发布目录重复相加。统一发布中的 a/b 分库分别保留，不同时累加旧主库汇总。
 - 采集存量与发布参考分别统计。同采集方、模式、原始英文名和日期的副本只计一次，包括 Raw／XHE 镜像；有效测量优先，然后依次优先 HF、Raw、XHE。a/b 等独立批次及不同日期分别保留。
 - LeRobot 时长＝帧数／FPS／3600。MCAP / XHE 优先使用 `xhe.episode.duration_ns`，缺失时使用 MCAP Statistics 的消息起止时间跨度；一个 MCAP 文件为一个 episode，消息数单独展示，不作为帧数。格式区别显示在数据卡片、详情、任务统计及导出中，不改变跨平台副本去重规则。

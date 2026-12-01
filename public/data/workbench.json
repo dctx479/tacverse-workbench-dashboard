@@ -241431,7 +241431,7 @@
   },
   "metadata": {
     "version": "2.0.0",
-    "generated_at": "2026-12-01T10:28:53.488Z",
+    "generated_at": "2026-12-01T10:48:33.438Z",
     "aggregator_version": "2.0.0",
     "statistics": {
       "total_tasks": 310,
@@ -242197,111 +242197,1281 @@
       "items": [
         {
           "repo_id": "TacVerse/xtac-umi-g1-block-to-box",
-          "measured_at": "2026-12-01T10:28:22.003009+00:00",
+          "measured_at": "2026-12-01T10:48:31.918510+00:00",
           "frames": 13500,
           "episodes": 11,
           "fps": 30,
-          "seconds": 450
+          "seconds": 450,
+          "capture": {
+            "robot_type": "xtac_umi_g1",
+            "tracker_mount_revision": "optical-v1",
+            "streams": [
+              {
+                "name": "observation.images.head_left",
+                "width": 640,
+                "height": 480,
+                "fps": 30,
+                "codec": "h264"
+              },
+              {
+                "name": "observation.images.head_right",
+                "width": 640,
+                "height": 480,
+                "fps": 30,
+                "codec": "h264"
+              },
+              {
+                "name": "observation.images.left_tactile_left",
+                "width": 700,
+                "height": 400,
+                "fps": 30,
+                "codec": "h264"
+              },
+              {
+                "name": "observation.images.left_tactile_right",
+                "width": 700,
+                "height": 400,
+                "fps": 30,
+                "codec": "h264"
+              },
+              {
+                "name": "observation.images.left_wrist",
+                "width": 640,
+                "height": 480,
+                "fps": 30,
+                "codec": "h264"
+              },
+              {
+                "name": "observation.images.right_tactile_left",
+                "width": 700,
+                "height": 400,
+                "fps": 30,
+                "codec": "h264"
+              },
+              {
+                "name": "observation.images.right_tactile_right",
+                "width": 700,
+                "height": 400,
+                "fps": 30,
+                "codec": "h264"
+              },
+              {
+                "name": "observation.images.right_wrist",
+                "width": 640,
+                "height": 480,
+                "fps": 30,
+                "codec": "h264"
+              },
+              {
+                "name": "observation.tactile.left_tactile_left.marker_move",
+                "width": 700,
+                "height": 400,
+                "fps": 30,
+                "codec": "h264"
+              },
+              {
+                "name": "observation.tactile.left_tactile_right.marker_move",
+                "width": 700,
+                "height": 400,
+                "fps": 30,
+                "codec": "h264"
+              },
+              {
+                "name": "observation.tactile.right_tactile_left.marker_move",
+                "width": 700,
+                "height": 400,
+                "fps": 30,
+                "codec": "h264"
+              },
+              {
+                "name": "observation.tactile.right_tactile_right.marker_move",
+                "width": 700,
+                "height": 400,
+                "fps": 30,
+                "codec": "h264"
+              }
+            ]
+          }
         },
         {
           "repo_id": "TacVerse/xtac-umi-g1-bottle-to-cup",
-          "measured_at": "2026-12-01T10:28:22.003009+00:00",
+          "measured_at": "2026-12-01T10:48:31.918510+00:00",
           "frames": 19314,
           "episodes": 10,
           "fps": 30,
-          "seconds": 643.8
+          "seconds": 643.8,
+          "capture": {
+            "robot_type": "xtac_umi_g1",
+            "tracker_mount_revision": "optical-v1",
+            "streams": [
+              {
+                "name": "observation.images.head_left",
+                "width": 640,
+                "height": 480,
+                "fps": 30,
+                "codec": "h264"
+              },
+              {
+                "name": "observation.images.head_right",
+                "width": 640,
+                "height": 480,
+                "fps": 30,
+                "codec": "h264"
+              },
+              {
+                "name": "observation.images.left_tactile_left",
+                "width": 700,
+                "height": 400,
+                "fps": 30,
+                "codec": "h264"
+              },
+              {
+                "name": "observation.images.left_tactile_right",
+                "width": 700,
+                "height": 400,
+                "fps": 30,
+                "codec": "h264"
+              },
+              {
+                "name": "observation.images.left_wrist",
+                "width": 640,
+                "height": 480,
+                "fps": 30,
+                "codec": "h264"
+              },
+              {
+                "name": "observation.images.right_tactile_left",
+                "width": 700,
+                "height": 400,
+                "fps": 30,
+                "codec": "h264"
+              },
+              {
+                "name": "observation.images.right_tactile_right",
+                "width": 700,
+                "height": 400,
+                "fps": 30,
+                "codec": "h264"
+              },
+              {
+                "name": "observation.images.right_wrist",
+                "width": 640,
+                "height": 480,
+                "fps": 30,
+                "codec": "h264"
+              },
+              {
+                "name": "observation.tactile.left_tactile_left.marker_move",
+                "width": 700,
+                "height": 400,
+                "fps": 30,
+                "codec": "h264"
+              },
+              {
+                "name": "observation.tactile.left_tactile_right.marker_move",
+                "width": 700,
+                "height": 400,
+                "fps": 30,
+                "codec": "h264"
+              },
+              {
+                "name": "observation.tactile.right_tactile_left.marker_move",
+                "width": 700,
+                "height": 400,
+                "fps": 30,
+                "codec": "h264"
+              },
+              {
+                "name": "observation.tactile.right_tactile_right.marker_move",
+                "width": 700,
+                "height": 400,
+                "fps": 30,
+                "codec": "h264"
+              }
+            ]
+          }
         },
         {
           "repo_id": "TacVerse/xtac-umi-g1-insert-optical-module",
-          "measured_at": "2026-12-01T10:28:22.003009+00:00",
+          "measured_at": "2026-12-01T10:48:31.918510+00:00",
           "frames": 17585,
           "episodes": 10,
           "fps": 30,
-          "seconds": 586.1666666666666
+          "seconds": 586.1666666666666,
+          "capture": {
+            "robot_type": "xtac_umi_g1",
+            "tracker_mount_revision": "optical-v1",
+            "streams": [
+              {
+                "name": "observation.images.head_left",
+                "width": 640,
+                "height": 480,
+                "fps": 30,
+                "codec": "h264"
+              },
+              {
+                "name": "observation.images.head_right",
+                "width": 640,
+                "height": 480,
+                "fps": 30,
+                "codec": "h264"
+              },
+              {
+                "name": "observation.images.left_tactile_left",
+                "width": 700,
+                "height": 400,
+                "fps": 30,
+                "codec": "h264"
+              },
+              {
+                "name": "observation.images.left_tactile_right",
+                "width": 700,
+                "height": 400,
+                "fps": 30,
+                "codec": "h264"
+              },
+              {
+                "name": "observation.images.left_wrist",
+                "width": 640,
+                "height": 480,
+                "fps": 30,
+                "codec": "h264"
+              },
+              {
+                "name": "observation.images.right_tactile_left",
+                "width": 700,
+                "height": 400,
+                "fps": 30,
+                "codec": "h264"
+              },
+              {
+                "name": "observation.images.right_tactile_right",
+                "width": 700,
+                "height": 400,
+                "fps": 30,
+                "codec": "h264"
+              },
+              {
+                "name": "observation.images.right_wrist",
+                "width": 640,
+                "height": 480,
+                "fps": 30,
+                "codec": "h264"
+              },
+              {
+                "name": "observation.tactile.left_tactile_left.marker_move",
+                "width": 700,
+                "height": 400,
+                "fps": 30,
+                "codec": "h264"
+              },
+              {
+                "name": "observation.tactile.left_tactile_right.marker_move",
+                "width": 700,
+                "height": 400,
+                "fps": 30,
+                "codec": "h264"
+              },
+              {
+                "name": "observation.tactile.right_tactile_left.marker_move",
+                "width": 700,
+                "height": 400,
+                "fps": 30,
+                "codec": "h264"
+              },
+              {
+                "name": "observation.tactile.right_tactile_right.marker_move",
+                "width": 700,
+                "height": 400,
+                "fps": 30,
+                "codec": "h264"
+              }
+            ]
+          }
         },
         {
           "repo_id": "TacVerse/xtac-umi-g1-insert-rubber-stopper",
-          "measured_at": "2026-12-01T10:28:22.003009+00:00",
+          "measured_at": "2026-12-01T10:48:31.918510+00:00",
           "frames": 6204,
           "episodes": 10,
           "fps": 30,
-          "seconds": 206.8
+          "seconds": 206.8,
+          "capture": {
+            "robot_type": "xtac_umi_g1",
+            "tracker_mount_revision": "optical-v1",
+            "streams": [
+              {
+                "name": "observation.images.head_left",
+                "width": 640,
+                "height": 480,
+                "fps": 30,
+                "codec": "h264"
+              },
+              {
+                "name": "observation.images.head_right",
+                "width": 640,
+                "height": 480,
+                "fps": 30,
+                "codec": "h264"
+              },
+              {
+                "name": "observation.images.left_tactile_left",
+                "width": 700,
+                "height": 400,
+                "fps": 30,
+                "codec": "h264"
+              },
+              {
+                "name": "observation.images.left_tactile_right",
+                "width": 700,
+                "height": 400,
+                "fps": 30,
+                "codec": "h264"
+              },
+              {
+                "name": "observation.images.left_wrist",
+                "width": 640,
+                "height": 480,
+                "fps": 30,
+                "codec": "h264"
+              },
+              {
+                "name": "observation.images.right_tactile_left",
+                "width": 700,
+                "height": 400,
+                "fps": 30,
+                "codec": "h264"
+              },
+              {
+                "name": "observation.images.right_tactile_right",
+                "width": 700,
+                "height": 400,
+                "fps": 30,
+                "codec": "h264"
+              },
+              {
+                "name": "observation.images.right_wrist",
+                "width": 640,
+                "height": 480,
+                "fps": 30,
+                "codec": "h264"
+              },
+              {
+                "name": "observation.tactile.left_tactile_left.marker_move",
+                "width": 700,
+                "height": 400,
+                "fps": 30,
+                "codec": "h264"
+              },
+              {
+                "name": "observation.tactile.left_tactile_right.marker_move",
+                "width": 700,
+                "height": 400,
+                "fps": 30,
+                "codec": "h264"
+              },
+              {
+                "name": "observation.tactile.right_tactile_left.marker_move",
+                "width": 700,
+                "height": 400,
+                "fps": 30,
+                "codec": "h264"
+              },
+              {
+                "name": "observation.tactile.right_tactile_right.marker_move",
+                "width": 700,
+                "height": 400,
+                "fps": 30,
+                "codec": "h264"
+              }
+            ]
+          }
         },
         {
           "repo_id": "TacVerse/xtac-umi-g1-parts-sorting",
-          "measured_at": "2026-12-01T10:28:22.003009+00:00",
+          "measured_at": "2026-12-01T10:48:31.918510+00:00",
           "frames": 24650,
           "episodes": 10,
           "fps": 30,
-          "seconds": 821.6666666666666
+          "seconds": 821.6666666666666,
+          "capture": {
+            "robot_type": "xtac_umi_g1",
+            "tracker_mount_revision": "optical-v1",
+            "streams": [
+              {
+                "name": "observation.images.head_left",
+                "width": 640,
+                "height": 480,
+                "fps": 30,
+                "codec": "h264"
+              },
+              {
+                "name": "observation.images.head_right",
+                "width": 640,
+                "height": 480,
+                "fps": 30,
+                "codec": "h264"
+              },
+              {
+                "name": "observation.images.left_tactile_left",
+                "width": 700,
+                "height": 400,
+                "fps": 30,
+                "codec": "h264"
+              },
+              {
+                "name": "observation.images.left_tactile_right",
+                "width": 700,
+                "height": 400,
+                "fps": 30,
+                "codec": "h264"
+              },
+              {
+                "name": "observation.images.left_wrist",
+                "width": 640,
+                "height": 480,
+                "fps": 30,
+                "codec": "h264"
+              },
+              {
+                "name": "observation.images.right_tactile_left",
+                "width": 700,
+                "height": 400,
+                "fps": 30,
+                "codec": "h264"
+              },
+              {
+                "name": "observation.images.right_tactile_right",
+                "width": 700,
+                "height": 400,
+                "fps": 30,
+                "codec": "h264"
+              },
+              {
+                "name": "observation.images.right_wrist",
+                "width": 640,
+                "height": 480,
+                "fps": 30,
+                "codec": "h264"
+              },
+              {
+                "name": "observation.tactile.left_tactile_left.marker_move",
+                "width": 700,
+                "height": 400,
+                "fps": 30,
+                "codec": "h264"
+              },
+              {
+                "name": "observation.tactile.left_tactile_right.marker_move",
+                "width": 700,
+                "height": 400,
+                "fps": 30,
+                "codec": "h264"
+              },
+              {
+                "name": "observation.tactile.right_tactile_left.marker_move",
+                "width": 700,
+                "height": 400,
+                "fps": 30,
+                "codec": "h264"
+              },
+              {
+                "name": "observation.tactile.right_tactile_right.marker_move",
+                "width": 700,
+                "height": 400,
+                "fps": 30,
+                "codec": "h264"
+              }
+            ]
+          }
         },
         {
           "repo_id": "TacVerse/xtac-umi-g1-clean-blackboard",
-          "measured_at": "2026-12-01T10:28:22.003009+00:00",
+          "measured_at": "2026-12-01T10:48:31.918510+00:00",
           "frames": 11743,
           "episodes": 10,
           "fps": 30,
-          "seconds": 391.43333333333334
+          "seconds": 391.43333333333334,
+          "capture": {
+            "robot_type": "xtac_umi_g1",
+            "tracker_mount_revision": "optical-v1",
+            "streams": [
+              {
+                "name": "observation.images.head_left",
+                "width": 640,
+                "height": 480,
+                "fps": 30,
+                "codec": "h264"
+              },
+              {
+                "name": "observation.images.head_right",
+                "width": 640,
+                "height": 480,
+                "fps": 30,
+                "codec": "h264"
+              },
+              {
+                "name": "observation.images.left_tactile_left",
+                "width": 700,
+                "height": 400,
+                "fps": 30,
+                "codec": "h264"
+              },
+              {
+                "name": "observation.images.left_tactile_right",
+                "width": 700,
+                "height": 400,
+                "fps": 30,
+                "codec": "h264"
+              },
+              {
+                "name": "observation.images.left_wrist",
+                "width": 640,
+                "height": 480,
+                "fps": 30,
+                "codec": "h264"
+              },
+              {
+                "name": "observation.images.right_tactile_left",
+                "width": 700,
+                "height": 400,
+                "fps": 30,
+                "codec": "h264"
+              },
+              {
+                "name": "observation.images.right_tactile_right",
+                "width": 700,
+                "height": 400,
+                "fps": 30,
+                "codec": "h264"
+              },
+              {
+                "name": "observation.images.right_wrist",
+                "width": 640,
+                "height": 480,
+                "fps": 30,
+                "codec": "h264"
+              },
+              {
+                "name": "observation.tactile.left_tactile_left.marker_move",
+                "width": 700,
+                "height": 400,
+                "fps": 30,
+                "codec": "h264"
+              },
+              {
+                "name": "observation.tactile.left_tactile_right.marker_move",
+                "width": 700,
+                "height": 400,
+                "fps": 30,
+                "codec": "h264"
+              },
+              {
+                "name": "observation.tactile.right_tactile_left.marker_move",
+                "width": 700,
+                "height": 400,
+                "fps": 30,
+                "codec": "h264"
+              },
+              {
+                "name": "observation.tactile.right_tactile_right.marker_move",
+                "width": 700,
+                "height": 400,
+                "fps": 30,
+                "codec": "h264"
+              }
+            ]
+          }
         },
         {
           "repo_id": "TacVerse/xtac-umi-g1-place-egg-into-tray",
-          "measured_at": "2026-12-01T10:28:22.003009+00:00",
+          "measured_at": "2026-12-01T10:48:31.918510+00:00",
           "frames": 25418,
           "episodes": 10,
           "fps": 30,
-          "seconds": 847.2666666666667
+          "seconds": 847.2666666666667,
+          "capture": {
+            "robot_type": "xtac_umi_g1",
+            "tracker_mount_revision": "optical-v1",
+            "streams": [
+              {
+                "name": "observation.images.head_left",
+                "width": 640,
+                "height": 480,
+                "fps": 30,
+                "codec": "h264"
+              },
+              {
+                "name": "observation.images.head_right",
+                "width": 640,
+                "height": 480,
+                "fps": 30,
+                "codec": "h264"
+              },
+              {
+                "name": "observation.images.left_tactile_left",
+                "width": 700,
+                "height": 400,
+                "fps": 30,
+                "codec": "h264"
+              },
+              {
+                "name": "observation.images.left_tactile_right",
+                "width": 700,
+                "height": 400,
+                "fps": 30,
+                "codec": "h264"
+              },
+              {
+                "name": "observation.images.left_wrist",
+                "width": 640,
+                "height": 480,
+                "fps": 30,
+                "codec": "h264"
+              },
+              {
+                "name": "observation.images.right_tactile_left",
+                "width": 700,
+                "height": 400,
+                "fps": 30,
+                "codec": "h264"
+              },
+              {
+                "name": "observation.images.right_tactile_right",
+                "width": 700,
+                "height": 400,
+                "fps": 30,
+                "codec": "h264"
+              },
+              {
+                "name": "observation.images.right_wrist",
+                "width": 640,
+                "height": 480,
+                "fps": 30,
+                "codec": "h264"
+              },
+              {
+                "name": "observation.tactile.left_tactile_left.marker_move",
+                "width": 700,
+                "height": 400,
+                "fps": 30,
+                "codec": "h264"
+              },
+              {
+                "name": "observation.tactile.left_tactile_right.marker_move",
+                "width": 700,
+                "height": 400,
+                "fps": 30,
+                "codec": "h264"
+              },
+              {
+                "name": "observation.tactile.right_tactile_left.marker_move",
+                "width": 700,
+                "height": 400,
+                "fps": 30,
+                "codec": "h264"
+              },
+              {
+                "name": "observation.tactile.right_tactile_right.marker_move",
+                "width": 700,
+                "height": 400,
+                "fps": 30,
+                "codec": "h264"
+              }
+            ]
+          }
         },
         {
           "repo_id": "TacVerse/xtac-umi-g1-place-pen-into-holder",
-          "measured_at": "2026-12-01T10:28:22.003009+00:00",
+          "measured_at": "2026-12-01T10:48:31.918510+00:00",
           "frames": 12751,
           "episodes": 10,
           "fps": 30,
-          "seconds": 425.03333333333336
+          "seconds": 425.03333333333336,
+          "capture": {
+            "robot_type": "xtac_umi_g1",
+            "tracker_mount_revision": "optical-v1",
+            "streams": [
+              {
+                "name": "observation.images.head_left",
+                "width": 640,
+                "height": 480,
+                "fps": 30,
+                "codec": "h264"
+              },
+              {
+                "name": "observation.images.head_right",
+                "width": 640,
+                "height": 480,
+                "fps": 30,
+                "codec": "h264"
+              },
+              {
+                "name": "observation.images.left_tactile_left",
+                "width": 700,
+                "height": 400,
+                "fps": 30,
+                "codec": "h264"
+              },
+              {
+                "name": "observation.images.left_tactile_right",
+                "width": 700,
+                "height": 400,
+                "fps": 30,
+                "codec": "h264"
+              },
+              {
+                "name": "observation.images.left_wrist",
+                "width": 640,
+                "height": 480,
+                "fps": 30,
+                "codec": "h264"
+              },
+              {
+                "name": "observation.images.right_tactile_left",
+                "width": 700,
+                "height": 400,
+                "fps": 30,
+                "codec": "h264"
+              },
+              {
+                "name": "observation.images.right_tactile_right",
+                "width": 700,
+                "height": 400,
+                "fps": 30,
+                "codec": "h264"
+              },
+              {
+                "name": "observation.images.right_wrist",
+                "width": 640,
+                "height": 480,
+                "fps": 30,
+                "codec": "h264"
+              },
+              {
+                "name": "observation.tactile.left_tactile_left.marker_move",
+                "width": 700,
+                "height": 400,
+                "fps": 30,
+                "codec": "h264"
+              },
+              {
+                "name": "observation.tactile.left_tactile_right.marker_move",
+                "width": 700,
+                "height": 400,
+                "fps": 30,
+                "codec": "h264"
+              },
+              {
+                "name": "observation.tactile.right_tactile_left.marker_move",
+                "width": 700,
+                "height": 400,
+                "fps": 30,
+                "codec": "h264"
+              },
+              {
+                "name": "observation.tactile.right_tactile_right.marker_move",
+                "width": 700,
+                "height": 400,
+                "fps": 30,
+                "codec": "h264"
+              }
+            ]
+          }
         },
         {
           "repo_id": "TacVerse/xtac-umi-g1-put-headphones-into-case",
-          "measured_at": "2026-12-01T10:28:22.003009+00:00",
+          "measured_at": "2026-12-01T10:48:31.918510+00:00",
           "frames": 12114,
           "episodes": 10,
           "fps": 30,
-          "seconds": 403.8
+          "seconds": 403.8,
+          "capture": {
+            "robot_type": "xtac_umi_g1",
+            "tracker_mount_revision": "optical-v1",
+            "streams": [
+              {
+                "name": "observation.images.head_left",
+                "width": 640,
+                "height": 480,
+                "fps": 30,
+                "codec": "h264"
+              },
+              {
+                "name": "observation.images.head_right",
+                "width": 640,
+                "height": 480,
+                "fps": 30,
+                "codec": "h264"
+              },
+              {
+                "name": "observation.images.left_tactile_left",
+                "width": 700,
+                "height": 400,
+                "fps": 30,
+                "codec": "h264"
+              },
+              {
+                "name": "observation.images.left_tactile_right",
+                "width": 700,
+                "height": 400,
+                "fps": 30,
+                "codec": "h264"
+              },
+              {
+                "name": "observation.images.left_wrist",
+                "width": 640,
+                "height": 480,
+                "fps": 30,
+                "codec": "h264"
+              },
+              {
+                "name": "observation.images.right_tactile_left",
+                "width": 700,
+                "height": 400,
+                "fps": 30,
+                "codec": "h264"
+              },
+              {
+                "name": "observation.images.right_tactile_right",
+                "width": 700,
+                "height": 400,
+                "fps": 30,
+                "codec": "h264"
+              },
+              {
+                "name": "observation.images.right_wrist",
+                "width": 640,
+                "height": 480,
+                "fps": 30,
+                "codec": "h264"
+              },
+              {
+                "name": "observation.tactile.left_tactile_left.marker_move",
+                "width": 700,
+                "height": 400,
+                "fps": 30,
+                "codec": "h264"
+              },
+              {
+                "name": "observation.tactile.left_tactile_right.marker_move",
+                "width": 700,
+                "height": 400,
+                "fps": 30,
+                "codec": "h264"
+              },
+              {
+                "name": "observation.tactile.right_tactile_left.marker_move",
+                "width": 700,
+                "height": 400,
+                "fps": 30,
+                "codec": "h264"
+              },
+              {
+                "name": "observation.tactile.right_tactile_right.marker_move",
+                "width": 700,
+                "height": 400,
+                "fps": 30,
+                "codec": "h264"
+              }
+            ]
+          }
         },
         {
           "repo_id": "TacVerse/xtac-umi-g1-stack-three-blocks",
-          "measured_at": "2026-12-01T10:28:22.003009+00:00",
+          "measured_at": "2026-12-01T10:48:31.918510+00:00",
           "frames": 6990,
           "episodes": 10,
           "fps": 30,
-          "seconds": 233
+          "seconds": 233,
+          "capture": {
+            "robot_type": "xtac_umi_g1",
+            "tracker_mount_revision": "optical-v1",
+            "streams": [
+              {
+                "name": "observation.images.head_left",
+                "width": 640,
+                "height": 480,
+                "fps": 30,
+                "codec": "h264"
+              },
+              {
+                "name": "observation.images.head_right",
+                "width": 640,
+                "height": 480,
+                "fps": 30,
+                "codec": "h264"
+              },
+              {
+                "name": "observation.images.left_tactile_left",
+                "width": 700,
+                "height": 400,
+                "fps": 30,
+                "codec": "h264"
+              },
+              {
+                "name": "observation.images.left_tactile_right",
+                "width": 700,
+                "height": 400,
+                "fps": 30,
+                "codec": "h264"
+              },
+              {
+                "name": "observation.images.left_wrist",
+                "width": 640,
+                "height": 480,
+                "fps": 30,
+                "codec": "h264"
+              },
+              {
+                "name": "observation.images.right_tactile_left",
+                "width": 700,
+                "height": 400,
+                "fps": 30,
+                "codec": "h264"
+              },
+              {
+                "name": "observation.images.right_tactile_right",
+                "width": 700,
+                "height": 400,
+                "fps": 30,
+                "codec": "h264"
+              },
+              {
+                "name": "observation.images.right_wrist",
+                "width": 640,
+                "height": 480,
+                "fps": 30,
+                "codec": "h264"
+              },
+              {
+                "name": "observation.tactile.left_tactile_left.marker_move",
+                "width": 700,
+                "height": 400,
+                "fps": 30,
+                "codec": "h264"
+              },
+              {
+                "name": "observation.tactile.left_tactile_right.marker_move",
+                "width": 700,
+                "height": 400,
+                "fps": 30,
+                "codec": "h264"
+              },
+              {
+                "name": "observation.tactile.right_tactile_left.marker_move",
+                "width": 700,
+                "height": 400,
+                "fps": 30,
+                "codec": "h264"
+              },
+              {
+                "name": "observation.tactile.right_tactile_right.marker_move",
+                "width": 700,
+                "height": 400,
+                "fps": 30,
+                "codec": "h264"
+              }
+            ]
+          }
         },
         {
           "repo_id": "TacVerse/xtac-umi-g1-insert-an-optical-transceiver",
-          "measured_at": "2026-12-01T10:28:22.003009+00:00",
+          "measured_at": "2026-12-01T10:48:31.918510+00:00",
           "frames": 13698,
           "episodes": 10,
           "fps": 30,
-          "seconds": 456.6
+          "seconds": 456.6,
+          "capture": {
+            "robot_type": "xtac_umi_g1",
+            "tracker_mount_revision": "optical-v1",
+            "streams": [
+              {
+                "name": "observation.images.head_left",
+                "width": 1280,
+                "height": 960,
+                "fps": 30,
+                "codec": "h264"
+              },
+              {
+                "name": "observation.images.head_right",
+                "width": 1280,
+                "height": 960,
+                "fps": 30,
+                "codec": "h264"
+              },
+              {
+                "name": "observation.images.left_tactile_left",
+                "width": 700,
+                "height": 400,
+                "fps": 30,
+                "codec": "h264"
+              },
+              {
+                "name": "observation.images.left_tactile_right",
+                "width": 700,
+                "height": 400,
+                "fps": 30,
+                "codec": "h264"
+              },
+              {
+                "name": "observation.images.left_wrist",
+                "width": 1920,
+                "height": 1080,
+                "fps": 30,
+                "codec": "h264"
+              },
+              {
+                "name": "observation.images.right_tactile_left",
+                "width": 700,
+                "height": 400,
+                "fps": 30,
+                "codec": "h264"
+              },
+              {
+                "name": "observation.images.right_tactile_right",
+                "width": 700,
+                "height": 400,
+                "fps": 30,
+                "codec": "h264"
+              },
+              {
+                "name": "observation.images.right_wrist",
+                "width": 1920,
+                "height": 1080,
+                "fps": 30,
+                "codec": "h264"
+              },
+              {
+                "name": "observation.tactile.left_tactile_left.marker_move",
+                "width": 700,
+                "height": 400,
+                "fps": 30,
+                "codec": "h264"
+              },
+              {
+                "name": "observation.tactile.left_tactile_right.marker_move",
+                "width": 700,
+                "height": 400,
+                "fps": 30,
+                "codec": "h264"
+              },
+              {
+                "name": "observation.tactile.right_tactile_left.marker_move",
+                "width": 700,
+                "height": 400,
+                "fps": 30,
+                "codec": "h264"
+              },
+              {
+                "name": "observation.tactile.right_tactile_right.marker_move",
+                "width": 700,
+                "height": 400,
+                "fps": 30,
+                "codec": "h264"
+              }
+            ]
+          }
         },
         {
           "repo_id": "TacVerse/xtac-umi-g1-pick-one-bread-item-of-each-type",
-          "measured_at": "2026-12-01T10:28:22.003009+00:00",
+          "measured_at": "2026-12-01T10:48:31.918510+00:00",
           "frames": 10957,
           "episodes": 10,
           "fps": 30,
-          "seconds": 365.23333333333335
+          "seconds": 365.23333333333335,
+          "capture": {
+            "robot_type": "xtac_umi_g1",
+            "tracker_mount_revision": "optical-v1",
+            "streams": [
+              {
+                "name": "observation.images.head_left",
+                "width": 1280,
+                "height": 960,
+                "fps": 30,
+                "codec": "h264"
+              },
+              {
+                "name": "observation.images.head_right",
+                "width": 1280,
+                "height": 960,
+                "fps": 30,
+                "codec": "h264"
+              },
+              {
+                "name": "observation.images.left_tactile_left",
+                "width": 700,
+                "height": 400,
+                "fps": 30,
+                "codec": "h264"
+              },
+              {
+                "name": "observation.images.left_tactile_right",
+                "width": 700,
+                "height": 400,
+                "fps": 30,
+                "codec": "h264"
+              },
+              {
+                "name": "observation.images.left_wrist",
+                "width": 1920,
+                "height": 1080,
+                "fps": 30,
+                "codec": "h264"
+              },
+              {
+                "name": "observation.images.right_tactile_left",
+                "width": 700,
+                "height": 400,
+                "fps": 30,
+                "codec": "h264"
+              },
+              {
+                "name": "observation.images.right_tactile_right",
+                "width": 700,
+                "height": 400,
+                "fps": 30,
+                "codec": "h264"
+              },
+              {
+                "name": "observation.images.right_wrist",
+                "width": 1920,
+                "height": 1080,
+                "fps": 30,
+                "codec": "h264"
+              },
+              {
+                "name": "observation.tactile.left_tactile_left.marker_move",
+                "width": 700,
+                "height": 400,
+                "fps": 30,
+                "codec": "h264"
+              },
+              {
+                "name": "observation.tactile.left_tactile_right.marker_move",
+                "width": 700,
+                "height": 400,
+                "fps": 30,
+                "codec": "h264"
+              },
+              {
+                "name": "observation.tactile.right_tactile_left.marker_move",
+                "width": 700,
+                "height": 400,
+                "fps": 30,
+                "codec": "h264"
+              },
+              {
+                "name": "observation.tactile.right_tactile_right.marker_move",
+                "width": 700,
+                "height": 400,
+                "fps": 30,
+                "codec": "h264"
+              }
+            ]
+          }
         },
         {
           "repo_id": "TacVerse/xtac-umi-g1-uncap-a-bottle-and-pour-water",
-          "measured_at": "2026-12-01T10:28:22.003009+00:00",
+          "measured_at": "2026-12-01T10:48:31.918510+00:00",
           "frames": 19713,
           "episodes": 10,
           "fps": 30,
-          "seconds": 657.1
+          "seconds": 657.1,
+          "capture": {
+            "robot_type": "xtac_umi_g1",
+            "tracker_mount_revision": "optical-v1",
+            "streams": [
+              {
+                "name": "observation.images.head_left",
+                "width": 1280,
+                "height": 960,
+                "fps": 30,
+                "codec": "h264"
+              },
+              {
+                "name": "observation.images.head_right",
+                "width": 1280,
+                "height": 960,
+                "fps": 30,
+                "codec": "h264"
+              },
+              {
+                "name": "observation.images.left_tactile_left",
+                "width": 700,
+                "height": 400,
+                "fps": 30,
+                "codec": "h264"
+              },
+              {
+                "name": "observation.images.left_tactile_right",
+                "width": 700,
+                "height": 400,
+                "fps": 30,
+                "codec": "h264"
+              },
+              {
+                "name": "observation.images.left_wrist",
+                "width": 1920,
+                "height": 1080,
+                "fps": 30,
+                "codec": "h264"
+              },
+              {
+                "name": "observation.images.right_tactile_left",
+                "width": 700,
+                "height": 400,
+                "fps": 30,
+                "codec": "h264"
+              },
+              {
+                "name": "observation.images.right_tactile_right",
+                "width": 700,
+                "height": 400,
+                "fps": 30,
+                "codec": "h264"
+              },
+              {
+                "name": "observation.images.right_wrist",
+                "width": 1920,
+                "height": 1080,
+                "fps": 30,
+                "codec": "h264"
+              },
+              {
+                "name": "observation.tactile.left_tactile_left.marker_move",
+                "width": 700,
+                "height": 400,
+                "fps": 30,
+                "codec": "h264"
+              },
+              {
+                "name": "observation.tactile.left_tactile_right.marker_move",
+                "width": 700,
+                "height": 400,
+                "fps": 30,
+                "codec": "h264"
+              },
+              {
+                "name": "observation.tactile.right_tactile_left.marker_move",
+                "width": 700,
+                "height": 400,
+                "fps": 30,
+                "codec": "h264"
+              },
+              {
+                "name": "observation.tactile.right_tactile_right.marker_move",
+                "width": 700,
+                "height": 400,
+                "fps": 30,
+                "codec": "h264"
+              }
+            ]
+          }
         }
       ],
-      "attempted_at": "2026-12-01T10:28:22.003009+00:00",
-      "listed_at": "2026-12-01T10:28:22.003009+00:00"
+      "attempted_at": "2026-12-01T10:48:31.918510+00:00",
+      "listed_at": "2026-12-01T10:48:31.918510+00:00"
     }
   }
 }

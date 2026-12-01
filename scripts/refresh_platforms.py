@@ -6,7 +6,7 @@ viewer runtime is required by the scheduled GitHub job.
 """
 import argparse
 from concurrent.futures import ThreadPoolExecutor,as_completed
-from datetime import datetime,timezone
+from datetime import date,datetime,timezone
 import hashlib
 from http.client import IncompleteRead
 import json
@@ -125,6 +125,40 @@ def metadata(info,now):
     result['duration']={'total_hours':frames/fps/3600,'total_seconds':frames/fps}
     return result
 
+def sample_capture_config(info):
+    config={}
+    for field in ('robot_type','tracker_mount_revision'):
+        value=info.get(field)
+        if isinstance(value,str) and value.strip():config[field]=value.strip()
+    for field in ('capture_date','collection_date','recording_date'):
+        value=info.get(field)
+        if isinstance(value,str) and re.fullmatch(r'\d{4}-\d{2}-\d{2}',value):
+            try:
+                config['capture_date']=date.fromisoformat(value).isoformat()
+                break
+            except ValueError:
+                continue
+    streams=[]
+    features=info.get('features')
+    for name,feature in features.items() if isinstance(features,dict) else ():
+        if not isinstance(feature,dict) or feature.get('dtype') not in ('video','image'):continue
+        stream={'name':name}
+        video=feature.get('info') or feature.get('video_info')
+        if not isinstance(video,dict):video={}
+        axes,shape=feature.get('names'),feature.get('shape')
+        dimensions=dict(zip(axes,shape)) if isinstance(axes,list) and isinstance(shape,list) and all(isinstance(axis,str) for axis in axes) else {}
+        for axis in ('width','height'):
+            value=video.get('video.'+axis)
+            if type(value) is not int or value<=0:value=dimensions.get(axis)
+            if type(value) is int and value>0:stream[axis]=value
+        fps=video.get('video.fps')
+        if number(fps) and fps>0:stream['fps']=fps
+        codec=video.get('video.codec')
+        if isinstance(codec,str) and codec.strip():stream['codec']=codec.strip()
+        streams.append(stream)
+    if streams:config['streams']=streams
+    return config
+
 def refresh_samples(catalog,fetch=fetch_json,workers=6):
     """Resolve membership from the collection detail, which lists every item."""
     now=datetime.now(timezone.utc).isoformat()
@@ -155,8 +189,10 @@ def refresh_samples(catalog,fetch=fetch_json,workers=6):
             for source,field in [('total_frames','frames'),('total_episodes','episodes'),('fps','fps')]:
                 value=info.get(source)
                 if number(value) and (value>0 if field=='fps' else value>=0):item[field]=value
-            if len(item)==2:raise ValueError('Missing sample measurements')
             if 'frames' in item and 'fps' in item:item['seconds']=item['frames']/item['fps']
+            capture=sample_capture_config(info)
+            if capture:item['capture']=capture
+            if len(item)==2:raise ValueError('Missing sample measurements and capture configuration')
             return item
         except Exception as error:
             return {**cached.get(repo_id.casefold(),{}),'repo_id':repo_id,'error':safe_error(error)}

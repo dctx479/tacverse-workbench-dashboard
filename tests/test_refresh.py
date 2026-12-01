@@ -52,17 +52,27 @@ class RefreshTests(unittest.TestCase):
                     {'type':'dataset','id':sample},{'type':'dataset','id':sample.lower()},
                     {'type':'model','id':'TacVerse/model'},{'type':'dataset','id':'TacVerse/private','private':True}]}
             self.assertEqual(url,'https://huggingface.co/datasets/'+sample+'/resolve/main/meta/info.json')
-            return {'total_frames':3600,'total_episodes':2,'fps':30}
+            return {'total_frames':3600,'total_episodes':2,'fps':30,'recording_date':'2026-11-17',
+                    'features':{
+                        'observation.images.head_left':{'dtype':'video','info':{'video.width':1280,'video.height':960,'video.fps':30,'video.codec':'h264'}},
+                        'observation.images.left_wrist':{'dtype':'image','shape':[3,1080,1920],'names':['channels','height','width']},
+                        'timestamp':{'dtype':'float32'}}}
         first=module.refresh_samples(catalog,fetch)
         self.assertEqual(len(first['items']),1)
         self.assertEqual(first['items'][0]['seconds'],120)
         self.assertEqual(first['items'][0]['episodes'],2)
+        capture=first['items'][0]['capture']
+        self.assertEqual(capture['capture_date'],'2026-11-17')
+        self.assertEqual(capture['streams'],[
+            {'name':'observation.images.head_left','width':1280,'height':960,'fps':30,'codec':'h264'},
+            {'name':'observation.images.left_wrist','width':1920,'height':1080}])
         def failed_file(url):
             if '/api/collections/' in url:return fetch(url)
             raise TimeoutError()
         partial=module.refresh_samples(catalog,failed_file)
         self.assertEqual(partial['items'][0]['error'],'TimeoutError')
         self.assertEqual(partial['items'][0]['measured_at'],first['items'][0]['measured_at'])
+        self.assertEqual(partial['items'][0]['capture'],capture)
         def failed_listing(url):
             raise TimeoutError()
         failed=module.refresh_samples(catalog,failed_listing)
