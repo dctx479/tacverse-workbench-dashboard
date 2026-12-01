@@ -1,6 +1,6 @@
 import {hideSourceFilePaths,sourceFileName,TASK_REFERENCE_FILES} from './source-files.mjs'
 import {companyName,canAssignDataset} from './companies.mjs'
-import {platformMetrics,knownPlatformHours,partialPlatformMetrics,dataFormats,isPublicationRoot,selectPlatformBatches,sumPlatformMetrics} from './platform-statistics.mjs'
+import {platformMetrics,knownPlatformHours,partialPlatformMetrics,dataFormats,isPublicationRoot,isSampleDataset,selectPlatformBatches,sumPlatformMetrics} from './platform-statistics.mjs'
 // Reviewed spelling only. Company assignment is validated separately.
 const ENGLISH_NAME_ALIASES={'remove-oring':'remove-o-ring'}
 export const COLLECTION_MODES = {
@@ -22,14 +22,14 @@ function rawIdentity(dataset) {
     const parsed=new Date(`${date.slice(0,4)}-${date.slice(4,6)}-${date.slice(6,8)}T00:00:00Z`)
     if(Number.isFinite(parsed.getTime())&&parsed.toISOString().slice(0,10).replaceAll('-','')===date){batch=match[1];english=english.slice(0,-match[0].length)+(match[2]?'-'+match[2]:'')}
   }
-  return {collection_mode:mode,english_name:english,batch,record_kind:dataset.platform==='inventory'?'summary':isPublicationRoot(dataset)||dataset.statistics_role==='publication'?'published':batch?'batch':'published'}
+  return {collection_mode:mode,english_name:english,batch,record_kind:isSampleDataset(dataset)?'sample':dataset.platform==='inventory'?'summary':isPublicationRoot(dataset)||dataset.statistics_role==='publication'?'published':batch?'batch':'published'}
 }
 const nameIndexes=new WeakMap()
 export function knownEnglishNames(datasets,tasks=[]) {
   // Dataset identities are immutable in the editor; refresh replaces the array.
   let index=nameIndexes.get(datasets)
   if(!index||index.count!==datasets.length){
-    index={count:datasets.length,names:new Set(datasets.map(d=>rawIdentity(d).english_name))}
+    index={count:datasets.length,names:new Set(datasets.filter(d=>!isSampleDataset(d)).map(d=>rawIdentity(d).english_name))}
     nameIndexes.set(datasets,index)
   }
   return new Set([...index.names,...tasks.flatMap(t=>t.english_names||[])])
@@ -50,7 +50,7 @@ function sumKnown(records,field) {
 // Prefer the main publication; otherwise count each published letter variant
 // once. Without publications, use batches keyed by mode/original name/date.
 export function selectRecords(records,platform='all',knownNames=knownEnglishNames(records)) {
-  const candidates=records.filter(d=>['huggingface','modelscope'].includes(d.platform)&&d.metadata?.catalog_listing_status!=='absent'&&(platform==='all'||d.platform===platform))
+  const candidates=records.filter(d=>!isSampleDataset(d)&&['huggingface','modelscope'].includes(d.platform)&&d.metadata?.catalog_listing_status!=='absent'&&(platform==='all'||d.platform===platform))
   const identify=d=>datasetIdentity(d,knownNames)
   const published=candidates.filter(d=>identify(d).record_kind==='published')
   const prefer=items=>items.find(d=>isPublicationRoot(d)&&platformMetrics(d).hours!==null)||items.find(d=>d.platform==='huggingface'&&platformMetrics(d).hours!==null)||items.find(d=>platformMetrics(d).hours!==null)||items.find(d=>knownPlatformHours(d)!==null)||items[0]
@@ -83,6 +83,7 @@ export function selectStatisticsRecords(records,{basis='collection',platform='al
 export function inventoryDataGroups(datasets){
   const names=knownEnglishNames(datasets),groups=new Map()
   for(const d of datasets){
+    if(isSampleDataset(d))continue
     const id=datasetIdentity(d,names)
     if(d.platform!=='inventory'&&(!['huggingface','modelscope'].includes(d.platform)||id.collection_mode==='unknown'))continue
     const key=id.collection_mode+'|'+id.english_name
@@ -104,7 +105,7 @@ export function taskDataRows(task,datasets,{mode='all',platform='all',split=fals
   const related=new Set(task.related_datasets||[])
   const groups=new Map()
   for(const d of index?[...related].map(id=>index.byId.get(id)).filter(Boolean):datasets){
-    if(!related.has(d.id)||!canAssignDataset(task,d))continue
+    if(!related.has(d.id)||isSampleDataset(d)||!canAssignDataset(task,d))continue
     const identity=datasetIdentity(d,names)
     if(mode!=='all'&&identity.collection_mode!==mode)continue
     const key=identity.collection_mode+'|'+identity.english_name
@@ -174,6 +175,7 @@ export function resolveDemandSources(task) {
   return sources.map(source=>({...source,file:sourceFileName(source.file),reference:source.reference||'',description:source.description||'',url:/^https?:\/\//i.test(source.url||'')?source.url:'',name:source.name?.trim()||(explicit?'':collector||'未标注'),defaulted:!explicit}))
 }
 export function datasetRecordType(dataset) {
+  if(isSampleDataset(dataset))return 'Sample 样本'
   const identity=datasetIdentity(dataset)
   return dataset.platform==='inventory'?'历史表记录':identity.record_kind==='batch'?'采集批次':identity.source_english_name?'发布分库':'发布汇总'
 }
@@ -212,6 +214,7 @@ export function groupDatasets(datasets,tasks,{platform='inventory',mode='all',qu
   const groups=new Map()
   const inventorySeeds=inventoryDataGroups(datasets).filter(group=>selectStatisticsRecords(group.records,{basis,names}).selected.length).map(group=>group.records.find(d=>d.platform==='inventory'&&!identify(d).source_english_name)||group.records.find(d=>d.platform==='inventory')||group.records[0])
   for(const record of platform==='inventory'?inventorySeeds:datasets){
+    if(isSampleDataset(record))continue
     if((platform!=='inventory'&&record.platform!==platform)||(mode!=='all'&&identify(record).collection_mode!==mode))continue
     const name=displayName(record),key=name.normalize('NFKC').replace(/\s+/g,'').toLowerCase()
     if(!groups.has(key))groups.set(key,{id:key,name,records:[]})
@@ -222,7 +225,7 @@ export function groupDatasets(datasets,tasks,{platform='inventory',mode='all',qu
     const text=[group.name,...group.records.flatMap(d=>[d.name,d.repo_id,d.english_name||'',d.scene_primary||'',...(d.tags?.scene||[]),...(d.tags?.capability||[])])].join(' ').toLowerCase()
     if(!text.includes(query.toLowerCase().trim()))continue
     const identities=new Set(group.records.map(d=>{const id=identify(d);return id.collection_mode+'|'+id.english_name}))
-    const members=platform==='inventory'?datasets.filter(d=>identities.has(identify(d).collection_mode+'|'+identify(d).english_name)):group.records
+    const members=platform==='inventory'?datasets.filter(d=>!isSampleDataset(d)&&identities.has(identify(d).collection_mode+'|'+identify(d).english_name)):group.records
     const fakeTask={id:group.id,name:group.name,code:'',sources:[...new Set(members.map(d=>d.collector).filter(Boolean))],english_names:group.records.map(d=>identify(d).english_name),related_datasets:members.map(d=>d.id)}
     const rows=taskDataRows(fakeTask,members,{platform:platform==='inventory'?'all':platform,mode,basis})
     if(!rows.length)continue
@@ -242,13 +245,25 @@ export function enrichSnapshot(snapshot) {
   delete snapshot.metadata.dsh_source
   for(const task of snapshot.tasks)task.provenance=task.provenance.filter(origin=>!Object.hasOwn(origin.details||{},'DSH记录ID')&&!Object.hasOwn(origin.details||{},'DSH来源哈希'))
   const datasets=snapshot.datasets
+  const samples=snapshot.metadata.sample_collection
+  if(samples?.listed_at){
+    const sampleRepos=new Set(samples.items.map(item=>item.repo_id.toLowerCase()))
+    for(const d of datasets){
+      if(d.platform!=='huggingface')continue
+      const sample=sampleRepos.has(d.repo_id.toLowerCase())
+      if(sample===isSampleDataset(d))continue
+      if(sample)d.statistics_role='sample'
+      else delete d.statistics_role
+      nameIndexes.delete(datasets)
+    }
+  }
   const names=knownEnglishNames(datasets,snapshot.tasks)
   const catalogGroups=new Map()
   for(const d of datasets){
     const identity=datasetIdentity(d,names)
     delete d.source_english_name
     Object.assign(d,identity)
-    if(d.platform!=='inventory'){
+    if(d.platform!=='inventory'&&!isSampleDataset(d)){
       const key=d.collection_mode+'|'+d.english_name
       if(!catalogGroups.has(key))catalogGroups.set(key,[])
       catalogGroups.get(key).push(d)
@@ -272,12 +287,12 @@ export function enrichSnapshot(snapshot) {
     task.source_candidates=[...new Set([...(task.source_candidates||[]),...task.sources])]
     if(task.allow_multiple_sources!==true)task.sources=[task.sources.includes(task.source)?task.source:task.sources[0]]
     task.source=task.sources[0]
-    task.related_datasets=(task.related_datasets||[]).filter(id=>{const d=datasets.find(d=>d.id===id);return d&&canAssignDataset(task,d)})
+    task.related_datasets=(task.related_datasets||[]).filter(id=>{const d=datasets.find(d=>d.id===id);return d&&!isSampleDataset(d)&&canAssignDataset(task,d)})
     task.code=task.code.replace(/^TV-/,'XR-')
     if(task.english_names_mode==='manual'){
       task.english_names=[...new Set((task.english_names||[]).map(name=>datasets.find(d=>d.source_english_name===name)?.english_name||name))]
       const names=new Set(task.english_names||[])
-      const ids=datasets.filter(d=>names.has(d.english_name)&&canAssignDataset(task,d)).map(d=>d.id)
+      const ids=datasets.filter(d=>!isSampleDataset(d)&&names.has(d.english_name)&&canAssignDataset(task,d)).map(d=>d.id)
       task.related_datasets=ids
       const mapping=snapshot.mappings.find(m=>m.task_id===task.id)
       if(mapping){mapping.datasets=ids.map(id=>{const d=datasets.find(d=>d.id===id);return {dataset_id:id,platform:d.platform,repo_id:d.repo_id,match_type:'manual',match_confidence:1}});mapping.coverage_status=ids.length?'partial':'gap'}
@@ -285,7 +300,7 @@ export function enrichSnapshot(snapshot) {
       const names=new Set(datasets.filter(d=>task.related_datasets?.includes(d.id)).map(d=>d.english_name))
       const mapping=snapshot.mappings.find(m=>m.task_id===task.id)
       if(task.english_names_mode!=='auto'&&!mapping?.datasets.some(d=>d.match_type==='manual')){
-        for(const d of datasets.filter(d=>d.source_english_name&&names.has(d.english_name)&&canAssignDataset(task,d))){
+        for(const d of datasets.filter(d=>!isSampleDataset(d)&&d.source_english_name&&names.has(d.english_name)&&canAssignDataset(task,d))){
           if(!task.related_datasets.includes(d.id)){
             task.related_datasets.push(d.id)
             mapping?.datasets.push({dataset_id:d.id,platform:d.platform,repo_id:d.repo_id,match_type:'auto',match_confidence:1})

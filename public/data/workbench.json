@@ -53108,10 +53108,11 @@
         "total_seconds": 657.1
       },
       "collector": "qianjue",
+      "statistics_role": "sample",
       "collection_mode": "xtac-umi-g1",
       "english_name": "uncap-a-bottle-and-pour-water",
       "batch": "",
-      "record_kind": "published"
+      "record_kind": "sample"
     },
     {
       "id": "huggingface-7ff83574bf8a64ad",
@@ -53172,10 +53173,11 @@
         "total_seconds": 365.23333333333335
       },
       "collector": "qianjue",
+      "statistics_role": "sample",
       "collection_mode": "xtac-umi-g1",
       "english_name": "pick-one-bread-item-of-each-type",
       "batch": "",
-      "record_kind": "published"
+      "record_kind": "sample"
     },
     {
       "id": "huggingface-39afa6669b1c24ea",
@@ -53236,10 +53238,11 @@
         "total_seconds": 456.6
       },
       "collector": "qianjue",
+      "statistics_role": "sample",
       "collection_mode": "xtac-umi-g1",
       "english_name": "insert-an-optical-transceiver",
       "batch": "",
-      "record_kind": "published"
+      "record_kind": "sample"
     },
     {
       "id": "huggingface-5b8fd0e4c466c101",
@@ -54387,10 +54390,11 @@
         "total_seconds": 586.1666666666666
       },
       "collector": "qianjue",
+      "statistics_role": "sample",
       "collection_mode": "xtac-umi-g1",
       "english_name": "insert-optical-module",
       "batch": "",
-      "record_kind": "published"
+      "record_kind": "sample"
     },
     {
       "id": "huggingface-0084e22322b30e3f",
@@ -54451,10 +54455,11 @@
         "total_seconds": 425.03333333333336
       },
       "collector": "qianjue",
+      "statistics_role": "sample",
       "collection_mode": "xtac-umi-g1",
       "english_name": "place-pen-into-holder",
       "batch": "",
-      "record_kind": "published"
+      "record_kind": "sample"
     },
     {
       "id": "huggingface-3f0d604d77b642c4",
@@ -54515,10 +54520,11 @@
         "total_seconds": 847.2666666666667
       },
       "collector": "qianjue",
+      "statistics_role": "sample",
       "collection_mode": "xtac-umi-g1",
       "english_name": "place-egg-into-tray",
       "batch": "",
-      "record_kind": "published"
+      "record_kind": "sample"
     },
     {
       "id": "huggingface-5cb146343fdabf78",
@@ -66031,10 +66037,11 @@
         "total_seconds": 233
       },
       "collector": "qianjue",
+      "statistics_role": "sample",
       "collection_mode": "xtac-umi-g1",
       "english_name": "stack-three-blocks",
       "batch": "",
-      "record_kind": "published"
+      "record_kind": "sample"
     },
     {
       "id": "huggingface-a5fa3d181d86aa31",
@@ -66095,10 +66102,11 @@
         "total_seconds": 403.8
       },
       "collector": "qianjue",
+      "statistics_role": "sample",
       "collection_mode": "xtac-umi-g1",
       "english_name": "put-headphones-into-case",
       "batch": "",
-      "record_kind": "published"
+      "record_kind": "sample"
     },
     {
       "id": "huggingface-fcb2cb9b2e5923e5",
@@ -66159,10 +66167,11 @@
         "total_seconds": 821.6666666666666
       },
       "collector": "qianjue",
+      "statistics_role": "sample",
       "collection_mode": "xtac-umi-g1",
       "english_name": "parts-sorting",
       "batch": "",
-      "record_kind": "published"
+      "record_kind": "sample"
     },
     {
       "id": "huggingface-7c36020315b4b29d",
@@ -66223,10 +66232,11 @@
         "total_seconds": 206.8
       },
       "collector": "qianjue",
+      "statistics_role": "sample",
       "collection_mode": "xtac-umi-g1",
       "english_name": "insert-rubber-stopper",
       "batch": "",
-      "record_kind": "published"
+      "record_kind": "sample"
     },
     {
       "id": "huggingface-ff4de8d0a362a72f",
@@ -66287,10 +66297,11 @@
         "total_seconds": 391.43333333333334
       },
       "collector": "qianjue",
+      "statistics_role": "sample",
       "collection_mode": "xtac-umi-g1",
       "english_name": "clean-blackboard",
       "batch": "",
-      "record_kind": "published"
+      "record_kind": "sample"
     },
     {
       "id": "huggingface-8f505e98c487ad55",
@@ -66351,10 +66362,11 @@
         "total_seconds": 643.8
       },
       "collector": "qianjue",
+      "statistics_role": "sample",
       "collection_mode": "xtac-umi-g1",
       "english_name": "bottle-to-cup",
       "batch": "",
-      "record_kind": "published"
+      "record_kind": "sample"
     },
     {
       "id": "huggingface-d82686ac7176b1e7",
@@ -66415,10 +66427,11 @@
         "total_seconds": 450
       },
       "collector": "qianjue",
+      "statistics_role": "sample",
       "collection_mode": "xtac-umi-g1",
       "english_name": "block-to-box",
       "batch": "",
-      "record_kind": "published"
+      "record_kind": "sample"
     },
     {
       "id": "huggingface-248b9ff961966ede",
@@ -241418,7 +241431,7 @@
   },
   "metadata": {
     "version": "2.0.0",
-    "generated_at": "2026-12-01T03:50:52.659Z",
+    "generated_at": "2026-12-01T10:28:53.488Z",
     "aggregator_version": "2.0.0",
     "statistics": {
       "total_tasks": 310,
@@ -241438,8 +241451,8 @@
       "collection_items": 187,
       "collection_records": 699,
       "collection_unknown": 0,
-      "publication_hours": 1415.754305555556,
-      "publication_items": 177,
+      "publication_hours": 1413.9521111111117,
+      "publication_items": 164,
       "publication_unknown": 0
     },
     "inputs": [
@@ -242179,6 +242192,116 @@
           "message": "同一批次来源统计不同，按有效测量值、HuggingFace、Raw 优先选取一份"
         }
       ]
+    },
+    "sample_collection": {
+      "items": [
+        {
+          "repo_id": "TacVerse/xtac-umi-g1-block-to-box",
+          "measured_at": "2026-12-01T10:28:22.003009+00:00",
+          "frames": 13500,
+          "episodes": 11,
+          "fps": 30,
+          "seconds": 450
+        },
+        {
+          "repo_id": "TacVerse/xtac-umi-g1-bottle-to-cup",
+          "measured_at": "2026-12-01T10:28:22.003009+00:00",
+          "frames": 19314,
+          "episodes": 10,
+          "fps": 30,
+          "seconds": 643.8
+        },
+        {
+          "repo_id": "TacVerse/xtac-umi-g1-insert-optical-module",
+          "measured_at": "2026-12-01T10:28:22.003009+00:00",
+          "frames": 17585,
+          "episodes": 10,
+          "fps": 30,
+          "seconds": 586.1666666666666
+        },
+        {
+          "repo_id": "TacVerse/xtac-umi-g1-insert-rubber-stopper",
+          "measured_at": "2026-12-01T10:28:22.003009+00:00",
+          "frames": 6204,
+          "episodes": 10,
+          "fps": 30,
+          "seconds": 206.8
+        },
+        {
+          "repo_id": "TacVerse/xtac-umi-g1-parts-sorting",
+          "measured_at": "2026-12-01T10:28:22.003009+00:00",
+          "frames": 24650,
+          "episodes": 10,
+          "fps": 30,
+          "seconds": 821.6666666666666
+        },
+        {
+          "repo_id": "TacVerse/xtac-umi-g1-clean-blackboard",
+          "measured_at": "2026-12-01T10:28:22.003009+00:00",
+          "frames": 11743,
+          "episodes": 10,
+          "fps": 30,
+          "seconds": 391.43333333333334
+        },
+        {
+          "repo_id": "TacVerse/xtac-umi-g1-place-egg-into-tray",
+          "measured_at": "2026-12-01T10:28:22.003009+00:00",
+          "frames": 25418,
+          "episodes": 10,
+          "fps": 30,
+          "seconds": 847.2666666666667
+        },
+        {
+          "repo_id": "TacVerse/xtac-umi-g1-place-pen-into-holder",
+          "measured_at": "2026-12-01T10:28:22.003009+00:00",
+          "frames": 12751,
+          "episodes": 10,
+          "fps": 30,
+          "seconds": 425.03333333333336
+        },
+        {
+          "repo_id": "TacVerse/xtac-umi-g1-put-headphones-into-case",
+          "measured_at": "2026-12-01T10:28:22.003009+00:00",
+          "frames": 12114,
+          "episodes": 10,
+          "fps": 30,
+          "seconds": 403.8
+        },
+        {
+          "repo_id": "TacVerse/xtac-umi-g1-stack-three-blocks",
+          "measured_at": "2026-12-01T10:28:22.003009+00:00",
+          "frames": 6990,
+          "episodes": 10,
+          "fps": 30,
+          "seconds": 233
+        },
+        {
+          "repo_id": "TacVerse/xtac-umi-g1-insert-an-optical-transceiver",
+          "measured_at": "2026-12-01T10:28:22.003009+00:00",
+          "frames": 13698,
+          "episodes": 10,
+          "fps": 30,
+          "seconds": 456.6
+        },
+        {
+          "repo_id": "TacVerse/xtac-umi-g1-pick-one-bread-item-of-each-type",
+          "measured_at": "2026-12-01T10:28:22.003009+00:00",
+          "frames": 10957,
+          "episodes": 10,
+          "fps": 30,
+          "seconds": 365.23333333333335
+        },
+        {
+          "repo_id": "TacVerse/xtac-umi-g1-uncap-a-bottle-and-pour-water",
+          "measured_at": "2026-12-01T10:28:22.003009+00:00",
+          "frames": 19713,
+          "episodes": 10,
+          "fps": 30,
+          "seconds": 657.1
+        }
+      ],
+      "attempted_at": "2026-12-01T10:28:22.003009+00:00",
+      "listed_at": "2026-12-01T10:28:22.003009+00:00"
     }
   }
 }

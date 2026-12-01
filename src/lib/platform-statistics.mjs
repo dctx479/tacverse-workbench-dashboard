@@ -1,5 +1,7 @@
 const numeric=value=>typeof value==='number'&&Number.isFinite(value)&&value>=0
 
+export function isSampleDataset(dataset){return dataset.platform==='huggingface'&&dataset.statistics_role==='sample'}
+
 export function isPublicationRoot(dataset){
   return dataset.platform==='huggingface'&&(dataset.hub_repo_id==='TacVerse/TacVerse'||dataset.metadata?.hub_repo_id==='TacVerse/TacVerse'||dataset.repo_id==='TacVerse/TacVerse'||dataset.repo_id?.startsWith('TacVerse/TacVerse/'))
 }
@@ -50,6 +52,7 @@ function modelscopePreference(dataset){
 export function selectPlatformBatches(records,identity,platform='all'){
   const groups=new Map()
   for(const record of records){
+    if(isSampleDataset(record))continue
     if(!['huggingface','modelscope'].includes(record.platform)||record.metadata?.catalog_listing_status==='absent'||(platform!=='all'&&record.platform!==platform)||identity(record).record_kind==='published'||!identity(record).batch)continue
     const key=batchKey(record,identity)
     if(!groups.has(key))groups.set(key,[])

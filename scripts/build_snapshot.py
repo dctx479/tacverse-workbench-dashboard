@@ -313,6 +313,7 @@ def main():
             'warnings':warnings + (catalog.get('metadata',{}).get('warnings',[]) if args.catalog else []),
             'catalog_sources':catalog.get('metadata',{}).get('sources',[]) if args.catalog else [],
             'platform_refresh':catalog.get('metadata',{}).get('refresh') if args.catalog else None,
+            **({'sample_collection':catalog['metadata']['sample_collection']} if args.catalog and catalog.get('metadata',{}).get('sample_collection') else {}),
             'excluded_xinyi':excluded,'unmatched_inventory':unmatched}}
     args.output.parent.mkdir(parents=True,exist_ok=True)
     temp=args.output.with_suffix('.tmp')

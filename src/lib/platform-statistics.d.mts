@@ -1,4 +1,5 @@
 import type {Dataset} from './types'
+export function isSampleDataset(dataset:Dataset):boolean
 export function isPublicationRoot(dataset:Dataset):boolean
 export function datasetFormat(dataset:Dataset):'lerobot'|'mcap'|null
 export function formatLabel(format:string):string

@@ -17,20 +17,40 @@ test.beforeEach(async({page})=>{await page.addInitScript(()=>{
 })})
 
 test('all routes render real snapshot without JavaScript errors',async({page})=>{
-  test.setTimeout(120000) // The development server compiles six routes on the first visit.
+  test.setTimeout(120000) // The development server compiles routes on the first visit.
   const errors:string[]=[];page.on('pageerror',e=>errors.push(e.message))
   page.on('console',message=>{if(message.text().includes('same key'))errors.push(message.text())})
   page.on('response',r=>{if(r.status()>=400)errors.push(`HTTP ${r.status()} ${r.url()}`)})
-  for(const [route,title] of [['/','仪表盘总览'],['/tasks/','任务管理'],['/datasets/','数据集统计'],['/mappings/','任务与数据关联'],['/ontology/','本体标签体系'],['/gaps/','缺口分析']]){
+  for(const [route,title] of [['/','仪表盘总览'],['/tasks/','任务管理'],['/datasets/','数据集统计'],['/samples/','Sample 样本统计'],['/mappings/','任务与数据关联'],['/ontology/','本体标签体系'],['/gaps/','缺口分析']]){
     await page.goto(url(route));await expect(page.getByRole('heading',{name:title,exact:true})).toBeVisible()
     await expect(page.getByRole('status')).toHaveCount(0)
     await expect(page.locator('main').getByRole('alert')).toHaveCount(0)
     await expect(page.locator('body')).not.toContainText('NaN')
+    if(route==='/samples/'&&snapshot.metadata.sample_collection?.listed_at){
+      await expect(page.getByTestId('sample-repositories')).toHaveText(snapshot.metadata.sample_collection.items.length.toLocaleString('zh-CN'))
+    }
   }
   await page.goto(url('/'));await expect(page.getByTestId('metric-规划任务')).toHaveText(String(snapshot.tasks.length))
   await expect(page.getByTestId('metric-存量记录')).toHaveText(String(inventoryStatistics(snapshot.datasets).records))
   await page.goto(url('/login/'));await expect(page.getByRole('heading',{name:'仪表盘总览'})).toBeVisible()
   expect(errors).toEqual([])
+})
+
+test('Samples has independent totals and keeps known measurements visible on mobile',async({page})=>{
+  const data=structuredClone(snapshot)
+  const items=[{repo_id:'TacVerse/sample-known',frames:3600,episodes:2,fps:30,seconds:120},
+    {repo_id:'TacVerse/sample-missing-metadata',error:'HTTP 404'}]
+  data.metadata.sample_collection={attempted_at:data.metadata.generated_at,listed_at:data.metadata.generated_at,items}
+  await page.route(statePattern,route=>route.fulfill({json:stateBody(data)}))
+  await page.setViewportSize({width:390,height:844})
+  await page.goto(url('/samples/'))
+  await expect(page.getByTestId('sample-repositories')).toHaveText('2')
+  await expect(page.getByTestId('sample-total-episodes')).toHaveText('2')
+  await expect(page.getByTestId('sample-total-frames')).toHaveText('3,600')
+  await expect(page.getByTestId('sample-total-seconds')).toHaveText('2.00 分钟')
+  await expect(page.getByRole('link',{name:items[0].repo_id})).toHaveAttribute('href','https://huggingface.co/datasets/'+items[0].repo_id)
+  await expect(page.getByText('元数据未统计（HTTP 404）')).toBeVisible()
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(390)
 })
 
 test('task search, detail, pagination, sorting, source and tag filters',async({page})=>{

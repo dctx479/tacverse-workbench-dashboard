@@ -11,6 +11,20 @@ test('default collection and publication reference select disjoint repositories'
   assert.equal(publication.records,1);assert.equal(publication.hours,1)
   assert.ok(!collection.rows.flatMap(r=>r.selected).some(d=>d.id==='main'))
 })
+
+test('sample repositories are excluded from both totals and task statistics while same-name releases remain',()=>{
+  const sample={...record('sample','task'),statistics_role:'sample'}
+  const datedSample={...record('dated-sample','task-261129'),statistics_role:'sample'}
+  const collection=record('batch','task-261130')
+  const release={...record('release','task','huggingface',216000),repo_id:'TacVerse/TacVerse/taccap-g1/taccap-g1-task'}
+  const datasets=[sample,datedSample,collection,release]
+  assert.equal(inventoryStatistics(datasets).hours,1)
+  assert.equal(inventoryStatistics(datasets,'publication').hours,2)
+  assert.deepEqual(selectPlatformBatches(datasets,datasetIdentity).selected.map(row=>row.id),['batch'])
+  const task={id:'task',name:'task',code:'XR',related_datasets:[sample.id,datedSample.id]}
+  assert.deepEqual(taskDataRows(task,datasets),[])
+  assert.deepEqual(taskDataRows(task,datasets,{basis:'publication'}),[])
+})
 test('valid metadata wins over a missing mirror and conflicting mirrors count once with an issue',()=>{
   const records=[record('hf','task-261101'),record('ms','task-261101','modelscope',216000)]
   const names=knownEnglishNames(records),result=selectPlatformBatches(records,d=>datasetIdentity(d,names))

@@ -6,7 +6,7 @@ import {Menu,X} from 'lucide-react'
 import {WorkbenchProvider} from '@/lib/workbench'
 import {AuthGuard} from '@/components/auth/AuthGuard'
 import {EditorBanner} from '@/components/editor/EditorBanner'
-const nav=[['/','总览'],['/tasks','任务管理'],['/datasets','数据集'],['/mappings','关联矩阵'],['/ontology','本体标签'],['/gaps','缺口分析']]
+const nav=[['/','总览'],['/tasks','任务管理'],['/datasets','数据集'],['/samples','Samples'],['/mappings','关联矩阵'],['/ontology','本体标签'],['/gaps','缺口分析']]
 export default function DashboardLayout({children}:{children:React.ReactNode}) {
   const pathname=usePathname()
   const [menuOpen,setMenuOpen]=useState(false)

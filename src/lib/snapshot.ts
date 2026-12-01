@@ -1,5 +1,6 @@
 import type { Task, Dataset, Mapping, Taxonomy } from './types'
 import {hideSourceFilePaths} from './source-files.mjs'
+import type {SampleCollection} from './samples'
 export interface MatrixData { rows: string[]; columns: string[]; values: (number | string | null)[][] }
 export interface WorkbenchSnapshot {
   schema_version: 2
@@ -16,6 +17,7 @@ export interface WorkbenchSnapshot {
     source_record_counts?:Record<string,number>
     unmatched_references?:{file:string;sheet:string;row:number;name:string;details:Record<string,string>}[]
     catalog_sources?: {file:string;platform:string;refreshed_at:string;source_records:number;included_repositories:number}[]
+    sample_collection?: SampleCollection
     warnings: string[]
     unmatched_inventory: {dataset_id: string; task_name: string; row: number}[]
     platform_refresh?:{attempted_at:string;platforms:Record<string,{status:string;attempted_at?:string;refreshed_at?:string;error?:string;succeeded?:number;failed?:number;failures?:{repo_id:string;error:string;retained_previous:boolean}[]}>}

@@ -6,6 +6,7 @@ import {ExportButton} from '@/components/shared/ExportButton'
 import {PageHeader} from '@/components/shared/PageHeader'
 import type {Mapping} from '@/lib/types'
 import {canAssignDataset} from '@/lib/companies.mjs'
+import {isSampleDataset} from '@/lib/platform-statistics.mjs'
 
 export default function MappingsPage(){
   const {data,error,loading,saveMapping,resetMappings,editable,saving,editError,editorState}=useWorkbench()
@@ -18,7 +19,7 @@ export default function MappingsPage(){
   const pages=Math.ceil(filtered.length/20),current=Math.min(page,Math.max(0,pages-1))
   const shown=filtered.slice(current*20,current*20+20),columns=data.datasets.slice(columnPage*12,columnPage*12+12)
   const editingTask=data.tasks.find(task=>task.id===edit?.task_id)
-  const choices=data.datasets.filter(d=>editingTask&&canAssignDataset(editingTask,d)&&!edit?.datasets.some(ds=>ds.dataset_id===d.id)&&`${d.name} ${d.repo_id}`.toLowerCase().includes(dsQuery.toLowerCase())).slice(0,100)
+  const choices=data.datasets.filter(d=>editingTask&&!isSampleDataset(d)&&canAssignDataset(editingTask,d)&&!edit?.datasets.some(ds=>ds.dataset_id===d.id)&&`${d.name} ${d.repo_id}`.toLowerCase().includes(dsQuery.toLowerCase())).slice(0,100)
   const open=(m:Mapping)=>{if(!editable)return;setEdit({...m,datasets:m.datasets.map(d=>({...d}))});setDsQuery('');setAddId('')}
   const button='btn-secondary'
   return <div className="page-content">

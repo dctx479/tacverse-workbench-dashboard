@@ -42,6 +42,40 @@ class RefreshTests(unittest.TestCase):
     def fixture(self):
         return {'datasets':[{'repo_id':'TacVerse/taccap-g1-task','platform':'huggingface','duration':{'total_hours':10},'metadata':{'catalog_refreshed_at':'old'},'id':'hf-1'}],
                 'metadata':{'sources':[{'platform':'huggingface','refreshed_at':'old'}]}}
+
+    def test_samples_use_full_membership_and_preserve_measurements_on_failure(self):
+        catalog=self.fixture()
+        sample='TacVerse/demo'
+        def fetch(url):
+            if '/api/collections/' in url:
+                return {'slug':module.SAMPLE_COLLECTION,'items':[
+                    {'type':'dataset','id':sample},{'type':'dataset','id':sample.lower()},
+                    {'type':'model','id':'TacVerse/model'},{'type':'dataset','id':'TacVerse/private','private':True}]}
+            self.assertEqual(url,'https://huggingface.co/datasets/'+sample+'/resolve/main/meta/info.json')
+            return {'total_frames':3600,'total_episodes':2,'fps':30}
+        first=module.refresh_samples(catalog,fetch)
+        self.assertEqual(len(first['items']),1)
+        self.assertEqual(first['items'][0]['seconds'],120)
+        self.assertEqual(first['items'][0]['episodes'],2)
+        def failed_file(url):
+            if '/api/collections/' in url:return fetch(url)
+            raise TimeoutError()
+        partial=module.refresh_samples(catalog,failed_file)
+        self.assertEqual(partial['items'][0]['error'],'TimeoutError')
+        self.assertEqual(partial['items'][0]['measured_at'],first['items'][0]['measured_at'])
+        def failed_listing(url):
+            raise TimeoutError()
+        failed=module.refresh_samples(catalog,failed_listing)
+        self.assertEqual(failed['listing_error'],'TimeoutError')
+        self.assertEqual(failed['listed_at'],partial['listed_at'])
+        self.assertEqual(failed['items'],partial['items'])
+        incomplete=module.refresh_samples(catalog,lambda url:fetch(url) if '/api/collections/' in url else {'total_episodes':2,'total_frames':0})
+        self.assertEqual(incomplete['items'][0]['frames'],0)
+        self.assertEqual(incomplete['items'][0]['episodes'],2)
+        self.assertNotIn('seconds',incomplete['items'][0])
+        empty=module.refresh_samples(catalog,lambda url:{'slug':module.SAMPLE_COLLECTION,'items':[]})
+        self.assertEqual(empty['items'],[])
+        self.assertNotIn('listing_error',empty)
     def test_failed_metadata_preserves_known_values_and_does_not_claim_success(self):
         catalog=self.fixture()
         def fetch(url,*args):
@@ -177,7 +211,7 @@ class RefreshTests(unittest.TestCase):
                     variant=json.loads(json.dumps(current['datasets'][-1]));variant.update({'id':'hf-letter','repo_id':'TacVerse/taccap-g1-refresh-example-c','name':'refresh-example-c'})
                     current['datasets'].append(variant)
                 return {'status':'success','succeeded':1,'failed':0}
-            with patch('sys.argv',['refresh','--catalog',str(cache),'--snapshot',str(snapshot),'--editor',str(editor)]),patch.object(module,'refresh_catalog',side_effect=refresh),contextlib.redirect_stdout(io.StringIO()):module.main()
+            with patch('sys.argv',['refresh','--catalog',str(cache),'--snapshot',str(snapshot),'--editor',str(editor)]),patch.object(module,'refresh_catalog',side_effect=refresh),patch.object(module,'refresh_samples',return_value={'items':[]}),contextlib.redirect_stdout(io.StringIO()):module.main()
             updated=json.loads(snapshot.read_text(encoding='utf8'));task=next(t for t in updated['tasks'] if t['id']==task_id)
             self.assertEqual(task['name'],'Confirmed request');self.assertEqual(task['demand_sources'][0]['name'],'Demand team')
             self.assertEqual(task['related_datasets'],['hf-new','hf-letter'])
@@ -193,7 +227,7 @@ class RefreshTests(unittest.TestCase):
             def reconcile(*args,**kwargs):
                 snapshot.with_suffix('.refresh.tmp').write_text('refreshed snapshot',encoding='utf8')
                 editor.write_text('new confirmed edits',encoding='utf8')
-            with patch('sys.argv',['refresh','--catalog',str(cache),'--snapshot',str(snapshot),'--editor',str(editor)]),patch.object(module,'refresh_catalog',return_value={'status':'success'}),patch.object(module.subprocess,'run',side_effect=reconcile):
+            with patch('sys.argv',['refresh','--catalog',str(cache),'--snapshot',str(snapshot),'--editor',str(editor),'--platform','modelscope']),patch.object(module,'refresh_catalog',return_value={'status':'success'}),patch.object(module.subprocess,'run',side_effect=reconcile):
                 with self.assertRaises(RuntimeError):module.main()
             self.assertEqual(snapshot.read_text(encoding='utf8'),'original snapshot');self.assertEqual(cache.read_bytes(),before)
 if __name__=='__main__':unittest.main()

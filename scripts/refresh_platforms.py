@@ -13,6 +13,7 @@ import json
 import math
 import os
 from pathlib import Path
+import re
 import subprocess
 import time
 from urllib.error import HTTPError
@@ -27,6 +28,7 @@ class CatalogVisibilityError(ValueError):
     """A large listing reduction cannot establish deletion or complete access."""
 
 PUBLICATION_REPO='TacVerse/TacVerse'
+SAMPLE_COLLECTION='TacVerse/tacverse-samples-6a97cf6d157fe67e799a1bc7'
 MODELSCOPE_REPOS=('XenseRobotics/TacVerse-Raw','XenseRobotics/TacVerse-XHE')
 
 def modelscope_repo(record):
@@ -112,14 +114,58 @@ def resolve_token(platform):
             except (OSError,subprocess.TimeoutExpired):pass
     return None
 
+def number(value):
+    return not isinstance(value,bool) and isinstance(value,(int,float)) and math.isfinite(value)
+
 def metadata(info,now):
     frames=info.get('total_frames');episodes=info.get('total_episodes');fps=info.get('fps')
-    def number(value):return not isinstance(value,bool) and isinstance(value,(int,float)) and math.isfinite(value)
     if not number(frames) or frames<0 or not number(fps) or fps<=0:raise ValueError('Incomplete dataset metadata')
     result={'data_format':'lerobot','status':'valid','total_frames':frames,'episodes':episodes if number(episodes) and episodes>=0 else None,
         'metadata':{'catalog_refreshed_at':now,'metadata_state':'ok','stats_fps':fps,'info_sha256':hashlib.sha256(json.dumps(info,sort_keys=True,separators=(',',':'),ensure_ascii=False).encode()).hexdigest(),'last_refresh_status':'ok'}}
     result['duration']={'total_hours':frames/fps/3600,'total_seconds':frames/fps}
     return result
+
+def refresh_samples(catalog,fetch=fetch_json,workers=6):
+    """Resolve membership from the collection detail, which lists every item."""
+    now=datetime.now(timezone.utc).isoformat()
+    previous=catalog['metadata'].get('sample_collection') or {'items':[]}
+    state={**previous,'attempted_at':now}
+    catalog['metadata']['sample_collection']=state
+    try:
+        collection=fetch('https://huggingface.co/api/collections/'+SAMPLE_COLLECTION)
+        if collection.get('slug')!=SAMPLE_COLLECTION or collection.get('private') or not isinstance(collection.get('items'),list):
+            raise ValueError('Invalid public sample collection')
+        repo_ids={}
+        for item in collection['items']:
+            if item.get('type')!='dataset' or item.get('private'):continue
+            repo_id=item.get('id','')
+            if not re.fullmatch(r'[\w.-]+/[\w.-]+',repo_id,flags=re.ASCII):
+                raise ValueError('Invalid sample repository ID')
+            repo_ids.setdefault(repo_id.casefold(),repo_id)
+    except Exception as error:
+        state['listing_error']=safe_error(error)
+        return state
+
+    cached={item['repo_id'].casefold():item for item in previous['items']}
+    def read(repo_id):
+        url='https://huggingface.co/datasets/'+quote(repo_id,safe='/')+'/resolve/main/meta/info.json'
+        try:
+            info=fetch(url)
+            item={'repo_id':repo_id,'measured_at':now}
+            for source,field in [('total_frames','frames'),('total_episodes','episodes'),('fps','fps')]:
+                value=info.get(source)
+                if number(value) and (value>0 if field=='fps' else value>=0):item[field]=value
+            if len(item)==2:raise ValueError('Missing sample measurements')
+            if 'frames' in item and 'fps' in item:item['seconds']=item['frames']/item['fps']
+            return item
+        except Exception as error:
+            return {**cached.get(repo_id.casefold(),{}),'repo_id':repo_id,'error':safe_error(error)}
+
+    with ThreadPoolExecutor(max_workers=workers) as pool:
+        items=list(pool.map(read,repo_ids.values()))
+    state.update({'listed_at':now,'items':items})
+    state.pop('listing_error',None)
+    return state
 
 def refresh_catalog(catalog,platform,fetch=fetch_json,limit=None,workers=6,known_only=False,allow_catalog_shrink=False):
     now=datetime.now(timezone.utc).isoformat()
@@ -258,6 +304,13 @@ def main():
         try:results[platform]=dict(refresh_catalog(catalog,platform,limit=args.limit,workers=args.workers,known_only=args.known_only,allow_catalog_shrink=args.allow_catalog_shrink))
         except Exception as error:results[platform]={'status':'failed','error':safe_error(error),'succeeded':0,'failed':0,'failures':[],'listing_source':'known_cache' if args.known_only else 'platform_api'}
         results[platform]['attempted_at']=attempted_at
+    if 'huggingface' in results and not args.limit and not args.known_only:
+        samples=refresh_samples(catalog,workers=args.workers)
+        if samples.get('listing_error') and not samples.get('listed_at'):
+            raise RuntimeError('Unable to establish the Sample collection membership: '+samples['listing_error'])
+        print('HuggingFace samples: '+json.dumps({'datasets':len(samples['items']),
+              'failed':sum(bool(item.get('error')) for item in samples['items']),
+              'listing_error':samples.get('listing_error')}))
     catalog['metadata']['refresh']={'attempted_at':datetime.now(timezone.utc).isoformat(),'platforms':{**previous_results,**results}}
     destination=args.output or args.catalog
     temporary=destination.with_suffix('.refresh.tmp')

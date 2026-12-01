@@ -160068,6 +160068,116 @@
         "directories": 168,
         "revision": "9bf0f9a148d535fc209981df600af21eae30df7b"
       }
-    ]
+    ],
+    "sample_collection": {
+      "items": [
+        {
+          "repo_id": "TacVerse/xtac-umi-g1-block-to-box",
+          "measured_at": "2026-12-01T10:28:22.003009+00:00",
+          "frames": 13500,
+          "episodes": 11,
+          "fps": 30,
+          "seconds": 450.0
+        },
+        {
+          "repo_id": "TacVerse/xtac-umi-g1-bottle-to-cup",
+          "measured_at": "2026-12-01T10:28:22.003009+00:00",
+          "frames": 19314,
+          "episodes": 10,
+          "fps": 30,
+          "seconds": 643.8
+        },
+        {
+          "repo_id": "TacVerse/xtac-umi-g1-insert-optical-module",
+          "measured_at": "2026-12-01T10:28:22.003009+00:00",
+          "frames": 17585,
+          "episodes": 10,
+          "fps": 30,
+          "seconds": 586.1666666666666
+        },
+        {
+          "repo_id": "TacVerse/xtac-umi-g1-insert-rubber-stopper",
+          "measured_at": "2026-12-01T10:28:22.003009+00:00",
+          "frames": 6204,
+          "episodes": 10,
+          "fps": 30,
+          "seconds": 206.8
+        },
+        {
+          "repo_id": "TacVerse/xtac-umi-g1-parts-sorting",
+          "measured_at": "2026-12-01T10:28:22.003009+00:00",
+          "frames": 24650,
+          "episodes": 10,
+          "fps": 30,
+          "seconds": 821.6666666666666
+        },
+        {
+          "repo_id": "TacVerse/xtac-umi-g1-clean-blackboard",
+          "measured_at": "2026-12-01T10:28:22.003009+00:00",
+          "frames": 11743,
+          "episodes": 10,
+          "fps": 30,
+          "seconds": 391.43333333333334
+        },
+        {
+          "repo_id": "TacVerse/xtac-umi-g1-place-egg-into-tray",
+          "measured_at": "2026-12-01T10:28:22.003009+00:00",
+          "frames": 25418,
+          "episodes": 10,
+          "fps": 30,
+          "seconds": 847.2666666666667
+        },
+        {
+          "repo_id": "TacVerse/xtac-umi-g1-place-pen-into-holder",
+          "measured_at": "2026-12-01T10:28:22.003009+00:00",
+          "frames": 12751,
+          "episodes": 10,
+          "fps": 30,
+          "seconds": 425.03333333333336
+        },
+        {
+          "repo_id": "TacVerse/xtac-umi-g1-put-headphones-into-case",
+          "measured_at": "2026-12-01T10:28:22.003009+00:00",
+          "frames": 12114,
+          "episodes": 10,
+          "fps": 30,
+          "seconds": 403.8
+        },
+        {
+          "repo_id": "TacVerse/xtac-umi-g1-stack-three-blocks",
+          "measured_at": "2026-12-01T10:28:22.003009+00:00",
+          "frames": 6990,
+          "episodes": 10,
+          "fps": 30,
+          "seconds": 233.0
+        },
+        {
+          "repo_id": "TacVerse/xtac-umi-g1-insert-an-optical-transceiver",
+          "measured_at": "2026-12-01T10:28:22.003009+00:00",
+          "frames": 13698,
+          "episodes": 10,
+          "fps": 30,
+          "seconds": 456.6
+        },
+        {
+          "repo_id": "TacVerse/xtac-umi-g1-pick-one-bread-item-of-each-type",
+          "measured_at": "2026-12-01T10:28:22.003009+00:00",
+          "frames": 10957,
+          "episodes": 10,
+          "fps": 30,
+          "seconds": 365.23333333333335
+        },
+        {
+          "repo_id": "TacVerse/xtac-umi-g1-uncap-a-bottle-and-pour-water",
+          "measured_at": "2026-12-01T10:28:22.003009+00:00",
+          "frames": 19713,
+          "episodes": 10,
+          "fps": 30,
+          "seconds": 657.1
+        }
+      ],
+      "attempted_at": "2026-12-01T10:28:22.003009+00:00",
+      "listed_at": "2026-12-01T10:28:22.003009+00:00"
+    }
   }
 }

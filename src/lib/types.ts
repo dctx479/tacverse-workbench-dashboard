@@ -67,7 +67,7 @@ export type DatasetStatus = 'valid' | 'error' | 'processing' | 'unknown'
 export interface Dataset {
   hub_repo_id?:string
   hub_path?:string
-  statistics_role?:'publication'|'collection'
+  statistics_role?:'publication'|'collection'|'sample'
   data_format?:'lerobot'|'mcap'
   mcap?:{
     known_seconds:number|null
@@ -82,7 +82,7 @@ export interface Dataset {
   collection_mode?:string
   english_name?:string
   source_english_name?:string
-  record_kind?:'summary'|'published'|'batch'
+  record_kind?:'summary'|'published'|'batch'|'sample'
   source_platforms?:string[]
   stats_basis?:string
   notes?: string
