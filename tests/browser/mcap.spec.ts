@@ -10,13 +10,14 @@ const prefix=process.env.TEST_BASE_PATH||'',readOnly=process.env.TEST_READ_ONLY=
 // Synthetic indexed evidence exercises the UI even when the live source has
 // no MCAP directories. It is only returned by this test's request route.
 const fixture:Dataset={
-  id:'mcap-ui-fixture',repo_id:'TacVerse/xtac-umi-g1-mcap-ui-fixture-261129',
+  id:'mcap-ui-fixture',repo_id:'XenseRobotics/TacVerse-XHE/xtac-umi-g1-mcap-ui-fixture-261129',
+  hub_repo_id:'XenseRobotics/TacVerse-XHE',hub_path:'xtac-umi-g1-mcap-ui-fixture-261129',statistics_role:'collection',
   name:'MCAP 验收样本',platform:'modelscope',collector:'qianjue',data_format:'mcap',
   layout:'mcap',status:'valid',episodes:1,total_frames:null,size_bytes:10485760,
   duration:{total_seconds:120,total_hours:120/3600},
   metadata:{created_at:'',last_modified:'',catalog_listing_status:'present',stats_basis:'mcap_indexed_recording_duration'},
   tags:{scene:[],capability:[],object:[],custom:[]},related_tasks:[],
-  urls:{hub:'https://modelscope.cn/datasets/XenseRobotics/TacVerse-Raw'},
+  urls:{hub:'https://modelscope.cn/datasets/XenseRobotics/TacVerse-XHE'},
   provenance:[{file:'fixture.mcap',sheet:'MCAP indexed metadata'}],
   mcap:{known_seconds:120,message_count:400000,range_body_bytes:30000,range_requests:5,failed_files:[],files:[{
     path:'xtac-umi-g1-mcap-ui-fixture-261129/EP-fixture.xhe.mcap',revision:'a'.repeat(40),
@@ -55,6 +56,7 @@ test('MCAP fixture displays recording duration and messages independently of LeR
   await page.route(readOnly?'**/data/workbench.json*':'**/api/editor/state/',route=>route.fulfill({json:readOnly?data:{snapshot:data,revision:'mcap-fixture',base_revision:'mcap-fixture',stale:false,draft_count:0,changes:[],approved_file:'data/overrides/editor.json'}}))
   await verifyMcapDetail(page,fixture)
   await expect(page.getByRole('dialog',{name:'数据集详情'})).toContainText('0.0333 小时')
+  await expect(page.getByRole('dialog',{name:'数据集详情'})).toContainText('来源仓库：XenseRobotics/TacVerse-XHE')
 })
 
 test('live ModelScope statistics use active sources and exclude retired MCAP records',async({page})=>{

@@ -90,3 +90,14 @@ test('published root letter subsets replace a legacy aggregate and use matching 
   assert.equal(result.hours,3)
   assert.deepEqual(new Set(result.rows[0].selected.map(d=>d.id)),new Set(['root-a','fallback-b']))
 })
+
+test('Raw and XHE mirrors count once while independent XHE dates add to original stock',()=>{
+  const raw={...record('raw','task-261129','modelscope'),hub_repo_id:'XenseRobotics/TacVerse-Raw'}
+  const xhe={...record('xhe','task-261129','modelscope'),hub_repo_id:'XenseRobotics/TacVerse-XHE',data_format:'mcap',duration:{total_hours:2},mcap:{known_seconds:7200,failed_files:[]}}
+  const next={...xhe,id:'next',repo_id:'XenseRobotics/TacVerse-XHE/taccap-g1-task-261130'}
+  const result=inventoryStatistics([raw,xhe,next])
+  assert.equal(result.records,2);assert.equal(result.hours,3)
+  assert.deepEqual(new Set(result.rows[0].selected.map(d=>d.id)),new Set(['raw','next']))
+  delete raw.total_frames;delete raw.duration
+  assert.equal(inventoryStatistics([raw,xhe]).hours,2)
+})

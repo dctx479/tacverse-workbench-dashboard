@@ -129,6 +129,7 @@ class McapTests(unittest.TestCase):
     def test_missing_lerobot_info_falls_back_only_for_modelscope_404(self):
         catalog={'datasets':[],'metadata':{'sources':[]}}
         def fetch(url,*args):
+            if '/TacVerse-XHE/' in url:return {'Code':200,'Data':{'Files':[]}}
             if '/repo/tree?' in url:return {'Code':200,'Data':{'Files':[{'Path':'xtac-umi-g1-task-261129','Type':'tree'}]}}
             raise HTTPError(url,404,'missing',{},None)
         measured={'data_format':'mcap','episodes':1,'total_frames':None,'duration':{'total_seconds':2.5,'total_hours':2.5/3600},'metadata':{'last_refresh_status':'ok'},'mcap':{'failed_files':[]}}
@@ -137,6 +138,28 @@ class McapTests(unittest.TestCase):
         self.assertEqual(status['succeeded'],1);fallback.assert_called_once()
         self.assertEqual(catalog['datasets'][0]['data_format'],'mcap')
         self.assertFalse(any(origin['sheet']=='meta/info.json' for origin in catalog['datasets'][0]['provenance']))
+
+    def test_xhe_repository_is_used_for_directory_and_range_requests(self):
+        data=fixture()
+        def fetch(url,*args):
+            self.assertIn('/datasets/XenseRobotics/TacVerse-XHE/repo/tree?',url)
+            return {'Code':200,'Data':{'Files':[{'Path':'task/ep.mcap','Revision':'a'*40,'Size':len(data),'Type':'blob'}]}}
+        def read(url,size,start,end,*args):
+            self.assertIn('/datasets/XenseRobotics/TacVerse-XHE/repo?',url)
+            return data[start:end+1]
+        result=module.refresh_modelscope_mcap('task',None,fetch,'now',read,repo='XenseRobotics/TacVerse-XHE')
+        self.assertEqual(result['duration']['total_seconds'],2.5)
+        self.assertEqual(result['episodes'],1)
+
+    def test_repository_migration_reuses_only_matching_content_hash_and_size(self):
+        data=fixture();old={'path':'old/ep.mcap','size':len(data),'revision':'a'*40,'sha256':'c'*64}
+        evidence=module.extract(old,lambda start,end:data[start:end+1])
+        new={**old,'path':'new/ep.mcap','revision':'b'*40}
+        with patch.object(module,'list_modelscope_files',return_value=[new]):
+            result=module.refresh_modelscope_mcap('new',None,None,'now',lambda *args:self.fail('Verified migrated bytes were fetched again'),previous={'files':[evidence]},repo='XenseRobotics/TacVerse-XHE')
+        self.assertEqual(result['duration']['total_seconds'],2.5)
+        self.assertEqual(result['mcap']['files'][0]['path'],'new/ep.mcap')
+        self.assertEqual(result['mcap']['files'][0]['revision'],'b'*40)
 
 
 if __name__ == '__main__':unittest.main()

@@ -38,6 +38,7 @@ export function prepareInventoryWorkbook(snapshot,basis='current') {
       source_records.push({'采集方':companyName(record.collector||'qianjue'),'英文数据名':group.english_name,'采集类型':collection,'来源平台':record.platform==='huggingface'?'HuggingFace':'ModelScope',
         '当前统计采用':used.has(record.id)?'是':'仅供追溯','原始仓库或英文名':record.repo_id,'平台链接':record.urls?.hub||'',
         '此记录时长(小时)':measure.hours,'轨迹数':measure.episodes,'帧数':measure.frames,
+        '来源仓库':record.hub_repo_id||record.metadata?.hub_repo_id||record.repo_id,
         '数据格式':dataFormats([record]).map(formatLabel).join(' / ')||'未确认','MCAP消息数':record.mcap?.message_count??null,
         '已知录制时长(小时)':knownPlatformHours(record),'未读取MCAP文件数':record.mcap?.failed_files.length??null,
         '仓库口径':id.record_kind==='batch'?'带日期采集批次':'发布汇总参考','日期后缀':id.batch,
@@ -45,8 +46,8 @@ export function prepareInventoryWorkbook(snapshot,basis='current') {
         '刷新状态':record.metadata?.last_refresh_status||'旧缓存','平台冲突':issues.filter(issue=>issue.selected_id===record.id||issue.other_id===record.id).map(issue=>issue.message).join('\n'),
         '原始记录位置':record.provenance.map(origin=>[origin.file,origin.sheet||'',origin.row||''].join(' / ')).join('\n'),
         '目录更新时间':record.metadata?.catalog_refreshed_at||record.metadata?.last_modified||''})
-      for(const file of record.mcap?.files||[])mcap_files.push({'仓库':record.repo_id,'当前统计采用':used.has(record.id)?'是':'仅供追溯','文件':file.path,'版本':file.revision,'平台文件SHA256':file.source_sha256||'','episode标识':file.episode_id,'录制时长(秒)':file.duration_ns/1e9,'消息数':file.message_count,'时长依据':file.duration_basis,'文件大小(字节)':file.size_bytes,'元数据读取(字节)':file.range_body_bytes,'元数据校验':file.metadata_sha256})
-      for(const file of record.mcap?.failed_files||[])mcap_files.push({'仓库':record.repo_id,'当前统计采用':used.has(record.id)?'是':'仅供追溯','文件':file.path,'版本':'','平台文件SHA256':'','episode标识':'','录制时长(秒)':null,'消息数':null,'时长依据':'未统计：'+file.error,'文件大小(字节)':null,'元数据读取(字节)':null,'元数据校验':''})
+      for(const file of record.mcap?.files||[])mcap_files.push({'仓库':record.hub_repo_id||record.repo_id,'原始目录':record.repo_id,'当前统计采用':used.has(record.id)?'是':'仅供追溯','文件':file.path,'版本':file.revision,'平台文件SHA256':file.source_sha256||'','episode标识':file.episode_id,'录制时长(秒)':file.duration_ns/1e9,'消息数':file.message_count,'时长依据':file.duration_basis,'文件大小(字节)':file.size_bytes,'元数据读取(字节)':file.range_body_bytes,'元数据校验':file.metadata_sha256})
+      for(const file of record.mcap?.failed_files||[])mcap_files.push({'仓库':record.hub_repo_id||record.repo_id,'原始目录':record.repo_id,'当前统计采用':used.has(record.id)?'是':'仅供追溯','文件':file.path,'版本':'','平台文件SHA256':'','episode标识':'','录制时长(秒)':null,'消息数':null,'时长依据':'未统计：'+file.error,'文件大小(字节)':null,'元数据读取(字节)':null,'元数据校验':''})
     }
     reconciliation.push({'采集类型':collection,'任务名称':name,'英文数据名':group.english_name,'同口径平台记录数':candidates.length,'采用记录数':selected.length,'去重排除记录数':candidates.length-selected.length,'已知时长(小时)':known,'未统计批次数':selected.length-measured.length,'统计依据':evidenceText})
   }

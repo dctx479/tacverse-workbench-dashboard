@@ -130,6 +130,35 @@ class RefreshTests(unittest.TestCase):
         retained=next(d for d in catalog['datasets'] if d['id']=='publication')
         self.assertEqual(retained['duration']['total_hours'],10)
         self.assertNotEqual(retained['metadata'].get('catalog_listing_status'),'absent')
+
+    def test_same_path_in_raw_and_xhe_keeps_two_source_identities(self):
+        catalog={'datasets':[],'metadata':{'sources':[]}}
+        def fetch(url,*args):
+            if '/repo/tree?' in url:return {'Code':200,'Data':{'Files':[{'Path':'xtac-umi-g1-task-261129','Type':'tree'}]}}
+            return {'total_frames':108000,'total_episodes':10,'fps':30}
+        result=module.refresh_catalog(catalog,'modelscope',fetch)
+        self.assertEqual(result['succeeded'],2)
+        self.assertEqual(len({d['id'] for d in catalog['datasets']}),2)
+        self.assertEqual({d['hub_repo_id'] for d in catalog['datasets']},set(module.MODELSCOPE_REPOS))
+        for record in catalog['datasets']:
+            self.assertEqual(record['statistics_role'],'collection')
+            self.assertIn(record['hub_repo_id'],record['metadata']['stats_source_url'])
+
+    def test_xhe_listing_failure_retains_its_cache_and_does_not_stop_raw(self):
+        raw={'repo_id':'TacVerse/xtac-umi-g1-task-261129','platform':'modelscope','id':'raw','hub_repo_id':module.MODELSCOPE_REPOS[0],'metadata':{},'duration':{'total_hours':10}}
+        xhe={**raw,'id':'xhe','repo_id':module.MODELSCOPE_REPOS[1]+'/xtac-umi-g1-task-261129','hub_repo_id':module.MODELSCOPE_REPOS[1],'metadata':{'catalog_listing_status':'present'}}
+        catalog={'datasets':[raw,xhe],'metadata':{'sources':[]}}
+        def fetch(url,*args):
+            if '/TacVerse-XHE/' in url:raise TimeoutError()
+            if '/repo/tree?' in url:return {'Code':200,'Data':{'Files':[{'Path':'xtac-umi-g1-task-261129','Type':'tree'}]}}
+            return {'total_frames':108000,'total_episodes':10,'fps':30}
+        result=module.refresh_catalog(catalog,'modelscope',fetch)
+        self.assertEqual(result['status'],'partial')
+        self.assertEqual(result['succeeded'],1);self.assertEqual(result['failed'],1)
+        self.assertEqual(next(d for d in catalog['datasets'] if d['id']=='raw')['duration']['total_hours'],1)
+        retained=next(d for d in catalog['datasets'] if d['id']=='xhe')
+        self.assertEqual(retained['duration']['total_hours'],10)
+        self.assertEqual(retained['metadata']['catalog_listing_status'],'present')
     def test_refresh_reconciles_new_repositories_and_preserves_confirmed_task_edits_without_excel(self):
         root=Path(__file__).resolve().parents[1]
         original=json.loads((root/'public/data/workbench.json').read_text(encoding='utf8'))

@@ -27,6 +27,28 @@ class CatalogVisibilityError(ValueError):
     """A large listing reduction cannot establish deletion or complete access."""
 
 PUBLICATION_REPO='TacVerse/TacVerse'
+MODELSCOPE_REPOS=('XenseRobotics/TacVerse-Raw','XenseRobotics/TacVerse-XHE')
+
+def modelscope_repo(record):
+    return record.get('hub_repo_id') or record.get('metadata',{}).get('hub_repo_id') or MODELSCOPE_REPOS[0]
+
+def modelscope_identities(repo,fetch,token):
+    identities=[]
+    for page in range(1,101):
+        endpoint='https://modelscope.cn/api/v1/datasets/'+quote(repo,safe='/')+'/repo/tree?'+urlencode({'Revision':'master','Root':'','PageNumber':page,'PageSize':50})
+        payload=fetch(endpoint,token,True)
+        if payload.get('Code')!=200 or not isinstance(payload.get('Data',{}).get('Files'),list):raise ValueError('Invalid ModelScope tree')
+        files=payload['Data']['Files']
+        for item in files:
+            name=item.get('Path') or item.get('Name')
+            if isinstance(name,str) and '/' not in name and name.startswith(('xtac-umi-g1-','taccap-g1-')) and item.get('Type','').lower() in ('tree','directory','dir'):
+                # Preserve existing Raw identities. New sources include their
+                # repository so matching slugs cannot overwrite Raw records.
+                logical_id=('TacVerse/' if repo==MODELSCOPE_REPOS[0] else repo+'/')+name
+                identities.append({'repo_id':logical_id,'path':name,'hub_repo_id':repo,'hub_path':name,'statistics_role':'collection',
+                    'url':'https://modelscope.cn/datasets/'+repo+'/files?'+urlencode({'path':name})})
+        if len(files)<50:return identities
+    raise ValueError('ModelScope pagination limit exceeded')
 
 def publication_identities(fetch,token,revision='main'):
     """Only the two mode folders contain published LeRobot datasets."""
@@ -104,10 +126,11 @@ def refresh_catalog(catalog,platform,fetch=fetch_json,limit=None,workers=6,known
     old=[d for d in catalog['datasets'] if d['platform']==platform]
     by_repo={d['repo_id']:d for d in old}
     token=resolve_token(platform)
-    publication_failures=[]
+    listing_failures=[]
+    listed_modelscope=set()
     if known_only:
         identities=[{'repo_id':d['repo_id'],'url':d.get('urls',{}).get('hub',''),'path':d['repo_id'].split('/')[-1],
-            **({'hub_repo_id':PUBLICATION_REPO,'hub_path':d['hub_path'],'statistics_role':'publication'} if d.get('hub_repo_id')==PUBLICATION_REPO else {})} for d in old if d['repo_id'].split('/')[-1].startswith(('xtac-umi-g1-','taccap-g1-'))]
+            **({'hub_repo_id':PUBLICATION_REPO,'hub_path':d['hub_path'],'statistics_role':'publication'} if d.get('hub_repo_id')==PUBLICATION_REPO else {'hub_repo_id':modelscope_repo(d),'hub_path':d.get('hub_path') or d['repo_id'].split('/')[-1],'statistics_role':'collection'} if platform=='modelscope' else {})} for d in old if d['repo_id'].split('/')[-1].startswith(('xtac-umi-g1-','taccap-g1-'))]
     elif platform=='huggingface':
         listed=fetch('https://huggingface.co/api/datasets?'+urlencode({'author':'TacVerse','limit':1000}),token)
         if not isinstance(listed,list):raise ValueError('Invalid HF dataset list')
@@ -115,23 +138,17 @@ def refresh_catalog(catalog,platform,fetch=fetch_json,limit=None,workers=6,known
         publication=next((d for d in listed if d.get('id')==PUBLICATION_REPO),None)
         if publication:
             try:identities.extend(publication_identities(fetch,token,publication.get('sha') or 'main'))
-            except Exception as error:publication_failures.append({'repo_id':PUBLICATION_REPO,'error':safe_error(error),'retained_previous':True})
-            if not publication_failures:
+            except Exception as error:listing_failures.append({'repo_id':PUBLICATION_REPO,'error':safe_error(error),'retained_previous':True})
+            if not listing_failures:
                 catalog['metadata']['excluded_folders']=[entry for entry in catalog['metadata'].get('excluded_folders',[]) if entry.get('repo_id')!=PUBLICATION_REPO]
                 catalog['metadata']['publication_roots']=[{'repo_id':PUBLICATION_REPO,'directories':sum(item.get('hub_repo_id')==PUBLICATION_REPO for item in identities),'revision':publication.get('sha') or 'main'}]
     else:
-        identities=[];page=1
-        while page<=100:
-            endpoint='https://modelscope.cn/api/v1/datasets/XenseRobotics/TacVerse-Raw/repo/tree?'+urlencode({'Revision':'master','Root':'','PageNumber':page,'PageSize':50})
-            payload=fetch(endpoint,token,True)
-            if payload.get('Code')!=200 or not isinstance(payload.get('Data',{}).get('Files'),list):raise ValueError('Invalid ModelScope tree')
-            files=payload['Data']['Files']
-            for item in files:
-                name=item.get('Path') or item.get('Name')
-                if isinstance(name,str) and name.startswith(('xtac-umi-g1-','taccap-g1-')) and item.get('Type','').lower() in ('tree','directory','dir'):
-                    identities.append({'repo_id':'TacVerse/'+name,'path':name,'url':'https://modelscope.cn/datasets/XenseRobotics/TacVerse-Raw/files?'+urlencode({'path':name})})
-            if len(files)<50:break
-            page+=1
+        identities=[]
+        for repo in MODELSCOPE_REPOS:
+            try:
+                identities.extend(modelscope_identities(repo,fetch,token));listed_modelscope.add(repo)
+            except Exception as error:
+                listing_failures.append({'repo_id':repo,'error':safe_error(error),'retained_previous':True})
     if not identities:raise ValueError('Empty platform catalog; retained previous data')
     if platform=='huggingface' and not limit and not known_only and not allow_catalog_shrink:
         repositories=[d for d in old if d.get('hub_repo_id')!=PUBLICATION_REPO]
@@ -142,17 +159,18 @@ def refresh_catalog(catalog,platform,fetch=fetch_json,limit=None,workers=6,known
         if missing_confirmed or (known_count>=20 and listed_count<known_count/2):
             raise CatalogVisibilityError(f'HuggingFace catalog shrank from {known_count} to {listed_count}; verify token access to private TacVerse datasets before replacing the confirmed catalog')
     if limit:identities=identities[:limit]
-    successes=0;failures=len(publication_failures);failure_details=list(publication_failures)
+    successes=0;failures=len(listing_failures);failure_details=list(listing_failures)
     if not limit and not known_only:
         listed_repos={item['repo_id'] for item in identities}
         for record in old:
-            if publication_failures and record.get('hub_repo_id')==PUBLICATION_REPO:continue
+            if listing_failures and record.get('hub_repo_id')==PUBLICATION_REPO:continue
+            if platform=='modelscope' and modelscope_repo(record) not in listed_modelscope:continue
             record.setdefault('metadata',{})['catalog_listing_status']='present' if record['repo_id'] in listed_repos else 'absent'
     def read(item):
         previous=by_repo.get(item['repo_id'])
         if platform=='huggingface':
             endpoint='https://huggingface.co/datasets/'+(item.get('hub_repo_id') or item['repo_id'])+'/resolve/'+quote(item.get('revision','main'),safe='')+'/'+(quote(item['hub_path'],safe='/')+'/' if item.get('hub_repo_id')==PUBLICATION_REPO else '')+'meta/info.json'
-        else:endpoint='https://modelscope.cn/api/v1/datasets/XenseRobotics/TacVerse-Raw/repo?'+urlencode({'Revision':'master','FilePath':item['path']+'/meta/info.json'})
+        else:endpoint='https://modelscope.cn/api/v1/datasets/'+item['hub_repo_id']+'/repo?'+urlencode({'Revision':'master','FilePath':item['hub_path']+'/meta/info.json'})
         try:
             try:
                 info=fetch(endpoint,token,platform=='modelscope')
@@ -161,13 +179,14 @@ def refresh_catalog(catalog,platform,fetch=fetch_json,limit=None,workers=6,known
             except HTTPError as error:
                 if platform!='modelscope' or error.code!=404:raise
                 error.close()
-                measured=refresh_modelscope_mcap(item['path'],token,fetch,now,previous=(previous or {}).get('mcap'))
-                endpoint='https://modelscope.cn/api/v1/datasets/XenseRobotics/TacVerse-Raw/repo/tree?'+urlencode({'Revision':'master','Root':item['path']})
+                evidence=(previous or {}).get('mcap') or {'files':[file for record in old for file in record.get('mcap',{}).get('files',[])]}
+                measured=refresh_modelscope_mcap(item['hub_path'],token,fetch,now,previous=evidence,repo=item['hub_repo_id'])
+                endpoint='https://modelscope.cn/api/v1/datasets/'+item['hub_repo_id']+'/repo/tree?'+urlencode({'Revision':'master','Root':item['hub_path']})
             if previous:result=json.loads(json.dumps(previous))
             else:
                 result={'id':platform+'-'+hashlib.sha256(item['repo_id'].encode()).hexdigest()[:16],'repo_id':item['repo_id'],'name':item['path'],'platform':platform,'layout':'dataset','episodes':None,'size_bytes':None,
                     'metadata':{'created_at':'','last_modified':''},'tags':{'scene':[],'capability':[],'object':[],'custom':[]},'related_tasks':[],'urls':{'hub':item['url']},'provenance':[{'file':endpoint,'sheet':'meta/info.json','row':0}]}
-                if platform=='modelscope':result.update({'hub_repo_id':'XenseRobotics/TacVerse-Raw','hub_path':item['path']})
+            if platform=='modelscope':result.update({'hub_repo_id':item['hub_repo_id'],'hub_path':item['hub_path'],'statistics_role':'collection'})
             previous_meta=result.get('metadata',{})
             if item.get('hub_repo_id')==PUBLICATION_REPO:
                 result.update({'hub_repo_id':PUBLICATION_REPO,'hub_path':item['hub_path'],'statistics_role':'publication','record_kind':'published'})
@@ -193,6 +212,7 @@ def refresh_catalog(catalog,platform,fetch=fetch_json,limit=None,workers=6,known
             if not previous:
                 previous={'id':platform+'-'+hashlib.sha256(item['repo_id'].encode()).hexdigest()[:16],'repo_id':item['repo_id'],'name':item['path'],'platform':platform,'layout':'dataset','episodes':None,'size_bytes':None,'metadata':{'created_at':'','last_modified':''},'tags':{'scene':[],'capability':[],'object':[],'custom':[]},'related_tasks':[],'urls':{'hub':item['url']},'provenance':[{'file':endpoint,'sheet':'meta/info.json','row':0}]}
             if item.get('hub_repo_id')==PUBLICATION_REPO:previous.update({'hub_repo_id':PUBLICATION_REPO,'hub_path':item['hub_path'],'statistics_role':'publication','record_kind':'published'})
+            if platform=='modelscope':previous.update({'hub_repo_id':item['hub_repo_id'],'hub_path':item['hub_path'],'statistics_role':'collection'})
             previous['metadata']={**previous.get('metadata',{}),'last_refresh_status':'failed','last_refresh_attempted_at':now,'last_refresh_error':safe_error(error),'catalog_listing_status':'present'}
             return previous,False
     with ThreadPoolExecutor(max_workers=workers) as pool:

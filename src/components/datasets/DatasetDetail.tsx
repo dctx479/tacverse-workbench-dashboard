@@ -28,6 +28,7 @@ export function DatasetDetail({dataset:source,onClose}:{dataset:Dataset;onClose:
     </section>}
     <details className="text-xs text-gray-500"><summary>内部数据标识</summary><p className="font-mono break-all mt-1">{dataset.id}</p></details>
     <p className="text-sm">数据采集方：{getSourceName(dataset.collector||'qianjue')}</p>
+    {dataset.hub_repo_id&&<p className="text-sm break-all">来源仓库：{dataset.hub_repo_id}</p>}
     {dataset.notes&&<section><h3 className="font-semibold">管理备注</h3><p className="text-sm whitespace-pre-wrap">{dataset.notes}</p></section>}
     {dataset.tags.custom.length>0&&<p className="text-sm text-gray-600">补充标签：{dataset.tags.custom.join(' / ')}</p>}
     {editable&&<button onClick={()=>setEditing(true)} className="border border-blue-300 rounded px-4 py-2 text-blue-800">编辑数据备注</button>}

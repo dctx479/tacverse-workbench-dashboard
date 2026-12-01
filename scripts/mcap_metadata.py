@@ -173,7 +173,7 @@ def extract(file, range_reader):
     return evidence
 
 
-def list_modelscope_files(directory, token, fetch):
+def list_modelscope_files(directory, token, fetch, repo='XenseRobotics/TacVerse-Raw'):
     pending, visited, files = [(directory, 'master', 0)], set(), {}
     while pending:
         root, revision, depth = pending.pop()
@@ -181,7 +181,7 @@ def list_modelscope_files(directory, token, fetch):
             raise ValueError('Invalid or oversized MCAP directory tree')
         visited.add(root)
         for page in range(1, 101):
-            url = 'https://modelscope.cn/api/v1/datasets/XenseRobotics/TacVerse-Raw/repo/tree?' + urlencode(
+            url = 'https://modelscope.cn/api/v1/datasets/' + quote(repo, safe='/') + '/repo/tree?' + urlencode(
                 {'Revision': revision, 'Root': root, 'PageNumber': page, 'PageSize': 100})
             payload = fetch(url, token, True)
             entries = payload.get('Data', {}).get('Files')
@@ -209,20 +209,26 @@ def list_modelscope_files(directory, token, fetch):
     return sorted(files.values(), key=lambda file: file['path'])
 
 
-def refresh_modelscope_mcap(directory, token, fetch, now, range_fetch=read_range, previous=None):
-    files = list_modelscope_files(directory, token, fetch)
+def refresh_modelscope_mcap(directory, token, fetch, now, range_fetch=read_range, previous=None, repo='XenseRobotics/TacVerse-Raw'):
+    files = list_modelscope_files(directory, token, fetch, repo)
     if not files:
         raise FileNotFoundError('No MCAP files; missing LeRobot metadata')
     episodes, failures, episode_ids = [], [], set()
     cached = {file['path']: file for file in (previous or {}).get('files', [])}
+    # A repository migration can change path/revision while preserving the
+    # platform's content SHA-256. Reuse only evidence for exactly those bytes.
+    by_content = {(file['source_sha256'],file['size_bytes']):file for file in (previous or {}).get('files',[]) if file.get('source_sha256')}
     def read_file(file):
-        url = 'https://modelscope.cn/api/v1/datasets/XenseRobotics/TacVerse-Raw/repo?' + urlencode(
+        url = 'https://modelscope.cn/api/v1/datasets/' + quote(repo, safe='/') + '/repo?' + urlencode(
             {'Revision': file['revision'], 'FilePath': file['path']})
         try:
             old = cached.get(file['path'])
             pinned = bool(re.fullmatch(r'[0-9a-f]{40,64}', file['revision']))
             if old and old['revision'] == file['revision'] and old['size_bytes'] == file['size'] and (pinned or old.get('source_sha256') == file.get('sha256')):
                 return old, None
+            migrated = by_content.get((file.get('sha256'),file['size']))
+            if migrated:
+                return {**migrated,'path':file['path'],'revision':file['revision'],'source_sha256':file['sha256']},None
             evidence = extract(file, lambda start, end: range_fetch(url, file['size'], start, end, token, True))
             return {**evidence, 'measured_at': now}, None
         except Exception as error:
@@ -240,7 +246,7 @@ def refresh_modelscope_mcap(directory, token, fetch, now, range_fetch=read_range
     # Some MS LFS entries omit a commit revision. Match the reference's master
     # fallback, but verify the entire listing/content hashes again before use.
     if any(not re.fullmatch(r'[0-9a-f]{40,64}', file['revision']) for file in files):
-        if list_modelscope_files(directory, token, fetch) != files:
+        if list_modelscope_files(directory, token, fetch, repo) != files:
             raise ValueError('MCAP directory changed during metadata refresh; retry')
     seconds = sum(episode['duration_ns'] for episode in episodes) / 1e9
     result = {'data_format': 'mcap', 'layout': 'mcap', 'status': 'valid' if not failures else 'unknown',

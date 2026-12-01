@@ -51,10 +51,12 @@ node --input-type=module -e "import {createHash} from 'node:crypto'; let text=''
 
 当前存量采集方统一为千觉机器人。星依智能和博登智能的规划独立保留，不通过相同英文名认领千觉数据。原始仓库名保留，已核验拼写别名单独归类。
 
+ModelScope 同时读取 [`XenseRobotics/TacVerse-Raw`](https://modelscope.cn/datasets/XenseRobotics/TacVerse-Raw) 和 [`XenseRobotics/TacVerse-XHE`](https://modelscope.cn/datasets/XenseRobotics/TacVerse-XHE)，二者均为原始采集来源。XHE 的 MCAP 元数据按其实际仓库读取；目录身份包含来源仓库，不会覆盖 Raw 的同名记录。详情和导出保留来源仓库。
+
 - **采集批次存量（默认）**：只统计带有效日期后缀的采集仓库；统一发布目录不计入存量。
 - **发布汇总参考**：[TacVerse/TacVerse](https://huggingface.co/datasets/TacVerse/TacVerse) 下 `taccap-g1/`、`xtac-umi-g1/` 中的数据目录，以及其他无日期后缀的发布主库／分库。统一发布目录即使名称带日期也属于发布，独立展示，不计入采集存量。
 - 同名数据优先采用统一发布目录的有效测量；旧独立发布库只作追溯或补充缺失的对应测量，不能与统一发布目录重复相加。统一发布中的 a/b 分库分别保留，不同时累加旧主库汇总。
-- 两种口径不相加。同采集方、模式、原始英文名和日期的平台副本只计一次；有效测量优先，再优先 HF。a/b 等独立批次分别保留。
+- 两种口径不相加。同采集方、模式、原始英文名和日期的副本只计一次，包括 Raw／XHE 镜像；有效测量优先，然后依次优先 HF、Raw、XHE。a/b 等独立批次及不同日期分别保留。
 - LeRobot 时长＝帧数／FPS／3600。MCAP / XHE 优先使用 `xhe.episode.duration_ns`，缺失时使用 MCAP Statistics 的消息起止时间跨度；一个 MCAP 文件为一个 episode，消息数单独展示，不作为帧数。格式区别显示在数据卡片、详情、任务统计及导出中，不改变跨平台副本去重规则。
 - 缺失测量保持未知，不回退 Excel；真实零值保留。已知部分合计明确标注，不能当作完整量。
 - 个别批次或模式未识别，不影响其他已识别时长、轨迹数和帧数的合计。任务表格、手机卡片、详情和导出分别显示已知值及未统计记录数；没有任何已知值时显示“未统计”。MCAP 不适用的帧数不计为零，也不影响 LeRobot 已知帧数。
@@ -74,6 +76,8 @@ npm run data:refresh
 HF 凭证必须能读取 TacVerse 的私有数据集，仅有公开读取权限会漏掉大部分仓库。已确认的库不再可见或目录突然大幅缩减时，刷新会保留已确认目录并提示核验权限，不将不可见仓库当作删除；只有确认源目录确实减少时才使用 `--allow-catalog-shrink`。
 
 ModelScope 的 `meta/info.json` 返回404时，刷新会检查实际 MCAP 文件。参考 TacCap 的 `modelscope_mcap_metadata.py` 方法，分页列出文件，优先固定 commit revision；MS 未提供 revision 时按原脚本使用 master，并在读取前后核对目录、大小及文件 SHA-256 标识，变化则不采用本轮结果。通过 HTTP Range 读取 Footer、Summary 与 MetadataIndex 指向的元数据，不下载消息数据。每个区段最多16 MiB，每文件元数据最多64 MiB；拒绝 HTTP 200、错误 Content-Range、无 Summary 或错误索引。文件版本／内容标识和大小未变时复用已验证结果。读取失败的文件保留未知及已知部分合计；没有 MCAP 时仍标为未统计。
+
+Raw 和 XHE 分别检查目录；一个仓库读取失败时保留其缓存，其它仓库继续更新。迁移文件只有在平台 SHA-256 与文件大小都匹配时才复用既有元数据测量。
 
 `npm run dev` 默认每6小时采集一次，可用 `WORKBENCH_REFRESH_HOURS` 调整。本机静态预览不执行采集。打开的页面每5分钟检查已生成快照；总览页“检查快照更新”显示结果，时间与运行说明默认折叠。
 

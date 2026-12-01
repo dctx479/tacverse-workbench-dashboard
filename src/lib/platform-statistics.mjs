@@ -42,6 +42,11 @@ export function batchKey(dataset,identity){
   const raw=id.source_english_name||id.english_name
   return [dataset.collector||'qianjue',id.collection_mode,raw.replace(/^remove-oring(?=-|$)/,'remove-o-ring'),id.batch].join('|')
 }
+function modelscopePreference(dataset){
+  if(dataset.platform!=='modelscope')return 0
+  const repo=dataset.hub_repo_id||dataset.metadata?.hub_repo_id||'XenseRobotics/TacVerse-Raw'
+  return repo==='XenseRobotics/TacVerse-Raw'?2:repo==='XenseRobotics/TacVerse-XHE'?1:0
+}
 export function selectPlatformBatches(records,identity,platform='all'){
   const groups=new Map()
   for(const record of records){
@@ -52,12 +57,12 @@ export function selectPlatformBatches(records,identity,platform='all'){
   }
   const selected=[],issues=[]
   for(const [key,items] of groups){
-    const ordered=[...items].sort((a,b)=>Number(platformMetrics(b).hours!==null)-Number(platformMetrics(a).hours!==null)||Number(knownPlatformHours(b)!==null)-Number(knownPlatformHours(a)!==null)||Number(b.platform==='huggingface')-Number(a.platform==='huggingface')||String(b.metadata?.catalog_refreshed_at||'').localeCompare(String(a.metadata?.catalog_refreshed_at||''))||a.id.localeCompare(b.id))
+    const ordered=[...items].sort((a,b)=>Number(platformMetrics(b).hours!==null)-Number(platformMetrics(a).hours!==null)||Number(knownPlatformHours(b)!==null)-Number(knownPlatformHours(a)!==null)||Number(b.platform==='huggingface')-Number(a.platform==='huggingface')||modelscopePreference(b)-modelscopePreference(a)||String(b.metadata?.catalog_refreshed_at||'').localeCompare(String(a.metadata?.catalog_refreshed_at||''))||a.id.localeCompare(b.id))
     const chosen=ordered[0];selected.push(chosen)
     const measure=platformMetrics(chosen)
     for(const other of ordered.slice(1)){
       const otherMeasure=platformMetrics(other)
-      if(['hours','frames','episodes'].some(field=>measure[field]!==null&&otherMeasure[field]!==null&&Math.abs(measure[field]-otherMeasure[field])>(field==='hours'?1e-5:0)))issues.push({key,selected_id:chosen.id,other_id:other.id,message:'同一批次平台统计不同，按有效测量值及 HuggingFace 优先选取一份'})
+      if(['hours','frames','episodes'].some(field=>measure[field]!==null&&otherMeasure[field]!==null&&Math.abs(measure[field]-otherMeasure[field])>(field==='hours'?1e-5:0)))issues.push({key,selected_id:chosen.id,other_id:other.id,message:'同一批次来源统计不同，按有效测量值、HuggingFace、Raw 优先选取一份'})
     }
   }
   return {selected:selected.sort((a,b)=>a.id.localeCompare(b.id)),issues}
