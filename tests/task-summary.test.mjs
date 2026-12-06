@@ -8,7 +8,8 @@ test('summary counts planning tasks separately but counts their shared data only
   const datasets=[record('main','TacVerse/taccap-g1-sort-paper','huggingface',3),record('mirror','TacVerse/taccap-g1-sort-paper-261101','modelscope',3),record('batch','TacVerse/taccap-g1-sort-paper-261101','huggingface',3)]
   const tasks=[task('first',datasets.map(d=>d.id)),task('second',['main'])]
   const summary=taskCollectionSummary(tasks,datasets)
-  assert.deepEqual(summary,{task_count:2,linked_tasks:2,data_items:1,hours:3,episodes:10,unknown_hours:0,unknown_episodes:0})
+  assert.deepEqual(summary,{task_count:2,linked_tasks:1,data_items:1,hours:3,episodes:10,unknown_hours:0,unknown_episodes:0})
+  assert.equal(taskCollectionSummary(tasks,datasets,{basis:'publication'}).linked_tasks,2)
   assert.deepEqual(taskCollectionSummary(tasks,datasets,{split:true}),summary)
 })
 test('summary keeps modes separate and honors the selected source and mode',()=>{

@@ -11,13 +11,15 @@ export function datasetIdentity(dataset:Dataset,knownNames?:Set<string>):{collec
 export function datasetRecordType(dataset:Dataset):string
 export function selectRecords(records:Dataset[],platform?:string,knownNames?:Set<string>):Dataset[]
 export interface TaskDataIndex {names:Set<string>;byId:Map<string,Dataset>}
+export interface TaskStatisticsOptions {mode?:string;platform?:string;split?:boolean;index?:TaskDataIndex;basis?:StatisticsBasis}
 export function createTaskDataIndex(datasets:Dataset[]):TaskDataIndex
-export function taskDataRows(task:Task,datasets:Dataset[],options?:{mode?:string;platform?:string;split?:boolean;index?:TaskDataIndex;basis?:StatisticsBasis}):TaskDataRow[]
+export function taskDataRows(task:Task,datasets:Dataset[],options?:TaskStatisticsOptions):TaskDataRow[]
+export function taskDatasetSelections(tasks:Task[],datasets:Dataset[],options?:TaskStatisticsOptions):Map<string,Set<string>>
 export function taskDataHours(rows:TaskDataRow[]):number|null
 export interface TaskDataMetrics extends PartialMetrics {hours:number|null;episodes:number|null;frames:number|null;data_items:number}
 export function taskDataMetrics(rows:TaskDataRow[]):TaskDataMetrics
 export interface TaskCollectionSummary {task_count:number;linked_tasks:number;data_items:number;hours:number|null;episodes:number|null;unknown_hours:number;unknown_episodes:number}
-export function taskCollectionSummary(tasks:Task[],datasets:Dataset[],options?:{mode?:string;platform?:string;split?:boolean;index?:TaskDataIndex;basis?:StatisticsBasis}):TaskCollectionSummary
+export function taskCollectionSummary(tasks:Task[],datasets:Dataset[],options?:TaskStatisticsOptions&{selections?:Map<string,Set<string>>}):TaskCollectionSummary
 export function selectStatisticsRecords(records:Dataset[],options?:{basis?:StatisticsBasis;platform?:string;names?:Set<string>}):StatisticsSelection
 export interface InventoryDataGroup {id:string;collection_mode:string;english_name:string;source_english_name?:string;records:Dataset[]}
 export function inventoryDataGroups(datasets:Dataset[]):InventoryDataGroup[]

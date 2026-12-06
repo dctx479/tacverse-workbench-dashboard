@@ -43,7 +43,8 @@ test('Samples has independent totals and keeps known measurements visible on mob
       {name:'observation.images.head_left',width:1280,height:960,fps:30,codec:'h264'},
       {name:'observation.images.left_wrist',width:1920,height:1080},
       {name:'observation.images.left_tactile_left',width:700,height:400}]}},
-    {repo_id:'TacVerse/sample-missing-metadata',error:'HTTP 404'}]
+    {repo_id:'TacVerse/sample-missing-metadata',error:'HTTP 404'},
+    {repo_id:'TacVerse/sample-ego',frames:108000,episodes:20,seconds:3600}]
   data.metadata.sample_collection={attempted_at:data.metadata.generated_at,listed_at:data.metadata.generated_at,items}
   await page.route(statePattern,route=>route.fulfill({json:stateBody(data)}))
   await page.setViewportSize({width:390,height:844})
@@ -52,6 +53,7 @@ test('Samples has independent totals and keeps known measurements visible on mob
   await expect(page.getByTestId('sample-total-episodes')).toHaveText('2')
   await expect(page.getByTestId('sample-total-frames')).toHaveText('3,600')
   await expect(page.getByTestId('sample-total-seconds')).toHaveText('2.00 分钟')
+  await expect(page.getByRole('link',{name:'TacVerse/sample-ego',exact:true})).toHaveCount(0)
   await expect(page.getByRole('link',{name:items[0].repo_id})).toHaveAttribute('href','https://huggingface.co/datasets/'+items[0].repo_id)
   for(const value of ['1280×960','1920×1080','700×400','2026-11-17']){
     await expect(page.getByText(value,{exact:true}).filter({visible:true})).toBeVisible()
@@ -125,12 +127,16 @@ test('mapping draft persists after reload and updates gaps and overview',async({
   const task=snapshot.tasks.find(t=>t.source==='qianjue')!
   await page.goto(url('/mappings/'));await page.getByLabel('搜索关联任务').fill(task.name)
   await page.getByRole('button',{name:'编辑关联',exact:true}).first().click()
-  const extra=snapshot.datasets.find(dataset=>!(task.related_datasets as string[]).includes(dataset.id))!
+  const extra=inventoryStatistics(snapshot.datasets).rows.flatMap(row=>row.selected)
+    .find(dataset=>!(task.related_datasets??[]).includes(dataset.id)&&!(task.english_names??[]).includes(dataset.english_name??''))!
+  await page.getByLabel('搜索待关联数据').fill(extra.repo_id)
   await page.getByLabel('选择关联数据').selectOption(extra.id)
   await page.getByRole('button',{name:'添加关联',exact:true}).click();await page.getByRole('button',{name:'保存关联草稿'}).click()
   await expect(page.getByRole('dialog')).toHaveCount(0)
   await page.reload();await page.getByLabel('搜索关联任务').fill(task.name)
-  await expect(page.locator('main')).toContainText('手工关联')
+  await page.getByLabel('搜索关联任务').fill(extra.repo_id)
+  await expect(page.getByRole('link',{name:extra.repo_id,exact:true}).first()).toBeVisible()
+  await expect(page.getByText('（手工关联）',{exact:false}).first()).toBeVisible()
   await page.getByRole('link',{name:'总览',exact:true}).click();await expect(page.getByTestId('metric-已有关联')).toContainText(String(snapshot.metadata.statistics.total_mappings))
   await page.getByRole('link',{name:'缺口分析',exact:true}).click();await page.getByLabel('搜索未关联任务').fill(task.name);await expect(page.getByText('没有匹配的未关联任务')).toBeVisible()
   await page.getByRole('link',{name:'关联矩阵',exact:true}).click();await page.getByRole('button',{name:'清除本地关联草稿'}).click();await page.getByLabel('搜索关联任务').fill(task.name);await expect(page.locator('main')).not.toContainText(extra.repo_id)

@@ -2,6 +2,13 @@ const numeric=value=>typeof value==='number'&&Number.isFinite(value)&&value>=0
 
 export function isSampleDataset(dataset){return dataset.platform==='huggingface'&&dataset.statistics_role==='sample'}
 
+export function isEgoDataset(dataset){
+  const identifiers=[dataset.repo_id,dataset.hub_repo_id,dataset.hub_path,dataset.metadata?.hub_repo_id,dataset.metadata?.hub_path,dataset.collection_mode,dataset.config?.robot,dataset.capture?.robot_type]
+  return identifiers.some(value=>typeof value==='string'&&/(^|[^a-z0-9])ego($|[^a-z0-9])/i.test(value))
+}
+
+export function isOutsideTaskStatistics(dataset){return isSampleDataset(dataset)||isEgoDataset(dataset)}
+
 export function isPublicationRoot(dataset){
   return dataset.platform==='huggingface'&&(dataset.hub_repo_id==='TacVerse/TacVerse'||dataset.metadata?.hub_repo_id==='TacVerse/TacVerse'||dataset.repo_id==='TacVerse/TacVerse'||dataset.repo_id?.startsWith('TacVerse/TacVerse/'))
 }
@@ -42,7 +49,7 @@ export function batchKey(dataset,identity){
   // Preserve a/b batches and the full date token. A shared task/day is not
   // evidence that two independently named batches contain the same data.
   const raw=id.source_english_name||id.english_name
-  return [dataset.collector||'qianjue',id.collection_mode,raw.replace(/^remove-oring(?=-|$)/,'remove-o-ring'),id.batch].join('|')
+  return [dataset.collector||'qianjue',id.collection_mode,raw.replace(/^remove-oring(?=-|$)/,'remove-o-ring'),id.batch||dataset.repo_id].join('|')
 }
 function modelscopePreference(dataset){
   if(dataset.platform!=='modelscope')return 0
@@ -52,8 +59,7 @@ function modelscopePreference(dataset){
 export function selectPlatformBatches(records,identity,platform='all'){
   const groups=new Map()
   for(const record of records){
-    if(isSampleDataset(record))continue
-    if(!['huggingface','modelscope'].includes(record.platform)||record.metadata?.catalog_listing_status==='absent'||(platform!=='all'&&record.platform!==platform)||identity(record).record_kind==='published'||!identity(record).batch)continue
+    if(!['huggingface','modelscope'].includes(record.platform)||isOutsideTaskStatistics(record)||record.metadata?.catalog_listing_status==='absent'||(platform!=='all'&&record.platform!==platform)||identity(record).record_kind!=='batch')continue
     const key=batchKey(record,identity)
     if(!groups.has(key))groups.set(key,[])
     groups.get(key).push(record)

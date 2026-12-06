@@ -93,11 +93,15 @@ def main():
     label_file=base/'outputs/task-update-20261112/274项任务-TacVerse任务本体核心标签总表-去重版.xlsx'
     xinyi=base/'星依智能/千觉-UMI视触觉平行夹爪数据采集任务规划.xlsx'
     boden=base/'博登/博登5个一级场景50任务清单.xlsx'
+    attachments=base/'数采场景_任务集/Images_attachments'
+    if (attachments/label_file.name).is_file():label_file=attachments/label_file.name
+    if (attachments/boden.name).is_file():boden=attachments/boden.name
     inputs=[baseline,label_file,xinyi,boden,args.stock]
     for p in inputs:
         if not p.is_file(): raise FileNotFoundError(p)
     issues=[]; unmatched_references=[]
     labels={}; label_rows={}
+    phase1=json.loads((Path(__file__).resolve().parents[1]/'data/phase1-plan.json').read_text(encoding='utf8'))
     alias_group={}
     for n,d in rows(label_file,'TacVerse 任务本体核心标签总表','任务名称'):
         labels[key(d['任务名称'])]=d
@@ -125,7 +129,7 @@ def main():
         t={'id':tid,'source_key':source_key,'code':'', 'name':clean(name), 'aliases':[], 'sources':[company],
            'source':company,'status':'planned', 'scene_primary':'','scene_secondary':'','config':'',
            'duration':{'value':None,'unit':'小时'},'quantity':{'value':None,'unit':'episodes'},
-           'tags':{'scene_domain':'','capability':[],'object':[],'custom':[]},
+           'tags':{'scene_domain':'','scene_domains':[],'capability':[],'object':[],'core_difficulties':[],'information_closure':[],'custom':[]},
            'source_location':origin,'provenance':[],'related_datasets':[], 'notes':'', 'priority':None}
         t['code']=t['id'].replace('task-','XR-')
         tasks[t['id']]=t; source_index[source_key]=t['id']
@@ -190,7 +194,7 @@ def main():
             attach_reference(t,d['任务名称'],baseline,'246项任务汇总',n,d['汇总编号'],{k:clean(d.get(k)) for k in ['动作要求','对应物品准备','视觉传感器关注点','触觉传感器关注点','成功判据','去重说明','来源公司','来源文件','来源工作表','来源行号','原任务编号/PDF序号','原任务名称']})
             t['aliases']=list(dict.fromkeys([*t['aliases'],*(clean(name) for name in names)]))
             # Reference names enrich content only, never establish data ownership.
-    # Split multivalue tags. Only categories defined in the stock workbook apply.
+    # Keep the original matrix layout for exports. Task labels use the planning dictionary.
     stock_wb=openpyxl.load_workbook(args.stock,data_only=True)
     matrices={}
     for name,sheet in [('scene_capability','场景域 × 任务族'),('capability_object','任务族 × 操作物体'),('scene_object','场景域 × 操作物体')]:
@@ -198,16 +202,29 @@ def main():
         matrices[name]={'rows':[clean(r[0]) for r in values[1:] if r[0]],
                         'columns':[clean(c) for c in values[0][1:] if c],
                         'values':[[('○' if v>0 else None) if isinstance(v,(int,float)) else v for v in r[1:]] for r in values[1:] if r[0]]}
-    scenes=matrices['scene_capability']['rows']; caps=matrices['scene_capability']['columns']; objects=matrices['capability_object']['columns']
+    scenes=[item['name'] for item in phase1['dimensions']['scenes']]
+    caps=[item['name'] for item in phase1['dimensions']['capabilities']]
+    capability_options=[*phase1['dimensions']['capabilities'],*phase1['supplementary_capabilities']]
+    all_caps={item['name'] for item in capability_options}
+    objects=[item['name'] for item in phase1['dimensions']['objects']]
     for t in tasks.values():
         label=labels.get(canonical(t['name'])) or labels.get(key(t['name']))
         if not label: continue
-        t['tags']={'scene_domain':clean(label.get('场景域')) if clean(label.get('场景域')) in scenes else '',
-            'capability':[c for c in lines(label.get('任务族')) if c in caps],
+        scene_domains=[s for s in lines(label.get('场景域')) if s in scenes]
+        difficulties=[s for s in lines(label.get('核心难点')) if s in phase1['difficulties']]
+        closures=[s for s in lines(label.get('信息闭环')) if s in phase1['information_closures']]
+        t['tags']={'scene_domain':scene_domains[0] if scene_domains else '', 'scene_domains':scene_domains,
+            'capability':[c for c in lines(label.get('任务族')) if c in all_caps],
             'object':[o for o in lines(label.get('操作物体')) if o in objects],
-            'custom':lines(label.get('核心难点'))+lines(label.get('信息闭环'))}
-        priority=clean(label.get('任务等级'))
-        t['priority']=priority if priority in ['S','A','B','C'] else None
+            'core_difficulties':difficulties,'information_closure':closures,
+            'custom':[v for v in lines(label.get('核心难点'))+lines(label.get('信息闭环')) if v not in phase1['difficulties'] and v not in phase1['information_closures']]}
+        task_tier=clean(label.get('任务等级'))
+        market_grade=clean(label.get('市场等级'))
+        t['task_tier']=task_tier if task_tier in phase1['task_tiers'] else None
+        t['market_grade']=market_grade if market_grade in ['S','A','B','C'] else None
+        # Compatibility alias: priority means explicit market grade, never task tier.
+        t['priority']=t['market_grade']
+        t['phase1_source_row']=label_rows[key(label['任务名称'])]
         attach_reference(t,label['任务名称'],label_file,'TacVerse 任务本体核心标签总表',label_rows[key(label['任务名称'])],'', {k:clean(v) for k,v in label.items() if clean(v)})
     for name,label in labels.items():
         if not reference_index.get(canonical(name)):unmatched_references.append({**location(label_file,'TacVerse 任务本体核心标签总表',label_rows[name]),'name':clean(label['任务名称']),'details':{k:clean(v) for k,v in label.items() if clean(v)}})
@@ -288,10 +305,15 @@ def main():
         for c in t['tags']['capability']:
             for o in t['tags']['object']:
                 if t['tags']['scene_domain']:cells.add((t['tags']['scene_domain'],c,o))
-    taxonomy={'version':'2.0.0','description':'以存量数据汇总表的原有标签及矩阵为准','last_updated':'2026-11-24',
-        'dimensions':{'scenes':{'total':len(scenes),'levels':[],'domains':[{'id':s,'name':s,'level':'表内标签','task_count':sum(t['tags']['scene_domain']==s for t in tasks.values()),'coverage':{'capabilities':0,'objects':0}} for s in scenes]},
-                      'capabilities':{'total':len(caps),'families':[{'id':c,'name':c,'task_count':sum(c in t['tags']['capability'] for t in tasks.values()),'scenes':[]} for c in caps]},
-                      'objects':{'total':len(objects),'categories':[{'id':o,'name':o,'examples':[],'task_count':sum(o in t['tags']['object'] for t in tasks.values())} for o in objects]}},
+    scene_grade={item['name']:item['market_grade'] for item in phase1['dimensions']['scenes']}
+    capability_grade={item['name']:item['market_grade'] for item in capability_options}
+    object_grade={item['name']:item['market_grade'] for item in phase1['dimensions']['objects']}
+    taxonomy={'version':'3.0.0','description':'Phase1 场景×任务族×物体三维任务空间及 5 类标签口径','last_updated':'2026-12-04',
+        'dimensions':{'scenes':{'total':len(scenes),'levels':[],'domains':[{'id':s,'name':s,'level':'Phase1 场景域','market_grade':scene_grade.get(s),'task_count':sum(s in t['tags'].get('scene_domains',[t['tags']['scene_domain']]) for t in tasks.values()),'coverage':{'capabilities':0,'objects':0}} for s in scenes]},
+                      'capabilities':{'total':len(capability_options),'families':[{'id':c,'name':c,'market_grade':grade,'task_count':sum(c in t['tags']['capability'] for t in tasks.values()),'scenes':[]} for c,grade in capability_grade.items()]},
+                      'objects':{'total':len(objects),'categories':[{'id':o,'name':o,'market_grade':object_grade.get(o),'examples':[],'task_count':sum(o in t['tags']['object'] for t in tasks.values())} for o in objects]},
+                      'core_difficulties':{'total':len(phase1['difficulties']),'items':[{'id':v,'name':v,'task_count':sum(v in t['tags']['core_difficulties'] for t in tasks.values())} for v in phase1['difficulties']]},
+                      'information_closures':{'total':len(phase1['information_closures']),'items':[{'id':v,'name':v,'task_count':sum(v in t['tags']['information_closure'] for t in tasks.values())} for v in phase1['information_closures']]}},
         'coverage_matrix':{'total_cells':len(scenes)*len(caps)*len(objects),'occupied_cells':len(cells),'coverage_rate':round(len(cells)/(len(scenes)*len(caps)*len(objects))*100,2),'gap_candidates':0,'priority_gaps':{'S_level':0,'A_level':0,'B_level':0}},
         'matrices':matrices}
     warnings=['存量表仅提供任务分类、名称与标签，忽略原表数据量。时长、轨迹数和帧数只使用 HF/ModelScope 平台元数据，缺失测量保持未知。',
@@ -309,11 +331,13 @@ def main():
                 'source_counts':dict(Counter(s for t in tasks.values() for s in t['sources']))},
             'inputs':[{'file':p.name,'sha256':hashlib.sha256(p.read_bytes()).hexdigest(),'role':'reference' if p in [baseline,label_file] else 'authoritative','company':next((company for path,company in [(args.stock,'qianjue'),(xinyi,'xinyi'),(boden,'boden')] if path==p),None)} for p in inputs],
             'source_policy':{'version':4,'inventory_collector':'qianjue','authoritative':{'qianjue':args.stock.name,'xinyi':xinyi.name,'boden':boden.name},'references':[baseline.name,label_file.name]},
+            'phase1_plan':phase1,
             'source_record_counts':{'qianjue':stock_rows,'xinyi':xinyi_count,'boden':boden_count},'unmatched_references':unmatched_references,
             'warnings':warnings + (catalog.get('metadata',{}).get('warnings',[]) if args.catalog else []),
             'catalog_sources':catalog.get('metadata',{}).get('sources',[]) if args.catalog else [],
             'platform_refresh':catalog.get('metadata',{}).get('refresh') if args.catalog else None,
             **({'sample_collection':catalog['metadata']['sample_collection']} if args.catalog and catalog.get('metadata',{}).get('sample_collection') else {}),
+            **({'tacverse_collections':catalog['metadata']['tacverse_collections']} if args.catalog and catalog.get('metadata',{}).get('tacverse_collections') else {}),
             'excluded_xinyi':excluded,'unmatched_inventory':unmatched}}
     args.output.parent.mkdir(parents=True,exist_ok=True)
     temp=args.output.with_suffix('.tmp')

@@ -28,6 +28,10 @@ class CatalogVisibilityError(ValueError):
     """A large listing reduction cannot establish deletion or complete access."""
 
 PUBLICATION_REPO='TacVerse/TacVerse'
+STATISTICS_COLLECTIONS={
+    'publication':'TacVerse/tacverse-6a963afcd810c6db414bcce6',
+    'raw':'TacVerse/raw-6a9ead0aa8f361f8636111f7',
+}
 SAMPLE_COLLECTION='TacVerse/tacverse-samples-6a97cf6d157fe67e799a1bc7'
 MODELSCOPE_REPOS=('XenseRobotics/TacVerse-Raw','XenseRobotics/TacVerse-XHE')
 
@@ -87,6 +91,15 @@ def safe_error(error):
     if isinstance(error,CatalogVisibilityError):return str(error)
     if isinstance(error,HTTPError):return 'HTTP '+str(error.code)
     return type(error).__name__
+
+def read_huggingface_info(fetch,url):
+    try:
+        return fetch(url),url
+    except IncompleteRead:
+        # info.json is a Git metadata file; the raw route can return it
+        # directly when the resolve route truncates the response.
+        raw=url.replace('/resolve/','/raw/',1)
+        return fetch(raw),raw
 
 def resolve_token(platform):
     value=os.environ.get('HF_TOKEN' if platform=='huggingface' else 'MS_TOKEN')
@@ -159,6 +172,35 @@ def sample_capture_config(info):
     if streams:config['streams']=streams
     return config
 
+def collection_repositories(collection,slug,public_only=False):
+    if collection.get('slug')!=slug or (public_only and collection.get('private')) or not isinstance(collection.get('items'),list):
+        raise ValueError('Invalid Hugging Face collection')
+    repos={}
+    for item in collection['items']:
+        if item.get('type')!='dataset' or (public_only and item.get('private')):continue
+        repo_id=item.get('id','')
+        if not isinstance(repo_id,str) or not re.fullmatch(r'[\w.-]+/[\w.-]+',repo_id,flags=re.ASCII):
+            raise ValueError('Invalid collection repository ID')
+        repos.setdefault(repo_id.casefold(),repo_id)
+    return list(repos.values())
+
+def refresh_statistics_collections(catalog,fetch=fetch_json):
+    now=datetime.now(timezone.utc).isoformat()
+    token=resolve_token('huggingface')
+    previous=catalog['metadata'].get('tacverse_collections',{})
+    states={}
+    for role,slug in STATISTICS_COLLECTIONS.items():
+        try:
+            payload=fetch('https://huggingface.co/api/collections/'+slug,token)
+            repo_ids=collection_repositories(payload,slug)
+            if not repo_ids:raise ValueError('Empty statistics collection')
+            states[role]={'repo_ids':repo_ids,'listed_at':now,'attempted_at':now}
+        except Exception as error:
+            if not previous.get(role,{}).get('listed_at'):
+                raise RuntimeError(f'Unable to establish the {role} collection membership: {safe_error(error)}') from error
+            states[role]={**previous[role],'attempted_at':now,'listing_error':safe_error(error)}
+    catalog['metadata']['tacverse_collections']=states
+
 def refresh_samples(catalog,fetch=fetch_json,workers=6):
     """Resolve membership from the collection detail, which lists every item."""
     now=datetime.now(timezone.utc).isoformat()
@@ -167,15 +209,7 @@ def refresh_samples(catalog,fetch=fetch_json,workers=6):
     catalog['metadata']['sample_collection']=state
     try:
         collection=fetch('https://huggingface.co/api/collections/'+SAMPLE_COLLECTION)
-        if collection.get('slug')!=SAMPLE_COLLECTION or collection.get('private') or not isinstance(collection.get('items'),list):
-            raise ValueError('Invalid public sample collection')
-        repo_ids={}
-        for item in collection['items']:
-            if item.get('type')!='dataset' or item.get('private'):continue
-            repo_id=item.get('id','')
-            if not re.fullmatch(r'[\w.-]+/[\w.-]+',repo_id,flags=re.ASCII):
-                raise ValueError('Invalid sample repository ID')
-            repo_ids.setdefault(repo_id.casefold(),repo_id)
+        repo_ids=collection_repositories(collection,SAMPLE_COLLECTION,public_only=True)
     except Exception as error:
         state['listing_error']=safe_error(error)
         return state
@@ -184,7 +218,7 @@ def refresh_samples(catalog,fetch=fetch_json,workers=6):
     def read(repo_id):
         url='https://huggingface.co/datasets/'+quote(repo_id,safe='/')+'/resolve/main/meta/info.json'
         try:
-            info=fetch(url)
+            info,_=read_huggingface_info(fetch,url)
             item={'repo_id':repo_id,'measured_at':now}
             for source,field in [('total_frames','frames'),('total_episodes','episodes'),('fps','fps')]:
                 value=info.get(source)
@@ -198,7 +232,7 @@ def refresh_samples(catalog,fetch=fetch_json,workers=6):
             return {**cached.get(repo_id.casefold(),{}),'repo_id':repo_id,'error':safe_error(error)}
 
     with ThreadPoolExecutor(max_workers=workers) as pool:
-        items=list(pool.map(read,repo_ids.values()))
+        items=list(pool.map(read,repo_ids))
     state.update({'listed_at':now,'items':items})
     state.pop('listing_error',None)
     return state
@@ -217,7 +251,17 @@ def refresh_catalog(catalog,platform,fetch=fetch_json,limit=None,workers=6,known
         listed=fetch('https://huggingface.co/api/datasets?'+urlencode({'author':'TacVerse','limit':1000}),token)
         if not isinstance(listed,list):raise ValueError('Invalid HF dataset list')
         identities=[{'repo_id':d['id'],'url':'https://huggingface.co/datasets/'+d['id'],'path':d['id'].split('/')[-1]} for d in listed if isinstance(d.get('id'),str) and d['id'].split('/')[-1].startswith(('xtac-umi-g1-','taccap-g1-'))]
+        if not limit:
+            members=catalog['metadata'].get('tacverse_collections',{})
+            repo_ids={item['repo_id'].casefold() for item in identities}
+            for state in members.values():
+                for repo_id in state['repo_ids']:
+                    if repo_id==PUBLICATION_REPO or repo_id.casefold() in repo_ids:continue
+                    identities.append({'repo_id':repo_id,'url':'https://huggingface.co/datasets/'+repo_id,'path':repo_id.split('/')[-1]})
+                    repo_ids.add(repo_id.casefold())
         publication=next((d for d in listed if d.get('id')==PUBLICATION_REPO),None)
+        if not publication and PUBLICATION_REPO in catalog['metadata'].get('tacverse_collections',{}).get('publication',{}).get('repo_ids',[]):
+            publication={'id':PUBLICATION_REPO}
         if publication:
             try:identities.extend(publication_identities(fetch,token,publication.get('sha') or 'main'))
             except Exception as error:listing_failures.append({'repo_id':PUBLICATION_REPO,'error':safe_error(error),'retained_previous':True})
@@ -255,7 +299,10 @@ def refresh_catalog(catalog,platform,fetch=fetch_json,limit=None,workers=6,known
         else:endpoint='https://modelscope.cn/api/v1/datasets/'+item['hub_repo_id']+'/repo?'+urlencode({'Revision':'master','FilePath':item['hub_path']+'/meta/info.json'})
         try:
             try:
-                info=fetch(endpoint,token,platform=='modelscope')
+                if platform=='huggingface':
+                    info,endpoint=read_huggingface_info(lambda url:fetch(url,token,False),endpoint)
+                else:
+                    info=fetch(endpoint,token,True)
                 if not isinstance(info,dict):raise ValueError('Invalid metadata')
                 measured=metadata(info,now)
             except HTTPError as error:
@@ -333,6 +380,8 @@ def main():
     original_snapshot=content(args.snapshot) if not args.output else None
     original_editor=content(args.editor) if not args.output else None
     catalog=json.loads(args.catalog.read_text(encoding='utf8'));results={}
+    if args.platform!='modelscope' and not args.limit and not args.known_only:
+        refresh_statistics_collections(catalog)
     previous_refresh=catalog['metadata'].get('refresh',{})
     previous_results={platform:{**result,'attempted_at':result.get('attempted_at') or previous_refresh.get('attempted_at')} for platform,result in previous_refresh.get('platforms',{}).items()}
     for platform in (['huggingface','modelscope'] if args.platform=='all' else [args.platform]):

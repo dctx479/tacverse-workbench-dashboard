@@ -1,0 +1,359 @@
+{
+  "version": 1,
+  "sources": {
+    "task_set": "数采场景_任务集/数采场景_任务集.md",
+    "hour_plan": "outputs/Phase1_10k小时数据集规划.md",
+    "ontology_reference": "数采场景_任务集/Images_attachments/274项任务-TacVerse任务本体核心标签总表-去重版.xlsx"
+  },
+  "market_grade_score": {
+    "S": 3,
+    "A": 2,
+    "B": 1,
+    "C": 0
+  },
+  "task_tiers": [
+    "重点任务",
+    "主要任务",
+    "一般任务"
+  ],
+  "difficulties": [
+    "插接到位判断",
+    "微小位姿误差纠正",
+    "夹持滑移检测",
+    "力/扭矩闭环控制",
+    "双臂协同约束",
+    "失败恢复",
+    "商品姿态调整与多面展示",
+    "信息读取前的物体调姿",
+    "漏装/错装/错码判断",
+    "易碎低力控制",
+    "非刚体边角识别",
+    "遮挡/反光/透明",
+    "长程序列组合",
+    "污染/缺陷识别",
+    "工具使用",
+    "多物体拥挤",
+    "展示性复杂灵巧"
+  ],
+  "information_closures": [
+    "条码/二维码扫码",
+    "OCR 文字识别",
+    "SKU/款式/颜色识别",
+    "序列号/防伪码识别",
+    "标签/包装外观识别",
+    "缺陷/瑕疵检测",
+    "漏装/错装检测",
+    "称重/空满判断",
+    "装配状态读取",
+    "工单/MES/WMS/ERP 联动"
+  ],
+  "dimensions": {
+    "scenes": [
+      {
+        "name": "汽车电子/线束工位",
+        "market_grade": "S",
+        "description": "人工密集，插接、理线、质检需求强，触觉价值非常高"
+      },
+      {
+        "name": "3C/小家电装配",
+        "market_grade": "S",
+        "description": "标准化强、节拍明确，适合固定双臂工位"
+      },
+      {
+        "name": "美妆/日化生产包装",
+        "market_grade": "S",
+        "description": "分拣、装盒、旋盖、贴标、质检、扫码需求密集，SKU 多且人工成本高"
+      },
+      {
+        "name": "电商/质检中心",
+        "market_grade": "S",
+        "description": "商品翻面、扫码、OCR、外观检测、分流回盒等流程价值高"
+      },
+      {
+        "name": "包装装盒工位",
+        "market_grade": "S",
+        "description": "电商、食品、医药、日化都可复用，规模大"
+      },
+      {
+        "name": "工业分拣/上料",
+        "market_grade": "S",
+        "description": "固定双臂最容易落地的近场刚需之一"
+      },
+      {
+        "name": "医药/保健品包装",
+        "market_grade": "A",
+        "description": "批号、效期、追溯码核验价值高，但合规门槛更高"
+      },
+      {
+        "name": "实验室/医疗耗材",
+        "market_grade": "A",
+        "description": "客单价高，标准化强，但安全和合规要求更高"
+      },
+      {
+        "name": "食品/餐饮打包",
+        "market_grade": "A",
+        "description": "人力成本高，流程可标准化，但物料非标更多"
+      },
+      {
+        "name": "商超/零售近场补货",
+        "market_grade": "B",
+        "description": "市场大，但固定双臂边界较窄，更适合台面分拣、理货、补货"
+      },
+      {
+        "name": "家庭台面/洗护",
+        "market_grade": "B",
+        "description": "demo 价值高，短期付费不清晰"
+      },
+      {
+        "name": "教育/科研展示",
+        "market_grade": "C",
+        "description": "展示价值高，商业闭环弱"
+      },
+      {
+        "name": "娱乐/花式灵巧",
+        "market_grade": "C",
+        "description": "不适合作为 1 万小时主线"
+      }
+    ],
+    "capabilities": [
+      {
+        "name": "精密插接",
+        "market_grade": "S",
+        "description": "对准、接触搜索、插入力控制、到位判断"
+      },
+      {
+        "name": "压合/卡扣/装配",
+        "market_grade": "S",
+        "description": "力控压入、弹性结构判断、失败恢复"
+      },
+      {
+        "name": "旋拧/旋盖/旋钮",
+        "market_grade": "S",
+        "description": "扭矩控制、夹持稳定、拧紧判断"
+      },
+      {
+        "name": "分拣/上料/摆正",
+        "market_grade": "S",
+        "description": "抓取、姿态调整、料盘定位、SKU 分流"
+      },
+      {
+        "name": "包装装盒/封盒",
+        "market_grade": "S",
+        "description": "长程序列、双臂协同、纸盒形变、漏装检测"
+      },
+      {
+        "name": "视觉扫码/OCR核验",
+        "market_grade": "S",
+        "description": "调姿、扫码、批号识别、SN 读取、系统核对"
+      },
+      {
+        "name": "外观质检/缺陷分流",
+        "market_grade": "S",
+        "description": "翻面、展示给相机、破损/污渍/错标检测、分流"
+      },
+      {
+        "name": "柔性连接/理线",
+        "market_grade": "S",
+        "description": "线束、软管、扎带、槽位约束"
+      },
+      {
+        "name": "触觉质检",
+        "market_grade": "S",
+        "description": "到位、松紧、空满、软硬、缺陷判断"
+      },
+      {
+        "name": "软包/袋装操作",
+        "market_grade": "S",
+        "description": "撑袋、装袋、封口、滑移控制"
+      },
+      {
+        "name": "易碎/低力抓取",
+        "market_grade": "S",
+        "description": "夹持力控制、滑移检测、防破损"
+      },
+      {
+        "name": "液体/颗粒操作",
+        "market_grade": "A",
+        "description": "倾倒、舀取、重量变化、容器姿态"
+      },
+      {
+        "name": "表面处理/擦拭",
+        "market_grade": "A",
+        "description": "恒力接触、覆盖路径、污染识别"
+      },
+      {
+        "name": "工具辅助操作",
+        "market_grade": "A",
+        "description": "勺、刮板、镊子、夹具、刷子"
+      },
+      {
+        "name": "盒盖/抽屉/铰链开合",
+        "market_grade": "B",
+        "description": "拉、推、开合、约束轨迹"
+      },
+      {
+        "name": "布料折叠/整理",
+        "market_grade": "A",
+        "description": "柔性物展开、找角、对齐、折叠"
+      },
+      {
+        "name": "通用桌面整理",
+        "market_grade": "B",
+        "description": "泛化能力强，但商业指向弱"
+      }
+    ],
+    "objects": [
+      {
+        "name": "连接器/端子/线束",
+        "market_grade": "S",
+        "description": "车载连接器、USB、排线、端子、线束"
+      },
+      {
+        "name": "小型工业零件",
+        "market_grade": "S",
+        "description": "螺丝、螺母、垫片、销钉、轴套、注塑件"
+      },
+      {
+        "name": "卡扣/外壳/结构件",
+        "market_grade": "S",
+        "description": "电池盖、遥控器壳、小家电壳体、汽车塑料件"
+      },
+      {
+        "name": "美妆/日化单品",
+        "market_grade": "S",
+        "description": "口红、粉底瓶、香水瓶、面霜罐、喷头、泵头"
+      },
+      {
+        "name": "电商/质检商品",
+        "market_grade": "S",
+        "description": "鞋盒、潮鞋、服饰吊牌、奢侈品小件、3C 配件"
+      },
+      {
+        "name": "包装材料",
+        "market_grade": "S",
+        "description": "纸盒、纸箱、说明书、标签、泡棉、内托、托盘"
+      },
+      {
+        "name": "医药/保健品包装物",
+        "market_grade": "S",
+        "description": "药盒、药瓶、泡罩板、说明书、追溯码标签"
+      },
+      {
+        "name": "软袋/软包",
+        "market_grade": "A",
+        "description": "食品袋、日化袋、快递袋、拉链袋"
+      },
+      {
+        "name": "食品/易碎品",
+        "market_grade": "A",
+        "description": "鸡蛋、水果、面包、杯盖、餐盒"
+      },
+      {
+        "name": "容器/餐具",
+        "market_grade": "A",
+        "description": "杯子、碗、盘子、瓶子、餐盒"
+      },
+      {
+        "name": "液体/颗粒",
+        "market_grade": "A",
+        "description": "水、咖啡豆、米粒、药片、螺丝颗粒料"
+      },
+      {
+        "name": "布料/柔性片材",
+        "market_grade": "A",
+        "description": "毛巾、T 恤、抹布、围裙、餐巾、服饰样品"
+      },
+      {
+        "name": "清洁/表面材料",
+        "market_grade": "B",
+        "description": "污渍板、玻璃板、金属面、塑料面"
+      },
+      {
+        "name": "工具/夹具",
+        "market_grade": "B",
+        "description": "勺、刮板、镊子、夹具、刷子"
+      },
+      {
+        "name": "透明/反光物",
+        "market_grade": "B",
+        "description": "玻璃杯、透明盒、金属件、香水瓶"
+      },
+      {
+        "name": "娱乐/非生产物体",
+        "market_grade": "C",
+        "description": "魔方、玩具、积木、扑克牌"
+      }
+    ]
+  },
+  "supplementary_capabilities": [
+    {
+      "name": "展示型灵巧操作",
+      "market_grade": "C",
+      "matrix_axis": false,
+      "reason": "列入任务族说明，但 Phase1 的 13×17×16 核心占位矩阵定义为 17 个任务族；不擅自扩轴。"
+    }
+  ],
+  "candidate_logic": {
+    "occupied_cell": "至少一个当前任务同时具有该场景、能力、物体组合。",
+    "bridge_candidate": "尚无任务的三维组合中，场景×能力、能力×物体、场景×物体三条边至少已有两条，才列为有桥缺口。",
+    "market_grade": "候选等级取三个分类维度市场等级的最低者：S=3、A=2、B=1、C=0。缺任一维度时不推算等级。",
+    "ranking": "按候选市场等级 S→A→B→C，再按已存在的相邻投影任务数降序。候选仅供规划，不自动新增任务或分配任务等级。"
+  },
+  "market_levels": [
+    {
+      "name": "S",
+      "market_grade": "S",
+      "description": "近期客户付费明确、人工替代强、标准化高、触觉/视觉/信息闭环壁垒强",
+      "target": "主线任务，进入 16 个重点任务"
+    },
+    {
+      "name": "A",
+      "market_grade": "A",
+      "description": "商业价值高，但场景更非标、合规更复杂或落地周期更长",
+      "target": "进入 48 个主要任务"
+    },
+    {
+      "name": "B",
+      "market_grade": "B",
+      "description": "有泛化价值，但近期 ROI 不够清晰",
+      "target": "进入 64 个一般任务"
+    },
+    {
+      "name": "C",
+      "market_grade": "C",
+      "description": "展示价值高，商业闭环弱或不适配固定双臂二指夹爪",
+      "target": "少量保留或剔除"
+    }
+  ],
+  "source_evidence": [
+    {
+      "file": "Phase1_10k小时数据集规划.md",
+      "sha256": "c8b03eb30cb700ae256f24efc87ceafc7934a2716619b742cff5df10d4ac6273"
+    },
+    {
+      "file": "数采场景_任务集.md",
+      "sha256": "9882e809e6ec7f5a10fbc2e4d7675ea5dd957ac0abe1c84e98c1946eac906722"
+    },
+    {
+      "file": "274项任务-TacVerse任务本体核心标签总表-去重版.xlsx",
+      "sha256": "81acab7bf0588166769715b3987bf54b299682c7bc3304d84160f93114d04588"
+    }
+  ],
+  "targets": {
+    "hours": 10000,
+    "task_tiers": {
+      "重点任务": 16,
+      "主要任务": 48,
+      "一般任务": 64
+    },
+    "allocation_status": "planned_not_assigned"
+  },
+  "task_set": {
+    "umi": {
+      "internal_tasks": 150,
+      "boden_first_batch": 50,
+      "xinyi_first_batch": 50,
+      "expansion_tasks": 250
+    }
+  }
+}

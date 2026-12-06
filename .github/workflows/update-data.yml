@@ -4,9 +4,9 @@ on:
     - cron: '0 */6 * * *'
   workflow_dispatch:
   push:
-    paths: ['.github/workflows/update-data.yml','public/data/**','data/catalogs/**','data/overrides/**','scripts/**','tests/test_*.py']
+    paths: ['.github/workflows/update-data.yml','public/data/**','data/catalogs/**','data/task-progress.json','data/task-review.json','data/phase1-plan.json','data/overrides/**','scripts/**','tests/test_*.py']
   pull_request:
-    paths: ['.github/workflows/update-data.yml','public/data/**','data/catalogs/**','data/overrides/**','scripts/**','tests/test_*.py']
+    paths: ['.github/workflows/update-data.yml','public/data/**','data/catalogs/**','data/task-progress.json','data/task-review.json','data/phase1-plan.json','data/overrides/**','scripts/**','tests/test_*.py']
 permissions:
   contents: write
   pages: write

@@ -3,7 +3,8 @@
 import {ExternalLink} from 'lucide-react'
 import {MetricCard} from '@/components/shared/MetricCard'
 import {PageHeader} from '@/components/shared/PageHeader'
-import {sampleCollectionUrl, type SampleItem, type SampleVideoStream} from '@/lib/samples'
+import Link from '@/components/shared/StaticLink'
+import {countedSamples, sampleCollectionUrl, type SampleItem, type SampleVideoStream} from '@/lib/samples'
 import {DataState, useWorkbench} from '@/lib/workbench'
 
 const number = new Intl.NumberFormat('zh-CN')
@@ -79,13 +80,17 @@ export default function SamplesPage() {
   if (!data || error || loading) return <div className="p-6"><DataState/></div>
 
   const collection = data.metadata.sample_collection
-  const items = collection?.items ?? []
+  const items = countedSamples(collection)
   return <div className="page-content">
     <PageHeader title="Sample 样本统计" description="Hugging Face TacVerse Samples 集合的样本数据">
       <a href={sampleCollectionUrl} target="_blank" rel="noopener noreferrer" className="btn-secondary inline-flex items-center gap-2">
         查看原集合 <ExternalLink size={14} aria-hidden="true"/>
       </a>
     </PageHeader>
+    <nav aria-label="其他统计口径" className="flex flex-wrap gap-3">
+      <Link href="/datasets/" className="btn-secondary">查看 Raw 原始采集</Link>
+      <Link href="/datasets/?basis=publication" className="btn-secondary">查看 TacVerse 正式发布</Link>
+    </nav>
     {collection?.listing_error && <p className="surface p-4 text-sm text-amber-800">
       {collection.listed_at ? '本次集合检查失败，显示上次成功读取的清单。' : '集合暂时无法读取。'}（{collection.listing_error}）
     </p>}

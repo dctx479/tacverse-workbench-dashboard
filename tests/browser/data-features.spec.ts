@@ -56,7 +56,9 @@ test('task names, ontology and collection mode/source breakdowns identify tasks'
   await page.getByLabel('采集模式',{exact:true}).selectOption('xtac-umi-g1')
   await expect(page.locator('tbody')).not.toContainText('taccap-g1')
   await page.getByLabel('拆分平台分别统计').check()
-  await expect(page.locator('tbody')).toContainText('HuggingFace')
+  const splitRows=taskDataRows(task,snapshot.datasets,{mode:'xtac-umi-g1',split:true})
+  await expect(page.locator('tbody tr')).toHaveCount(splitRows.length)
+  for(const row of splitRows)await expect(page.locator('tbody')).toContainText(row.platform==='huggingface'?'HuggingFace':'ModelScope')
 })
 test('Excel export opens as a real workbook with typed hours and demand/mode fields',async({page})=>{
   await page.goto(`${prefix}/tasks/`)
@@ -80,6 +82,10 @@ test('Excel export opens as a real workbook with typed hours and demand/mode fie
   expect(file).toBeTruthy();expect(file).not.toMatch(/[\\/]/)
   const exportedHours=sheet.getRow(2).getCell(headers.indexOf('数据时长(小时)')).value as number
   const selectedTask=snapshot.tasks.find(t=>t.english_names?.includes('arrange-desk-items'))!
+  for(const field of ['核心难点','信息闭环','市场等级','任务等级','规划组合等级（推算）','判定信号','成功判据','失败恢复','系统回写'])expect(headers).toContain(field)
+  expect(sheet.getRow(2).getCell(headers.indexOf('核心难点')).value).toBe(selectedTask.tags.core_difficulties?.join('\n')||null)
+  expect(sheet.getRow(2).getCell(headers.indexOf('市场等级')).value).toBe(selectedTask.market_grade||null)
+  expect(sheet.getRow(2).getCell(headers.indexOf('任务等级')).value).toBe(selectedTask.task_tier||null)
   expect(exportedHours).toBeCloseTo(taskDataHours(taskDataRows(selectedTask,snapshot.datasets))!,6)
   await fs.mkdir('.cache/excel-qa',{recursive:true})
   await fs.copyFile((await downloaded.path())!,'.cache/excel-qa/tasks.xlsx')

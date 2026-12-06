@@ -1,6 +1,7 @@
 import type { Task, Dataset, Mapping, Taxonomy } from './types'
 import {hideSourceFilePaths} from './source-files.mjs'
 import type {SampleCollection} from './samples'
+import type {Phase1PlanningSummary,PHASE1_PLAN} from './phase1-planning.mjs'
 export interface MatrixData { rows: string[]; columns: string[]; values: (number | string | null)[][] }
 export interface WorkbenchSnapshot {
   schema_version: 2
@@ -18,6 +19,11 @@ export interface WorkbenchSnapshot {
     unmatched_references?:{file:string;sheet:string;row:number;name:string;details:Record<string,string>}[]
     catalog_sources?: {file:string;platform:string;refreshed_at:string;source_records:number;included_repositories:number}[]
     sample_collection?: SampleCollection
+    task_progress?:{file:string;sha256:string;sheet:string;task_count:number;new_task_count:number}
+    task_review?:{sources:{file:string;sheet:string;sha256:string}[];reviewed_rows:number;task_count:number}
+    phase1_planning?:Phase1PlanningSummary
+    phase1_plan?:typeof PHASE1_PLAN
+    tacverse_collections?: Record<'publication'|'raw', {repo_ids:string[]; listed_at:string; attempted_at:string; listing_error?:string}>
     warnings: string[]
     unmatched_inventory: {dataset_id: string; task_name: string; row: number}[]
     platform_refresh?:{attempted_at:string;platforms:Record<string,{status:string;attempted_at?:string;refreshed_at?:string;error?:string;succeeded?:number;failed?:number;failures?:{repo_id:string;error:string;retained_previous:boolean}[]}>}
@@ -31,6 +37,9 @@ export function validateSnapshot(value: unknown): WorkbenchSnapshot {
   for (const t of d.tasks) {
     if (!t || !t.id || tids.has(t.id) || typeof t.name !== 'string' || !Array.isArray(t.sources) || !Array.isArray(t.aliases) || !t.duration || !t.quantity || !t.source_location || !Array.isArray(t.provenance) || !t.tags || !Array.isArray(t.tags.capability) || !Array.isArray(t.tags.object) || !Array.isArray(t.tags.custom) || !Array.isArray(t.related_datasets)) invalid()
     if (typeof t.code !== 'string' || typeof t.scene_primary !== 'string' || typeof t.scene_secondary !== 'string' || typeof t.tags.scene_domain !== 'string' || !['planned','in_progress','completed','failed','merged'].includes(t.status) || t.provenance.some(p=>!p||!p.details||typeof p.original_name!=='string')) invalid()
+    for(const field of ['scene_domains','core_difficulties','information_closure'] as const)if(t.tags[field]!==undefined&&(!Array.isArray(t.tags[field])||t.tags[field]?.some(value=>typeof value!=='string')))invalid()
+    if(t.market_grade!=null&&!['S','A','B','C'].includes(t.market_grade))invalid()
+    if(t.task_tier!=null&&!['重点任务','主要任务','一般任务'].includes(t.task_tier))invalid()
     tids.add(t.id)
   }
   for (const ds of d.datasets) {

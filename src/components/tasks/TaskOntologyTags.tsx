@@ -1,11 +1,12 @@
 'use client'
 import {useState} from 'react'
 import type {Task} from '@/lib/types'
+import {taskTagValues} from '@/lib/phase1-planning.mjs'
 
 export function TaskOntologyTags({task,limit=2}:{task:Task;limit?:number}) {
   const [expanded,setExpanded]=useState(false)
   const groups=[
-    {label:'场景域',values:task.tags.scene_domain?[task.tags.scene_domain]:[]},
+    {label:'场景域',values:taskTagValues(task,'scene')},
     {label:'任务族',values:task.tags.capability},
     {label:'操作物体',values:task.tags.object},
   ]

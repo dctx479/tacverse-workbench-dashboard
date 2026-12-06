@@ -7,7 +7,8 @@ import {SourceBadge} from '@/components/shared/SourceBadge'
 import {useEffect,useState} from 'react'
 import {useWorkbench} from '@/lib/workbench'
 import {TaskForm} from '@/components/editor/TaskForm'
-import {taskDataRows,resolveDemandSources} from '@/lib/data-domain.mjs'
+import {taskDataRows,resolveDemandSources,type TaskStatisticsOptions} from '@/lib/data-domain.mjs'
+import Link from '@/components/shared/StaticLink'
 import type {Dataset} from '@/lib/types'
 import {DatasetDetail} from '@/components/datasets/DatasetDetail'
 import {RelatedDatasetList} from '@/components/datasets/RelatedDatasetList'
@@ -17,7 +18,7 @@ import {TaskDetailInfo} from './TaskDetailInfo'
 
 interface TaskDetailProps {
   task: Task | null
-  basis?:import('@/lib/data-domain.mjs').StatisticsBasis
+  statistics?:TaskStatisticsOptions
   isOpen: boolean
   onClose: () => void
 }
@@ -25,7 +26,7 @@ interface TaskDetailProps {
 /**
  * 任务详情模态框组件
  */
-export function TaskDetail({ task: sourceTask, isOpen, onClose, basis='collection' }: TaskDetailProps) {
+export function TaskDetail({ task: sourceTask, isOpen, onClose, statistics }: TaskDetailProps) {
   const {data,editable}=useWorkbench()
   const [editing,setEditing]=useState(false)
   const [selectedDataset,setSelectedDataset]=useState<Dataset|null>(null)
@@ -38,9 +39,11 @@ export function TaskDetail({ task: sourceTask, isOpen, onClose, basis='collectio
   },[isOpen,onClose,selectedDataset])
   if (!isOpen || !sourceTask) return null
   const task=data?.tasks.find(t=>t.id===sourceTask.id)||sourceTask
-  if(selectedDataset)return <DatasetDetail dataset={selectedDataset} onClose={()=>setSelectedDataset(null)}/>
+  const basis=statistics?.basis??'collection'
+  if(selectedDataset)return <DatasetDetail dataset={selectedDataset} basis={basis} onClose={()=>setSelectedDataset(null)}/>
   const related=(data?.datasets||[]).filter(dataset=>task.related_datasets?.includes(dataset.id))
   const pendingNames=(task.english_names||[]).filter(name=>!related.some(dataset=>dataset.english_name===name))
+  const usedIds=taskDataRows(task,data?.datasets||[],statistics).flatMap(row=>row.dataset_ids)
 
   const getStatusColor = () => {
     switch (task.status) {
@@ -109,8 +112,10 @@ export function TaskDetail({ task: sourceTask, isOpen, onClose, basis='collectio
                   <h3 className="text-lg font-semibold text-gray-900 dark:text-gray-100 mb-3">
                     关联数据集
                   </h3>
-                  <p className="text-sm text-gray-600 mb-3">按英文数据名与采集模式归为一个数据项。HF / ModelScope 提供平台记录，历史汇总表提供统计凭据；这些记录与任务需求来源分别管理。“计入统计”表示当前采用的记录，有关联不代表采集目标已达标。</p>
-                  <RelatedDatasetList datasets={related} usedIds={taskDataRows(task,data?.datasets||[],{basis}).flatMap(row=>row.dataset_ids)} onSelect={setSelectedDataset}/>
+                  <p className="text-sm text-gray-600 mb-3">{basis==='collection'?'Raw 原始采集':'TacVerse 正式发布'} · 当前采用 {usedIds.length} 条记录。
+                    <Link href={`/mappings/?basis=${basis}&query=${encodeURIComponent(task.name)}`} className="ml-2 text-blue-800 underline">查看关联矩阵</Link>
+                  </p>
+                  <RelatedDatasetList datasets={related} usedIds={usedIds} onSelect={setSelectedDataset}/>
                 </section>
               )}
 

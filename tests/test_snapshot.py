@@ -124,13 +124,14 @@ class SnapshotTests(unittest.TestCase):
         scenes = {x['name'] for x in dims['scenes']['domains']}
         caps = {x['name'] for x in dims['capabilities']['families']}
         objects = {x['name'] for x in dims['objects']['categories']}
-        self.assertEqual((len(scenes), len(caps), len(objects)), (13, 17, 16))
+        self.assertEqual((len(scenes), len(caps), len(objects)), (13, 18, 16))
         for task in self.tasks:
             self.assertIn(task['tags']['scene_domain'], scenes | {''})
             self.assertLessEqual(set(task['tags']['capability']), caps)
             self.assertLessEqual(set(task['tags']['object']), objects)
-        cells = {(t['tags']['scene_domain'], c, o)
-                 for t in self.tasks if t['tags']['scene_domain']
+        cells = {(scene, c, o)
+                 for t in self.tasks
+                 for scene in set(t['tags'].get('scene_domains',[]) + ([t['tags']['scene_domain']] if t['tags']['scene_domain'] else []))
                  for c in t['tags']['capability'] for o in t['tags']['object']}
         coverage = self.data['taxonomy']['coverage_matrix']
         self.assertEqual(coverage['total_cells'], 13 * 17 * 16)
@@ -190,8 +191,14 @@ class SnapshotTests(unittest.TestCase):
             if task['source']=='custom':continue
             origins=[p for p in task['provenance'] if p.get('role')=='authoritative']
             self.assertTrue(origins,task['name'])
-            original_company=next(company for company,file in policy['authoritative'].items() if file==task['source_location']['file'])
-            self.assertTrue(all(p['file']==policy['authoritative'][original_company] for p in origins))
+            if task['source_location']['file']==self.data['metadata'].get('task_progress',{}).get('file'):
+                original_company='xinyi'
+                self.assertTrue(task['source_key'].startswith('xinyi|MC'))
+                self.assertTrue(all(p['file']==self.data['metadata']['task_progress']['file'] for p in origins))
+                self.assertEqual(task['demand_sources'][0]['name'],'Memories')
+            else:
+                original_company=next(company for company,file in policy['authoritative'].items() if file==task['source_location']['file'])
+                self.assertTrue(all(p['file']==policy['authoritative'][original_company] for p in origins))
             for source in task.get('demand_sources',[]):self.assertNotIn(source['file'],policy['references'])
             if 'sources' not in self.approved.get('tasks',{}).get(task['id'],{}):self.assertEqual(task['sources'],[original_company])
 

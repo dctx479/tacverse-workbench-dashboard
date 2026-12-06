@@ -1,5 +1,7 @@
 import type {Dataset} from './types'
 export function isSampleDataset(dataset:Dataset):boolean
+export function isEgoDataset(dataset:Dataset|{repo_id:string;capture?:{robot_type?:string}}):boolean
+export function isOutsideTaskStatistics(dataset:Dataset):boolean
 export function isPublicationRoot(dataset:Dataset):boolean
 export function datasetFormat(dataset:Dataset):'lerobot'|'mcap'|null
 export function formatLabel(format:string):string

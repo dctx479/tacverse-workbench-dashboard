@@ -1,4 +1,4 @@
-import {datasetIdentity,knownEnglishNames,COLLECTION_MODES,inventoryDataGroups,selectStatisticsRecords} from './data-domain.mjs'
+import {datasetIdentity,datasetRecordType,knownEnglishNames,COLLECTION_MODES,inventoryDataGroups,selectStatisticsRecords} from './data-domain.mjs'
 import {platformMetrics,knownPlatformHours,dataFormats,formatLabel,partialPlatformMetrics,sumPlatformMetrics} from './platform-statistics.mjs'
 import {companyName} from './companies.mjs'
 
@@ -24,7 +24,7 @@ export function prepareInventoryWorkbook(snapshot,basis='current') {
     const collection=COLLECTION_MODES[group.collection_mode]||'采集模式未标注'
     const measured=selected.filter(record=>platformMetrics(record).hours!==null),knownRecords=selected.filter(record=>knownPlatformHours(record)!==null),known=knownRecords.length?knownRecords.reduce((sum,record)=>sum+knownPlatformHours(record),0):null
     rows.push({collection,scene:summary.scene_primary||'未标注',secondary:summary.scene_secondary||'未标注',name:metrics.hours===null?name+'（部分批次未统计）':name,english_name:group.english_name,hours:known,partial:metrics.hours===null})
-    const evidenceText=(statisticsBasis==='publication'?'发布仓库（参考）':'带日期采集批次')+(selected.length?'；平台元数据':'；平台测量缺失')+(issues.length?`；${issues.length} 处平台冲突，HF 优先`:'')
+    const evidenceText=(statisticsBasis==='publication'?'TacVerse 发布集合':'HF 采集仓库 / ModelScope Raw、XHE')+'；平台元数据'+(issues.length?`；${issues.length} 处平台冲突，HF 优先`:'')
     details.push({'采集方':companyName(summary.collector||'qianjue'),'采集类型':collection,'一级场景':summary.scene_primary||'未标注','二级场景':summary.scene_secondary||'未标注','任务名称':name,'英文数据名':group.english_name,
       '当前时长(小时)':metrics.hours,'轨迹数':metrics.episodes,'帧数':metrics.frames,'平均轨迹时长(秒)':metrics.hours!==null&&metrics.episodes>0?metrics.hours*3600/metrics.episodes:null,
       '数据格式':dataFormats(selected).map(formatLabel).join(' / '),'统计依据':evidenceText,
@@ -32,7 +32,8 @@ export function prepareInventoryWorkbook(snapshot,basis='current') {
       '分类参考位置':references.flatMap(record=>record.provenance.map(origin=>`${origin.file} / ${origin.sheet||''} / ${origin.row||''}`)).join('\n'),
       '目录更新时间':compact([...new Set(selected.map(record=>record.metadata?.catalog_refreshed_at||'未刷新').filter(Boolean))]),'已知部分时长(小时)':known,'已知轨迹数':partial.known_episodes,'已知帧数':partial.known_frames,'未统计轨迹记录数':partial.unknown_episodes,'未统计帧数记录数':partial.unknown_frames,'未统计批次数':selected.length-measured.length})
     const used=new Set(selected.map(record=>record.id))
-    const candidates=group.records.filter(record=>['huggingface','modelscope'].includes(record.platform)&&record.metadata?.catalog_listing_status!=='absent'&&(identify(record).record_kind==='batch')===(statisticsBasis==='collection'))
+    const kind=statisticsBasis==='collection'?'batch':'published'
+    const candidates=group.records.filter(record=>['huggingface','modelscope'].includes(record.platform)&&record.metadata?.catalog_listing_status!=='absent'&&identify(record).record_kind===kind)
     for(const record of group.records.filter(record=>['huggingface','modelscope'].includes(record.platform))){
       const id=identify(record),measure=platformMetrics(record)
       source_records.push({'采集方':companyName(record.collector||'qianjue'),'英文数据名':group.english_name,'采集类型':collection,'来源平台':record.platform==='huggingface'?'HuggingFace':'ModelScope',
@@ -41,7 +42,7 @@ export function prepareInventoryWorkbook(snapshot,basis='current') {
         '来源仓库':record.hub_repo_id||record.metadata?.hub_repo_id||record.repo_id,
         '数据格式':dataFormats([record]).map(formatLabel).join(' / ')||'未确认','MCAP消息数':record.mcap?.message_count??null,
         '已知录制时长(小时)':knownPlatformHours(record),'未读取MCAP文件数':record.mcap?.failed_files.length??null,
-        '仓库口径':id.record_kind==='batch'?'带日期采集批次':'发布汇总参考','日期后缀':id.batch,
+        '仓库口径':datasetRecordType(record),'日期后缀':id.batch,
         '元数据地址':record.metadata?.stats_source_url||'','元数据校验':record.metadata?.info_sha256||'',
         '刷新状态':record.metadata?.last_refresh_status||'旧缓存','平台冲突':issues.filter(issue=>issue.selected_id===record.id||issue.other_id===record.id).map(issue=>issue.message).join('\n'),
         '原始记录位置':record.provenance.map(origin=>[origin.file,origin.sheet||'',origin.row||''].join(' / ')).join('\n'),

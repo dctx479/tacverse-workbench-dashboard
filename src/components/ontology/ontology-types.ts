@@ -14,14 +14,4 @@ export type OntologyTaxonomy = Taxonomy & {
   }
 }
 
-export interface OntologySelection {
-  scene?: string
-  capability?: string
-  object?: string
-}
-
-export function matchesOntologySelection(task: Task, selection: OntologySelection): boolean {
-  return (!selection.scene || task.tags.scene_domain === selection.scene)
-    && (!selection.capability || task.tags.capability.includes(selection.capability))
-    && (!selection.object || task.tags.object.includes(selection.object))
-}
+export {matchesOntologySelection, type OntologySelection} from '@/lib/ontology.mjs'

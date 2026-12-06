@@ -3,28 +3,51 @@ import Link from '@/components/shared/StaticLink'
 import {useWorkbench,DataState,RefreshStatus} from '@/lib/workbench'
 import {getSourceName} from '@/lib/utils'
 import {MetricCard} from '@/components/shared/MetricCard'
-import {useState} from 'react'
-import {StatisticsBasisControl} from '@/components/shared/StatisticsBasisControl'
-import {inventoryStatistics,type StatisticsBasis} from '@/lib/data-domain.mjs'
+import {inventoryStatistics,taskDatasetSelections} from '@/lib/data-domain.mjs'
 import {PageHeader} from '@/components/shared/PageHeader'
 import {PlatformSourceStatus} from '@/components/shared/PlatformSourceStatus'
+import {countedSamples} from '@/lib/samples'
 export default function OverviewPage() {
   const {data,error,loading}=useWorkbench()
-  const [basis,setBasis]=useState<StatisticsBasis>('collection')
   if (!data || error || loading) return <div className="p-6"><DataState/></div>
-  const s=data.metadata.statistics,stats=inventoryStatistics(data.datasets,basis)
-  const metrics=[['规划任务',s.total_tasks,'千觉机器人、星依智能、博登智能各自来源表的任务'],['存量记录',stats.records,`${stats.items} 项数据 · 千觉机器人采集`],['存量时长',`${stats.hours.toFixed(2)} h`,`${basis==='collection'?'带日期采集批次':'发布仓库参考'}${stats.unknown?` · ${stats.unknown} 项未统计`:''}`],['已有关联',`${s.total_mappings} / ${s.total_tasks}`,`${s.coverage_rate}% 有数据关联，不代表采集达标`]]
+  const s=data.metadata.statistics
+  const raw=inventoryStatistics(data.datasets),publication=inventoryStatistics(data.datasets,'publication')
+  const selections=taskDatasetSelections(data.tasks,data.datasets)
+  const linkedTasks=[...selections.values()].filter(ids=>ids.size).length
+  const samples=data.metadata.sample_collection
+  const sampleItems=countedSamples(samples)
+  const measuredSamples=sampleItems.filter(item=>typeof item.seconds==='number')
+  const sampleMinutes=measuredSamples.reduce((total,item)=>total+(item.seconds??0)/60,0)
+  const hours=(stats:typeof raw)=>stats.records?`${stats.hours.toFixed(2)} h`:'未统计'
   const companies=(['qianjue','xinyi','boden'] as const).map(source=>{
     const tasks=data.tasks.filter(task=>task.sources.includes(source))
-    return {source,total:tasks.length,linked:tasks.filter(task=>task.related_datasets!.length).length}
+    return {source,total:tasks.length,linked:tasks.filter(task=>selections.get(task.id)?.size).length}
   })
   const maximum=Math.max(1,...companies.map(company=>company.total))
   return <div className="page-content">
     <PageHeader title="仪表盘总览" description="三方任务规划、数据关联与存量统计"><RefreshStatus/></PageHeader>
-    <StatisticsBasisControl value={basis} onChange={setBasis}/>
-    <div className="grid grid-cols-2 xl:grid-cols-4 gap-4">{metrics.map(([label,value,detail])=><MetricCard key={label} label={String(label)} value={value} detail={detail} testId={`metric-${label}`}/>)}</div>
+    <section aria-label="TacVerse 集合统计" className="grid gap-4 sm:grid-cols-3">
+      <Link href="/datasets/?basis=publication" className="min-w-0 hover:text-blue-800">
+        <MetricCard label="TacVerse · 正式发布" value={hours(publication)} testId="metric-发布时长"
+          detail={`${publication.records} 个发布目录或仓库${publication.unknown?` · ${publication.unknown} 项未统计`:''}`}/>
+      </Link>
+      <Link href="/samples/" className="min-w-0 hover:text-blue-800">
+        <MetricCard label="TacVerse Samples · 样本" value={measuredSamples.length?`${sampleMinutes.toFixed(2)} 分钟`:'未统计'} testId="metric-样本时长"
+          detail={samples?.listed_at?`${sampleItems.length} 个样本仓库${sampleItems.length>measuredSamples.length?` · ${sampleItems.length-measuredSamples.length} 个未统计`:''}`:'等待集合同步'}/>
+      </Link>
+      <Link href="/datasets/" className="min-w-0 hover:text-blue-800">
+        <MetricCard label="Raw · 原始采集" value={hours(raw)} testId="metric-存量时长"
+          detail={<><span data-testid="metric-存量记录">{raw.records}</span> 个去重批次{raw.unknown?` · ${raw.unknown} 项未统计`:''}</>}/>
+      </Link>
+    </section>
+    {Object.entries(data.metadata.tacverse_collections??{}).some(([,state])=>state.listing_error)&&
+      <p className="text-sm text-amber-800">部分集合清单检查失败，沿用上次成功读取的成员。</p>}
+    <div className="grid grid-cols-2 gap-4">
+      <MetricCard label="规划任务" value={s.total_tasks} detail="千觉机器人、星依智能、博登智能各自来源表的任务" testId="metric-规划任务"/>
+      <Link href="/mappings/" className="min-w-0 hover:text-blue-800"><MetricCard label="原始采集已关联" value={`${linkedTasks} / ${s.total_tasks}`} detail="查看关联矩阵" testId="metric-已有关联"/></Link>
+    </div>
     <div className="grid xl:grid-cols-5 gap-6">
-      <section className="surface p-5 md:p-6 xl:col-span-3" aria-label="三方任务对比"><h2 className="font-medium text-lg mb-3">三方规划与数据关联</h2><p className="text-sm text-gray-600 mb-4 leading-6">按当前采集方统计；默认每项任务一个采集方，多方采集需明确许可</p>
+      <section className="surface p-5 md:p-6 xl:col-span-3" aria-label="三方任务对比"><h2 className="font-medium text-lg mb-3">三方规划与原始采集关联</h2><p className="text-sm text-gray-600 mb-4 leading-6">按当前采集方统计 Raw 原始采集关联。</p>
         <div className="flex flex-wrap gap-4 text-xs text-gray-600 mb-6"><span className="flex items-center gap-2"><span aria-hidden="true" className="h-2 w-2 rounded-sm bg-blue-700"/>已有关联</span><span className="flex items-center gap-2"><span aria-hidden="true" className="h-2 w-2 rounded-sm bg-gray-300"/>暂无关联</span><span className="text-gray-500">三方使用相同数量尺度</span></div>
         <div className="space-y-6">{companies.map(({source,total,linked})=><div key={source} data-testid={`source-comparison-${source}`}>
           <div className="mb-2 flex flex-wrap justify-between gap-2 text-sm"><Link href={`/tasks/?sources=${source}`} className="font-medium hover:text-blue-700">{getSourceName(source)}</Link><span className="text-gray-600 tabular-nums"><span className="font-medium text-gray-900">{total}</span> 项规划 · <span className="font-medium text-blue-800">{linked}</span> 项有数据关联</span></div>

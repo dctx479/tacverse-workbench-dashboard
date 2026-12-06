@@ -46,6 +46,7 @@ node --input-type=module -e "import {createHash} from 'node:crypto'; let text=''
 | `TacVerse存量数据汇总表-2026-07-01-2026-11-24-20261123.xlsx` | 千觉机器人任务分类、名称、标签及格式参考；忽略全部数据量 |
 | `千觉-UMI视触觉平行夹爪数据采集任务规划.xlsx` | 星依智能任务原表；名称有删除线的任务不计入 |
 | `博登5个一级场景50任务清单.xlsx` | 博登智能任务原表；同名任务按场景区分 |
+| `千觉-星依UMI数采记录整理.xlsx` | 每日任务编号对应的完成记录；新增 MC001–MC009 需求方为 Memories、采集方为星依智能，数据量留空 |
 | 246任务汇总表／274任务本体表 | 补充标签、别名和操作细节，不决定任务归属或新增来源任务 |
 | HuggingFace／ModelScope | 唯一的数据量依据：LeRobot 的 `meta/info.json` 或 MCAP 的索引元数据 |
 
@@ -53,10 +54,10 @@ node --input-type=module -e "import {createHash} from 'node:crypto'; let text=''
 
 ModelScope 同时读取 [`XenseRobotics/TacVerse-Raw`](https://modelscope.cn/datasets/XenseRobotics/TacVerse-Raw) 和 [`XenseRobotics/TacVerse-XHE`](https://modelscope.cn/datasets/XenseRobotics/TacVerse-XHE)，二者均为原始采集来源。XHE 的 MCAP 元数据按其实际仓库读取；目录身份包含来源仓库，不会覆盖 Raw 的同名记录。详情和导出保留来源仓库。
 
-- **采集批次存量（默认）**：只统计带有效日期后缀的采集仓库；统一发布目录不计入存量。
-- **发布汇总参考**：[TacVerse/TacVerse](https://huggingface.co/datasets/TacVerse/TacVerse) 下 `taccap-g1/`、`xtac-umi-g1/` 中的数据目录，以及其他无日期后缀的发布主库／分库。统一发布目录即使名称带日期也属于发布，独立展示，不计入采集存量。
+- **Raw 原始采集（默认）**：统计 Hugging Face [Raw 集合](https://huggingface.co/collections/TacVerse/raw) 与集合外带有效日期后缀的采集仓库，并合并 ModelScope Raw／XHE 的日期采集批次。
+- **TacVerse 正式发布**：[TacVerse 发布集合](https://huggingface.co/collections/TacVerse/tacverse) 当前包含统一发布仓库，统计其 `taccap-g1/` 和 `xtac-umi-g1/` 下的数据目录。任务名及 a/b 可合并展示，独立发布目录分别计量。
 - **Samples** 在 `/samples/` 单独统计样本集合。仓库 `meta/info.json` 提供轨迹数、帧数、FPS 和各路视频配置。样本列表显示头部、腕部和触觉相机分辨率，有明确采集日期时一并显示。集合中的仓库从采集存量、发布参考和任务关联中排除，同名的统一发布目录按原规则统计。[TacVerse Samples 集合](https://huggingface.co/collections/TacVerse/tacverse-samples-6a97cf6d157fe67e799a1bc7)
-- 同名数据优先采用统一发布目录的有效测量；旧独立发布库只作追溯或补充缺失的对应测量，不能与统一发布目录重复相加。统一发布中的 a/b 分库分别保留，不同时累加旧主库汇总。
+- Hugging Face 的发布和样本按集合归属。其余仓库按 Raw 集合成员关系和日期后缀识别采集批次，集合外无有效日期的旧仓库用于追溯。集合读取失败时保留上一次已确认清单，首次读取失败时保留现有快照。
 - 采集存量与发布参考分别统计。同采集方、模式、原始英文名和日期的副本只计一次，包括 Raw／XHE 镜像；有效测量优先，然后依次优先 HF、Raw、XHE。a/b 等独立批次及不同日期分别保留。
 - LeRobot 时长＝帧数／FPS／3600。MCAP / XHE 优先使用 `xhe.episode.duration_ns`，缺失时使用 MCAP Statistics 的消息起止时间跨度；一个 MCAP 文件为一个 episode，消息数单独展示，不作为帧数。格式区别显示在数据卡片、详情、任务统计及导出中，不改变跨平台副本去重规则。
 - 缺失测量保持未知，不回退 Excel；真实零值保留。已知部分合计明确标注，不能当作完整量。
@@ -65,6 +66,22 @@ ModelScope 同时读取 [`XenseRobotics/TacVerse-Raw`](https://modelscope.cn/dat
 - `taccap-g1` 为不带头显，`xtac-umi-g1` 为带头显。共享数据跨任务汇总时去重。
 
 正式快照为 `public/data/workbench.json`，平台目录为 `data/catalogs/viewer.json`。源文件位置对外只保留文件名与表内定位。
+
+任务管理、数据集、关联矩阵和缺口分析使用同一统计口径。可用完整仓库名查询带日期的批次，任务和数据集详情之间的链接会带上当前口径。缺口页列出当前口径暂无关联的任务。
+
+每日任务完成依据保存在 `data/task-progress.json`，按来源和规范化编号匹配（如 VT40 / VT040）。重建与平台刷新会重新应用，后续已确认的面板状态优先。导入命令为 `python scripts/import_daily_progress.py "每日记录.xlsx"`，不读取记录中的数据量，也不自动关联其他采集方的数据。任务详情保留日期、原行号和待核说明；VT032 按用户确认的编号匹配刷化学器皿。
+
+星依的 12 月 4 日校对覆盖 55 条登记，校对记录保存在 `data/task-review.json`，在每日映射之后应用。任务详情可查已核实采集日、逐条证据与待复核记录。重新导入可运行 `python scripts/import_task_review.py "星依采集任务校对-20261204.xlsx" "星依采集校对结论-20261204.xlsx"`。
+
+本体对齐 `数采场景_任务集/数采场景_任务集.md` 和 `outputs/Phase1_10k小时数据集规划.md`：13 场景 × 17 核心任务族 × 16 物体，共 3536 格。场景支持多选；核心难点与信息闭环独立保存，不再混入自定义标签。任务等级（重点／主要／一般）、人工市场等级（S/A/B/C）、三轴取最低值的规划组合等级分别展示。没有明确评估的任务不自动授予市场等级或名额；10k 小时及 16／48／64 名额只是规划，不回填数据量。
+
+本体页按“投影 → 能力切片 → 有桥缺口清单”组织。矩阵数字是当前任务数，同一任务在同格只计一次；○ 表示可经第三维已有边桥接的空格。三维未占位且至少有两条已有投影边时才进入候选，按三维最低市场等级和相邻任务数排序。点击单元格打开任务清单；候选不自动生成任务。规划中的“展示型灵巧操作”为 C 级补充能力，核心 17 任务族矩阵不扩轴。
+
+本体三轴以标签附件「标签选项」的原名为准。词表包含 13 个场景域、18 个任务族、16 类操作物体，核心矩阵使用其中 17 个任务族。桌面矩阵按页面宽度展开，窄屏可选择一行查看。缺口候选可展开每条投影边并查看相关任务。重建优先读取任务集目录中的博登清单和本体标签附件，原存量表的矩阵继续作为 Excel 导出模板。
+
+任务详情、面板编辑和 Excel 支持五类本体标签、市场／任务等级与闭环协议（信号、判据、恢复、状态变化、分流、回写）。闭环标签、协议填写和验收通过是不同概念，未提供的信息保持待补。规划页展示 UMI 任务扩充。EGO 数据暂不纳入 Raw、正式发布或 Samples 统计。
+
+规划词典保存于 `data/phase1-plan.json`，记录源文件 SHA-256。原文件有更新时执行 `python scripts/sync_phase1_plan.py --task-root "任务资料目录"`，再运行 `npm run data:build`；平台定时更新无需访问 WSL，使用已确认的便携词典重算。原资料里的 246 项、151 格、295 个候选为历史快照，页面按当前任务清单计算；词典外场景保持未分类，不强塞到家庭／科研场景。
 
 ## 更新与导出
 

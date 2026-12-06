@@ -1,0 +1,951 @@
+{
+  "version": 1,
+  "file": "千觉-星依UMI数采记录整理.xlsx",
+  "sha256": "d033e3adc178bef6beeee9b2c3189fa76086683e52184294c39a9925ad4fef76",
+  "sheet": "每日任务映射",
+  "quantity_policy": "blank",
+  "tasks": [
+    {
+      "source_key": "xinyi|MC001",
+      "code": "MC001",
+      "name": "将积木投入积木盒",
+      "plan_row": 115,
+      "status": "completed",
+      "records": [
+        {
+          "row": 37,
+          "date": "2026-11-28",
+          "mapping_name": "将积木投入积木盒",
+          "basis": "11-28 任务汇总截图",
+          "note": "11-28 起改用 MC 编号；当日约 100h"
+        },
+        {
+          "row": 44,
+          "date": "2026-12-01",
+          "mapping_name": "场景清单更新：MC006 抽屉放物 / MC007 叠抹布 / MC008 点心装袋 / MC009 书立放书",
+          "basis": "12-01 用户290331 发 MC001–009 清单",
+          "note": "MC006–009 逐日对应待核"
+        },
+        {
+          "row": 46,
+          "date": "2026-12-03",
+          "mapping_name": "继续采周五（11-28）那些任务",
+          "basis": "群消息 + sample 文件",
+          "note": "纸本文具 sample 疑对应 MC009 书立放书，其余待核"
+        }
+      ],
+      "new_task": {
+        "source": "xinyi",
+        "demand_name": "Memories",
+        "scene_primary": "家务日常",
+        "notes": "从桌面夹起对应积木盒一面颜色和形状的积木，依次投入盒中。（英文标识：blocks-into-box）",
+        "tags": {
+          "scene_domain": "家庭台面/洗护",
+          "capability": [
+            "分拣/上料/摆正"
+          ],
+          "object": [
+            "娱乐/非生产物体",
+            "容器/餐具"
+          ],
+          "custom": []
+        },
+        "tag_basis": "依据任务清单动作描述复核；不根据样例数据量推算"
+      }
+    },
+    {
+      "source_key": "xinyi|MC002",
+      "code": "MC002",
+      "name": "水杯清洁",
+      "plan_row": 116,
+      "status": "completed",
+      "records": [
+        {
+          "row": 38,
+          "date": "2026-11-28",
+          "mapping_name": "水杯清洁",
+          "basis": "11-28 任务汇总截图",
+          "note": ""
+        },
+        {
+          "row": 44,
+          "date": "2026-12-01",
+          "mapping_name": "场景清单更新：MC006 抽屉放物 / MC007 叠抹布 / MC008 点心装袋 / MC009 书立放书",
+          "basis": "12-01 用户290331 发 MC001–009 清单",
+          "note": "MC006–009 逐日对应待核"
+        },
+        {
+          "row": 46,
+          "date": "2026-12-03",
+          "mapping_name": "继续采周五（11-28）那些任务",
+          "basis": "群消息 + sample 文件",
+          "note": "纸本文具 sample 疑对应 MC009 书立放书，其余待核"
+        }
+      ],
+      "new_task": {
+        "source": "xinyi",
+        "demand_name": "Memories",
+        "scene_primary": "家务日常",
+        "notes": "夹起水杯，将杯中液体倒出再用抹布擦拭。（英文标识：clean-the-cup）",
+        "tags": {
+          "scene_domain": "家庭台面/洗护",
+          "capability": [
+            "液体/颗粒操作",
+            "表面处理/擦拭"
+          ],
+          "object": [
+            "容器/餐具",
+            "液体/颗粒",
+            "清洁/表面材料"
+          ],
+          "custom": []
+        },
+        "tag_basis": "依据任务清单动作描述复核；不根据样例数据量推算"
+      }
+    },
+    {
+      "source_key": "xinyi|MC003",
+      "code": "MC003",
+      "name": "咖啡收纳",
+      "plan_row": 117,
+      "status": "completed",
+      "records": [
+        {
+          "row": 39,
+          "date": "2026-11-28",
+          "mapping_name": "咖啡收纳",
+          "basis": "11-28 任务汇总截图",
+          "note": ""
+        },
+        {
+          "row": 44,
+          "date": "2026-12-01",
+          "mapping_name": "场景清单更新：MC006 抽屉放物 / MC007 叠抹布 / MC008 点心装袋 / MC009 书立放书",
+          "basis": "12-01 用户290331 发 MC001–009 清单",
+          "note": "MC006–009 逐日对应待核"
+        },
+        {
+          "row": 46,
+          "date": "2026-12-03",
+          "mapping_name": "继续采周五（11-28）那些任务",
+          "basis": "群消息 + sample 文件",
+          "note": "纸本文具 sample 疑对应 MC009 书立放书，其余待核"
+        }
+      ],
+      "new_task": {
+        "source": "xinyi",
+        "demand_name": "Memories",
+        "scene_primary": "家务日常",
+        "notes": "将咖啡条依次收入空容器中。（英文标识：coffee-stored-away）",
+        "tags": {
+          "scene_domain": "家庭台面/洗护",
+          "capability": [
+            "分拣/上料/摆正"
+          ],
+          "object": [
+            "食品/易碎品",
+            "容器/餐具"
+          ],
+          "custom": []
+        },
+        "tag_basis": "依据任务清单动作描述复核；不根据样例数据量推算"
+      }
+    },
+    {
+      "source_key": "xinyi|MC004",
+      "code": "MC004",
+      "name": "眼镜上架",
+      "plan_row": 118,
+      "status": "completed",
+      "records": [
+        {
+          "row": 40,
+          "date": "2026-11-28",
+          "mapping_name": "眼镜上架",
+          "basis": "11-28 任务汇总截图",
+          "note": "11-30 数据集目录 glasses-on-rack-261130 即本任务"
+        },
+        {
+          "row": 43,
+          "date": "2026-11-30",
+          "mapping_name": "眼镜上架",
+          "basis": "COS 同步截图：数据集目录名 glasses-on-rack",
+          "note": "去畸变后双手超出画面，要求头显严格对准操作区"
+        },
+        {
+          "row": 44,
+          "date": "2026-12-01",
+          "mapping_name": "场景清单更新：MC006 抽屉放物 / MC007 叠抹布 / MC008 点心装袋 / MC009 书立放书",
+          "basis": "12-01 用户290331 发 MC001–009 清单",
+          "note": "MC006–009 逐日对应待核"
+        },
+        {
+          "row": 46,
+          "date": "2026-12-03",
+          "mapping_name": "继续采周五（11-28）那些任务",
+          "basis": "群消息 + sample 文件",
+          "note": "纸本文具 sample 疑对应 MC009 书立放书，其余待核"
+        }
+      ],
+      "new_task": {
+        "source": "xinyi",
+        "demand_name": "Memories",
+        "scene_primary": "商超零售",
+        "notes": "将合拢的眼镜腿打开，再放到眼镜架上。（英文标识：glasses-on-rack）",
+        "tags": {
+          "scene_domain": "商超/零售近场补货",
+          "capability": [
+            "盒盖/抽屉/铰链开合",
+            "分拣/上料/摆正"
+          ],
+          "object": [
+            "电商/质检商品",
+            "透明/反光物"
+          ],
+          "custom": []
+        },
+        "tag_basis": "依据任务清单动作描述复核；不根据样例数据量推算"
+      }
+    },
+    {
+      "source_key": "xinyi|MC005",
+      "code": "MC005",
+      "name": "插数据线",
+      "plan_row": 119,
+      "status": "completed",
+      "records": [
+        {
+          "row": 41,
+          "date": "2026-11-28",
+          "mapping_name": "插数据线",
+          "basis": "11-28 任务汇总截图",
+          "note": ""
+        },
+        {
+          "row": 44,
+          "date": "2026-12-01",
+          "mapping_name": "场景清单更新：MC006 抽屉放物 / MC007 叠抹布 / MC008 点心装袋 / MC009 书立放书",
+          "basis": "12-01 用户290331 发 MC001–009 清单",
+          "note": "MC006–009 逐日对应待核"
+        },
+        {
+          "row": 46,
+          "date": "2026-12-03",
+          "mapping_name": "继续采周五（11-28）那些任务",
+          "basis": "群消息 + sample 文件",
+          "note": "纸本文具 sample 疑对应 MC009 书立放书，其余待核"
+        }
+      ],
+      "new_task": {
+        "source": "xinyi",
+        "demand_name": "Memories",
+        "scene_primary": "家务日常",
+        "notes": "将 USB 口数据线插入充电头 USB 口。（英文标识：plug-in-cable）",
+        "tags": {
+          "scene_domain": "家庭台面/洗护",
+          "capability": [
+            "精密插接"
+          ],
+          "object": [
+            "连接器/端子/线束"
+          ],
+          "custom": []
+        },
+        "tag_basis": "依据任务清单动作描述复核；不根据样例数据量推算"
+      }
+    },
+    {
+      "source_key": "xinyi|MC006",
+      "code": "MC006",
+      "name": "抽屉放物",
+      "plan_row": 120,
+      "status": "completed",
+      "records": [
+        {
+          "row": 44,
+          "date": "2026-12-01",
+          "mapping_name": "场景清单更新：MC006 抽屉放物 / MC007 叠抹布 / MC008 点心装袋 / MC009 书立放书",
+          "basis": "12-01 用户290331 发 MC001–009 清单",
+          "note": "MC006–009 逐日对应待核"
+        }
+      ],
+      "new_task": {
+        "source": "xinyi",
+        "demand_name": "Memories",
+        "scene_primary": "家务日常",
+        "notes": "拉开抽屉放入物品，再关上抽屉。（英文标识：stow-in-drawer）",
+        "tags": {
+          "scene_domain": "家庭台面/洗护",
+          "capability": [
+            "盒盖/抽屉/铰链开合",
+            "通用桌面整理"
+          ],
+          "object": [
+            "卡扣/外壳/结构件",
+            "电商/质检商品"
+          ],
+          "custom": []
+        },
+        "tag_basis": "依据任务清单动作描述复核；不根据样例数据量推算"
+      }
+    },
+    {
+      "source_key": "xinyi|MC007",
+      "code": "MC007",
+      "name": "叠抹布",
+      "plan_row": 121,
+      "status": "completed",
+      "records": [
+        {
+          "row": 44,
+          "date": "2026-12-01",
+          "mapping_name": "场景清单更新：MC006 抽屉放物 / MC007 叠抹布 / MC008 点心装袋 / MC009 书立放书",
+          "basis": "12-01 用户290331 发 MC001–009 清单",
+          "note": "MC006–009 逐日对应待核"
+        }
+      ],
+      "new_task": {
+        "source": "xinyi",
+        "demand_name": "Memories",
+        "scene_primary": "家务日常",
+        "notes": "依次叠好抹布放入收纳容器中。（英文标识：cold-cloths-away）",
+        "tags": {
+          "scene_domain": "家庭台面/洗护",
+          "capability": [
+            "布料折叠/整理"
+          ],
+          "object": [
+            "布料/柔性片材",
+            "清洁/表面材料",
+            "容器/餐具"
+          ],
+          "custom": []
+        },
+        "tag_basis": "依据任务清单动作描述复核；不根据样例数据量推算"
+      }
+    },
+    {
+      "source_key": "xinyi|MC008",
+      "code": "MC008",
+      "name": "点心装袋",
+      "plan_row": 122,
+      "status": "completed",
+      "records": [
+        {
+          "row": 44,
+          "date": "2026-12-01",
+          "mapping_name": "场景清单更新：MC006 抽屉放物 / MC007 叠抹布 / MC008 点心装袋 / MC009 书立放书",
+          "basis": "12-01 用户290331 发 MC001–009 清单",
+          "note": "MC006–009 逐日对应待核"
+        }
+      ],
+      "new_task": {
+        "source": "xinyi",
+        "demand_name": "Memories",
+        "scene_primary": "商超零售",
+        "notes": "依次将蛋糕装入纸袋中。（英文标识：bag-the-cakes）",
+        "tags": {
+          "scene_domain": "商超/零售近场补货",
+          "capability": [
+            "软包/袋装操作"
+          ],
+          "object": [
+            "食品/易碎品",
+            "软袋/软包"
+          ],
+          "custom": []
+        },
+        "tag_basis": "依据任务清单动作描述复核；不根据样例数据量推算"
+      }
+    },
+    {
+      "source_key": "xinyi|MC009",
+      "code": "MC009",
+      "name": "书立放书",
+      "plan_row": 123,
+      "status": "completed",
+      "records": [
+        {
+          "row": 44,
+          "date": "2026-12-01",
+          "mapping_name": "场景清单更新：MC006 抽屉放物 / MC007 叠抹布 / MC008 点心装袋 / MC009 书立放书",
+          "basis": "12-01 用户290331 发 MC001–009 清单",
+          "note": "MC006–009 逐日对应待核"
+        }
+      ],
+      "new_task": {
+        "source": "xinyi",
+        "demand_name": "Memories",
+        "scene_primary": "办公学习",
+        "notes": "将书本收纳到书立的一格中。（英文标识：rack-the-books）",
+        "tags": {
+          "scene_domain": "家庭台面/洗护",
+          "capability": [
+            "通用桌面整理"
+          ],
+          "object": [
+            "电商/质检商品"
+          ],
+          "custom": []
+        },
+        "tag_basis": "依据任务清单动作描述复核；不根据样例数据量推算"
+      }
+    },
+    {
+      "source_key": "xinyi|VT001",
+      "code": "VT001",
+      "name": "抓取不同装水量的杯子",
+      "plan_row": 2,
+      "status": "completed",
+      "records": [
+        {
+          "row": 6,
+          "date": "2026-10-29",
+          "mapping_name": "抓取不同装水量的杯子",
+          "basis": "样例文件名含 VT001",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "source_key": "xinyi|VT002",
+      "code": "VT002",
+      "name": "拧灯泡",
+      "plan_row": 3,
+      "status": "completed",
+      "records": [
+        {
+          "row": 34,
+          "date": "2026-11-27",
+          "mapping_name": "拧灯泡",
+          "basis": "压缩包名 + 任务规划表截图",
+          "note": "当日 3 个任务同批下发"
+        }
+      ]
+    },
+    {
+      "source_key": "xinyi|VT004",
+      "code": "VT004",
+      "name": "捡拾软包装袋",
+      "plan_row": 5,
+      "status": "completed",
+      "records": [
+        {
+          "row": 9,
+          "date": "2026-10-31",
+          "mapping_name": "捡拾软包装袋",
+          "basis": "样例文件名含 VT004",
+          "note": "文件名 2026031 残缺，日期存疑"
+        }
+      ]
+    },
+    {
+      "source_key": "xinyi|VT006",
+      "code": "VT006",
+      "name": "从袋中取出物品",
+      "plan_row": 7,
+      "status": "completed",
+      "records": [
+        {
+          "row": 30,
+          "date": "2026-11-21",
+          "mapping_name": "从袋中取出物品",
+          "basis": "任务规划表截图：VT006",
+          "note": "周末继续采集"
+        }
+      ]
+    },
+    {
+      "source_key": "xinyi|VT009",
+      "code": "VT009",
+      "name": "整理电线并放入理线夹",
+      "plan_row": 10,
+      "status": "completed",
+      "records": [
+        {
+          "row": 13,
+          "date": "2026-11-05",
+          "mapping_name": "整理电线并放入理线夹",
+          "basis": "用户校正 + 理线器/线材讨论",
+          "note": "插板长短、理线器颜色、线材种类材质做区分"
+        }
+      ]
+    },
+    {
+      "source_key": "xinyi|VT010",
+      "code": "VT010",
+      "name": "同一容器不同装载量倾倒",
+      "plan_row": 11,
+      "status": "completed",
+      "records": [
+        {
+          "row": 27,
+          "date": "2026-11-18",
+          "mapping_name": "同一容器不同装载量倾倒",
+          "basis": "任务规划表截图：VT010",
+          "note": "规划表标注「合并 VT021」"
+        }
+      ]
+    },
+    {
+      "source_key": "xinyi|VT014",
+      "code": "VT014",
+      "name": "旋转旋钮，插拔",
+      "plan_row": 15,
+      "status": "completed",
+      "records": [
+        {
+          "row": 2,
+          "date": "2026-10-23",
+          "mapping_name": "旋转旋钮，插拔",
+          "basis": "用户校正：10-23 任务为 VT014",
+          "note": "其余 3 个动作样例未标编号；首日采集，仅约定每小时切换物料"
+        }
+      ]
+    },
+    {
+      "source_key": "xinyi|VT015",
+      "code": "VT015",
+      "name": "插入并拔出抽屉分隔板",
+      "plan_row": 16,
+      "status": "completed",
+      "records": [
+        {
+          "row": 7,
+          "date": "2026-10-30",
+          "mapping_name": "插入并拔出抽屉分隔板",
+          "basis": "样例文件名含 VT015",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "source_key": "xinyi|VT017",
+      "code": "VT017",
+      "name": "操作儿童益智拼插与形状配对玩具",
+      "plan_row": 18,
+      "status": "completed",
+      "records": [
+        {
+          "row": 21,
+          "date": "2026-11-12",
+          "mapping_name": "操作儿童益智拼插与形状配对玩具",
+          "basis": "任务规划表截图：VT017",
+          "note": "摇瓶任务当日讨论后延后"
+        }
+      ]
+    },
+    {
+      "source_key": "xinyi|VT022",
+      "code": "VT022",
+      "name": "笔插入笔筒并取出",
+      "plan_row": 23,
+      "status": "completed",
+      "records": [
+        {
+          "row": 5,
+          "date": "2026-10-28",
+          "mapping_name": "笔插入笔筒并取出",
+          "basis": "用户校正",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "source_key": "xinyi|VT023",
+      "code": "VT023",
+      "name": "吸管通过带孔杯盖插入再取出",
+      "plan_row": 24,
+      "status": "completed",
+      "records": [
+        {
+          "row": 31,
+          "date": "2026-11-24",
+          "mapping_name": "吸管通过带孔杯盖插入再取出",
+          "basis": "任务规划表截图：VT023",
+          "note": ""
+        },
+        {
+          "row": 32,
+          "date": "2026-11-25",
+          "mapping_name": "吸管通过带孔杯盖插入再取出",
+          "basis": "群消息：当日与前一天为同一任务",
+          "note": "人员批次调整，同任务跨两日"
+        }
+      ]
+    },
+    {
+      "source_key": "xinyi|VT024",
+      "code": "VT024",
+      "name": "布置西餐用餐区",
+      "plan_row": 25,
+      "status": "completed",
+      "records": [
+        {
+          "row": 28,
+          "date": "2026-11-19",
+          "mapping_name": "布置西餐用餐区",
+          "basis": "任务规划表截图：VT024",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "source_key": "xinyi|VT025",
+      "code": "VT025",
+      "name": "插拔笔帽",
+      "plan_row": 26,
+      "status": "completed",
+      "records": [
+        {
+          "row": 4,
+          "date": "2026-10-27",
+          "mapping_name": "插拔笔帽",
+          "basis": "用户校正 + 数据集目录 vt025-261027",
+          "note": "白伟杰反馈该任务抽样中没有实际内容"
+        }
+      ]
+    },
+    {
+      "source_key": "xinyi|VT026",
+      "code": "VT026",
+      "name": "揭取便利贴并贴到指定位置后揭回",
+      "plan_row": 27,
+      "status": "completed",
+      "records": [
+        {
+          "row": 3,
+          "date": "2026-10-26",
+          "mapping_name": "揭取便利贴并贴到指定位置后揭回",
+          "basis": "用户校正 + 数据集目录 vt026-261026",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "source_key": "xinyi|VT028",
+      "code": "VT028",
+      "name": "铅笔画线，橡皮擦除铅笔线",
+      "plan_row": 29,
+      "status": "completed",
+      "records": [
+        {
+          "row": 22,
+          "date": "2026-11-13",
+          "mapping_name": "铅笔画线，橡皮擦除铅笔线",
+          "basis": "样例文件名 + 任务规划表截图",
+          "note": "任务改为先画线再擦除"
+        }
+      ]
+    },
+    {
+      "source_key": "xinyi|VT032",
+      "code": "VT032",
+      "name": "刷化学器皿",
+      "plan_row": 33,
+      "status": "completed",
+      "records": [
+        {
+          "row": 35,
+          "date": "2026-11-27",
+          "mapping_name": "亮灯通电试验",
+          "basis": "压缩包名 + 任务规划表截图",
+          "note": "采购烧杯/三角烧瓶增加多样性"
+        }
+      ]
+    },
+    {
+      "source_key": "xinyi|VT033",
+      "code": "VT033",
+      "name": "对准读卡器，模拟刷卡/感应动作（NFC，磁卡等）",
+      "plan_row": 34,
+      "status": "completed",
+      "records": [
+        {
+          "row": 36,
+          "date": "2026-11-27",
+          "mapping_name": "对准读卡器，模拟刷卡/感应动作（NFC、磁卡等）",
+          "basis": "压缩包名 + 任务规划表截图",
+          "note": "刷完卡需放回包内"
+        }
+      ]
+    },
+    {
+      "source_key": "xinyi|VT037",
+      "code": "VT037",
+      "name": "拧紧与松开螺丝、螺母",
+      "plan_row": 38,
+      "status": "completed",
+      "records": [
+        {
+          "row": 11,
+          "date": "2026-11-03",
+          "mapping_name": "拧紧与松开螺丝、螺母",
+          "basis": "样例文件名含 VT37",
+          "note": "群内写作 VT37，规划表中为 VT037"
+        }
+      ]
+    },
+    {
+      "source_key": "xinyi|VT039",
+      "code": "VT039",
+      "name": "将标签贴到曲面瓶身",
+      "plan_row": 40,
+      "status": "completed",
+      "records": [
+        {
+          "row": 16,
+          "date": "2026-11-08",
+          "mapping_name": "将标签贴到曲面瓶身",
+          "basis": "用户校正 + 瓶子/便利贴讨论",
+          "note": "瓶形/材质、便利贴规格做区分"
+        }
+      ]
+    },
+    {
+      "source_key": "xinyi|VT040",
+      "code": "VT040",
+      "name": "物品捡拾到托盘，双手托盘搬运",
+      "plan_row": 41,
+      "status": "completed",
+      "records": [
+        {
+          "row": 23,
+          "date": "2026-11-14",
+          "mapping_name": "物品捡拾到托盘，双手托盘搬运",
+          "basis": "任务规划表截图：VT040",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "source_key": "xinyi|VT044",
+      "code": "VT044",
+      "name": "对接两段积木轨道",
+      "plan_row": 45,
+      "status": "completed",
+      "records": [
+        {
+          "row": 12,
+          "date": "2026-11-04",
+          "mapping_name": "对接两段积木轨道",
+          "basis": "用户校正 + 群内轨道拼接讨论",
+          "note": "轨道颜色/弯曲度/数量做区分"
+        }
+      ]
+    },
+    {
+      "source_key": "xinyi|VT045",
+      "code": "VT045",
+      "name": "钥匙开锁",
+      "plan_row": 46,
+      "status": "completed",
+      "records": [
+        {
+          "row": 29,
+          "date": "2026-11-20",
+          "mapping_name": "钥匙开锁",
+          "basis": "任务规划表截图：VT045",
+          "note": "体现「先判断锁芯再调整钥匙」"
+        }
+      ]
+    },
+    {
+      "source_key": "xinyi|VT048",
+      "code": "VT048",
+      "name": "将物品装入袋子",
+      "plan_row": 49,
+      "status": "completed",
+      "records": [
+        {
+          "row": 10,
+          "date": "2026-11-02",
+          "mapping_name": "将物品装入袋子",
+          "basis": "用户校正：10-31 发送的样例对应 11-02 任务",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "source_key": "xinyi|VT059",
+      "code": "VT059",
+      "name": "抓取不同表面纹理的球，放入容器中",
+      "plan_row": 60,
+      "status": "completed",
+      "records": [
+        {
+          "row": 8,
+          "date": "2026-10-31",
+          "mapping_name": "抓取不同表面纹理的球，放入容器中",
+          "basis": "样例文件名含 VT059",
+          "note": "备选采纳：木球/玻璃球触觉更明显"
+        }
+      ]
+    },
+    {
+      "source_key": "xinyi|VT061",
+      "code": "VT061",
+      "name": "勺子舀取",
+      "plan_row": 62,
+      "status": "completed",
+      "records": [
+        {
+          "row": 26,
+          "date": "2026-11-17",
+          "mapping_name": "勺子舀取",
+          "basis": "任务规划表截图：VT061",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "source_key": "xinyi|VT063",
+      "code": "VT063",
+      "name": "挤牙膏",
+      "plan_row": 64,
+      "status": "completed",
+      "records": [
+        {
+          "row": 33,
+          "date": "2026-11-26",
+          "mapping_name": "挤牙膏",
+          "basis": "任务规划表截图：VT063",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "source_key": "xinyi|VT065",
+      "code": "VT065",
+      "name": "多物体遮挡下按触觉稳定性取物",
+      "plan_row": 66,
+      "status": "completed",
+      "records": [
+        {
+          "row": 15,
+          "date": "2026-11-07",
+          "mapping_name": "多物体遮挡下按触觉稳定性取物",
+          "basis": "用户校正 + 遮挡干扰物讨论",
+          "note": "篮子/小筐/纸箱 + 随机玩具/模型/方块/海绵"
+        }
+      ]
+    },
+    {
+      "source_key": "xinyi|VT070",
+      "code": "VT070",
+      "name": "冲泡流程",
+      "plan_row": 71,
+      "status": "completed",
+      "records": [
+        {
+          "row": 25,
+          "date": "2026-11-17",
+          "mapping_name": "冲泡流程",
+          "basis": "任务规划表截图 + 压缩包名",
+          "note": "与 VT061 同日，实际执行以 VT061 为准（存疑）"
+        }
+      ]
+    },
+    {
+      "source_key": "xinyi|VT071",
+      "code": "VT071",
+      "name": "将杯子或其他餐具叠放并控制对齐",
+      "plan_row": 72,
+      "status": "completed",
+      "records": [
+        {
+          "row": 24,
+          "date": "2026-11-16",
+          "mapping_name": "将杯子或其他餐具叠放并控制对齐",
+          "basis": "任务规划表截图 + 压缩包名",
+          "note": "叠放拆为「整齐叠放」与「杯子塔」两任务"
+        }
+      ]
+    },
+    {
+      "source_key": "xinyi|VT086",
+      "code": "VT086",
+      "name": "拉动拉链（包）",
+      "plan_row": 87,
+      "status": "completed",
+      "records": [
+        {
+          "row": 14,
+          "date": "2026-11-06",
+          "mapping_name": "拉动拉链（包）",
+          "basis": "用户校正 + 拉拉链样例描述",
+          "note": "书包/公文包/手提包及挂饰做区分；样例接近第一视角"
+        }
+      ]
+    },
+    {
+      "source_key": "xinyi|VT098",
+      "code": "VT098",
+      "name": "毛巾擦桌子",
+      "plan_row": 99,
+      "status": "completed",
+      "records": [
+        {
+          "row": 17,
+          "date": "2026-11-10",
+          "mapping_name": "毛巾擦桌子",
+          "basis": "用户校正：当日三个任务对应三个视频",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "source_key": "xinyi|VT099",
+      "code": "VT099",
+      "name": "毛巾擦小件",
+      "plan_row": 100,
+      "status": "completed",
+      "records": [
+        {
+          "row": 18,
+          "date": "2026-11-10",
+          "mapping_name": "毛巾擦小件",
+          "basis": "用户校正：三任务对应三视频",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "source_key": "xinyi|VT100",
+      "code": "VT100",
+      "name": "擦玻璃镜面",
+      "plan_row": 101,
+      "status": "completed",
+      "records": [
+        {
+          "row": 19,
+          "date": "2026-11-10",
+          "mapping_name": "擦玻璃镜面",
+          "basis": "用户校正：三任务对应三视频",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "source_key": "xinyi|VT104",
+      "code": "VT104",
+      "name": "抽取图书",
+      "plan_row": 105,
+      "status": "completed",
+      "records": [
+        {
+          "row": 20,
+          "date": "2026-11-11",
+          "mapping_name": "抽取图书",
+          "basis": "任务规划表截图：VT104 抽取图书",
+          "note": ""
+        }
+      ]
+    }
+  ],
+  "decisions": [
+    "MC001–MC009 全部新增并标记完成；需求方 Memories，采集方星依智能；待核日期保留原注释",
+    "VT032 按编号匹配刷化学器皿，保留每日映射名称差异",
+    "编号补齐三位数，VT40 与 VT040 等价"
+  ]
+}

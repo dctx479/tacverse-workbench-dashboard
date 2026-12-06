@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {datasetIdentity,knownEnglishNames,inventoryStatistics,taskDataRows} from '../src/lib/data-domain.mjs'
+import {datasetIdentity,enrichSnapshot,knownEnglishNames,inventoryStatistics,taskDataRows} from '../src/lib/data-domain.mjs'
 import {platformMetrics,knownPlatformHours,dataFormats,selectPlatformBatches} from '../src/lib/platform-statistics.mjs'
 const record=(id,name,platform='huggingface',frames=108000)=>({id,repo_id:'TacVerse/taccap-g1-'+name,platform,collector:'qianjue',total_frames:frames,episodes:10,config:{fps:30},metadata:{},duration:{total_hours:999}})
 
@@ -24,6 +24,40 @@ test('sample repositories are excluded from both totals and task statistics whil
   const task={id:'task',name:'task',code:'XR',related_datasets:[sample.id,datedSample.id]}
   assert.deepEqual(taskDataRows(task,datasets),[])
   assert.deepEqual(taskDataRows(task,datasets,{basis:'publication'}),[])
+})
+
+test('dated EGO records and explicitly identified EGO hardware stay outside stock and release statistics',()=>{
+  const raw=record('raw','task-261130')
+  const egoBatch={...record('ego-batch','ego-task-261130'),statistics_role:'collection'}
+  const egoRelease={...record('ego-release','task'),statistics_role:'publication',config:{fps:30,robot:'TacVerse-EGO'}}
+  const regularRelease=record('regular-release','task','huggingface',216000)
+  const datasets=[raw,egoBatch,egoRelease,regularRelease]
+  assert.deepEqual(selectPlatformBatches(datasets,datasetIdentity).selected.map(row=>row.id),['raw'])
+  assert.equal(inventoryStatistics(datasets).hours,1)
+  assert.equal(inventoryStatistics(datasets,'publication').hours,2)
+  const task={id:'task',name:'task',code:'XR',related_datasets:[egoBatch.id,egoRelease.id]}
+  assert.deepEqual(taskDataRows(task,datasets),[])
+  assert.deepEqual(taskDataRows(task,datasets,{basis:'publication'}),[])
+})
+test('dated repositories outside the Raw collection join stock unless assigned to publication or Samples',()=>{
+  const raw=record('raw','task-0729')
+  const mirror=record('mirror','task-0729','modelscope')
+  const extra=record('extra','task-0730','huggingface',324000)
+  const invalid=record('invalid','task-0230')
+  const legacy=record('legacy','task','huggingface',324000)
+  const sample=record('sample','task-0731','huggingface',432000)
+  const publication={...record('publication','task-0730','huggingface',216000),repo_id:'TacVerse/TacVerse/taccap-g1/taccap-g1-task-0730',hub_repo_id:'TacVerse/TacVerse'}
+  const datasets=[raw,mirror,extra,invalid,legacy,sample,publication]
+  const state=repo_ids=>({listed_at:'verified',repo_ids})
+  const snapshot={datasets,tasks:[],mappings:[],taxonomy:{matrices:{}},metadata:{
+    warnings:[],statistics:{},sample_collection:{listed_at:'verified',items:[{repo_id:sample.repo_id}]},
+    tacverse_collections:{publication:state(['TacVerse/TacVerse']),raw:state([raw.repo_id,sample.repo_id])},
+  }}
+  enrichSnapshot(snapshot)
+  assert.deepEqual(datasets.map(d=>d.record_kind),['batch','batch','batch','reference','reference','sample','published'])
+  assert.equal(inventoryStatistics(datasets).hours,4)
+  assert.equal(inventoryStatistics(datasets,'publication').hours,2)
+  assert.deepEqual(inventoryStatistics(datasets).rows.flatMap(row=>row.selected.map(d=>d.id)),['extra','raw'])
 })
 test('valid metadata wins over a missing mirror and conflicting mirrors count once with an issue',()=>{
   const records=[record('hf','task-261101'),record('ms','task-261101','modelscope',216000)]
@@ -99,6 +133,8 @@ test('published root letter subsets replace a legacy aggregate and use matching 
   let result=inventoryStatistics([main,fallback,a,b],'publication')
   assert.equal(result.hours,3);assert.equal(result.records,2)
   assert.deepEqual(new Set(result.rows[0].selected.map(d=>d.id)),new Set(['root-a','root-b']))
+  const canonical=child('root-main','task',324000)
+  assert.equal(inventoryStatistics([canonical,b],'publication').hours,5)
   delete b.total_frames;delete b.duration
   result=inventoryStatistics([main,fallback,a,b],'publication')
   assert.equal(result.hours,3)

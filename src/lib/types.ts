@@ -10,6 +10,15 @@ export type TaskStatus = 'planned' | 'in_progress' | 'completed' | 'failed' | 'm
 export type TaskSource = 'qianjue' | 'xinyi' | 'boden' | 'custom' | 'inventory'
 
 export interface Task {
+  ontology_version?:number
+  task_tier?:'重点任务'|'主要任务'|'一般任务'|null
+  market_grade?:PriorityLevel|null
+  planning_market_grade?:PriorityLevel|null
+  phase1_label_status?:'complete'|'partial'|'unmapped'|'unmatched'
+  phase1_source_row?:number
+  closed_loop?:{signal:string;criterion:string;recovery:string;state_change:string;diversion:string;writeback:string}
+  completion_evidence?:{file:string;sheet:string;code:string;records:{row:number;date:string;mapping_name:string;basis:string;note:string}[]}
+  completion_review?:{code:string;note:string;records:{row:number;registered_date:string;actual_dates:string[];verified_dates:string[];actual_codes:string[];finding:string;level:string;assessment:string;task_name:string}[]}
   source_key?:string
   allow_multiple_sources?:boolean
   source_candidates?:TaskSource[]
@@ -43,8 +52,11 @@ export interface Task {
   }
   tags: {
     scene_domain: string
+    scene_domains?:string[]
     capability: string[]
     object: string[]
+    core_difficulties?:string[]
+    information_closure?:string[]
     custom: string[]
   }
   source_location: {
@@ -67,7 +79,7 @@ export type DatasetStatus = 'valid' | 'error' | 'processing' | 'unknown'
 export interface Dataset {
   hub_repo_id?:string
   hub_path?:string
-  statistics_role?:'publication'|'collection'|'sample'
+  statistics_role?:'publication'|'collection'|'sample'|'reference'
   data_format?:'lerobot'|'mcap'
   mcap?:{
     known_seconds:number|null
@@ -82,7 +94,7 @@ export interface Dataset {
   collection_mode?:string
   english_name?:string
   source_english_name?:string
-  record_kind?:'summary'|'published'|'batch'|'sample'
+  record_kind?:'summary'|'published'|'batch'|'sample'|'reference'
   source_platforms?:string[]
   stats_basis?:string
   notes?: string
@@ -142,6 +154,7 @@ export interface SceneDomain {
   id: string
   name: string
   level: string
+  market_grade?:PriorityLevel
   task_count: number
   coverage: {
     capabilities: number
@@ -152,6 +165,7 @@ export interface SceneDomain {
 export interface CapabilityFamily {
   id: string
   name: string
+  market_grade?:PriorityLevel
   task_count: number
   scenes: string[]
 }
@@ -159,6 +173,7 @@ export interface CapabilityFamily {
 export interface ObjectCategory {
   id: string
   name: string
+  market_grade?:PriorityLevel
   examples: string[]
   task_count: number
 }
@@ -181,6 +196,8 @@ export interface Taxonomy {
       total: number
       categories: ObjectCategory[]
     }
+    core_difficulties?:{total:number;items:{id:string;name:string;task_count:number}[]}
+    information_closures?:{total:number;items:{id:string;name:string;task_count:number}[]}
   }
   coverage_matrix: {
     total_cells: number

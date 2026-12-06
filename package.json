@@ -10,7 +10,7 @@
   "scripts": {
     "dev": "node scripts/dev.mjs",
     "test:editor": "node --test tests/editor-core.test.mjs tests/editor-server.test.mjs tests/domain.test.mjs tests/source-files.test.mjs",
-    "test:unit": "node --experimental-strip-types --test --experimental-test-coverage --test-coverage-include=src/lib/filters.mjs --test-coverage-lines=80 --test-coverage-functions=80 --test-coverage-branches=70 tests/filters.test.mjs tests/statistics-index.test.mjs tests/task-summary.test.mjs tests/inventory-export.test.mjs tests/platform-statistics.test.mjs tests/auth-config.test.mjs tests/auth.test.mjs",
+    "test:unit": "node --experimental-strip-types --test --experimental-test-coverage --test-coverage-include=src/lib/filters.mjs --test-coverage-lines=80 --test-coverage-functions=80 --test-coverage-branches=70 tests/filters.test.mjs tests/statistics-index.test.mjs tests/task-summary.test.mjs tests/inventory-export.test.mjs tests/platform-statistics.test.mjs tests/auth-config.test.mjs tests/auth.test.mjs tests/task-progress.test.mjs tests/ontology.test.mjs tests/phase1-planning.test.mjs",
     "build": "next build --webpack",
     "postbuild": "node scripts/optimize-export.mjs",
     "start": "python scripts/serve_export.py",

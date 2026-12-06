@@ -3,6 +3,7 @@
 import { useMemo, useRef, useState } from 'react'
 import type { Task, Taxonomy } from '@/lib/types'
 import type { OntologySelection } from './ontology-types'
+import {taskTagValues} from '@/lib/phase1-planning.mjs'
 
 interface Point {
   key: string
@@ -30,14 +31,13 @@ export default function CubeVisualization({ taxonomy, tasks, onSelect }: {
     const objects = taxonomy.dimensions.objects.categories.map(item => item.name)
     const position = (index: number, length: number) => length > 1 ? (index / (length - 1) - 0.5) * 2 : 0
     const entries = new Map<string, Point>()
-    tasks.forEach(task => {
-      const scene = task.tags.scene_domain
+    tasks.forEach(task => taskTagValues(task,'scene').forEach(scene=>{
       const sceneIndex = scenes.indexOf(scene)
       if (sceneIndex < 0) return
-      task.tags.capability.forEach(capability => {
+      [...new Set(task.tags.capability)].forEach(capability => {
         const capabilityIndex = capabilities.indexOf(capability)
         if (capabilityIndex < 0) return
-        task.tags.object.forEach(object => {
+        [...new Set(task.tags.object)].forEach(object => {
           const objectIndex = objects.indexOf(object)
           if (objectIndex < 0) return
           const key = JSON.stringify([scene, capability, object])
@@ -50,7 +50,7 @@ export default function CubeVisualization({ taxonomy, tasks, onSelect }: {
           })
         })
       })
-    })
+    }))
     return [...entries.values()]
   }, [taxonomy, tasks])
 

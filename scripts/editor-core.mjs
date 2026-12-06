@@ -2,6 +2,7 @@ import { createHash } from 'node:crypto'
 import {enrichSnapshot} from '../src/lib/data-domain.mjs'
 import {sourceFileName} from '../src/lib/source-files.mjs'
 import {canAssignDataset} from '../src/lib/companies.mjs'
+import {ONTOLOGY_OPTIONS,PHASE1_PLAN,taskTagValues} from '../src/lib/phase1-planning.mjs'
 
 export const emptyEdits = () => ({ version: 1, tasks: {}, datasets: {}, mappings: {}, created_tasks: {} })
 export const digest = value => createHash('sha256').update(typeof value === 'string' ? value : JSON.stringify(value)).digest('hex')
@@ -22,22 +23,26 @@ function strings(value, label, options) {
 function fields(value, allowed, label) {
   if (!object(value) || Object.keys(value).some(k => !allowed.includes(k))) fail(`${label}包含不可编辑字段`)
 }
-function tags(value, snapshot, dataset = false) {
-  fields(value, dataset ? ['scene', 'capability', 'object', 'custom'] : ['scene_domain', 'capability', 'object', 'custom'], '标签')
+function tags(value, dataset = false) {
+  fields(value, dataset ? ['scene', 'capability', 'object', 'custom'] : ['scene_domain', 'scene_domains', 'capability', 'object', 'core_difficulties', 'information_closure', 'custom'], '标签')
   const result = {}
-  const scenes = snapshot.taxonomy.dimensions.scenes.domains.map(v => v.name)
+  const scenes = ONTOLOGY_OPTIONS.scenes.map(v => v.name)
   if ('scene_domain' in value) {
     result.scene_domain = text(value.scene_domain, '场景域')
     if (result.scene_domain && !scenes.includes(result.scene_domain)) fail('场景域不在原表词典中')
+    if(!('scene_domains' in value))result.scene_domains=result.scene_domain?[result.scene_domain]:[]
   }
+  if('scene_domains' in value){result.scene_domains=strings(value.scene_domains,'场景域',scenes);result.scene_domain=result.scene_domains[0]||''}
   if ('scene' in value) result.scene = strings(value.scene, '场景域', scenes)
-  if ('capability' in value) result.capability = strings(value.capability, '任务族', snapshot.taxonomy.dimensions.capabilities.families.map(v => v.name))
-  if ('object' in value) result.object = strings(value.object, '操作物体', snapshot.taxonomy.dimensions.objects.categories.map(v => v.name))
+  if ('capability' in value) result.capability = strings(value.capability, '任务族', ONTOLOGY_OPTIONS.capabilities.map(v => v.name))
+  if ('object' in value) result.object = strings(value.object, '操作物体', ONTOLOGY_OPTIONS.objects.map(v => v.name))
   if ('custom' in value) result.custom = strings(value.custom, '自定义标签')
+  if('core_difficulties' in value)result.core_difficulties=strings(value.core_difficulties,'核心难点',PHASE1_PLAN.difficulties)
+  if('information_closure' in value)result.information_closure=strings(value.information_closure,'信息闭环',PHASE1_PLAN.information_closures)
   return result
 }
 export function validateTaskPatch(value, snapshot, existing) {
-  fields(value, ['name', 'status', 'sources', 'scene_primary', 'scene_secondary', 'config', 'notes', 'priority', 'tags','english_names','demand_sources','allow_multiple_sources'], '任务')
+  fields(value, ['name', 'status', 'sources', 'scene_primary', 'scene_secondary', 'config', 'notes', 'priority', 'market_grade', 'task_tier', 'closed_loop', 'tags','english_names','demand_sources','allow_multiple_sources'], '任务')
   const result = {}
   if('allow_multiple_sources' in value){if(typeof value.allow_multiple_sources!=='boolean')fail('多来源许可必须为布尔值');result.allow_multiple_sources=value.allow_multiple_sources}
   const multiple='allow_multiple_sources' in value?value.allow_multiple_sources:existing?.allow_multiple_sources===true
@@ -56,8 +61,16 @@ export function validateTaskPatch(value, snapshot, existing) {
   if ('priority' in value) {
     if (value.priority !== null && !['S', 'A', 'B', 'C'].includes(value.priority)) fail('优先级无效')
     result.priority = value.priority
+    result.market_grade=value.priority
   }
-  if ('tags' in value) result.tags = tags(value.tags, snapshot)
+  if('market_grade' in value){if(value.market_grade!==null&&!['S','A','B','C'].includes(value.market_grade))fail('市场等级无效');result.market_grade=value.market_grade;result.priority=value.market_grade}
+  if('task_tier' in value){if(value.task_tier!==null&&!PHASE1_PLAN.task_tiers.includes(value.task_tier))fail('任务等级无效');result.task_tier=value.task_tier}
+  if('closed_loop' in value){
+    const keys=['signal','criterion','recovery','state_change','diversion','writeback']
+    fields(value.closed_loop,keys,'闭环协议')
+    result.closed_loop=Object.fromEntries(keys.map(key=>[key,text(value.closed_loop[key]||'','闭环协议')]))
+  }
+  if ('tags' in value) result.tags = tags(value.tags)
   if('english_names' in value){result.english_names=strings(value.english_names,'英文数据名');if(result.english_names.some(v=>! /^[a-z0-9][a-z0-9_-]*$/.test(v)))fail('英文数据名只接受小写字母、数字、连字符与下划线')}
   if('demand_sources' in value){
     if(!Array.isArray(value.demand_sources)||value.demand_sources.length>50)fail('需求来源格式错误')
@@ -71,7 +84,7 @@ function datasetPatch(value, snapshot) {
   fields(value, ['name', 'notes', 'tags'], '数据备注')
   const result = {}
   for (const field of ['name', 'notes']) if (field in value) result[field] = text(value[field], field, field !== 'name')
-  if ('tags' in value) result.tags = tags(value.tags, snapshot, true)
+  if ('tags' in value) result.tags = tags(value.tags, true)
   return result
 }
 export function combineEdits(approved = emptyEdits(), draft = emptyEdits()) {
@@ -175,7 +188,7 @@ export function applyEdits(base, edits = emptyEdits()) {
   for(const dataset of result.datasets){
     const linked=result.tasks.filter(task=>task.related_datasets.includes(dataset.id))
     if(linked.length){
-      const derived={scene:[...new Set(linked.map(task=>task.tags.scene_domain).filter(Boolean))],capability:[...new Set(linked.flatMap(task=>task.tags.capability))],object:[...new Set(linked.flatMap(task=>task.tags.object))]}
+      const derived={scene:[...new Set(linked.flatMap(task=>taskTagValues(task,'scene')))],capability:[...new Set(linked.flatMap(task=>task.tags.capability))],object:[...new Set(linked.flatMap(task=>task.tags.object))]}
       for(const [field,values] of Object.entries(derived))if(!dataset.manual_tag_fields?.includes(field))dataset.tags[field]=values
     }
   }
@@ -187,7 +200,7 @@ export function editSummary(base, edits) {
   for (const [section, beforeRows, afterRows] of [['tasks', base.tasks, after.tasks], ['datasets', base.datasets, after.datasets]]) {
     const before = new Map(beforeRows.map(row => [row.id, row]))
     for (const row of afterRows) {
-      const fields = section === 'tasks' ? ['name', 'status', 'sources', 'scene_primary', 'scene_secondary', 'config', 'notes', 'priority', 'tags','english_names','demand_sources','allow_multiple_sources'] : ['name', 'notes', 'tags']
+      const fields = section === 'tasks' ? ['name', 'status', 'sources', 'scene_primary', 'scene_secondary', 'config', 'notes', 'priority', 'market_grade','task_tier','closed_loop','tags','english_names','demand_sources','allow_multiple_sources'] : ['name', 'notes', 'tags']
       for (const field of fields) {
         const previous = before.get(row.id)?.[field] ?? null
         const next = row[field] ?? null

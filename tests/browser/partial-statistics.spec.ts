@@ -5,8 +5,8 @@ const prefix=process.env.TEST_BASE_PATH||'',readOnly=process.env.TEST_READ_ONLY=
 test('an unknown batch cannot hide known hours, episodes or frames in table, mobile cards or detail',async({page})=>{
   const data=structuredClone(snapshot)
   const task=data.tasks.find(task=>task.source==='qianjue')!
-  const template=data.datasets.find(dataset=>dataset.platform==='huggingface'&&!dataset.statistics_role)!
-  const make=(id:string,date:string,known:boolean)=>({...template,id,repo_id:`TacVerse/xtac-umi-g1-partial-fixture-${date}`,name:'partial-fixture',collector:'qianjue',data_format:'lerobot',episodes:known?4:null,total_frames:known?108000:null,duration:known?{total_hours:1,total_seconds:3600}:undefined,metadata:{...template.metadata,stats_fps:30,catalog_listing_status:'present'},related_tasks:[task.id]})
+  const template=data.datasets.find(dataset=>dataset.platform==='huggingface'&&!dataset.hub_repo_id)!
+  const make=(id:string,date:string,known:boolean)=>({...template,id,repo_id:`TacVerse/xtac-umi-g1-partial-fixture-${date}`,name:'partial-fixture',collector:'qianjue',statistics_role:'collection',data_format:'lerobot',episodes:known?4:null,total_frames:known?108000:null,duration:known?{total_hours:1,total_seconds:3600}:undefined,metadata:{...template.metadata,stats_fps:30,catalog_listing_status:'present'},related_tasks:[task.id]})
   Object.assign(task,{name:'部分统计验证',english_names:['partial-fixture'],english_names_mode:'manual',related_datasets:['partial-known','partial-unknown']})
   data.datasets.push(make('partial-known','261128',true) as typeof template,make('partial-unknown','261129',false) as typeof template)
   data.metadata.statistics.total_datasets=data.datasets.length

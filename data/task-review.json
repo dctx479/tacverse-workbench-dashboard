@@ -1,0 +1,1455 @@
+{
+  "version": 1,
+  "sources": [
+    {
+      "file": "星依采集任务校对-20261204.xlsx",
+      "sheet": "对照表（按映射依据）",
+      "sha256": "bc85a6d349f6d271c2514621341b195f858924a13425e4986d5ffedd244ced9d"
+    },
+    {
+      "file": "星依采集校对结论-20261204.xlsx",
+      "sheet": "逐条核验",
+      "sha256": "444796417122df2465a420bfd130fe6d3010cfb9f26bf630bdb99c7ee1efd6c2"
+    }
+  ],
+  "reviewed_rows": 55,
+  "tasks": [
+    {
+      "source_key": "xinyi|MC001",
+      "code": "MC001",
+      "status": null,
+      "records": [
+        {
+          "row": 37,
+          "registered_date": "2026-11-28",
+          "actual_dates": [
+            "2026-11-28"
+          ],
+          "verified_dates": [],
+          "actual_codes": [
+            "MC001"
+          ],
+          "finding": "对",
+          "level": "L3",
+          "assessment": "本地未覆盖，待桶内/当日数据包复核",
+          "task_name": "将积木投入积木盒"
+        },
+        {
+          "row": 44,
+          "registered_date": "2026-12-01",
+          "actual_dates": [],
+          "verified_dates": [],
+          "actual_codes": [
+            "MC004",
+            "MC008",
+            "MC009"
+          ],
+          "finding": "漏记",
+          "level": "L3",
+          "assessment": "本地未覆盖，待桶内/当日数据包复核",
+          "task_name": "场景清单更新：MC006 抽屉放物 / MC007 叠抹布 / MC008 点心装袋 / MC009 书立放书"
+        },
+        {
+          "row": 46,
+          "registered_date": "2026-12-03",
+          "actual_dates": [],
+          "verified_dates": [],
+          "actual_codes": [
+            "MC004",
+            "MC009"
+          ],
+          "finding": "不对",
+          "level": "L3",
+          "assessment": "本地未覆盖，待桶内/当日数据包复核",
+          "task_name": "继续采周五（11-28）那些任务"
+        },
+        {
+          "row": 53,
+          "registered_date": "",
+          "actual_dates": [
+            "2026-11-30"
+          ],
+          "verified_dates": [],
+          "actual_codes": [
+            "MC001"
+          ],
+          "finding": "漏记",
+          "level": "L3",
+          "assessment": "本地未覆盖，待桶内/当日数据包复核",
+          "task_name": ""
+        }
+      ],
+      "note": ""
+    },
+    {
+      "source_key": "xinyi|MC002",
+      "code": "MC002",
+      "status": null,
+      "records": [
+        {
+          "row": 38,
+          "registered_date": "2026-11-28",
+          "actual_dates": [
+            "2026-11-28"
+          ],
+          "verified_dates": [],
+          "actual_codes": [
+            "MC002"
+          ],
+          "finding": "对",
+          "level": "L3",
+          "assessment": "本地未覆盖，待桶内/当日数据包复核",
+          "task_name": "水杯清洁"
+        },
+        {
+          "row": 44,
+          "registered_date": "2026-12-01",
+          "actual_dates": [],
+          "verified_dates": [],
+          "actual_codes": [
+            "MC004",
+            "MC008",
+            "MC009"
+          ],
+          "finding": "漏记",
+          "level": "L3",
+          "assessment": "本地未覆盖，待桶内/当日数据包复核",
+          "task_name": "场景清单更新：MC006 抽屉放物 / MC007 叠抹布 / MC008 点心装袋 / MC009 书立放书"
+        },
+        {
+          "row": 46,
+          "registered_date": "2026-12-03",
+          "actual_dates": [],
+          "verified_dates": [],
+          "actual_codes": [
+            "MC004",
+            "MC009"
+          ],
+          "finding": "不对",
+          "level": "L3",
+          "assessment": "本地未覆盖，待桶内/当日数据包复核",
+          "task_name": "继续采周五（11-28）那些任务"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "source_key": "xinyi|MC003",
+      "code": "MC003",
+      "status": null,
+      "records": [
+        {
+          "row": 39,
+          "registered_date": "2026-11-28",
+          "actual_dates": [
+            "2026-11-28"
+          ],
+          "verified_dates": [],
+          "actual_codes": [
+            "MC003"
+          ],
+          "finding": "对",
+          "level": "L3",
+          "assessment": "本地未覆盖，待桶内/当日数据包复核",
+          "task_name": "咖啡收纳"
+        },
+        {
+          "row": 44,
+          "registered_date": "2026-12-01",
+          "actual_dates": [],
+          "verified_dates": [],
+          "actual_codes": [
+            "MC004",
+            "MC008",
+            "MC009"
+          ],
+          "finding": "漏记",
+          "level": "L3",
+          "assessment": "本地未覆盖，待桶内/当日数据包复核",
+          "task_name": "场景清单更新：MC006 抽屉放物 / MC007 叠抹布 / MC008 点心装袋 / MC009 书立放书"
+        },
+        {
+          "row": 46,
+          "registered_date": "2026-12-03",
+          "actual_dates": [],
+          "verified_dates": [],
+          "actual_codes": [
+            "MC004",
+            "MC009"
+          ],
+          "finding": "不对",
+          "level": "L3",
+          "assessment": "本地未覆盖，待桶内/当日数据包复核",
+          "task_name": "继续采周五（11-28）那些任务"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "source_key": "xinyi|MC004",
+      "code": "MC004",
+      "status": null,
+      "records": [
+        {
+          "row": 40,
+          "registered_date": "2026-11-28",
+          "actual_dates": [
+            "2026-11-28"
+          ],
+          "verified_dates": [],
+          "actual_codes": [
+            "MC004"
+          ],
+          "finding": "对",
+          "level": "L3",
+          "assessment": "本地未覆盖，待桶内/当日数据包复核",
+          "task_name": "眼镜上架"
+        },
+        {
+          "row": 43,
+          "registered_date": "2026-11-30",
+          "actual_dates": [
+            "2026-11-30"
+          ],
+          "verified_dates": [],
+          "actual_codes": [
+            "MC004"
+          ],
+          "finding": "漏记",
+          "level": "L3",
+          "assessment": "本地未覆盖，待桶内/当日数据包复核",
+          "task_name": "眼镜上架"
+        },
+        {
+          "row": 44,
+          "registered_date": "2026-12-01",
+          "actual_dates": [
+            "2026-12-01"
+          ],
+          "verified_dates": [],
+          "actual_codes": [
+            "MC004",
+            "MC008",
+            "MC009"
+          ],
+          "finding": "漏记",
+          "level": "L3",
+          "assessment": "本地未覆盖，待桶内/当日数据包复核",
+          "task_name": "场景清单更新：MC006 抽屉放物 / MC007 叠抹布 / MC008 点心装袋 / MC009 书立放书"
+        },
+        {
+          "row": 46,
+          "registered_date": "2026-12-03",
+          "actual_dates": [
+            "2026-12-03"
+          ],
+          "verified_dates": [],
+          "actual_codes": [
+            "MC004",
+            "MC009"
+          ],
+          "finding": "不对",
+          "level": "L3",
+          "assessment": "本地未覆盖，待桶内/当日数据包复核",
+          "task_name": "继续采周五（11-28）那些任务"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "source_key": "xinyi|MC005",
+      "code": "MC005",
+      "status": null,
+      "records": [
+        {
+          "row": 41,
+          "registered_date": "2026-11-28",
+          "actual_dates": [
+            "2026-11-28"
+          ],
+          "verified_dates": [],
+          "actual_codes": [
+            "MC005"
+          ],
+          "finding": "量偏少",
+          "level": "L3",
+          "assessment": "本地未覆盖，待桶内/当日数据包复核",
+          "task_name": "插数据线"
+        },
+        {
+          "row": 44,
+          "registered_date": "2026-12-01",
+          "actual_dates": [],
+          "verified_dates": [],
+          "actual_codes": [
+            "MC004",
+            "MC008",
+            "MC009"
+          ],
+          "finding": "漏记",
+          "level": "L3",
+          "assessment": "本地未覆盖，待桶内/当日数据包复核",
+          "task_name": "场景清单更新：MC006 抽屉放物 / MC007 叠抹布 / MC008 点心装袋 / MC009 书立放书"
+        },
+        {
+          "row": 46,
+          "registered_date": "2026-12-03",
+          "actual_dates": [],
+          "verified_dates": [],
+          "actual_codes": [
+            "MC004",
+            "MC009"
+          ],
+          "finding": "不对",
+          "level": "L3",
+          "assessment": "本地未覆盖，待桶内/当日数据包复核",
+          "task_name": "继续采周五（11-28）那些任务"
+        }
+      ],
+      "note": "保留已确认的任务状态，采集上传是否齐全待复核。"
+    },
+    {
+      "source_key": "xinyi|MC006",
+      "code": "MC006",
+      "status": null,
+      "records": [
+        {
+          "row": 44,
+          "registered_date": "2026-12-01",
+          "actual_dates": [],
+          "verified_dates": [],
+          "actual_codes": [
+            "MC004",
+            "MC008",
+            "MC009"
+          ],
+          "finding": "漏记",
+          "level": "L3",
+          "assessment": "本地未覆盖，待桶内/当日数据包复核",
+          "task_name": "场景清单更新：MC006 抽屉放物 / MC007 叠抹布 / MC008 点心装袋 / MC009 书立放书"
+        },
+        {
+          "row": 55,
+          "registered_date": "",
+          "actual_dates": [
+            "2026-11-30"
+          ],
+          "verified_dates": [],
+          "actual_codes": [
+            "MC006"
+          ],
+          "finding": "漏记",
+          "level": "L3",
+          "assessment": "本地未覆盖，待桶内/当日数据包复核",
+          "task_name": ""
+        }
+      ],
+      "note": ""
+    },
+    {
+      "source_key": "xinyi|MC007",
+      "code": "MC007",
+      "status": null,
+      "records": [
+        {
+          "row": 44,
+          "registered_date": "2026-12-01",
+          "actual_dates": [],
+          "verified_dates": [],
+          "actual_codes": [
+            "MC004",
+            "MC008",
+            "MC009"
+          ],
+          "finding": "漏记",
+          "level": "L3",
+          "assessment": "本地未覆盖，待桶内/当日数据包复核",
+          "task_name": "场景清单更新：MC006 抽屉放物 / MC007 叠抹布 / MC008 点心装袋 / MC009 书立放书"
+        },
+        {
+          "row": 54,
+          "registered_date": "",
+          "actual_dates": [
+            "2026-11-30"
+          ],
+          "verified_dates": [],
+          "actual_codes": [
+            "MC007"
+          ],
+          "finding": "漏记",
+          "level": "L3",
+          "assessment": "本地未覆盖，待桶内/当日数据包复核",
+          "task_name": ""
+        }
+      ],
+      "note": ""
+    },
+    {
+      "source_key": "xinyi|MC008",
+      "code": "MC008",
+      "status": null,
+      "records": [
+        {
+          "row": 44,
+          "registered_date": "2026-12-01",
+          "actual_dates": [
+            "2026-12-01"
+          ],
+          "verified_dates": [],
+          "actual_codes": [
+            "MC004",
+            "MC008",
+            "MC009"
+          ],
+          "finding": "漏记",
+          "level": "L3",
+          "assessment": "本地未覆盖，待桶内/当日数据包复核",
+          "task_name": "场景清单更新：MC006 抽屉放物 / MC007 叠抹布 / MC008 点心装袋 / MC009 书立放书"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "source_key": "xinyi|MC009",
+      "code": "MC009",
+      "status": null,
+      "records": [
+        {
+          "row": 44,
+          "registered_date": "2026-12-01",
+          "actual_dates": [
+            "2026-12-01"
+          ],
+          "verified_dates": [],
+          "actual_codes": [
+            "MC004",
+            "MC008",
+            "MC009"
+          ],
+          "finding": "漏记",
+          "level": "L3",
+          "assessment": "本地未覆盖，待桶内/当日数据包复核",
+          "task_name": "场景清单更新：MC006 抽屉放物 / MC007 叠抹布 / MC008 点心装袋 / MC009 书立放书"
+        },
+        {
+          "row": 45,
+          "registered_date": "2026-12-02",
+          "actual_dates": [
+            "2026-12-02"
+          ],
+          "verified_dates": [],
+          "actual_codes": [
+            "MC009"
+          ],
+          "finding": "要确认编号",
+          "level": "L3",
+          "assessment": "本地未覆盖，待桶内/当日数据包复核",
+          "task_name": ""
+        },
+        {
+          "row": 46,
+          "registered_date": "2026-12-03",
+          "actual_dates": [
+            "2026-12-03"
+          ],
+          "verified_dates": [],
+          "actual_codes": [
+            "MC004",
+            "MC009"
+          ],
+          "finding": "不对",
+          "level": "L3",
+          "assessment": "本地未覆盖，待桶内/当日数据包复核",
+          "task_name": ""
+        }
+      ],
+      "note": ""
+    },
+    {
+      "source_key": "xinyi|VT001",
+      "code": "VT001",
+      "status": "completed",
+      "records": [
+        {
+          "row": 6,
+          "registered_date": "2026-10-29",
+          "actual_dates": [
+            "2026-10-29"
+          ],
+          "verified_dates": [
+            "2026-10-29"
+          ],
+          "actual_codes": [
+            "VT001"
+          ],
+          "finding": "对",
+          "level": "L1",
+          "assessment": "本地证实一致",
+          "task_name": "抓取不同装水量的杯子"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "source_key": "xinyi|VT002",
+      "code": "VT002",
+      "status": "planned",
+      "records": [
+        {
+          "row": 34,
+          "registered_date": "2026-11-27",
+          "actual_dates": [
+            "2026-11-27"
+          ],
+          "verified_dates": [],
+          "actual_codes": [
+            "VT002"
+          ],
+          "finding": "对",
+          "level": "L3",
+          "assessment": "本地未覆盖，待桶内/当日数据包复核",
+          "task_name": "拧灯泡"
+        }
+      ],
+      "note": "校对表中的 VT002 是拧灯泡，现有清单的 VT002 是取放不同重量的零件盒。现有任务的完成状态待核。",
+      "conflicting_name": "拧灯泡"
+    },
+    {
+      "source_key": "xinyi|VT004",
+      "code": "VT004",
+      "status": "completed",
+      "records": [
+        {
+          "row": 9,
+          "registered_date": "2026-10-31",
+          "actual_dates": [
+            "2026-10-31"
+          ],
+          "verified_dates": [
+            "2026-10-31"
+          ],
+          "actual_codes": [
+            "VT004"
+          ],
+          "finding": "对",
+          "level": "L1",
+          "assessment": "本地证实一致",
+          "task_name": "捡拾软包装袋"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "source_key": "xinyi|VT006",
+      "code": "VT006",
+      "status": "completed",
+      "records": [
+        {
+          "row": 30,
+          "registered_date": "2026-11-21",
+          "actual_dates": [
+            "2026-11-23",
+            "2026-11-24"
+          ],
+          "verified_dates": [
+            "2026-11-23"
+          ],
+          "actual_codes": [
+            "VT006"
+          ],
+          "finding": "日期不对",
+          "level": "L1/L3",
+          "assessment": "部分证实：本地命中 1 个目录，其余 1 个待复核",
+          "task_name": "从袋中取出物品"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "source_key": "xinyi|VT007",
+      "code": "VT007",
+      "status": null,
+      "records": [
+        {
+          "row": 2,
+          "registered_date": "2026-10-23",
+          "actual_dates": [
+            "2026-10-23"
+          ],
+          "verified_dates": [],
+          "actual_codes": [
+            "VT007"
+          ],
+          "finding": "日期不对",
+          "level": "L4",
+          "assessment": "冲突待核：VT014 已排除在 10-23，VT007 归属缺 1023 包证据",
+          "task_name": ""
+        }
+      ],
+      "note": "原规划已有完成记录；10 月 23 日的归属仍待复核。"
+    },
+    {
+      "source_key": "xinyi|VT009",
+      "code": "VT009",
+      "status": "completed",
+      "records": [
+        {
+          "row": 13,
+          "registered_date": "2026-11-05",
+          "actual_dates": [
+            "2026-11-05"
+          ],
+          "verified_dates": [
+            "2026-11-05"
+          ],
+          "actual_codes": [
+            "VT009"
+          ],
+          "finding": "对",
+          "level": "L1",
+          "assessment": "本地证实一致",
+          "task_name": "整理电线并放入理线夹"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "source_key": "xinyi|VT010",
+      "code": "VT010",
+      "status": "completed",
+      "records": [
+        {
+          "row": 27,
+          "registered_date": "2026-11-18",
+          "actual_dates": [
+            "2026-11-18"
+          ],
+          "verified_dates": [
+            "2026-11-18"
+          ],
+          "actual_codes": [
+            "VT010"
+          ],
+          "finding": "对",
+          "level": "L1",
+          "assessment": "本地证实一致",
+          "task_name": "同一容器不同装载量倾倒"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "source_key": "xinyi|VT014",
+      "code": "VT014",
+      "status": "completed",
+      "records": [
+        {
+          "row": 2,
+          "registered_date": "2026-10-23",
+          "actual_dates": [],
+          "verified_dates": [],
+          "actual_codes": [
+            "VT007"
+          ],
+          "finding": "日期不对",
+          "level": "L4",
+          "assessment": "冲突待核：VT014 已排除在 10-23，VT007 归属缺 1023 包证据",
+          "task_name": "旋转旋钮，插拔"
+        },
+        {
+          "row": 47,
+          "registered_date": "",
+          "actual_dates": [
+            "2026-10-24"
+          ],
+          "verified_dates": [
+            "2026-10-24"
+          ],
+          "actual_codes": [
+            "VT014"
+          ],
+          "finding": "漏记",
+          "level": "L1",
+          "assessment": "本地证实校对表更正",
+          "task_name": ""
+        }
+      ],
+      "note": ""
+    },
+    {
+      "source_key": "xinyi|VT015",
+      "code": "VT015",
+      "status": "planned",
+      "records": [
+        {
+          "row": 7,
+          "registered_date": "2026-10-30",
+          "actual_dates": [],
+          "verified_dates": [],
+          "actual_codes": [
+            "VT059"
+          ],
+          "finding": "不对",
+          "level": "L1",
+          "assessment": "本地证实校对表更正",
+          "task_name": "插入并拔出抽屉分隔板"
+        }
+      ],
+      "note": "10 月 30 日实际采集 VT059，撤回 VT015 的完成登记。"
+    },
+    {
+      "source_key": "xinyi|VT017",
+      "code": "VT017",
+      "status": "completed",
+      "records": [
+        {
+          "row": 21,
+          "registered_date": "2026-11-12",
+          "actual_dates": [
+            "2026-11-12"
+          ],
+          "verified_dates": [
+            "2026-11-12"
+          ],
+          "actual_codes": [
+            "VT017"
+          ],
+          "finding": "对",
+          "level": "L1",
+          "assessment": "本地证实一致",
+          "task_name": "操作儿童益智拼插与形状配对玩具"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "source_key": "xinyi|VT022",
+      "code": "VT022",
+      "status": "completed",
+      "records": [
+        {
+          "row": 5,
+          "registered_date": "2026-10-28",
+          "actual_dates": [
+            "2026-10-28"
+          ],
+          "verified_dates": [
+            "2026-10-28"
+          ],
+          "actual_codes": [
+            "VT022"
+          ],
+          "finding": "对",
+          "level": "L1",
+          "assessment": "本地证实一致",
+          "task_name": "笔插入笔筒并取出"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "source_key": "xinyi|VT023",
+      "code": "VT023",
+      "status": "completed",
+      "records": [
+        {
+          "row": 31,
+          "registered_date": "2026-11-24",
+          "actual_dates": [
+            "2026-11-24"
+          ],
+          "verified_dates": [
+            "2026-11-24"
+          ],
+          "actual_codes": [
+            "VT023"
+          ],
+          "finding": "对",
+          "level": "L1",
+          "assessment": "本地证实一致",
+          "task_name": "吸管通过带孔杯盖插入再取出"
+        },
+        {
+          "row": 32,
+          "registered_date": "2026-11-25",
+          "actual_dates": [
+            "2026-11-25"
+          ],
+          "verified_dates": [
+            "2026-11-25"
+          ],
+          "actual_codes": [
+            "VT023"
+          ],
+          "finding": "对",
+          "level": "L1",
+          "assessment": "本地证实一致",
+          "task_name": "吸管通过带孔杯盖插入再取出"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "source_key": "xinyi|VT024",
+      "code": "VT024",
+      "status": "completed",
+      "records": [
+        {
+          "row": 28,
+          "registered_date": "2026-11-19",
+          "actual_dates": [
+            "2026-11-19"
+          ],
+          "verified_dates": [
+            "2026-11-19"
+          ],
+          "actual_codes": [
+            "VT024"
+          ],
+          "finding": "对",
+          "level": "L1",
+          "assessment": "本地证实一致",
+          "task_name": "布置西餐用餐区"
+        },
+        {
+          "row": 49,
+          "registered_date": "",
+          "actual_dates": [
+            "2026-11-21"
+          ],
+          "verified_dates": [],
+          "actual_codes": [
+            "VT024"
+          ],
+          "finding": "漏记",
+          "level": "L3",
+          "assessment": "本地未覆盖，待桶内/当日数据包复核",
+          "task_name": ""
+        }
+      ],
+      "note": ""
+    },
+    {
+      "source_key": "xinyi|VT025",
+      "code": "VT025",
+      "status": "completed",
+      "records": [
+        {
+          "row": 4,
+          "registered_date": "2026-10-27",
+          "actual_dates": [
+            "2026-10-27"
+          ],
+          "verified_dates": [
+            "2026-10-27"
+          ],
+          "actual_codes": [
+            "VT025"
+          ],
+          "finding": "对",
+          "level": "L1",
+          "assessment": "本地证实一致",
+          "task_name": "插拔笔帽"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "source_key": "xinyi|VT026",
+      "code": "VT026",
+      "status": "completed",
+      "records": [
+        {
+          "row": 3,
+          "registered_date": "2026-10-26",
+          "actual_dates": [
+            "2026-10-26"
+          ],
+          "verified_dates": [
+            "2026-10-26"
+          ],
+          "actual_codes": [
+            "VT026"
+          ],
+          "finding": "对",
+          "level": "L1",
+          "assessment": "本地证实一致",
+          "task_name": "揭取便利贴并贴到指定位置后揭回"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "source_key": "xinyi|VT027",
+      "code": "VT027",
+      "status": "completed",
+      "records": [
+        {
+          "row": 15,
+          "registered_date": "2026-11-07",
+          "actual_dates": [
+            "2026-11-07"
+          ],
+          "verified_dates": [
+            "2026-11-07"
+          ],
+          "actual_codes": [
+            "VT027"
+          ],
+          "finding": "编号不对",
+          "level": "L1",
+          "assessment": "本地证实校对表更正",
+          "task_name": ""
+        },
+        {
+          "row": 50,
+          "registered_date": "",
+          "actual_dates": [
+            "2026-11-21"
+          ],
+          "verified_dates": [],
+          "actual_codes": [
+            "VT027"
+          ],
+          "finding": "漏记",
+          "level": "L3",
+          "assessment": "本地未覆盖，待桶内/当日数据包复核",
+          "task_name": ""
+        }
+      ],
+      "note": ""
+    },
+    {
+      "source_key": "xinyi|VT028",
+      "code": "VT028",
+      "status": "completed",
+      "records": [
+        {
+          "row": 22,
+          "registered_date": "2026-11-13",
+          "actual_dates": [
+            "2026-11-13"
+          ],
+          "verified_dates": [
+            "2026-11-13"
+          ],
+          "actual_codes": [
+            "VT028"
+          ],
+          "finding": "对",
+          "level": "L1",
+          "assessment": "本地证实一致",
+          "task_name": "铅笔画线，橡皮擦除铅笔线"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "source_key": "xinyi|VT032",
+      "code": "VT032",
+      "status": "planned",
+      "records": [
+        {
+          "row": 35,
+          "registered_date": "2026-11-27",
+          "actual_dates": [],
+          "verified_dates": [],
+          "actual_codes": [],
+          "finding": "没采",
+          "level": "L3",
+          "assessment": "本地未覆盖，待桶内/当日数据包复核",
+          "task_name": "亮灯通电试验"
+        }
+      ],
+      "note": "撤回 11 月 27 日的完成登记。12 月 3 日清洗实验器皿是否属于 VT032，待确认。"
+    },
+    {
+      "source_key": "xinyi|VT033",
+      "code": "VT033",
+      "status": "planned",
+      "records": [
+        {
+          "row": 36,
+          "registered_date": "2026-11-27",
+          "actual_dates": [],
+          "verified_dates": [],
+          "actual_codes": [],
+          "finding": "没采",
+          "level": "L3",
+          "assessment": "本地未覆盖，待桶内/当日数据包复核",
+          "task_name": "对准读卡器，模拟刷卡/感应动作（NFC、磁卡等）"
+        }
+      ],
+      "note": "撤回 11 月 27 日的完成登记，采集状态待复核。"
+    },
+    {
+      "source_key": "xinyi|VT037",
+      "code": "VT037",
+      "status": "completed",
+      "records": [
+        {
+          "row": 11,
+          "registered_date": "2026-11-03",
+          "actual_dates": [
+            "2026-11-03"
+          ],
+          "verified_dates": [
+            "2026-11-03"
+          ],
+          "actual_codes": [
+            "VT037"
+          ],
+          "finding": "对",
+          "level": "L1",
+          "assessment": "本地证实一致",
+          "task_name": "拧紧与松开螺丝、螺母"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "source_key": "xinyi|VT039",
+      "code": "VT039",
+      "status": "completed",
+      "records": [
+        {
+          "row": 16,
+          "registered_date": "2026-11-08",
+          "actual_dates": [
+            "2026-11-09"
+          ],
+          "verified_dates": [
+            "2026-11-09"
+          ],
+          "actual_codes": [
+            "VT039"
+          ],
+          "finding": "日期不对",
+          "level": "L1",
+          "assessment": "本地证实校对表更正",
+          "task_name": "将标签贴到曲面瓶身"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "source_key": "xinyi|VT040",
+      "code": "VT040",
+      "status": null,
+      "records": [
+        {
+          "row": 23,
+          "registered_date": "2026-11-14",
+          "actual_dates": [
+            "2026-11-14"
+          ],
+          "verified_dates": [],
+          "actual_codes": [
+            "VT040"
+          ],
+          "finding": "对",
+          "level": "L3",
+          "assessment": "本地未覆盖，待桶内/当日数据包复核",
+          "task_name": "物品捡拾到托盘，双手托盘搬运"
+        },
+        {
+          "row": 51,
+          "registered_date": "",
+          "actual_dates": [
+            "2026-11-21"
+          ],
+          "verified_dates": [],
+          "actual_codes": [
+            "VT040"
+          ],
+          "finding": "漏记",
+          "level": "L3",
+          "assessment": "本地未覆盖，待桶内/当日数据包复核",
+          "task_name": ""
+        }
+      ],
+      "note": ""
+    },
+    {
+      "source_key": "xinyi|VT044",
+      "code": "VT044",
+      "status": "completed",
+      "records": [
+        {
+          "row": 12,
+          "registered_date": "2026-11-04",
+          "actual_dates": [
+            "2026-11-04"
+          ],
+          "verified_dates": [
+            "2026-11-04"
+          ],
+          "actual_codes": [
+            "VT044"
+          ],
+          "finding": "对",
+          "level": "L1",
+          "assessment": "本地证实一致",
+          "task_name": "对接两段积木轨道"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "source_key": "xinyi|VT045",
+      "code": "VT045",
+      "status": "completed",
+      "records": [
+        {
+          "row": 29,
+          "registered_date": "2026-11-20",
+          "actual_dates": [
+            "2026-11-20"
+          ],
+          "verified_dates": [
+            "2026-11-20"
+          ],
+          "actual_codes": [
+            "VT045"
+          ],
+          "finding": "对",
+          "level": "L1",
+          "assessment": "本地证实一致",
+          "task_name": "钥匙开锁"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "source_key": "xinyi|VT048",
+      "code": "VT048",
+      "status": "completed",
+      "records": [
+        {
+          "row": 10,
+          "registered_date": "2026-11-02",
+          "actual_dates": [
+            "2026-11-02"
+          ],
+          "verified_dates": [
+            "2026-11-02"
+          ],
+          "actual_codes": [
+            "VT048"
+          ],
+          "finding": "对",
+          "level": "L1",
+          "assessment": "本地证实一致",
+          "task_name": "将物品装入袋子"
+        },
+        {
+          "row": 52,
+          "registered_date": "",
+          "actual_dates": [
+            "2026-11-21"
+          ],
+          "verified_dates": [],
+          "actual_codes": [
+            "VT048"
+          ],
+          "finding": "漏记",
+          "level": "L3",
+          "assessment": "本地未覆盖，待桶内/当日数据包复核",
+          "task_name": ""
+        }
+      ],
+      "note": ""
+    },
+    {
+      "source_key": "xinyi|VT059",
+      "code": "VT059",
+      "status": "completed",
+      "records": [
+        {
+          "row": 7,
+          "registered_date": "2026-10-30",
+          "actual_dates": [
+            "2026-10-30"
+          ],
+          "verified_dates": [
+            "2026-10-30"
+          ],
+          "actual_codes": [
+            "VT059"
+          ],
+          "finding": "不对",
+          "level": "L1",
+          "assessment": "本地证实校对表更正",
+          "task_name": ""
+        },
+        {
+          "row": 8,
+          "registered_date": "2026-10-31",
+          "actual_dates": [],
+          "verified_dates": [],
+          "actual_codes": [],
+          "finding": "不对",
+          "level": "L3",
+          "assessment": "本地未覆盖，待桶内/当日数据包复核",
+          "task_name": "抓取不同表面纹理的球，放入容器中"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "source_key": "xinyi|VT061",
+      "code": "VT061",
+      "status": "completed",
+      "records": [
+        {
+          "row": 26,
+          "registered_date": "2026-11-17",
+          "actual_dates": [
+            "2026-11-17"
+          ],
+          "verified_dates": [
+            "2026-11-17"
+          ],
+          "actual_codes": [
+            "VT061"
+          ],
+          "finding": "对",
+          "level": "L1",
+          "assessment": "本地证实一致",
+          "task_name": "勺子舀取"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "source_key": "xinyi|VT063",
+      "code": "VT063",
+      "status": "completed",
+      "records": [
+        {
+          "row": 33,
+          "registered_date": "2026-11-26",
+          "actual_dates": [
+            "2026-11-26"
+          ],
+          "verified_dates": [
+            "2026-11-26"
+          ],
+          "actual_codes": [
+            "VT063"
+          ],
+          "finding": "对",
+          "level": "L1",
+          "assessment": "本地证实一致",
+          "task_name": "挤牙膏"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "source_key": "xinyi|VT065",
+      "code": "VT065",
+      "status": "merged",
+      "records": [
+        {
+          "row": 15,
+          "registered_date": "2026-11-07",
+          "actual_dates": [],
+          "verified_dates": [],
+          "actual_codes": [
+            "VT027"
+          ],
+          "finding": "编号不对",
+          "level": "L1",
+          "assessment": "本地证实校对表更正",
+          "task_name": "多物体遮挡下按触觉稳定性取物"
+        }
+      ],
+      "note": "已并入 VT027；11 月 7 日的采集记录归到 VT027。"
+    },
+    {
+      "source_key": "xinyi|VT070",
+      "code": "VT070",
+      "status": "planned",
+      "records": [
+        {
+          "row": 25,
+          "registered_date": "2026-11-17",
+          "actual_dates": [],
+          "verified_dates": [],
+          "actual_codes": [],
+          "finding": "没采",
+          "level": "L2",
+          "assessment": "旁证：11-17 本地包只有 vt061，包内无 vt070 目录",
+          "task_name": "冲泡流程"
+        }
+      ],
+      "note": "11 月 17 日的采集归到 VT061，撤回 VT070 的完成登记。"
+    },
+    {
+      "source_key": "xinyi|VT071",
+      "code": "VT071",
+      "status": "completed",
+      "records": [
+        {
+          "row": 24,
+          "registered_date": "2026-11-16",
+          "actual_dates": [
+            "2026-11-16"
+          ],
+          "verified_dates": [
+            "2026-11-16"
+          ],
+          "actual_codes": [
+            "VT071"
+          ],
+          "finding": "对",
+          "level": "L1",
+          "assessment": "本地证实一致",
+          "task_name": "将杯子或其他餐具叠放并控制对齐"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "source_key": "xinyi|VT086",
+      "code": "VT086",
+      "status": "completed",
+      "records": [
+        {
+          "row": 14,
+          "registered_date": "2026-11-06",
+          "actual_dates": [
+            "2026-11-06"
+          ],
+          "verified_dates": [
+            "2026-11-06"
+          ],
+          "actual_codes": [
+            "VT086"
+          ],
+          "finding": "对",
+          "level": "L1",
+          "assessment": "本地证实一致",
+          "task_name": "拉动拉链（包）"
+        },
+        {
+          "row": 48,
+          "registered_date": "",
+          "actual_dates": [
+            "2026-11-05"
+          ],
+          "verified_dates": [],
+          "actual_codes": [
+            "VT086"
+          ],
+          "finding": "多出来的",
+          "level": "L3",
+          "assessment": "本地未覆盖，待桶内/当日数据包复核",
+          "task_name": ""
+        }
+      ],
+      "note": ""
+    },
+    {
+      "source_key": "xinyi|VT098",
+      "code": "VT098",
+      "status": "completed",
+      "records": [
+        {
+          "row": 17,
+          "registered_date": "2026-11-10",
+          "actual_dates": [
+            "2026-11-10"
+          ],
+          "verified_dates": [
+            "2026-11-10"
+          ],
+          "actual_codes": [
+            "VT098"
+          ],
+          "finding": "对",
+          "level": "L1",
+          "assessment": "本地证实一致",
+          "task_name": "毛巾擦桌子"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "source_key": "xinyi|VT099",
+      "code": "VT099",
+      "status": "completed",
+      "records": [
+        {
+          "row": 18,
+          "registered_date": "2026-11-10",
+          "actual_dates": [
+            "2026-11-10"
+          ],
+          "verified_dates": [
+            "2026-11-10"
+          ],
+          "actual_codes": [
+            "VT099"
+          ],
+          "finding": "对",
+          "level": "L1",
+          "assessment": "本地证实一致",
+          "task_name": "毛巾擦小件"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "source_key": "xinyi|VT100",
+      "code": "VT100",
+      "status": "completed",
+      "records": [
+        {
+          "row": 19,
+          "registered_date": "2026-11-10",
+          "actual_dates": [
+            "2026-11-10"
+          ],
+          "verified_dates": [
+            "2026-11-10"
+          ],
+          "actual_codes": [
+            "VT100"
+          ],
+          "finding": "对",
+          "level": "L1",
+          "assessment": "本地证实一致",
+          "task_name": "擦玻璃镜面"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "source_key": "xinyi|VT104",
+      "code": "VT104",
+      "status": "completed",
+      "records": [
+        {
+          "row": 20,
+          "registered_date": "2026-11-11",
+          "actual_dates": [
+            "2026-11-11"
+          ],
+          "verified_dates": [
+            "2026-11-11"
+          ],
+          "actual_codes": [
+            "VT104"
+          ],
+          "finding": "对",
+          "level": "L1",
+          "assessment": "本地证实一致",
+          "task_name": "抽取图书"
+        }
+      ],
+      "note": ""
+    }
+  ]
+}

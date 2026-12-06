@@ -2,6 +2,7 @@ import {COLLECTION_MODES, resolveDemandSources} from './data-domain.mjs'
 
 export const taskFilterDefaults = {sources:[], statuses:[], scenes:[], tags:[], query:'', coverage:'all', mode:'all', platform:'all', split:false, view:'table',basis:'collection'}
 export const datasetFilterDefaults = {platform:'inventory', mode:'all', query:'', page:0,basis:'collection'}
+export const statisticsBasisDefaults = {basis:'collection'}
 const choices = {
   sources:['qianjue','xinyi','boden','custom','inventory'],
   statuses:['planned','in_progress','completed','merged','failed'],
@@ -32,22 +33,24 @@ export function writeFilters(params, filters, defaults) {
   return next
 }
 export function taskSearchText(task) {
-  return [task.name,task.code,...task.aliases,...(task.english_names||[]),
+  return [task.name,task.code,task.completion_evidence?.code||'',...task.aliases,...(task.english_names||[]),
     ...resolveDemandSources(task).flatMap(s=>[s.name,s.file,s.description]),
     ...(task.scenes_primary||[]),task.scene_primary,task.scene_secondary,task.tags.scene_domain,
-    ...task.tags.capability,...task.tags.object,...task.tags.custom,
+    ...(task.tags.scene_domains||[]),...task.tags.capability,...task.tags.object,...(task.tags.core_difficulties||[]),...(task.tags.information_closure||[]),task.market_grade||'',task.task_tier||'',...task.tags.custom,
     ...task.provenance.map(p=>p.original_code)].join(' ').normalize('NFKC').toLowerCase()
 }
-export function filterTasks(tasks, filters, searchIndex) {
+export function filterTasks(tasks, filters, searchIndex, selections) {
   const {sources,statuses,scenes,tags,query,coverage,mode}=filters
   const search=query.normalize('NFKC').toLowerCase().trim()
   return tasks.filter(task=>{
     if(sources.length && !task.sources.some(s=>sources.includes(s)))return false
     if(statuses.length && !statuses.includes(task.status))return false
     if(scenes.length && !(task.scenes_primary?.length?task.scenes_primary:[task.scene_primary]).some(s=>scenes.includes(s)))return false
-    if(tags.length && !tags.some(tag=>[task.tags.scene_domain,...task.tags.capability,...task.tags.object,...task.tags.custom].includes(tag)))return false
-    if(coverage==='linked' && !task.related_datasets?.length)return false
-    if(coverage==='gap' && task.related_datasets?.length)return false
+    if(tags.length && !tags.some(tag=>[task.tags.scene_domain,...(task.tags.scene_domains||[]),...task.tags.capability,...task.tags.object,...(task.tags.core_difficulties||[]),...(task.tags.information_closure||[]),...task.tags.custom].includes(tag)))return false
+    if(coverage!=='all'){
+      const linked=selections?!!selections.get(task.id)?.size:!!task.related_datasets?.length
+      if((coverage==='linked')!==linked)return false
+    }
     if(mode!=='all' && !task.collection_modes?.includes(mode))return false
     return !search || (searchIndex?.get(task.id) ?? taskSearchText(task)).includes(search)
   })

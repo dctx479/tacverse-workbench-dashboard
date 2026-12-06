@@ -43,6 +43,29 @@ class RefreshTests(unittest.TestCase):
         return {'datasets':[{'repo_id':'TacVerse/taccap-g1-task','platform':'huggingface','duration':{'total_hours':10},'metadata':{'catalog_refreshed_at':'old'},'id':'hf-1'}],
                 'metadata':{'sources':[{'platform':'huggingface','refreshed_at':'old'}]}}
 
+    def test_statistics_collections_use_complete_authenticated_membership_and_retain_last_listing(self):
+        catalog=self.fixture()
+        def fetch(url,token):
+            self.assertEqual(token,'fixture-token')
+            slug=url.split('/api/collections/')[1]
+            repo='TacVerse/TacVerse' if slug==module.STATISTICS_COLLECTIONS['publication'] else 'TacVerse/taccap-g1-task-0729'
+            return {'slug':slug,'private':repo!='TacVerse/TacVerse','items':[
+                {'type':'dataset','id':repo,'private':repo!='TacVerse/TacVerse'},
+                {'type':'model','id':'TacVerse/unrelated'},
+                {'type':'dataset','id':repo.lower()},
+            ]}
+        def fail(*args):
+            raise TimeoutError()
+        with patch.object(module,'resolve_token',return_value='fixture-token'):
+            with self.assertRaises(RuntimeError):module.refresh_statistics_collections(catalog,fail)
+            module.refresh_statistics_collections(catalog,fetch)
+            self.assertEqual(catalog['metadata']['tacverse_collections']['raw']['repo_ids'],['TacVerse/taccap-g1-task-0729'])
+            self.assertEqual(catalog['metadata']['tacverse_collections']['publication']['repo_ids'],['TacVerse/TacVerse'])
+            verified=catalog['metadata']['tacverse_collections']['raw']['listed_at']
+            module.refresh_statistics_collections(catalog,fail)
+        self.assertEqual(catalog['metadata']['tacverse_collections']['raw']['listed_at'],verified)
+        self.assertEqual(catalog['metadata']['tacverse_collections']['raw']['listing_error'],'TimeoutError')
+
     def test_samples_use_full_membership_and_preserve_measurements_on_failure(self):
         catalog=self.fixture()
         sample='TacVerse/demo'
@@ -221,7 +244,7 @@ class RefreshTests(unittest.TestCase):
                     variant=json.loads(json.dumps(current['datasets'][-1]));variant.update({'id':'hf-letter','repo_id':'TacVerse/taccap-g1-refresh-example-c','name':'refresh-example-c'})
                     current['datasets'].append(variant)
                 return {'status':'success','succeeded':1,'failed':0}
-            with patch('sys.argv',['refresh','--catalog',str(cache),'--snapshot',str(snapshot),'--editor',str(editor)]),patch.object(module,'refresh_catalog',side_effect=refresh),patch.object(module,'refresh_samples',return_value={'items':[]}),contextlib.redirect_stdout(io.StringIO()):module.main()
+            with patch('sys.argv',['refresh','--catalog',str(cache),'--snapshot',str(snapshot),'--editor',str(editor)]),patch.object(module,'refresh_catalog',side_effect=refresh),patch.object(module,'refresh_statistics_collections'),patch.object(module,'refresh_samples',return_value={'items':[]}),contextlib.redirect_stdout(io.StringIO()):module.main()
             updated=json.loads(snapshot.read_text(encoding='utf8'));task=next(t for t in updated['tasks'] if t['id']==task_id)
             self.assertEqual(task['name'],'Confirmed request');self.assertEqual(task['demand_sources'][0]['name'],'Demand team')
             self.assertEqual(task['related_datasets'],['hf-new','hf-letter'])

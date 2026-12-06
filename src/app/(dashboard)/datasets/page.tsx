@@ -12,6 +12,7 @@ import {ActiveFilters,type FilterChip} from '@/components/shared/ActiveFilters'
 import {useWorkbench,DataState} from '@/lib/workbench'
 import {getPlatformText,getSourceName} from '@/lib/utils'
 import {ExportButton} from '@/components/shared/ExportButton'
+import Link from '@/components/shared/StaticLink'
 import type {DatasetPlatform,Dataset,Task} from '@/lib/types'
 import {COLLECTION_MODES,resolveDemandSources,inventoryStatistics} from '@/lib/data-domain.mjs'
 import {platformMetrics,dataFormats,formatLabel} from '@/lib/platform-statistics.mjs'
@@ -40,9 +41,10 @@ function Datasets(){
   if(mode!=='all')chips.push({key:'mode',label:'模式：'+COLLECTION_MODES[mode],onRemove:()=>update({mode:'all',page:0})})
   return <div className="page-content">
     <PageHeader title="数据集统计" description="同名任务聚合，英文名与来源保留；头显模式分别统计，平台镜像与日期批次去重"><InventoryExportButton/><ExportButton data={groups} filename={'datasets-'+platform+'-'+basis} excelSheets={excelSheets}/></PageHeader>
-    <InventoryBasisNotice data={data}/><StatisticsBasisControl value={basis} onChange={basis=>update({basis,page:0})}/>
+    <InventoryBasisNotice data={data}/>
+    <div className="flex flex-wrap items-start justify-between gap-3"><StatisticsBasisControl value={basis} onChange={basis=>update({basis,page:0})}/><Link href="/samples/" className="btn-secondary">查看 Samples 样本</Link></div>
     <SegmentedControl label="数据平台" value={platform} onChange={platform=>update({platform,page:0,mode:'all'})} items={(['inventory','huggingface','modelscope','local'] as DatasetPlatform[]).map(p=>({value:p,label:<>{getPlatformText(p)} <span className="tabular-nums text-gray-500">({inventoryStatistics(p==='inventory'?data.datasets:data.datasets.filter(d=>d.platform===p),basis).records})</span></>}))}/>
-    <div className="surface p-4"><div className="flex flex-col sm:flex-row gap-3"><input type="search" aria-label="搜索数据集" placeholder="搜索任务、英文名或标签" className="control flex-1 min-w-0" value={query} onChange={e=>update({query:e.target.value,page:0})}/><label className="flex flex-wrap items-center gap-2 text-sm">采集模式<select aria-label="采集模式" value={mode} onChange={e=>update({mode:e.target.value,page:0})} className="control"><option value="all">全部模式</option>{Object.entries(COLLECTION_MODES).map(([value,label])=><option key={value} value={value}>{label} ({value})</option>)}</select></label></div><ActiveFilters chips={chips} onReset={reset}/></div>
+    <div className="surface p-4"><div className="flex flex-col sm:flex-row gap-3"><input type="search" aria-label="搜索数据集" placeholder="搜索任务、仓库名或标签" className="control flex-1 min-w-0" value={query} onChange={e=>update({query:e.target.value,page:0})}/><label className="flex flex-wrap items-center gap-2 text-sm">采集模式<select aria-label="采集模式" value={mode} onChange={e=>update({mode:e.target.value,page:0})} className="control"><option value="all">全部模式</option>{Object.entries(COLLECTION_MODES).map(([value,label])=><option key={value} value={value}>{label} ({value})</option>)}</select></label></div><ActiveFilters chips={chips} onReset={reset}/></div>
     <p data-testid="dataset-count" className="text-sm text-gray-600" aria-live="polite">当前 {groups.length} 项聚合 · {records.length} 条统计记录 · 已知 {hours.toFixed(2)} 小时{groups.some(group=>group.hours===null)?' · 部分批次时长未统计':''}{pending?' · 正在筛选…':''}</p>
     {!groups.length?<div className="surface p-8 text-gray-600">{data.datasets.some(d=>d.platform===platform)?'没有匹配的数据':'该来源尚未导入已核验的统计快照'}</div>:<div aria-busy={pending} className="grid sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4 gap-4">{groups.slice(current*24,(current+1)*24).map(group=><DatasetGroupCard key={group.id} group={group} onSelect={()=>setSelected(group.id)}/>)}</div>}
     {pages>1&&<div className="flex gap-4 items-center"><button className="btn-secondary disabled:opacity-40" disabled={current===0} onClick={()=>update({page:current-1})}>上一页</button><span>第 {current+1} / {pages} 页</span><button className="btn-secondary disabled:opacity-40" disabled={current+1>=pages} onClick={()=>update({page:current+1})}>下一页</button></div>}

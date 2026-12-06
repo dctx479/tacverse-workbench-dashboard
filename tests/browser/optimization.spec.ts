@@ -19,10 +19,11 @@ test('task filter URL restores combined selections, removes chips and preserves 
   await expect(page).toHaveURL(/unrelated=keep$/)
 })
 test('dataset filters and pagination restore from a shared URL',async({page})=>{
-  await page.goto(`${prefix}/datasets/?platform=huggingface&mode=xtac-umi-g1&query=arrange`)
+  await page.goto(`${prefix}/datasets/?basis=publication&platform=huggingface&mode=xtac-umi-g1&query=arrange`)
   await expect(page.getByLabel('搜索数据集')).toHaveValue('arrange')
   await expect(page.getByLabel('采集模式',{exact:true})).toHaveValue('xtac-umi-g1')
   await expect(page.getByRole('button',{name:/^HuggingFace/})).toHaveAttribute('aria-pressed','true')
+  await expect(page.getByRole('button',{name:'发布汇总参考',exact:true})).toHaveAttribute('aria-pressed','true')
   await expect(page.getByTestId('dataset-card').first()).toContainText('arrange')
   await page.reload();await expect(page.getByLabel('搜索数据集')).toHaveValue('arrange')
 })
