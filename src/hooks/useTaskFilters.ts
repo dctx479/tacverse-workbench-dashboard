@@ -2,7 +2,7 @@
 import {useDeferredValue,useMemo} from 'react'
 import type {Task} from '@/lib/types'
 import {filterTasks,taskFilterDefaults,taskSearchText} from '@/lib/filters.mjs'
-import {taskDatasetSelections,type TaskDataIndex} from '@/lib/data-domain.mjs'
+import {resolveDemandSources,taskDatasetSelections,type TaskDataIndex} from '@/lib/data-domain.mjs'
 import type {Dataset} from '@/lib/types'
 import {useUrlState} from './useUrlState'
 
@@ -17,9 +17,14 @@ export function useTaskFilters(tasks:Task[],datasets:Dataset[],dataIndex:TaskDat
   const filtered=useMemo(()=>filterTasks(tasks,{...filters,query},index,selections),[tasks,filters,query,index,selections])
   const options=useMemo(()=>({
     sources:[...new Set(tasks.flatMap(task=>task.sources))],
+    requesters:[...new Set(tasks.flatMap(task=>resolveDemandSources(task).map(source=>source.name)))].filter(Boolean).sort((a,b)=>a.localeCompare(b,'zh-CN')),
     statuses:[...new Set(tasks.map(task=>task.status))],
-    scenes:[...new Set(tasks.flatMap(task=>task.scenes_primary?.length?task.scenes_primary:[task.scene_primary]).filter(Boolean))].sort(),
-    tags:[...new Set(tasks.flatMap(task=>[task.tags.scene_domain,...(task.tags.scene_domains||[]),...task.tags.capability,...task.tags.object,...(task.tags.core_difficulties||[]),...(task.tags.information_closure||[]),...task.tags.custom].filter(Boolean)))].sort(),
+    scenes:[...new Set(tasks.flatMap(task=>[...(task.scenes_primary||[]),...(task.scenes_secondary||[]),task.scene_primary,task.scene_secondary]).filter(Boolean))].sort(),
+    tags:[...new Set(tasks.flatMap(task=>[task.tags.scene_domain,...(task.tags.scene_domains||[]),...(task.tags.core_difficulties||[]),...(task.tags.information_closure||[]),...task.tags.custom].filter(Boolean)))].sort(),
+    requirementCodes:[...new Set(tasks.map(task=>task.requirement_code||task.completion_evidence?.code||'').filter(Boolean))].sort(),
+    configurations:[...new Set(tasks.map(task=>task.config).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'zh-CN')),
+    capabilities:[...new Set(tasks.flatMap(task=>task.tags.capability))].sort((a,b)=>a.localeCompare(b,'zh-CN')),
+    objects:[...new Set(tasks.flatMap(task=>task.tags.object))].sort((a,b)=>a.localeCompare(b,'zh-CN')),
   }),[tasks])
   return {filters,filtered,options,selections,update,reset,pending:query!==filters.query}
 }

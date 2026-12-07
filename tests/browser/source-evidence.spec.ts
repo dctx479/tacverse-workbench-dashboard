@@ -2,7 +2,7 @@ import {test,expect} from '@playwright/test'
 import snapshot from '../../public/data/workbench.json'
 const prefix=process.env.TEST_BASE_PATH||''
 
-test('overview separates the three authoritative task sources from reference workbooks',async({page})=>{
+test('overview separates authoritative task sources from reference workbooks',async({page})=>{
   await page.goto(`${prefix}/`)
   await expect(page.getByRole('heading',{name:'平台数据来源',exact:true})).toBeVisible()
   await expect(page.locator('body')).not.toContainText('DSH')

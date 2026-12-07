@@ -5,7 +5,7 @@ import {getSourceName,getPlatformText} from '@/lib/utils'
 import {ExportButton} from '@/components/shared/ExportButton'
 import {PageHeader} from '@/components/shared/PageHeader'
 import type {Mapping} from '@/lib/types'
-import {canAssignDataset} from '@/lib/companies.mjs'
+import {canAssignDataset,TASK_COLLECTORS} from '@/lib/companies.mjs'
 import {isOutsideTaskStatistics} from '@/lib/platform-statistics.mjs'
 import {datasetRecordType,taskDatasetSelections} from '@/lib/data-domain.mjs'
 import {statisticsBasisDefaults} from '@/lib/filters.mjs'
@@ -51,7 +51,7 @@ function Mappings(){
     {editable&&<p className="bg-blue-50 border border-blue-200 rounded-lg p-3 text-sm text-blue-900">关联修改保存到本地磁盘草稿，刷新后保留；在管理面板预览并确认后写入展示数据。<button disabled={saving} onClick={()=>void resetMappings()} className="underline ml-3">清除本地关联草稿</button></p>}
     <div className="surface p-4 flex flex-wrap gap-3">
       <input aria-label="搜索关联任务" placeholder="搜索任务或仓库名" value={query} onChange={e=>{update({query:e.target.value});resetPage()}} className="control flex-1 basis-full sm:basis-0 min-w-0"/>
-      <select aria-label="关联来源" value={source} onChange={e=>{setSource(e.target.value);resetPage()}} className="control"><option value="all">全部来源</option>{['qianjue','xinyi','boden','custom'].map(s=><option key={s} value={s}>{getSourceName(s)}</option>)}</select>
+      <select aria-label="关联来源" value={source} onChange={e=>{setSource(e.target.value);resetPage()}} className="control"><option value="all">全部来源</option>{TASK_COLLECTORS.map(s=><option key={s} value={s}>{getSourceName(s)}</option>)}</select>
       <select aria-label="关联状态" value={coverage} onChange={e=>{setCoverage(e.target.value);resetPage()}} className="control"><option value="all">全部状态</option><option value="linked">当前口径已关联</option><option value="gap">当前口径暂无关联</option></select>
       <button className={button} onClick={()=>setView(view==='list'?'matrix':'list')}>{view==='list'?'矩阵视图':'列表视图'}</button>
     </div>

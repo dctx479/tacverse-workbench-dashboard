@@ -47740,6 +47740,2156 @@
           }
         ]
       }
+    },
+    {
+      "id": "task-322f20e6fa20c42a",
+      "source_key": "suzhou|memories-2027|T01",
+      "code": "XR-322f20e6fa20c42a",
+      "requirement_code": "T01",
+      "name": "FPC 排线插入 ZIF 座：翻开锁扣 → 插排线 → 压下锁扣",
+      "aliases": [
+        "FPC 排线插入 ZIF 座：翻开锁扣 → 插排线 → 压下锁扣"
+      ],
+      "source": "suzhou",
+      "sources": [
+        "suzhou"
+      ],
+      "status": "planned",
+      "scene_primary": "制造",
+      "scene_secondary": "电子组装",
+      "config": "UMI + 触觉，双目头戴、左右手各持一个带追踪的手持夹爪",
+      "tags": {
+        "scene_domain": "",
+        "capability": [],
+        "object": [],
+        "custom": [],
+        "scene_domains": [],
+        "core_difficulties": [],
+        "information_closure": []
+      },
+      "duration": {
+        "value": null,
+        "unit": "小时"
+      },
+      "quantity": {
+        "value": null,
+        "unit": "episodes"
+      },
+      "related_datasets": [],
+      "source_location": {
+        "file": "UMI + 触觉数据采集需求书（服务商版 · 2027 扩量）.pdf",
+        "sheet": "参考任务清单 · PDF 第 3 页",
+        "row": 1
+      },
+      "provenance": [
+        {
+          "file": "UMI + 触觉数据采集需求书（服务商版 · 2027 扩量）.pdf",
+          "sheet": "参考任务清单 · PDF 第 3 页",
+          "row": 1,
+          "role": "authoritative",
+          "company": "suzhou",
+          "original_name": "FPC 排线插入 ZIF 座：翻开锁扣 → 插排线 → 压下锁扣",
+          "original_code": "T01",
+          "details": {
+            "行业／场地": "制造 · 电子组装",
+            "双夹爪分工": "左开／压锁扣，右插线",
+            "难点": "0.5 mm 级对位，软排线受控插入",
+            "分配依据": "用户提供的标黄任务清单"
+          }
+        }
+      ],
+      "demand_sources": [
+        {
+          "name": "Memories",
+          "file": "UMI + 触觉数据采集需求书（服务商版 · 2027 扩量）.pdf",
+          "reference": "PDF 第 3 页 · T01",
+          "description": "双夹爪分工：左开／压锁扣，右插线\n难点：0.5 mm 级对位，软排线受控插入",
+          "url": ""
+        }
+      ],
+      "market_grade": null,
+      "task_tier": null,
+      "ontology_version": 3,
+      "planning_market_grade": null,
+      "phase1_label_status": "partial",
+      "source_candidates": [
+        "suzhou"
+      ],
+      "english_names": [],
+      "collection_modes": [],
+      "demand_source_candidates": [
+        {
+          "name": "Memories",
+          "file": "UMI + 触觉数据采集需求书（服务商版 · 2027 扩量）.pdf",
+          "reference": "PDF 第 3 页 · T01",
+          "description": "双夹爪分工：左开／压锁扣，右插线\n难点：0.5 mm 级对位，软排线受控插入",
+          "url": ""
+        }
+      ]
+    },
+    {
+      "id": "task-8573e825e5e14c4e",
+      "source_key": "suzhou|memories-2027|T02",
+      "code": "XR-8573e825e5e14c4e",
+      "requirement_code": "T02",
+      "name": "板对板连接器扣合",
+      "aliases": [
+        "板对板连接器扣合"
+      ],
+      "source": "suzhou",
+      "sources": [
+        "suzhou"
+      ],
+      "status": "planned",
+      "scene_primary": "制造",
+      "scene_secondary": "电子组装",
+      "config": "UMI + 触觉，双目头戴、左右手各持一个带追踪的手持夹爪",
+      "tags": {
+        "scene_domain": "",
+        "capability": [],
+        "object": [],
+        "custom": [],
+        "scene_domains": [],
+        "core_difficulties": [],
+        "information_closure": []
+      },
+      "duration": {
+        "value": null,
+        "unit": "小时"
+      },
+      "quantity": {
+        "value": null,
+        "unit": "episodes"
+      },
+      "related_datasets": [],
+      "source_location": {
+        "file": "UMI + 触觉数据采集需求书（服务商版 · 2027 扩量）.pdf",
+        "sheet": "参考任务清单 · PDF 第 3 页",
+        "row": 2
+      },
+      "provenance": [
+        {
+          "file": "UMI + 触觉数据采集需求书（服务商版 · 2027 扩量）.pdf",
+          "sheet": "参考任务清单 · PDF 第 3 页",
+          "row": 2,
+          "role": "authoritative",
+          "company": "suzhou",
+          "original_name": "板对板连接器扣合",
+          "original_code": "T02",
+          "details": {
+            "行业／场地": "制造 · 电子组装",
+            "双夹爪分工": "左扶主板，右放小板",
+            "难点": "连接器被挡住，靠触觉对位",
+            "分配依据": "用户提供的标黄任务清单"
+          }
+        }
+      ],
+      "demand_sources": [
+        {
+          "name": "Memories",
+          "file": "UMI + 触觉数据采集需求书（服务商版 · 2027 扩量）.pdf",
+          "reference": "PDF 第 3 页 · T02",
+          "description": "双夹爪分工：左扶主板，右放小板\n难点：连接器被挡住，靠触觉对位",
+          "url": ""
+        }
+      ],
+      "market_grade": null,
+      "task_tier": null,
+      "ontology_version": 3,
+      "planning_market_grade": null,
+      "phase1_label_status": "partial",
+      "source_candidates": [
+        "suzhou"
+      ],
+      "english_names": [],
+      "collection_modes": [],
+      "demand_source_candidates": [
+        {
+          "name": "Memories",
+          "file": "UMI + 触觉数据采集需求书（服务商版 · 2027 扩量）.pdf",
+          "reference": "PDF 第 3 页 · T02",
+          "description": "双夹爪分工：左扶主板，右放小板\n难点：连接器被挡住，靠触觉对位",
+          "url": ""
+        }
+      ]
+    },
+    {
+      "id": "task-d768f889e2e5c49a",
+      "source_key": "suzhou|memories-2027|T03",
+      "code": "XR-d768f889e2e5c49a",
+      "requirement_code": "T03",
+      "name": "手动螺丝刀锁付：取螺丝 → 对孔 → 拧紧",
+      "aliases": [
+        "手动螺丝刀锁付：取螺丝 → 对孔 → 拧紧"
+      ],
+      "source": "suzhou",
+      "sources": [
+        "suzhou"
+      ],
+      "status": "planned",
+      "scene_primary": "制造",
+      "scene_secondary": "电子组装",
+      "config": "UMI + 触觉，双目头戴、左右手各持一个带追踪的手持夹爪",
+      "tags": {
+        "scene_domain": "",
+        "capability": [],
+        "object": [],
+        "custom": [],
+        "scene_domains": [],
+        "core_difficulties": [],
+        "information_closure": []
+      },
+      "duration": {
+        "value": null,
+        "unit": "小时"
+      },
+      "quantity": {
+        "value": null,
+        "unit": "episodes"
+      },
+      "related_datasets": [],
+      "source_location": {
+        "file": "UMI + 触觉数据采集需求书（服务商版 · 2027 扩量）.pdf",
+        "sheet": "参考任务清单 · PDF 第 3 页",
+        "row": 3
+      },
+      "provenance": [
+        {
+          "file": "UMI + 触觉数据采集需求书（服务商版 · 2027 扩量）.pdf",
+          "sheet": "参考任务清单 · PDF 第 3 页",
+          "row": 3,
+          "role": "authoritative",
+          "company": "suzhou",
+          "original_name": "手动螺丝刀锁付：取螺丝 → 对孔 → 拧紧",
+          "original_code": "T03",
+          "details": {
+            "行业／场地": "制造 · 电子组装",
+            "双夹爪分工": "左扶工件，右持螺丝刀",
+            "难点": "起扣、扭矩控制",
+            "分配依据": "用户提供的标黄任务清单"
+          }
+        }
+      ],
+      "demand_sources": [
+        {
+          "name": "Memories",
+          "file": "UMI + 触觉数据采集需求书（服务商版 · 2027 扩量）.pdf",
+          "reference": "PDF 第 3 页 · T03",
+          "description": "双夹爪分工：左扶工件，右持螺丝刀\n难点：起扣、扭矩控制",
+          "url": ""
+        }
+      ],
+      "market_grade": null,
+      "task_tier": null,
+      "ontology_version": 3,
+      "planning_market_grade": null,
+      "phase1_label_status": "partial",
+      "source_candidates": [
+        "suzhou"
+      ],
+      "english_names": [],
+      "collection_modes": [],
+      "demand_source_candidates": [
+        {
+          "name": "Memories",
+          "file": "UMI + 触觉数据采集需求书（服务商版 · 2027 扩量）.pdf",
+          "reference": "PDF 第 3 页 · T03",
+          "description": "双夹爪分工：左扶工件，右持螺丝刀\n难点：起扣、扭矩控制",
+          "url": ""
+        }
+      ]
+    },
+    {
+      "id": "task-20e88c07c434d587",
+      "source_key": "suzhou|memories-2027|T04",
+      "code": "XR-20e88c07c434d587",
+      "requirement_code": "T04",
+      "name": "端子插入连接器壳体，卡位后回拉验证",
+      "aliases": [
+        "端子插入连接器壳体，卡位后回拉验证"
+      ],
+      "source": "suzhou",
+      "sources": [
+        "suzhou"
+      ],
+      "status": "planned",
+      "scene_primary": "制造",
+      "scene_secondary": "线束",
+      "config": "UMI + 触觉，双目头戴、左右手各持一个带追踪的手持夹爪",
+      "tags": {
+        "scene_domain": "",
+        "capability": [],
+        "object": [],
+        "custom": [],
+        "scene_domains": [],
+        "core_difficulties": [],
+        "information_closure": []
+      },
+      "duration": {
+        "value": null,
+        "unit": "小时"
+      },
+      "quantity": {
+        "value": null,
+        "unit": "episodes"
+      },
+      "related_datasets": [],
+      "source_location": {
+        "file": "UMI + 触觉数据采集需求书（服务商版 · 2027 扩量）.pdf",
+        "sheet": "参考任务清单 · PDF 第 4 页",
+        "row": 1
+      },
+      "provenance": [
+        {
+          "file": "UMI + 触觉数据采集需求书（服务商版 · 2027 扩量）.pdf",
+          "sheet": "参考任务清单 · PDF 第 4 页",
+          "row": 1,
+          "role": "authoritative",
+          "company": "suzhou",
+          "original_name": "端子插入连接器壳体，卡位后回拉验证",
+          "original_code": "T04",
+          "details": {
+            "行业／场地": "制造 · 线束",
+            "双夹爪分工": "左持壳体，右插端子",
+            "难点": "小孔对位、卡扣反馈",
+            "分配依据": "用户提供的标黄任务清单"
+          }
+        }
+      ],
+      "demand_sources": [
+        {
+          "name": "Memories",
+          "file": "UMI + 触觉数据采集需求书（服务商版 · 2027 扩量）.pdf",
+          "reference": "PDF 第 4 页 · T04",
+          "description": "双夹爪分工：左持壳体，右插端子\n难点：小孔对位、卡扣反馈",
+          "url": ""
+        }
+      ],
+      "market_grade": null,
+      "task_tier": null,
+      "ontology_version": 3,
+      "planning_market_grade": null,
+      "phase1_label_status": "partial",
+      "source_candidates": [
+        "suzhou"
+      ],
+      "english_names": [],
+      "collection_modes": [],
+      "demand_source_candidates": [
+        {
+          "name": "Memories",
+          "file": "UMI + 触觉数据采集需求书（服务商版 · 2027 扩量）.pdf",
+          "reference": "PDF 第 4 页 · T04",
+          "description": "双夹爪分工：左持壳体，右插端子\n难点：小孔对位、卡扣反馈",
+          "url": ""
+        }
+      ]
+    },
+    {
+      "id": "task-6657adf24c1e9d6b",
+      "source_key": "unassigned|memories-2027|T05",
+      "code": "XR-6657adf24c1e9d6b",
+      "requirement_code": "T05",
+      "name": "布线板上走线并压进卡扣",
+      "aliases": [
+        "布线板上走线并压进卡扣"
+      ],
+      "source": "unassigned",
+      "sources": [
+        "unassigned"
+      ],
+      "status": "planned",
+      "scene_primary": "制造",
+      "scene_secondary": "线束",
+      "config": "UMI + 触觉，双目头戴、左右手各持一个带追踪的手持夹爪",
+      "tags": {
+        "scene_domain": "",
+        "capability": [],
+        "object": [],
+        "custom": [],
+        "scene_domains": [],
+        "core_difficulties": [],
+        "information_closure": []
+      },
+      "duration": {
+        "value": null,
+        "unit": "小时"
+      },
+      "quantity": {
+        "value": null,
+        "unit": "episodes"
+      },
+      "related_datasets": [],
+      "source_location": {
+        "file": "UMI + 触觉数据采集需求书（服务商版 · 2027 扩量）.pdf",
+        "sheet": "参考任务清单 · PDF 第 4 页",
+        "row": 2
+      },
+      "provenance": [
+        {
+          "file": "UMI + 触觉数据采集需求书（服务商版 · 2027 扩量）.pdf",
+          "sheet": "参考任务清单 · PDF 第 4 页",
+          "row": 2,
+          "role": "authoritative",
+          "company": "unassigned",
+          "original_name": "布线板上走线并压进卡扣",
+          "original_code": "T05",
+          "details": {
+            "行业／场地": "制造 · 线束",
+            "双夹爪分工": "左拉紧线，右压卡扣",
+            "难点": "柔性物体、双手协作",
+            "分配依据": "待分配"
+          }
+        }
+      ],
+      "demand_sources": [
+        {
+          "name": "Memories",
+          "file": "UMI + 触觉数据采集需求书（服务商版 · 2027 扩量）.pdf",
+          "reference": "PDF 第 4 页 · T05",
+          "description": "双夹爪分工：左拉紧线，右压卡扣\n难点：柔性物体、双手协作",
+          "url": ""
+        }
+      ],
+      "market_grade": null,
+      "task_tier": null,
+      "ontology_version": 3,
+      "planning_market_grade": null,
+      "phase1_label_status": "partial",
+      "source_candidates": [
+        "unassigned"
+      ],
+      "english_names": [],
+      "collection_modes": [],
+      "demand_source_candidates": [
+        {
+          "name": "Memories",
+          "file": "UMI + 触觉数据采集需求书（服务商版 · 2027 扩量）.pdf",
+          "reference": "PDF 第 4 页 · T05",
+          "description": "双夹爪分工：左拉紧线，右压卡扣\n难点：柔性物体、双手协作",
+          "url": ""
+        }
+      ]
+    },
+    {
+      "id": "task-8185b7d0b6b616bc",
+      "source_key": "suzhou|memories-2027|T06",
+      "code": "XR-8185b7d0b6b616bc",
+      "requirement_code": "T06",
+      "name": "扎带：绕线 → 穿扣 → 拉紧 → 剪尾",
+      "aliases": [
+        "扎带：绕线 → 穿扣 → 拉紧 → 剪尾"
+      ],
+      "source": "suzhou",
+      "sources": [
+        "suzhou"
+      ],
+      "status": "planned",
+      "scene_primary": "制造",
+      "scene_secondary": "线束",
+      "config": "UMI + 触觉，双目头戴、左右手各持一个带追踪的手持夹爪",
+      "tags": {
+        "scene_domain": "",
+        "capability": [],
+        "object": [],
+        "custom": [],
+        "scene_domains": [],
+        "core_difficulties": [],
+        "information_closure": []
+      },
+      "duration": {
+        "value": null,
+        "unit": "小时"
+      },
+      "quantity": {
+        "value": null,
+        "unit": "episodes"
+      },
+      "related_datasets": [],
+      "source_location": {
+        "file": "UMI + 触觉数据采集需求书（服务商版 · 2027 扩量）.pdf",
+        "sheet": "参考任务清单 · PDF 第 4 页",
+        "row": 3
+      },
+      "provenance": [
+        {
+          "file": "UMI + 触觉数据采集需求书（服务商版 · 2027 扩量）.pdf",
+          "sheet": "参考任务清单 · PDF 第 4 页",
+          "row": 3,
+          "role": "authoritative",
+          "company": "suzhou",
+          "original_name": "扎带：绕线 → 穿扣 → 拉紧 → 剪尾",
+          "original_code": "T06",
+          "details": {
+            "行业／场地": "制造 · 线束",
+            "双夹爪分工": "左拢线束，右穿拉",
+            "难点": "细小柔性件、工具",
+            "分配依据": "用户提供的标黄任务清单"
+          }
+        }
+      ],
+      "demand_sources": [
+        {
+          "name": "Memories",
+          "file": "UMI + 触觉数据采集需求书（服务商版 · 2027 扩量）.pdf",
+          "reference": "PDF 第 4 页 · T06",
+          "description": "双夹爪分工：左拢线束，右穿拉\n难点：细小柔性件、工具",
+          "url": ""
+        }
+      ],
+      "market_grade": null,
+      "task_tier": null,
+      "ontology_version": 3,
+      "planning_market_grade": null,
+      "phase1_label_status": "partial",
+      "source_candidates": [
+        "suzhou"
+      ],
+      "english_names": [],
+      "collection_modes": [],
+      "demand_source_candidates": [
+        {
+          "name": "Memories",
+          "file": "UMI + 触觉数据采集需求书（服务商版 · 2027 扩量）.pdf",
+          "reference": "PDF 第 4 页 · T06",
+          "description": "双夹爪分工：左拢线束，右穿拉\n难点：细小柔性件、工具",
+          "url": ""
+        }
+      ]
+    },
+    {
+      "id": "task-eb0b091d28b7d4d6",
+      "source_key": "suzhou|memories-2027|T07",
+      "code": "XR-eb0b091d28b7d4d6",
+      "requirement_code": "T07",
+      "name": "O 型圈装入槽并压平",
+      "aliases": [
+        "O 型圈装入槽并压平"
+      ],
+      "source": "suzhou",
+      "sources": [
+        "suzhou"
+      ],
+      "status": "planned",
+      "scene_primary": "制造",
+      "scene_secondary": "汽车零部件",
+      "config": "UMI + 触觉，双目头戴、左右手各持一个带追踪的手持夹爪",
+      "tags": {
+        "scene_domain": "",
+        "capability": [],
+        "object": [],
+        "custom": [],
+        "scene_domains": [],
+        "core_difficulties": [],
+        "information_closure": []
+      },
+      "duration": {
+        "value": null,
+        "unit": "小时"
+      },
+      "quantity": {
+        "value": null,
+        "unit": "episodes"
+      },
+      "related_datasets": [],
+      "source_location": {
+        "file": "UMI + 触觉数据采集需求书（服务商版 · 2027 扩量）.pdf",
+        "sheet": "参考任务清单 · PDF 第 4 页",
+        "row": 4
+      },
+      "provenance": [
+        {
+          "file": "UMI + 触觉数据采集需求书（服务商版 · 2027 扩量）.pdf",
+          "sheet": "参考任务清单 · PDF 第 4 页",
+          "row": 4,
+          "role": "authoritative",
+          "company": "suzhou",
+          "original_name": "O 型圈装入槽并压平",
+          "original_code": "T07",
+          "details": {
+            "行业／场地": "制造 · 汽车零部件",
+            "双夹爪分工": "左持零件，右撑圈",
+            "难点": "弹性体变形",
+            "分配依据": "用户提供的标黄任务清单"
+          }
+        }
+      ],
+      "demand_sources": [
+        {
+          "name": "Memories",
+          "file": "UMI + 触觉数据采集需求书（服务商版 · 2027 扩量）.pdf",
+          "reference": "PDF 第 4 页 · T07",
+          "description": "双夹爪分工：左持零件，右撑圈\n难点：弹性体变形",
+          "url": ""
+        }
+      ],
+      "market_grade": null,
+      "task_tier": null,
+      "ontology_version": 3,
+      "planning_market_grade": null,
+      "phase1_label_status": "partial",
+      "source_candidates": [
+        "suzhou"
+      ],
+      "english_names": [],
+      "collection_modes": [],
+      "demand_source_candidates": [
+        {
+          "name": "Memories",
+          "file": "UMI + 触觉数据采集需求书（服务商版 · 2027 扩量）.pdf",
+          "reference": "PDF 第 4 页 · T07",
+          "description": "双夹爪分工：左持零件，右撑圈\n难点：弹性体变形",
+          "url": ""
+        }
+      ]
+    },
+    {
+      "id": "task-b1793421542ea509",
+      "source_key": "suzhou|memories-2027|T08",
+      "code": "XR-b1793421542ea509",
+      "requirement_code": "T08",
+      "name": "软管插入接头并装弹簧卡箍",
+      "aliases": [
+        "软管插入接头并装弹簧卡箍"
+      ],
+      "source": "suzhou",
+      "sources": [
+        "suzhou"
+      ],
+      "status": "planned",
+      "scene_primary": "制造",
+      "scene_secondary": "汽车零部件",
+      "config": "UMI + 触觉，双目头戴、左右手各持一个带追踪的手持夹爪",
+      "tags": {
+        "scene_domain": "",
+        "capability": [],
+        "object": [],
+        "custom": [],
+        "scene_domains": [],
+        "core_difficulties": [],
+        "information_closure": []
+      },
+      "duration": {
+        "value": null,
+        "unit": "小时"
+      },
+      "quantity": {
+        "value": null,
+        "unit": "episodes"
+      },
+      "related_datasets": [],
+      "source_location": {
+        "file": "UMI + 触觉数据采集需求书（服务商版 · 2027 扩量）.pdf",
+        "sheet": "参考任务清单 · PDF 第 4 页",
+        "row": 5
+      },
+      "provenance": [
+        {
+          "file": "UMI + 触觉数据采集需求书（服务商版 · 2027 扩量）.pdf",
+          "sheet": "参考任务清单 · PDF 第 4 页",
+          "row": 5,
+          "role": "authoritative",
+          "company": "suzhou",
+          "original_name": "软管插入接头并装弹簧卡箍",
+          "original_code": "T08",
+          "details": {
+            "行业／场地": "制造 · 汽车零部件",
+            "双夹爪分工": "左捏卡箍，右推软管",
+            "难点": "大力 + 对位",
+            "分配依据": "用户提供的标黄任务清单"
+          }
+        }
+      ],
+      "demand_sources": [
+        {
+          "name": "Memories",
+          "file": "UMI + 触觉数据采集需求书（服务商版 · 2027 扩量）.pdf",
+          "reference": "PDF 第 4 页 · T08",
+          "description": "双夹爪分工：左捏卡箍，右推软管\n难点：大力 + 对位",
+          "url": ""
+        }
+      ],
+      "market_grade": null,
+      "task_tier": null,
+      "ontology_version": 3,
+      "planning_market_grade": null,
+      "phase1_label_status": "partial",
+      "source_candidates": [
+        "suzhou"
+      ],
+      "english_names": [],
+      "collection_modes": [],
+      "demand_source_candidates": [
+        {
+          "name": "Memories",
+          "file": "UMI + 触觉数据采集需求书（服务商版 · 2027 扩量）.pdf",
+          "reference": "PDF 第 4 页 · T08",
+          "description": "双夹爪分工：左捏卡箍，右推软管\n难点：大力 + 对位",
+          "url": ""
+        }
+      ]
+    },
+    {
+      "id": "task-dd267c69d85bb41c",
+      "source_key": "suzhou|memories-2027|T09",
+      "code": "XR-dd267c69d85bb41c",
+      "requirement_code": "T09",
+      "name": "齿轮／电机装入壳体，合盖对齐卡扣",
+      "aliases": [
+        "齿轮／电机装入壳体，合盖对齐卡扣"
+      ],
+      "source": "suzhou",
+      "sources": [
+        "suzhou"
+      ],
+      "status": "planned",
+      "scene_primary": "制造",
+      "scene_secondary": "小家电",
+      "config": "UMI + 触觉，双目头戴、左右手各持一个带追踪的手持夹爪",
+      "tags": {
+        "scene_domain": "",
+        "capability": [],
+        "object": [],
+        "custom": [],
+        "scene_domains": [],
+        "core_difficulties": [],
+        "information_closure": []
+      },
+      "duration": {
+        "value": null,
+        "unit": "小时"
+      },
+      "quantity": {
+        "value": null,
+        "unit": "episodes"
+      },
+      "related_datasets": [],
+      "source_location": {
+        "file": "UMI + 触觉数据采集需求书（服务商版 · 2027 扩量）.pdf",
+        "sheet": "参考任务清单 · PDF 第 4 页",
+        "row": 6
+      },
+      "provenance": [
+        {
+          "file": "UMI + 触觉数据采集需求书（服务商版 · 2027 扩量）.pdf",
+          "sheet": "参考任务清单 · PDF 第 4 页",
+          "row": 6,
+          "role": "authoritative",
+          "company": "suzhou",
+          "original_name": "齿轮／电机装入壳体，合盖对齐卡扣",
+          "original_code": "T09",
+          "details": {
+            "行业／场地": "制造 · 小家电",
+            "双夹爪分工": "左扶壳体，右放件合盖",
+            "难点": "多点同时对齐",
+            "分配依据": "用户提供的标黄任务清单"
+          }
+        }
+      ],
+      "demand_sources": [
+        {
+          "name": "Memories",
+          "file": "UMI + 触觉数据采集需求书（服务商版 · 2027 扩量）.pdf",
+          "reference": "PDF 第 4 页 · T09",
+          "description": "双夹爪分工：左扶壳体，右放件合盖\n难点：多点同时对齐",
+          "url": ""
+        }
+      ],
+      "market_grade": null,
+      "task_tier": null,
+      "ontology_version": 3,
+      "planning_market_grade": null,
+      "phase1_label_status": "partial",
+      "source_candidates": [
+        "suzhou"
+      ],
+      "english_names": [],
+      "collection_modes": [],
+      "demand_source_candidates": [
+        {
+          "name": "Memories",
+          "file": "UMI + 触觉数据采集需求书（服务商版 · 2027 扩量）.pdf",
+          "reference": "PDF 第 4 页 · T09",
+          "description": "双夹爪分工：左扶壳体，右放件合盖\n难点：多点同时对齐",
+          "url": ""
+        }
+      ]
+    },
+    {
+      "id": "task-01c5ff2497cbf8e8",
+      "source_key": "suzhou|memories-2027|T10",
+      "code": "XR-01c5ff2497cbf8e8",
+      "requirement_code": "T10",
+      "name": "撬开卡扣外壳，取出内部模块",
+      "aliases": [
+        "撬开卡扣外壳，取出内部模块"
+      ],
+      "source": "suzhou",
+      "sources": [
+        "suzhou"
+      ],
+      "status": "planned",
+      "scene_primary": "制造",
+      "scene_secondary": "小家电",
+      "config": "UMI + 触觉，双目头戴、左右手各持一个带追踪的手持夹爪",
+      "tags": {
+        "scene_domain": "",
+        "capability": [],
+        "object": [],
+        "custom": [],
+        "scene_domains": [],
+        "core_difficulties": [],
+        "information_closure": []
+      },
+      "duration": {
+        "value": null,
+        "unit": "小时"
+      },
+      "quantity": {
+        "value": null,
+        "unit": "episodes"
+      },
+      "related_datasets": [],
+      "source_location": {
+        "file": "UMI + 触觉数据采集需求书（服务商版 · 2027 扩量）.pdf",
+        "sheet": "参考任务清单 · PDF 第 4 页",
+        "row": 7
+      },
+      "provenance": [
+        {
+          "file": "UMI + 触觉数据采集需求书（服务商版 · 2027 扩量）.pdf",
+          "sheet": "参考任务清单 · PDF 第 4 页",
+          "row": 7,
+          "role": "authoritative",
+          "company": "suzhou",
+          "original_name": "撬开卡扣外壳，取出内部模块",
+          "original_code": "T10",
+          "details": {
+            "行业／场地": "制造 · 小家电",
+            "双夹爪分工": "左固定，右用撬棒",
+            "难点": "力度控制、防损坏",
+            "分配依据": "用户提供的标黄任务清单"
+          }
+        }
+      ],
+      "demand_sources": [
+        {
+          "name": "Memories",
+          "file": "UMI + 触觉数据采集需求书（服务商版 · 2027 扩量）.pdf",
+          "reference": "PDF 第 4 页 · T10",
+          "description": "双夹爪分工：左固定，右用撬棒\n难点：力度控制、防损坏",
+          "url": ""
+        }
+      ],
+      "market_grade": null,
+      "task_tier": null,
+      "ontology_version": 3,
+      "planning_market_grade": null,
+      "phase1_label_status": "partial",
+      "source_candidates": [
+        "suzhou"
+      ],
+      "english_names": [],
+      "collection_modes": [],
+      "demand_source_candidates": [
+        {
+          "name": "Memories",
+          "file": "UMI + 触觉数据采集需求书（服务商版 · 2027 扩量）.pdf",
+          "reference": "PDF 第 4 页 · T10",
+          "description": "双夹爪分工：左固定，右用撬棒\n难点：力度控制、防损坏",
+          "url": ""
+        }
+      ]
+    },
+    {
+      "id": "task-c05633d7fbbbe306",
+      "source_key": "suzhou|memories-2027|T11",
+      "code": "XR-c05633d7fbbbe306",
+      "requirement_code": "T11",
+      "name": "销钉／衬套压入孔",
+      "aliases": [
+        "销钉／衬套压入孔"
+      ],
+      "source": "suzhou",
+      "sources": [
+        "suzhou"
+      ],
+      "status": "planned",
+      "scene_primary": "制造",
+      "scene_secondary": "五金机加",
+      "config": "UMI + 触觉，双目头戴、左右手各持一个带追踪的手持夹爪",
+      "tags": {
+        "scene_domain": "",
+        "capability": [],
+        "object": [],
+        "custom": [],
+        "scene_domains": [],
+        "core_difficulties": [],
+        "information_closure": []
+      },
+      "duration": {
+        "value": null,
+        "unit": "小时"
+      },
+      "quantity": {
+        "value": null,
+        "unit": "episodes"
+      },
+      "related_datasets": [],
+      "source_location": {
+        "file": "UMI + 触觉数据采集需求书（服务商版 · 2027 扩量）.pdf",
+        "sheet": "参考任务清单 · PDF 第 4 页",
+        "row": 8
+      },
+      "provenance": [
+        {
+          "file": "UMI + 触觉数据采集需求书（服务商版 · 2027 扩量）.pdf",
+          "sheet": "参考任务清单 · PDF 第 4 页",
+          "row": 8,
+          "role": "authoritative",
+          "company": "suzhou",
+          "original_name": "销钉／衬套压入孔",
+          "original_code": "T11",
+          "details": {
+            "行业／场地": "制造 · 五金机加",
+            "双夹爪分工": "左放件，右放销压下",
+            "难点": "紧配合、对正",
+            "分配依据": "用户提供的标黄任务清单"
+          }
+        }
+      ],
+      "demand_sources": [
+        {
+          "name": "Memories",
+          "file": "UMI + 触觉数据采集需求书（服务商版 · 2027 扩量）.pdf",
+          "reference": "PDF 第 4 页 · T11",
+          "description": "双夹爪分工：左放件，右放销压下\n难点：紧配合、对正",
+          "url": ""
+        }
+      ],
+      "market_grade": null,
+      "task_tier": null,
+      "ontology_version": 3,
+      "planning_market_grade": null,
+      "phase1_label_status": "partial",
+      "source_candidates": [
+        "suzhou"
+      ],
+      "english_names": [],
+      "collection_modes": [],
+      "demand_source_candidates": [
+        {
+          "name": "Memories",
+          "file": "UMI + 触觉数据采集需求书（服务商版 · 2027 扩量）.pdf",
+          "reference": "PDF 第 4 页 · T11",
+          "description": "双夹爪分工：左放件，右放销压下\n难点：紧配合、对正",
+          "url": ""
+        }
+      ]
+    },
+    {
+      "id": "task-8ce7a6129d8aaeeb",
+      "source_key": "suzhou|memories-2027|T12",
+      "code": "XR-8ce7a6129d8aaeeb",
+      "requirement_code": "T12",
+      "name": "垫片 + 螺母套上螺栓并拧到位",
+      "aliases": [
+        "垫片 + 螺母套上螺栓并拧到位"
+      ],
+      "source": "suzhou",
+      "sources": [
+        "suzhou"
+      ],
+      "status": "planned",
+      "scene_primary": "制造",
+      "scene_secondary": "五金机加",
+      "config": "UMI + 触觉，双目头戴、左右手各持一个带追踪的手持夹爪",
+      "tags": {
+        "scene_domain": "",
+        "capability": [],
+        "object": [],
+        "custom": [],
+        "scene_domains": [],
+        "core_difficulties": [],
+        "information_closure": []
+      },
+      "duration": {
+        "value": null,
+        "unit": "小时"
+      },
+      "quantity": {
+        "value": null,
+        "unit": "episodes"
+      },
+      "related_datasets": [],
+      "source_location": {
+        "file": "UMI + 触觉数据采集需求书（服务商版 · 2027 扩量）.pdf",
+        "sheet": "参考任务清单 · PDF 第 4 页",
+        "row": 9
+      },
+      "provenance": [
+        {
+          "file": "UMI + 触觉数据采集需求书（服务商版 · 2027 扩量）.pdf",
+          "sheet": "参考任务清单 · PDF 第 4 页",
+          "row": 9,
+          "role": "authoritative",
+          "company": "suzhou",
+          "original_name": "垫片 + 螺母套上螺栓并拧到位",
+          "original_code": "T12",
+          "details": {
+            "行业／场地": "制造 · 五金机加",
+            "双夹爪分工": "左持螺栓，右套件拧紧",
+            "难点": "小件起扣",
+            "分配依据": "用户提供的标黄任务清单"
+          }
+        }
+      ],
+      "demand_sources": [
+        {
+          "name": "Memories",
+          "file": "UMI + 触觉数据采集需求书（服务商版 · 2027 扩量）.pdf",
+          "reference": "PDF 第 4 页 · T12",
+          "description": "双夹爪分工：左持螺栓，右套件拧紧\n难点：小件起扣",
+          "url": ""
+        }
+      ],
+      "market_grade": null,
+      "task_tier": null,
+      "ontology_version": 3,
+      "planning_market_grade": null,
+      "phase1_label_status": "partial",
+      "source_candidates": [
+        "suzhou"
+      ],
+      "english_names": [],
+      "collection_modes": [],
+      "demand_source_candidates": [
+        {
+          "name": "Memories",
+          "file": "UMI + 触觉数据采集需求书（服务商版 · 2027 扩量）.pdf",
+          "reference": "PDF 第 4 页 · T12",
+          "description": "双夹爪分工：左持螺栓，右套件拧紧\n难点：小件起扣",
+          "url": ""
+        }
+      ]
+    },
+    {
+      "id": "task-49000cd4938a75da",
+      "source_key": "unassigned|memories-2027|T13",
+      "code": "XR-49000cd4938a75da",
+      "requirement_code": "T13",
+      "name": "卡尺／塞规测量并分拣",
+      "aliases": [
+        "卡尺／塞规测量并分拣"
+      ],
+      "source": "unassigned",
+      "sources": [
+        "unassigned"
+      ],
+      "status": "planned",
+      "scene_primary": "制造",
+      "scene_secondary": "质检",
+      "config": "UMI + 触觉，双目头戴、左右手各持一个带追踪的手持夹爪",
+      "tags": {
+        "scene_domain": "",
+        "capability": [],
+        "object": [],
+        "custom": [],
+        "scene_domains": [],
+        "core_difficulties": [],
+        "information_closure": []
+      },
+      "duration": {
+        "value": null,
+        "unit": "小时"
+      },
+      "quantity": {
+        "value": null,
+        "unit": "episodes"
+      },
+      "related_datasets": [],
+      "source_location": {
+        "file": "UMI + 触觉数据采集需求书（服务商版 · 2027 扩量）.pdf",
+        "sheet": "参考任务清单 · PDF 第 4 页",
+        "row": 10
+      },
+      "provenance": [
+        {
+          "file": "UMI + 触觉数据采集需求书（服务商版 · 2027 扩量）.pdf",
+          "sheet": "参考任务清单 · PDF 第 4 页",
+          "row": 10,
+          "role": "authoritative",
+          "company": "unassigned",
+          "original_name": "卡尺／塞规测量并分拣",
+          "original_code": "T13",
+          "details": {
+            "行业／场地": "制造 · 质检",
+            "双夹爪分工": "左持件，右持量具",
+            "难点": "量具精确接触",
+            "分配依据": "待分配"
+          }
+        }
+      ],
+      "demand_sources": [
+        {
+          "name": "Memories",
+          "file": "UMI + 触觉数据采集需求书（服务商版 · 2027 扩量）.pdf",
+          "reference": "PDF 第 4 页 · T13",
+          "description": "双夹爪分工：左持件，右持量具\n难点：量具精确接触",
+          "url": ""
+        }
+      ],
+      "market_grade": null,
+      "task_tier": null,
+      "ontology_version": 3,
+      "planning_market_grade": null,
+      "phase1_label_status": "partial",
+      "source_candidates": [
+        "unassigned"
+      ],
+      "english_names": [],
+      "collection_modes": [],
+      "demand_source_candidates": [
+        {
+          "name": "Memories",
+          "file": "UMI + 触觉数据采集需求书（服务商版 · 2027 扩量）.pdf",
+          "reference": "PDF 第 4 页 · T13",
+          "description": "双夹爪分工：左持件，右持量具\n难点：量具精确接触",
+          "url": ""
+        }
+      ]
+    },
+    {
+      "id": "task-8e32ce82f9f209ea",
+      "source_key": "suzhou|memories-2027|T16",
+      "code": "XR-8e32ce82f9f209ea",
+      "requirement_code": "T16",
+      "name": "拔插电池／屏幕排线扣，换 SIM 卡托",
+      "aliases": [
+        "拔插电池／屏幕排线扣，换 SIM 卡托"
+      ],
+      "source": "suzhou",
+      "sources": [
+        "suzhou"
+      ],
+      "status": "planned",
+      "scene_primary": "维修",
+      "scene_secondary": "手机／电子",
+      "config": "UMI + 触觉，双目头戴、左右手各持一个带追踪的手持夹爪",
+      "tags": {
+        "scene_domain": "",
+        "capability": [],
+        "object": [],
+        "custom": [],
+        "scene_domains": [],
+        "core_difficulties": [],
+        "information_closure": []
+      },
+      "duration": {
+        "value": null,
+        "unit": "小时"
+      },
+      "quantity": {
+        "value": null,
+        "unit": "episodes"
+      },
+      "related_datasets": [],
+      "source_location": {
+        "file": "UMI + 触觉数据采集需求书（服务商版 · 2027 扩量）.pdf",
+        "sheet": "参考任务清单 · PDF 第 4 页",
+        "row": 11
+      },
+      "provenance": [
+        {
+          "file": "UMI + 触觉数据采集需求书（服务商版 · 2027 扩量）.pdf",
+          "sheet": "参考任务清单 · PDF 第 4 页",
+          "row": 11,
+          "role": "authoritative",
+          "company": "suzhou",
+          "original_name": "拔插电池／屏幕排线扣，换 SIM 卡托",
+          "original_code": "T16",
+          "details": {
+            "行业／场地": "维修 · 手机／电子",
+            "双夹爪分工": "左按机身，右撬扣",
+            "难点": "精密、易损",
+            "分配依据": "用户提供的标黄任务清单"
+          }
+        }
+      ],
+      "demand_sources": [
+        {
+          "name": "Memories",
+          "file": "UMI + 触觉数据采集需求书（服务商版 · 2027 扩量）.pdf",
+          "reference": "PDF 第 4 页 · T16",
+          "description": "双夹爪分工：左按机身，右撬扣\n难点：精密、易损",
+          "url": ""
+        }
+      ],
+      "market_grade": null,
+      "task_tier": null,
+      "ontology_version": 3,
+      "planning_market_grade": null,
+      "phase1_label_status": "partial",
+      "source_candidates": [
+        "suzhou"
+      ],
+      "english_names": [],
+      "collection_modes": [],
+      "demand_source_candidates": [
+        {
+          "name": "Memories",
+          "file": "UMI + 触觉数据采集需求书（服务商版 · 2027 扩量）.pdf",
+          "reference": "PDF 第 4 页 · T16",
+          "description": "双夹爪分工：左按机身，右撬扣\n难点：精密、易损",
+          "url": ""
+        }
+      ]
+    },
+    {
+      "id": "task-19835653bfa09465",
+      "source_key": "suzhou|memories-2027|T17",
+      "code": "XR-19835653bfa09465",
+      "requirement_code": "T17",
+      "name": "链条快扣装上并卡紧",
+      "aliases": [
+        "链条快扣装上并卡紧"
+      ],
+      "source": "suzhou",
+      "sources": [
+        "suzhou"
+      ],
+      "status": "planned",
+      "scene_primary": "维修",
+      "scene_secondary": "车辆",
+      "config": "UMI + 触觉，双目头戴、左右手各持一个带追踪的手持夹爪",
+      "tags": {
+        "scene_domain": "",
+        "capability": [],
+        "object": [],
+        "custom": [],
+        "scene_domains": [],
+        "core_difficulties": [],
+        "information_closure": []
+      },
+      "duration": {
+        "value": null,
+        "unit": "小时"
+      },
+      "quantity": {
+        "value": null,
+        "unit": "episodes"
+      },
+      "related_datasets": [],
+      "source_location": {
+        "file": "UMI + 触觉数据采集需求书（服务商版 · 2027 扩量）.pdf",
+        "sheet": "参考任务清单 · PDF 第 4 页",
+        "row": 12
+      },
+      "provenance": [
+        {
+          "file": "UMI + 触觉数据采集需求书（服务商版 · 2027 扩量）.pdf",
+          "sheet": "参考任务清单 · PDF 第 4 页",
+          "row": 12,
+          "role": "authoritative",
+          "company": "suzhou",
+          "original_name": "链条快扣装上并卡紧",
+          "original_code": "T17",
+          "details": {
+            "行业／场地": "维修 · 车辆",
+            "双夹爪分工": "左对链节，右压快扣",
+            "难点": "小件 + 大力",
+            "分配依据": "用户提供的标黄任务清单"
+          }
+        }
+      ],
+      "demand_sources": [
+        {
+          "name": "Memories",
+          "file": "UMI + 触觉数据采集需求书（服务商版 · 2027 扩量）.pdf",
+          "reference": "PDF 第 4 页 · T17",
+          "description": "双夹爪分工：左对链节，右压快扣\n难点：小件 + 大力",
+          "url": ""
+        }
+      ],
+      "market_grade": null,
+      "task_tier": null,
+      "ontology_version": 3,
+      "planning_market_grade": null,
+      "phase1_label_status": "partial",
+      "source_candidates": [
+        "suzhou"
+      ],
+      "english_names": [],
+      "collection_modes": [],
+      "demand_source_candidates": [
+        {
+          "name": "Memories",
+          "file": "UMI + 触觉数据采集需求书（服务商版 · 2027 扩量）.pdf",
+          "reference": "PDF 第 4 页 · T17",
+          "description": "双夹爪分工：左对链节，右压快扣\n难点：小件 + 大力",
+          "url": ""
+        }
+      ]
+    },
+    {
+      "id": "task-95cd5e6d80a75856",
+      "source_key": "suzhou|memories-2027|T18",
+      "code": "XR-95cd5e6d80a75856",
+      "requirement_code": "T18",
+      "name": "更换保险丝／拔插线束插头",
+      "aliases": [
+        "更换保险丝／拔插线束插头"
+      ],
+      "source": "suzhou",
+      "sources": [
+        "suzhou"
+      ],
+      "status": "planned",
+      "scene_primary": "维修",
+      "scene_secondary": "车辆",
+      "config": "UMI + 触觉，双目头戴、左右手各持一个带追踪的手持夹爪",
+      "tags": {
+        "scene_domain": "",
+        "capability": [],
+        "object": [],
+        "custom": [],
+        "scene_domains": [],
+        "core_difficulties": [],
+        "information_closure": []
+      },
+      "duration": {
+        "value": null,
+        "unit": "小时"
+      },
+      "quantity": {
+        "value": null,
+        "unit": "episodes"
+      },
+      "related_datasets": [],
+      "source_location": {
+        "file": "UMI + 触觉数据采集需求书（服务商版 · 2027 扩量）.pdf",
+        "sheet": "参考任务清单 · PDF 第 4 页",
+        "row": 13
+      },
+      "provenance": [
+        {
+          "file": "UMI + 触觉数据采集需求书（服务商版 · 2027 扩量）.pdf",
+          "sheet": "参考任务清单 · PDF 第 4 页",
+          "row": 13,
+          "role": "authoritative",
+          "company": "suzhou",
+          "original_name": "更换保险丝／拔插线束插头",
+          "original_code": "T18",
+          "details": {
+            "行业／场地": "维修 · 车辆",
+            "双夹爪分工": "左按锁扣，右拔插",
+            "难点": "狭窄空间、锁扣",
+            "分配依据": "用户提供的标黄任务清单"
+          }
+        }
+      ],
+      "demand_sources": [
+        {
+          "name": "Memories",
+          "file": "UMI + 触觉数据采集需求书（服务商版 · 2027 扩量）.pdf",
+          "reference": "PDF 第 4 页 · T18",
+          "description": "双夹爪分工：左按锁扣，右拔插\n难点：狭窄空间、锁扣",
+          "url": ""
+        }
+      ],
+      "market_grade": null,
+      "task_tier": null,
+      "ontology_version": 3,
+      "planning_market_grade": null,
+      "phase1_label_status": "partial",
+      "source_candidates": [
+        "suzhou"
+      ],
+      "english_names": [],
+      "collection_modes": [],
+      "demand_source_candidates": [
+        {
+          "name": "Memories",
+          "file": "UMI + 触觉数据采集需求书（服务商版 · 2027 扩量）.pdf",
+          "reference": "PDF 第 4 页 · T18",
+          "description": "双夹爪分工：左按锁扣，右拔插\n难点：狭窄空间、锁扣",
+          "url": ""
+        }
+      ]
+    },
+    {
+      "id": "task-d71b1ec0f3968b90",
+      "source_key": "unassigned|memories-2027|T19",
+      "code": "XR-d71b1ec0f3968b90",
+      "requirement_code": "T19",
+      "name": "移液枪装枪头 → 吸液 → 打入孔板 → 退枪头",
+      "aliases": [
+        "移液枪装枪头 → 吸液 → 打入孔板 → 退枪头"
+      ],
+      "source": "unassigned",
+      "sources": [
+        "unassigned"
+      ],
+      "status": "planned",
+      "scene_primary": "技术服务",
+      "scene_secondary": "实验室",
+      "config": "UMI + 触觉，双目头戴、左右手各持一个带追踪的手持夹爪",
+      "tags": {
+        "scene_domain": "",
+        "capability": [],
+        "object": [],
+        "custom": [],
+        "scene_domains": [],
+        "core_difficulties": [],
+        "information_closure": []
+      },
+      "duration": {
+        "value": null,
+        "unit": "小时"
+      },
+      "quantity": {
+        "value": null,
+        "unit": "episodes"
+      },
+      "related_datasets": [],
+      "source_location": {
+        "file": "UMI + 触觉数据采集需求书（服务商版 · 2027 扩量）.pdf",
+        "sheet": "参考任务清单 · PDF 第 4 页",
+        "row": 14
+      },
+      "provenance": [
+        {
+          "file": "UMI + 触觉数据采集需求书（服务商版 · 2027 扩量）.pdf",
+          "sheet": "参考任务清单 · PDF 第 4 页",
+          "row": 14,
+          "role": "authoritative",
+          "company": "unassigned",
+          "original_name": "移液枪装枪头 → 吸液 → 打入孔板 → 退枪头",
+          "original_code": "T19",
+          "details": {
+            "行业／场地": "技术服务 · 实验室",
+            "双夹爪分工": "左扶孔板，右持移液枪",
+            "难点": "精确对孔",
+            "分配依据": "待分配"
+          }
+        }
+      ],
+      "demand_sources": [
+        {
+          "name": "Memories",
+          "file": "UMI + 触觉数据采集需求书（服务商版 · 2027 扩量）.pdf",
+          "reference": "PDF 第 4 页 · T19",
+          "description": "双夹爪分工：左扶孔板，右持移液枪\n难点：精确对孔",
+          "url": ""
+        }
+      ],
+      "market_grade": null,
+      "task_tier": null,
+      "ontology_version": 3,
+      "planning_market_grade": null,
+      "phase1_label_status": "partial",
+      "source_candidates": [
+        "unassigned"
+      ],
+      "english_names": [],
+      "collection_modes": [],
+      "demand_source_candidates": [
+        {
+          "name": "Memories",
+          "file": "UMI + 触觉数据采集需求书（服务商版 · 2027 扩量）.pdf",
+          "reference": "PDF 第 4 页 · T19",
+          "description": "双夹爪分工：左扶孔板，右持移液枪\n难点：精确对孔",
+          "url": ""
+        }
+      ]
+    },
+    {
+      "id": "task-01965cbe1af52c1d",
+      "source_key": "unassigned|memories-2027|T20",
+      "code": "XR-01965cbe1af52c1d",
+      "requirement_code": "T20",
+      "name": "离心管开盖 → 装样 → 盖紧 → 上架",
+      "aliases": [
+        "离心管开盖 → 装样 → 盖紧 → 上架"
+      ],
+      "source": "unassigned",
+      "sources": [
+        "unassigned"
+      ],
+      "status": "planned",
+      "scene_primary": "技术服务",
+      "scene_secondary": "实验室",
+      "config": "UMI + 触觉，双目头戴、左右手各持一个带追踪的手持夹爪",
+      "tags": {
+        "scene_domain": "",
+        "capability": [],
+        "object": [],
+        "custom": [],
+        "scene_domains": [],
+        "core_difficulties": [],
+        "information_closure": []
+      },
+      "duration": {
+        "value": null,
+        "unit": "小时"
+      },
+      "quantity": {
+        "value": null,
+        "unit": "episodes"
+      },
+      "related_datasets": [],
+      "source_location": {
+        "file": "UMI + 触觉数据采集需求书（服务商版 · 2027 扩量）.pdf",
+        "sheet": "参考任务清单 · PDF 第 4 页",
+        "row": 15
+      },
+      "provenance": [
+        {
+          "file": "UMI + 触觉数据采集需求书（服务商版 · 2027 扩量）.pdf",
+          "sheet": "参考任务清单 · PDF 第 4 页",
+          "row": 15,
+          "role": "authoritative",
+          "company": "unassigned",
+          "original_name": "离心管开盖 → 装样 → 盖紧 → 上架",
+          "original_code": "T20",
+          "details": {
+            "行业／场地": "技术服务 · 实验室",
+            "双夹爪分工": "左持管，右开合盖",
+            "难点": "双手开合小盖",
+            "分配依据": "待分配"
+          }
+        }
+      ],
+      "demand_sources": [
+        {
+          "name": "Memories",
+          "file": "UMI + 触觉数据采集需求书（服务商版 · 2027 扩量）.pdf",
+          "reference": "PDF 第 4 页 · T20",
+          "description": "双夹爪分工：左持管，右开合盖\n难点：双手开合小盖",
+          "url": ""
+        }
+      ],
+      "market_grade": null,
+      "task_tier": null,
+      "ontology_version": 3,
+      "planning_market_grade": null,
+      "phase1_label_status": "partial",
+      "source_candidates": [
+        "unassigned"
+      ],
+      "english_names": [],
+      "collection_modes": [],
+      "demand_source_candidates": [
+        {
+          "name": "Memories",
+          "file": "UMI + 触觉数据采集需求书（服务商版 · 2027 扩量）.pdf",
+          "reference": "PDF 第 4 页 · T20",
+          "description": "双夹爪分工：左持管，右开合盖\n难点：双手开合小盖",
+          "url": ""
+        }
+      ]
+    },
+    {
+      "id": "task-0cc01ff57f1fb999",
+      "source_key": "unassigned|memories-2027|T21",
+      "code": "XR-0cc01ff57f1fb999",
+      "requirement_code": "T21",
+      "name": "注射器装配：针筒套活塞 → 套护帽",
+      "aliases": [
+        "注射器装配：针筒套活塞 → 套护帽"
+      ],
+      "source": "unassigned",
+      "sources": [
+        "unassigned"
+      ],
+      "status": "planned",
+      "scene_primary": "制造",
+      "scene_secondary": "医疗耗材",
+      "config": "UMI + 触觉，双目头戴、左右手各持一个带追踪的手持夹爪",
+      "tags": {
+        "scene_domain": "",
+        "capability": [],
+        "object": [],
+        "custom": [],
+        "scene_domains": [],
+        "core_difficulties": [],
+        "information_closure": []
+      },
+      "duration": {
+        "value": null,
+        "unit": "小时"
+      },
+      "quantity": {
+        "value": null,
+        "unit": "episodes"
+      },
+      "related_datasets": [],
+      "source_location": {
+        "file": "UMI + 触觉数据采集需求书（服务商版 · 2027 扩量）.pdf",
+        "sheet": "参考任务清单 · PDF 第 4 页",
+        "row": 16
+      },
+      "provenance": [
+        {
+          "file": "UMI + 触觉数据采集需求书（服务商版 · 2027 扩量）.pdf",
+          "sheet": "参考任务清单 · PDF 第 4 页",
+          "row": 16,
+          "role": "authoritative",
+          "company": "unassigned",
+          "original_name": "注射器装配：针筒套活塞 → 套护帽",
+          "original_code": "T21",
+          "details": {
+            "行业／场地": "制造 · 医疗耗材",
+            "双夹爪分工": "左持针筒，右推活塞",
+            "难点": "同轴对位",
+            "分配依据": "待分配"
+          }
+        }
+      ],
+      "demand_sources": [
+        {
+          "name": "Memories",
+          "file": "UMI + 触觉数据采集需求书（服务商版 · 2027 扩量）.pdf",
+          "reference": "PDF 第 4 页 · T21",
+          "description": "双夹爪分工：左持针筒，右推活塞\n难点：同轴对位",
+          "url": ""
+        }
+      ],
+      "market_grade": null,
+      "task_tier": null,
+      "ontology_version": 3,
+      "planning_market_grade": null,
+      "phase1_label_status": "partial",
+      "source_candidates": [
+        "unassigned"
+      ],
+      "english_names": [],
+      "collection_modes": [],
+      "demand_source_candidates": [
+        {
+          "name": "Memories",
+          "file": "UMI + 触觉数据采集需求书（服务商版 · 2027 扩量）.pdf",
+          "reference": "PDF 第 4 页 · T21",
+          "description": "双夹爪分工：左持针筒，右推活塞\n难点：同轴对位",
+          "url": ""
+        }
+      ]
+    },
+    {
+      "id": "task-ff532a2e38d66a4f",
+      "source_key": "suzhou|memories-2027|T26",
+      "code": "XR-ff532a2e38d66a4f",
+      "requirement_code": "T26",
+      "name": "两片裁片对边、上夹子／别针",
+      "aliases": [
+        "两片裁片对边、上夹子／别针"
+      ],
+      "source": "suzhou",
+      "sources": [
+        "suzhou"
+      ],
+      "status": "planned",
+      "scene_primary": "制造",
+      "scene_secondary": "服装",
+      "config": "UMI + 触觉，双目头戴、左右手各持一个带追踪的手持夹爪",
+      "tags": {
+        "scene_domain": "",
+        "capability": [],
+        "object": [],
+        "custom": [],
+        "scene_domains": [],
+        "core_difficulties": [],
+        "information_closure": []
+      },
+      "duration": {
+        "value": null,
+        "unit": "小时"
+      },
+      "quantity": {
+        "value": null,
+        "unit": "episodes"
+      },
+      "related_datasets": [],
+      "source_location": {
+        "file": "UMI + 触觉数据采集需求书（服务商版 · 2027 扩量）.pdf",
+        "sheet": "参考任务清单 · PDF 第 5 页",
+        "row": 1
+      },
+      "provenance": [
+        {
+          "file": "UMI + 触觉数据采集需求书（服务商版 · 2027 扩量）.pdf",
+          "sheet": "参考任务清单 · PDF 第 5 页",
+          "row": 1,
+          "role": "authoritative",
+          "company": "suzhou",
+          "original_name": "两片裁片对边、上夹子／别针",
+          "original_code": "T26",
+          "details": {
+            "行业／场地": "制造 · 服装",
+            "双夹爪分工": "左对齐，右上夹",
+            "难点": "布料对位",
+            "分配依据": "用户提供的标黄任务清单"
+          }
+        }
+      ],
+      "demand_sources": [
+        {
+          "name": "Memories",
+          "file": "UMI + 触觉数据采集需求书（服务商版 · 2027 扩量）.pdf",
+          "reference": "PDF 第 5 页 · T26",
+          "description": "双夹爪分工：左对齐，右上夹\n难点：布料对位",
+          "url": ""
+        }
+      ],
+      "market_grade": null,
+      "task_tier": null,
+      "ontology_version": 3,
+      "planning_market_grade": null,
+      "phase1_label_status": "partial",
+      "source_candidates": [
+        "suzhou"
+      ],
+      "english_names": [],
+      "collection_modes": [],
+      "demand_source_candidates": [
+        {
+          "name": "Memories",
+          "file": "UMI + 触觉数据采集需求书（服务商版 · 2027 扩量）.pdf",
+          "reference": "PDF 第 5 页 · T26",
+          "description": "双夹爪分工：左对齐，右上夹\n难点：布料对位",
+          "url": ""
+        }
+      ]
+    },
+    {
+      "id": "task-7a87e227b413c3df",
+      "source_key": "unassigned|memories-2027|T27",
+      "code": "XR-7a87e227b413c3df",
+      "requirement_code": "T27",
+      "name": "用钳子开口圈连接配件",
+      "aliases": [
+        "用钳子开口圈连接配件"
+      ],
+      "source": "unassigned",
+      "sources": [
+        "unassigned"
+      ],
+      "status": "planned",
+      "scene_primary": "制造",
+      "scene_secondary": "饰品",
+      "config": "UMI + 触觉，双目头戴、左右手各持一个带追踪的手持夹爪",
+      "tags": {
+        "scene_domain": "",
+        "capability": [],
+        "object": [],
+        "custom": [],
+        "scene_domains": [],
+        "core_difficulties": [],
+        "information_closure": []
+      },
+      "duration": {
+        "value": null,
+        "unit": "小时"
+      },
+      "quantity": {
+        "value": null,
+        "unit": "episodes"
+      },
+      "related_datasets": [],
+      "source_location": {
+        "file": "UMI + 触觉数据采集需求书（服务商版 · 2027 扩量）.pdf",
+        "sheet": "参考任务清单 · PDF 第 5 页",
+        "row": 2
+      },
+      "provenance": [
+        {
+          "file": "UMI + 触觉数据采集需求书（服务商版 · 2027 扩量）.pdf",
+          "sheet": "参考任务清单 · PDF 第 5 页",
+          "row": 2,
+          "role": "authoritative",
+          "company": "unassigned",
+          "original_name": "用钳子开口圈连接配件",
+          "original_code": "T27",
+          "details": {
+            "行业／场地": "制造 · 饰品",
+            "双夹爪分工": "左持件，右持钳",
+            "难点": "毫米级、工具",
+            "分配依据": "待分配"
+          }
+        }
+      ],
+      "demand_sources": [
+        {
+          "name": "Memories",
+          "file": "UMI + 触觉数据采集需求书（服务商版 · 2027 扩量）.pdf",
+          "reference": "PDF 第 5 页 · T27",
+          "description": "双夹爪分工：左持件，右持钳\n难点：毫米级、工具",
+          "url": ""
+        }
+      ],
+      "market_grade": null,
+      "task_tier": null,
+      "ontology_version": 3,
+      "planning_market_grade": null,
+      "phase1_label_status": "partial",
+      "source_candidates": [
+        "unassigned"
+      ],
+      "english_names": [],
+      "collection_modes": [],
+      "demand_source_candidates": [
+        {
+          "name": "Memories",
+          "file": "UMI + 触觉数据采集需求书（服务商版 · 2027 扩量）.pdf",
+          "reference": "PDF 第 5 页 · T27",
+          "description": "双夹爪分工：左持件，右持钳\n难点：毫米级、工具",
+          "url": ""
+        }
+      ]
+    },
+    {
+      "id": "task-7886fc44b57a9151",
+      "source_key": "unassigned|memories-2027|L01",
+      "code": "XR-7886fc44b57a9151",
+      "requirement_code": "L01",
+      "name": "整条线束布线（长任务）",
+      "aliases": [
+        "整条线束布线（长任务）"
+      ],
+      "source": "unassigned",
+      "sources": [
+        "unassigned"
+      ],
+      "status": "planned",
+      "scene_primary": "制造",
+      "scene_secondary": "线束",
+      "config": "UMI + 触觉，双目头戴、左右手各持一个带追踪的手持夹爪",
+      "tags": {
+        "scene_domain": "",
+        "capability": [],
+        "object": [],
+        "custom": [],
+        "scene_domains": [],
+        "core_difficulties": [],
+        "information_closure": []
+      },
+      "duration": {
+        "value": null,
+        "unit": "小时"
+      },
+      "quantity": {
+        "value": null,
+        "unit": "episodes"
+      },
+      "related_datasets": [],
+      "source_location": {
+        "file": "UMI + 触觉数据采集需求书（服务商版 · 2027 扩量）.pdf",
+        "sheet": "参考任务清单 · PDF 第 5 页",
+        "row": 3
+      },
+      "provenance": [
+        {
+          "file": "UMI + 触觉数据采集需求书（服务商版 · 2027 扩量）.pdf",
+          "sheet": "参考任务清单 · PDF 第 5 页",
+          "row": 3,
+          "role": "authoritative",
+          "company": "unassigned",
+          "original_name": "整条线束布线（长任务）",
+          "original_code": "L01",
+          "details": {
+            "行业／场地": "制造 · 线束",
+            "双夹爪分工": "双手持续协作",
+            "难点": "多步骤、柔性件",
+            "分配依据": "待分配"
+          }
+        }
+      ],
+      "demand_sources": [
+        {
+          "name": "Memories",
+          "file": "UMI + 触觉数据采集需求书（服务商版 · 2027 扩量）.pdf",
+          "reference": "PDF 第 5 页 · L01",
+          "description": "双夹爪分工：双手持续协作\n难点：多步骤、柔性件",
+          "url": ""
+        }
+      ],
+      "market_grade": null,
+      "task_tier": null,
+      "ontology_version": 3,
+      "planning_market_grade": null,
+      "phase1_label_status": "partial",
+      "source_candidates": [
+        "unassigned"
+      ],
+      "english_names": [],
+      "collection_modes": [],
+      "demand_source_candidates": [
+        {
+          "name": "Memories",
+          "file": "UMI + 触觉数据采集需求书（服务商版 · 2027 扩量）.pdf",
+          "reference": "PDF 第 5 页 · L01",
+          "description": "双夹爪分工：双手持续协作\n难点：多步骤、柔性件",
+          "url": ""
+        }
+      ]
+    },
+    {
+      "id": "task-17895a6233fa29ce",
+      "source_key": "unassigned|memories-2027|L02",
+      "code": "XR-17895a6233fa29ce",
+      "requirement_code": "L02",
+      "name": "整机拆装（长任务）",
+      "aliases": [
+        "整机拆装（长任务）"
+      ],
+      "source": "unassigned",
+      "sources": [
+        "unassigned"
+      ],
+      "status": "planned",
+      "scene_primary": "制造／维修",
+      "scene_secondary": "",
+      "config": "UMI + 触觉，双目头戴、左右手各持一个带追踪的手持夹爪",
+      "tags": {
+        "scene_domain": "",
+        "capability": [],
+        "object": [],
+        "custom": [],
+        "scene_domains": [],
+        "core_difficulties": [],
+        "information_closure": []
+      },
+      "duration": {
+        "value": null,
+        "unit": "小时"
+      },
+      "quantity": {
+        "value": null,
+        "unit": "episodes"
+      },
+      "related_datasets": [],
+      "source_location": {
+        "file": "UMI + 触觉数据采集需求书（服务商版 · 2027 扩量）.pdf",
+        "sheet": "参考任务清单 · PDF 第 5 页",
+        "row": 4
+      },
+      "provenance": [
+        {
+          "file": "UMI + 触觉数据采集需求书（服务商版 · 2027 扩量）.pdf",
+          "sheet": "参考任务清单 · PDF 第 5 页",
+          "row": 4,
+          "role": "authoritative",
+          "company": "unassigned",
+          "original_name": "整机拆装（长任务）",
+          "original_code": "L02",
+          "details": {
+            "行业／场地": "制造／维修",
+            "双夹爪分工": "左固定，右拆装",
+            "难点": "多步骤、工具切换",
+            "分配依据": "待分配"
+          }
+        }
+      ],
+      "demand_sources": [
+        {
+          "name": "Memories",
+          "file": "UMI + 触觉数据采集需求书（服务商版 · 2027 扩量）.pdf",
+          "reference": "PDF 第 5 页 · L02",
+          "description": "双夹爪分工：左固定，右拆装\n难点：多步骤、工具切换",
+          "url": ""
+        }
+      ],
+      "market_grade": null,
+      "task_tier": null,
+      "ontology_version": 3,
+      "planning_market_grade": null,
+      "phase1_label_status": "partial",
+      "source_candidates": [
+        "unassigned"
+      ],
+      "english_names": [],
+      "collection_modes": [],
+      "demand_source_candidates": [
+        {
+          "name": "Memories",
+          "file": "UMI + 触觉数据采集需求书（服务商版 · 2027 扩量）.pdf",
+          "reference": "PDF 第 5 页 · L02",
+          "description": "双夹爪分工：左固定，右拆装\n难点：多步骤、工具切换",
+          "url": ""
+        }
+      ]
+    },
+    {
+      "id": "task-b17c5db1dc081569",
+      "source_key": "unassigned|memories-2027|L03",
+      "code": "XR-b17c5db1dc081569",
+      "requirement_code": "L03",
+      "name": "更换手机屏幕（长任务）",
+      "aliases": [
+        "更换手机屏幕（长任务）"
+      ],
+      "source": "unassigned",
+      "sources": [
+        "unassigned"
+      ],
+      "status": "planned",
+      "scene_primary": "维修",
+      "scene_secondary": "手机",
+      "config": "UMI + 触觉，双目头戴、左右手各持一个带追踪的手持夹爪",
+      "tags": {
+        "scene_domain": "",
+        "capability": [],
+        "object": [],
+        "custom": [],
+        "scene_domains": [],
+        "core_difficulties": [],
+        "information_closure": []
+      },
+      "duration": {
+        "value": null,
+        "unit": "小时"
+      },
+      "quantity": {
+        "value": null,
+        "unit": "episodes"
+      },
+      "related_datasets": [],
+      "source_location": {
+        "file": "UMI + 触觉数据采集需求书（服务商版 · 2027 扩量）.pdf",
+        "sheet": "参考任务清单 · PDF 第 5 页",
+        "row": 5
+      },
+      "provenance": [
+        {
+          "file": "UMI + 触觉数据采集需求书（服务商版 · 2027 扩量）.pdf",
+          "sheet": "参考任务清单 · PDF 第 5 页",
+          "row": 5,
+          "role": "authoritative",
+          "company": "unassigned",
+          "original_name": "更换手机屏幕（长任务）",
+          "original_code": "L03",
+          "details": {
+            "行业／场地": "维修 · 手机",
+            "双夹爪分工": "左按机身，右操作",
+            "难点": "精密、易损",
+            "分配依据": "待分配"
+          }
+        }
+      ],
+      "demand_sources": [
+        {
+          "name": "Memories",
+          "file": "UMI + 触觉数据采集需求书（服务商版 · 2027 扩量）.pdf",
+          "reference": "PDF 第 5 页 · L03",
+          "description": "双夹爪分工：左按机身，右操作\n难点：精密、易损",
+          "url": ""
+        }
+      ],
+      "market_grade": null,
+      "task_tier": null,
+      "ontology_version": 3,
+      "planning_market_grade": null,
+      "phase1_label_status": "partial",
+      "source_candidates": [
+        "unassigned"
+      ],
+      "english_names": [],
+      "collection_modes": [],
+      "demand_source_candidates": [
+        {
+          "name": "Memories",
+          "file": "UMI + 触觉数据采集需求书（服务商版 · 2027 扩量）.pdf",
+          "reference": "PDF 第 5 页 · L03",
+          "description": "双夹爪分工：左按机身，右操作\n难点：精密、易损",
+          "url": ""
+        }
+      ]
+    },
+    {
+      "id": "task-04723b071590ce6e",
+      "source_key": "unassigned|memories-2027|L04",
+      "code": "XR-04723b071590ce6e",
+      "requirement_code": "L04",
+      "name": "更换火花塞（长任务）",
+      "aliases": [
+        "更换火花塞（长任务）"
+      ],
+      "source": "unassigned",
+      "sources": [
+        "unassigned"
+      ],
+      "status": "planned",
+      "scene_primary": "维修",
+      "scene_secondary": "车辆",
+      "config": "UMI + 触觉，双目头戴、左右手各持一个带追踪的手持夹爪",
+      "tags": {
+        "scene_domain": "",
+        "capability": [],
+        "object": [],
+        "custom": [],
+        "scene_domains": [],
+        "core_difficulties": [],
+        "information_closure": []
+      },
+      "duration": {
+        "value": null,
+        "unit": "小时"
+      },
+      "quantity": {
+        "value": null,
+        "unit": "episodes"
+      },
+      "related_datasets": [],
+      "source_location": {
+        "file": "UMI + 触觉数据采集需求书（服务商版 · 2027 扩量）.pdf",
+        "sheet": "参考任务清单 · PDF 第 5 页",
+        "row": 6
+      },
+      "provenance": [
+        {
+          "file": "UMI + 触觉数据采集需求书（服务商版 · 2027 扩量）.pdf",
+          "sheet": "参考任务清单 · PDF 第 5 页",
+          "row": 6,
+          "role": "authoritative",
+          "company": "unassigned",
+          "original_name": "更换火花塞（长任务）",
+          "original_code": "L04",
+          "details": {
+            "行业／场地": "维修 · 车辆",
+            "双夹爪分工": "左扶／递件，右用工具",
+            "难点": "狭窄空间、扭矩",
+            "分配依据": "待分配"
+          }
+        }
+      ],
+      "demand_sources": [
+        {
+          "name": "Memories",
+          "file": "UMI + 触觉数据采集需求书（服务商版 · 2027 扩量）.pdf",
+          "reference": "PDF 第 5 页 · L04",
+          "description": "双夹爪分工：左扶／递件，右用工具\n难点：狭窄空间、扭矩",
+          "url": ""
+        }
+      ],
+      "market_grade": null,
+      "task_tier": null,
+      "ontology_version": 3,
+      "planning_market_grade": null,
+      "phase1_label_status": "partial",
+      "source_candidates": [
+        "unassigned"
+      ],
+      "english_names": [],
+      "collection_modes": [],
+      "demand_source_candidates": [
+        {
+          "name": "Memories",
+          "file": "UMI + 触觉数据采集需求书（服务商版 · 2027 扩量）.pdf",
+          "reference": "PDF 第 5 页 · L04",
+          "description": "双夹爪分工：左扶／递件，右用工具\n难点：狭窄空间、扭矩",
+          "url": ""
+        }
+      ]
     }
   ],
   "datasets": [
@@ -259839,6 +261989,256 @@
       ],
       "datasets": [],
       "coverage_status": "gap"
+    },
+    {
+      "task_id": "task-322f20e6fa20c42a",
+      "task_name": "FPC 排线插入 ZIF 座：翻开锁扣 → 插排线 → 压下锁扣",
+      "task_source": "suzhou",
+      "task_sources": [
+        "suzhou"
+      ],
+      "datasets": [],
+      "coverage_status": "gap"
+    },
+    {
+      "task_id": "task-8573e825e5e14c4e",
+      "task_name": "板对板连接器扣合",
+      "task_source": "suzhou",
+      "task_sources": [
+        "suzhou"
+      ],
+      "datasets": [],
+      "coverage_status": "gap"
+    },
+    {
+      "task_id": "task-d768f889e2e5c49a",
+      "task_name": "手动螺丝刀锁付：取螺丝 → 对孔 → 拧紧",
+      "task_source": "suzhou",
+      "task_sources": [
+        "suzhou"
+      ],
+      "datasets": [],
+      "coverage_status": "gap"
+    },
+    {
+      "task_id": "task-20e88c07c434d587",
+      "task_name": "端子插入连接器壳体，卡位后回拉验证",
+      "task_source": "suzhou",
+      "task_sources": [
+        "suzhou"
+      ],
+      "datasets": [],
+      "coverage_status": "gap"
+    },
+    {
+      "task_id": "task-6657adf24c1e9d6b",
+      "task_name": "布线板上走线并压进卡扣",
+      "task_source": "unassigned",
+      "task_sources": [
+        "unassigned"
+      ],
+      "datasets": [],
+      "coverage_status": "gap"
+    },
+    {
+      "task_id": "task-8185b7d0b6b616bc",
+      "task_name": "扎带：绕线 → 穿扣 → 拉紧 → 剪尾",
+      "task_source": "suzhou",
+      "task_sources": [
+        "suzhou"
+      ],
+      "datasets": [],
+      "coverage_status": "gap"
+    },
+    {
+      "task_id": "task-eb0b091d28b7d4d6",
+      "task_name": "O 型圈装入槽并压平",
+      "task_source": "suzhou",
+      "task_sources": [
+        "suzhou"
+      ],
+      "datasets": [],
+      "coverage_status": "gap"
+    },
+    {
+      "task_id": "task-b1793421542ea509",
+      "task_name": "软管插入接头并装弹簧卡箍",
+      "task_source": "suzhou",
+      "task_sources": [
+        "suzhou"
+      ],
+      "datasets": [],
+      "coverage_status": "gap"
+    },
+    {
+      "task_id": "task-dd267c69d85bb41c",
+      "task_name": "齿轮／电机装入壳体，合盖对齐卡扣",
+      "task_source": "suzhou",
+      "task_sources": [
+        "suzhou"
+      ],
+      "datasets": [],
+      "coverage_status": "gap"
+    },
+    {
+      "task_id": "task-01c5ff2497cbf8e8",
+      "task_name": "撬开卡扣外壳，取出内部模块",
+      "task_source": "suzhou",
+      "task_sources": [
+        "suzhou"
+      ],
+      "datasets": [],
+      "coverage_status": "gap"
+    },
+    {
+      "task_id": "task-c05633d7fbbbe306",
+      "task_name": "销钉／衬套压入孔",
+      "task_source": "suzhou",
+      "task_sources": [
+        "suzhou"
+      ],
+      "datasets": [],
+      "coverage_status": "gap"
+    },
+    {
+      "task_id": "task-8ce7a6129d8aaeeb",
+      "task_name": "垫片 + 螺母套上螺栓并拧到位",
+      "task_source": "suzhou",
+      "task_sources": [
+        "suzhou"
+      ],
+      "datasets": [],
+      "coverage_status": "gap"
+    },
+    {
+      "task_id": "task-49000cd4938a75da",
+      "task_name": "卡尺／塞规测量并分拣",
+      "task_source": "unassigned",
+      "task_sources": [
+        "unassigned"
+      ],
+      "datasets": [],
+      "coverage_status": "gap"
+    },
+    {
+      "task_id": "task-8e32ce82f9f209ea",
+      "task_name": "拔插电池／屏幕排线扣，换 SIM 卡托",
+      "task_source": "suzhou",
+      "task_sources": [
+        "suzhou"
+      ],
+      "datasets": [],
+      "coverage_status": "gap"
+    },
+    {
+      "task_id": "task-19835653bfa09465",
+      "task_name": "链条快扣装上并卡紧",
+      "task_source": "suzhou",
+      "task_sources": [
+        "suzhou"
+      ],
+      "datasets": [],
+      "coverage_status": "gap"
+    },
+    {
+      "task_id": "task-95cd5e6d80a75856",
+      "task_name": "更换保险丝／拔插线束插头",
+      "task_source": "suzhou",
+      "task_sources": [
+        "suzhou"
+      ],
+      "datasets": [],
+      "coverage_status": "gap"
+    },
+    {
+      "task_id": "task-d71b1ec0f3968b90",
+      "task_name": "移液枪装枪头 → 吸液 → 打入孔板 → 退枪头",
+      "task_source": "unassigned",
+      "task_sources": [
+        "unassigned"
+      ],
+      "datasets": [],
+      "coverage_status": "gap"
+    },
+    {
+      "task_id": "task-01965cbe1af52c1d",
+      "task_name": "离心管开盖 → 装样 → 盖紧 → 上架",
+      "task_source": "unassigned",
+      "task_sources": [
+        "unassigned"
+      ],
+      "datasets": [],
+      "coverage_status": "gap"
+    },
+    {
+      "task_id": "task-0cc01ff57f1fb999",
+      "task_name": "注射器装配：针筒套活塞 → 套护帽",
+      "task_source": "unassigned",
+      "task_sources": [
+        "unassigned"
+      ],
+      "datasets": [],
+      "coverage_status": "gap"
+    },
+    {
+      "task_id": "task-ff532a2e38d66a4f",
+      "task_name": "两片裁片对边、上夹子／别针",
+      "task_source": "suzhou",
+      "task_sources": [
+        "suzhou"
+      ],
+      "datasets": [],
+      "coverage_status": "gap"
+    },
+    {
+      "task_id": "task-7a87e227b413c3df",
+      "task_name": "用钳子开口圈连接配件",
+      "task_source": "unassigned",
+      "task_sources": [
+        "unassigned"
+      ],
+      "datasets": [],
+      "coverage_status": "gap"
+    },
+    {
+      "task_id": "task-7886fc44b57a9151",
+      "task_name": "整条线束布线（长任务）",
+      "task_source": "unassigned",
+      "task_sources": [
+        "unassigned"
+      ],
+      "datasets": [],
+      "coverage_status": "gap"
+    },
+    {
+      "task_id": "task-17895a6233fa29ce",
+      "task_name": "整机拆装（长任务）",
+      "task_source": "unassigned",
+      "task_sources": [
+        "unassigned"
+      ],
+      "datasets": [],
+      "coverage_status": "gap"
+    },
+    {
+      "task_id": "task-b17c5db1dc081569",
+      "task_name": "更换手机屏幕（长任务）",
+      "task_source": "unassigned",
+      "task_sources": [
+        "unassigned"
+      ],
+      "datasets": [],
+      "coverage_status": "gap"
+    },
+    {
+      "task_id": "task-04723b071590ce6e",
+      "task_name": "更换火花塞（长任务）",
+      "task_source": "unassigned",
+      "task_sources": [
+        "unassigned"
+      ],
+      "datasets": [],
+      "coverage_status": "gap"
     }
   ],
   "taxonomy": {
@@ -261396,13 +263796,13 @@
   },
   "metadata": {
     "version": "2.0.0",
-    "generated_at": "2026-12-07T06:36:24.530Z",
+    "generated_at": "2026-12-07T15:20:57.576Z",
     "aggregator_version": "2.0.0",
     "statistics": {
-      "total_tasks": 319,
+      "total_tasks": 344,
       "total_datasets": 1260,
       "total_mappings": 149,
-      "coverage_rate": 46.71,
+      "coverage_rate": 43.31,
       "inventory_hours": 2485.28392631258,
       "baseline_records": 246,
       "xinyi_records": 113,
@@ -261411,7 +263811,9 @@
       "source_counts": {
         "qianjue": 149,
         "xinyi": 120,
-        "boden": 50
+        "boden": 50,
+        "suzhou": 15,
+        "unassigned": 10
       },
       "collection_items": 188,
       "collection_records": 704,
@@ -261450,6 +263852,12 @@
         "sha256": "48f338ba7d7c8aeb08d6240fc486ef2f080a6db10213dd84f3108e7d3444c38a",
         "role": "authoritative",
         "company": "qianjue"
+      },
+      {
+        "file": "UMI + 触觉数据采集需求书（服务商版 · 2027 扩量）.pdf",
+        "sha256": "f573a7d88b628030e5f122569507661f13ccafd4f65ad37a4306c2c72d341ae7",
+        "role": "authoritative",
+        "company": null
       }
     ],
     "source_policy": {
@@ -261458,7 +263866,9 @@
       "authoritative": {
         "qianjue": "TacVerse存量数据汇总表-2026-07-01-2026-11-24-20261123.xlsx",
         "xinyi": "千觉-UMI视触觉平行夹爪数据采集任务规划.xlsx",
-        "boden": "博登5个一级场景50任务清单.xlsx"
+        "boden": "博登5个一级场景50任务清单.xlsx",
+        "suzhou": "UMI + 触觉数据采集需求书（服务商版 · 2027 扩量）.pdf",
+        "unassigned": "UMI + 触觉数据采集需求书（服务商版 · 2027 扩量）.pdf"
       },
       "references": [
         "三家公司246项任务汇总.xlsx",
@@ -261827,7 +264237,9 @@
     "source_record_counts": {
       "qianjue": 189,
       "xinyi": 113,
-      "boden": 50
+      "boden": 50,
+      "suzhou": 15,
+      "unassigned": 10
     },
     "unmatched_references": [
       {
@@ -272754,9 +275166,9 @@
       },
       "closed_loop_protocols": 0,
       "missing_core_tags": {
-        "scene": 106,
-        "capability": 31,
-        "object": 48
+        "scene": 131,
+        "capability": 56,
+        "object": 73
       },
       "unmapped_phase1_labels": {
         "scene": [],

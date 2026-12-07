@@ -5,6 +5,7 @@ import {getSourceName,getTaskStatusText} from '@/lib/utils'
 import type {Task,TaskSource,TaskStatus,PriorityLevel} from '@/lib/types'
 import {sourceFileName,sourceFileOptions} from '@/lib/source-files.mjs'
 import {PHASE1_PLAN,taskTagValues} from '@/lib/phase1-planning.mjs'
+import {TASK_COLLECTORS} from '@/lib/companies.mjs'
 
 export function TaskForm({task,onClose}:{task:Task|null;onClose:()=>void}){
   const {data,saveChange,saving,editError}=useWorkbench()
@@ -20,6 +21,13 @@ export function TaskForm({task,onClose}:{task:Task|null;onClose:()=>void}){
   const [difficulties,setDifficulties]=useState(task?.tags.core_difficulties||[]),[closure,setClosure]=useState(task?.tags.information_closure||[])
   const [taskTier,setTaskTier]=useState(task?.task_tier||'')
   const [closedLoop,setClosedLoop]=useState(task?.closed_loop||{signal:'',criterion:'',recovery:'',state_change:'',diversion:'',writeback:''})
+  function changeCollector(source:TaskSource,checked:boolean) {
+    if(!multiple||source==='unassigned') {
+      setSources([source])
+      return
+    }
+    setSources(current=>checked?[...current.filter(item=>item!=='unassigned'),source]:current.filter(item=>item!==source))
+  }
   if(!data)return null
   const inputClass='border rounded-lg p-2 w-full bg-white'
   const fileOptions=[...new Set([...sourceFileOptions(data,task),...demands.map(source=>source.file).filter(Boolean)])]
@@ -55,7 +63,7 @@ export function TaskForm({task,onClose}:{task:Task|null;onClose:()=>void}){
       <button type="button" disabled={!multiple&&demands.length>=1} onClick={()=>setDemands([...demands,{name:'',file:'',reference:'',description:'',url:''}])} className="border rounded px-3 py-2 disabled:opacity-40">添加需求来源</button>
     </fieldset>
     <div className="grid sm:grid-cols-2 gap-4"><label>任务状态<select aria-label="编辑任务状态" value={status} onChange={e=>setStatus(e.target.value as TaskStatus)} className={inputClass}>{(['planned','in_progress','completed','failed','merged'] as TaskStatus[]).map(s=><option key={s} value={s}>{getTaskStatusText(s)}</option>)}</select></label><label>市场等级<select aria-label="编辑优先级" value={priority} onChange={e=>setPriority(e.target.value)} className={inputClass}><option value="">未标注</option>{['S','A','B','C'].map(p=><option key={p}>{p}</option>)}</select></label></div>
-    <fieldset><legend className="mb-2">数据采集方（{multiple?'已允许多选':'单选'}）</legend><div className="flex flex-wrap gap-4">{(['qianjue','xinyi','boden','custom'] as TaskSource[]).map(s=><label key={s} className="flex gap-2 items-center"><input type={multiple?'checkbox':'radio'} name="task-collector" checked={sources.includes(s)} onChange={e=>setSources(multiple?(e.target.checked?[...sources,s]:sources.filter(v=>v!==s)):[s])}/>{getSourceName(s)}</label>)}</div></fieldset>
+    <fieldset><legend className="mb-2">数据采集方（{multiple?'已允许多选':'单选'}）</legend><div className="flex flex-wrap gap-4">{TASK_COLLECTORS.map(s=><label key={s} className="flex gap-2 items-center"><input type={multiple?'checkbox':'radio'} name="task-collector" checked={sources.includes(s)} onChange={e=>changeCollector(s,e.target.checked)}/>{getSourceName(s)}</label>)}</div></fieldset>
     <div className="grid sm:grid-cols-2 gap-4"><label>业务主场景<input aria-label="编辑主场景" value={primary} onChange={e=>setPrimary(e.target.value)} className={inputClass}/></label><label>业务次场景<input aria-label="编辑次场景" value={secondary} onChange={e=>setSecondary(e.target.value)} className={inputClass}/></label></div>
     <label className="block">采集配置说明<input aria-label="编辑配置" value={config} onChange={e=>setConfig(e.target.value)} className={inputClass}/></label>
     <label className="block">本体场景域（可多选）<select multiple aria-label="编辑场景域" value={sceneDomains} onChange={e=>{const values=Array.from(e.target.selectedOptions,option=>option.value);setSceneDomains(values);setScene(values[0]||'')}} className={`${inputClass} h-32`}>{data.taxonomy.dimensions.scenes.domains.map(s=><option key={s.id}>{s.name}</option>)}</select></label>

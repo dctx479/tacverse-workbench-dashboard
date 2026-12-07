@@ -75,21 +75,22 @@ test('task search, detail, pagination, sorting, source and tag filters',async({p
   await page.locator('tbody tr').click();await expect(page.getByRole('dialog',{name:'任务详情'})).toContainText('三家公司246项任务汇总.xlsx')
   await page.keyboard.press('Escape');await expect(page.getByRole('dialog')).toHaveCount(0)
   await page.getByRole('searchbox',{name:'搜索任务',exact:true}).fill('')
-  await page.getByRole('button',{name:'筛选',exact:true}).click();await page.getByRole('button',{name:'博登智能',exact:true}).click()
+  await page.getByRole('group',{name:'采集方',exact:true}).getByRole('button',{name:'博登智能',exact:true}).click()
   await expect(page.locator('tbody')).toContainText('博登')
   await expect(page.getByText(`当前 ${snapshot.tasks.filter(t=>t.sources.includes('boden')).length} 项`,{exact:false})).toBeVisible()
   await page.getByRole('button',{name:'清除所有筛选'}).click()
-  await page.getByRole('button',{name:'精密插接',exact:true}).click()
+  await page.getByRole('button',{name:'筛选',exact:true}).click()
+  await page.getByRole('group',{name:'任务族',exact:true}).getByRole('button',{name:'精密插接',exact:true}).click()
   await expect(page.locator('tbody')).toContainText('精密插接')
   await page.getByRole('button',{name:'看板',exact:true}).click();await expect(page.locator('body')).toContainText('精密插接')
 })
 
 test('unapproved task has one active collector while historical companies stay traceable',async({page})=>{
   await page.goto(url('/tasks/'));await page.getByRole('searchbox',{name:'搜索任务',exact:true}).fill('折叠衣服')
-  await page.getByRole('button',{name:'筛选',exact:true}).click()
-  await page.getByRole('button',{name:'千觉机器人',exact:true}).click();await expect(page.locator('tbody tr')).toHaveCount(1)
-  await page.getByRole('button',{name:'千觉机器人',exact:true}).click()
-  await page.getByRole('button',{name:'星依智能',exact:true}).click();await expect(page.locator('tbody tr')).toHaveCount(0)
+  const collectors=page.getByRole('group',{name:'采集方',exact:true})
+  await collectors.getByRole('button',{name:'千觉机器人',exact:true}).click();await expect(page.locator('tbody tr')).toHaveCount(1)
+  await collectors.getByRole('button',{name:'千觉机器人',exact:true}).click()
+  await collectors.getByRole('button',{name:'星依智能',exact:true}).click();await expect(page.locator('tbody tr')).toHaveCount(0)
 })
 
 test('dataset platform/config filters, unknown size and traceable details',async({page})=>{

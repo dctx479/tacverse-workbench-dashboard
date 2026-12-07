@@ -63,5 +63,39 @@ export function applyTaskReview(snapshot,review) {
 
 export function applyTaskHistory(snapshot) {
   applyTaskProgress(snapshot,loadTaskProgress())
-  return applyTaskReview(snapshot,loadTaskReview())
+  applyTaskReview(snapshot,loadTaskReview())
+  return applyTaskAssignments(snapshot,loadEvidence('memories-task-assignments.json'))
+}
+
+export function applyTaskAssignments(snapshot,assignments) {
+  if(!assignments)return snapshot
+  const {file,sha256,collector,requester,configuration,assignment_basis,assigned_codes,tasks}=assignments
+  const assigned=new Set(assigned_codes)
+  const codes=new Set(tasks.map(task=>task.code))
+  if(codes.size!==tasks.length||assigned.size!==assigned_codes.length||assigned_codes.some(code=>!codes.has(code)))throw Error('Invalid Memories task assignments')
+  const existing=new Set(snapshot.tasks.filter(task=>task.source_location.file===file).map(task=>task.requirement_code))
+  for(const {code,page,row,industry,site,name,grippers,difficulty} of tasks) {
+    if(existing.has(code))continue
+    const source=assigned.has(code)?collector:'unassigned'
+    const source_key=`${source}|memories-2027|${code}`
+    const id='task-'+createHash('sha256').update(source_key).digest('hex').slice(0,16)
+    const origin={file,sheet:`参考任务清单 · PDF 第 ${page} 页`,row}
+    const task={
+      id,source_key,code:'XR-'+id.slice(5),requirement_code:code,name,aliases:[name],
+      source,sources:[source],status:'planned',scene_primary:industry,scene_secondary:site,config:configuration,
+      tags:{scene_domain:'',capability:[],object:[],custom:[]},
+      duration:{value:null,unit:'小时'},quantity:{value:null,unit:'episodes'},related_datasets:[],
+      source_location:origin,
+      provenance:[{...origin,role:'authoritative',company:source,original_name:name,original_code:code,
+        details:{'行业／场地':[industry,site].filter(Boolean).join(' · '),'双夹爪分工':grippers,'难点':difficulty,'分配依据':assigned.has(code)?assignment_basis:'待分配'}}],
+      demand_sources:[{name:requester,file,reference:`PDF 第 ${page} 页 · ${code}`,
+        description:`双夹爪分工：${grippers}\n难点：${difficulty}`,url:''}],
+    }
+    snapshot.tasks.push(task)
+  }
+  const metadata=snapshot.metadata
+  metadata.inputs=[...metadata.inputs.filter(entry=>entry.file!==file),{file,sha256,role:'authoritative',company:null}]
+  if(metadata.source_policy)Object.assign(metadata.source_policy.authoritative,{[collector]:file,unassigned:file})
+  metadata.source_record_counts={...metadata.source_record_counts,[collector]:assigned.size,unassigned:tasks.length-assigned.size}
+  return snapshot
 }

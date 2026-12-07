@@ -1,10 +1,11 @@
 import {COLLECTION_MODES, resolveDemandSources} from './data-domain.mjs'
+import {TASK_COLLECTORS} from './companies.mjs'
 
-export const taskFilterDefaults = {sources:[], statuses:[], scenes:[], tags:[], query:'', coverage:'all', mode:'all', platform:'all', split:false, view:'table',basis:'collection'}
+export const taskFilterDefaults = {sources:[], requesters:[], statuses:[], scenes:[], tags:[], requirementCodes:[], configurations:[], capabilities:[], objects:[], query:'', coverage:'all', mode:'all', platform:'all', split:false, view:'table',basis:'collection'}
 export const datasetFilterDefaults = {platform:'inventory', mode:'all', query:'', page:0,basis:'collection'}
 export const statisticsBasisDefaults = {basis:'collection'}
 const choices = {
-  sources:['qianjue','xinyi','boden','custom','inventory'],
+  sources:[...TASK_COLLECTORS,'inventory'],
   statuses:['planned','in_progress','completed','merged','failed'],
   coverage:['all','linked','gap'], mode:['all',...Object.keys(COLLECTION_MODES)],
   view:['table','board','stats'],
@@ -33,20 +34,26 @@ export function writeFilters(params, filters, defaults) {
   return next
 }
 export function taskSearchText(task) {
-  return [task.name,task.code,task.completion_evidence?.code||'',...task.aliases,...(task.english_names||[]),
+  return [task.name,task.code,task.requirement_code||'',task.config||'',task.workflow_bucket||'',task.completion_evidence?.code||'',...task.aliases,...(task.english_names||[]),
     ...resolveDemandSources(task).flatMap(s=>[s.name,s.file,s.description]),
+    ...Object.values(task.closed_loop||{}),
     ...(task.scenes_primary||[]),task.scene_primary,task.scene_secondary,task.tags.scene_domain,
     ...(task.tags.scene_domains||[]),...task.tags.capability,...task.tags.object,...(task.tags.core_difficulties||[]),...(task.tags.information_closure||[]),task.market_grade||'',task.task_tier||'',...task.tags.custom,
     ...task.provenance.map(p=>p.original_code)].join(' ').normalize('NFKC').toLowerCase()
 }
 export function filterTasks(tasks, filters, searchIndex, selections) {
-  const {sources,statuses,scenes,tags,query,coverage,mode}=filters
+  const {sources,requesters,statuses,scenes,tags,requirementCodes,configurations,capabilities,objects,query,coverage,mode}=filters
   const search=query.normalize('NFKC').toLowerCase().trim()
   return tasks.filter(task=>{
     if(sources.length && !task.sources.some(s=>sources.includes(s)))return false
+    if(requesters.length && !resolveDemandSources(task).some(source=>requesters.includes(source.name)))return false
+    if(requirementCodes.length && !requirementCodes.includes(task.requirement_code||task.completion_evidence?.code||''))return false
+    if(configurations.length && !configurations.includes(task.config||''))return false
+    if(capabilities.length && !capabilities.some(value=>task.tags.capability.includes(value)))return false
+    if(objects.length && !objects.some(value=>task.tags.object.includes(value)))return false
     if(statuses.length && !statuses.includes(task.status))return false
-    if(scenes.length && !(task.scenes_primary?.length?task.scenes_primary:[task.scene_primary]).some(s=>scenes.includes(s)))return false
-    if(tags.length && !tags.some(tag=>[task.tags.scene_domain,...(task.tags.scene_domains||[]),...task.tags.capability,...task.tags.object,...(task.tags.core_difficulties||[]),...(task.tags.information_closure||[]),...task.tags.custom].includes(tag)))return false
+    if(scenes.length && ![...(task.scenes_primary||[]),...(task.scenes_secondary||[]),task.scene_primary,task.scene_secondary].some(scene=>scene&&scenes.includes(scene)))return false
+    if(tags.length && !tags.some(tag=>[task.tags.scene_domain,...(task.tags.scene_domains||[]),...(task.tags.core_difficulties||[]),...(task.tags.information_closure||[]),...task.tags.custom].includes(tag)))return false
     if(coverage!=='all'){
       const linked=selections?!!selections.get(task.id)?.size:!!task.related_datasets?.length
       if((coverage==='linked')!==linked)return false

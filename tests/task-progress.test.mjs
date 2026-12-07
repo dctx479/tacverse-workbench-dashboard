@@ -70,3 +70,28 @@ test('Xinyi review supersedes daily status while keeping task identities and bla
   assert.deepEqual(result.datasets,previous.datasets)
   assert.deepEqual(result.mappings,previous.mappings)
 })
+
+test('all Memories requirements survive regeneration with only the highlighted tasks assigned to Suzhou',()=>{
+  const previous=structuredClone(snapshot)
+  previous.tasks=previous.tasks.filter(task=>!task.source_key?.includes('|memories-2027|'))
+  const generated=applyTaskHistory(previous)
+  const result=applyEdits(generated,emptyEdits())
+  const tasks=result.tasks.filter(task=>task.source_key?.includes('|memories-2027|'))
+  const codes=source=>tasks.filter(task=>task.source===source).map(task=>task.requirement_code).sort()
+  assert.equal(tasks.length,25)
+  assert.deepEqual(codes('suzhou'),['T01','T02','T03','T04','T06','T07','T08','T09','T10','T11','T12','T16','T17','T18','T26'])
+  assert.deepEqual(codes('unassigned'),['L01','L02','L03','L04','T05','T13','T19','T20','T21','T27'])
+  assert.equal(result.metadata.statistics.source_counts.suzhou,15)
+  assert.equal(result.metadata.statistics.source_counts.unassigned,10)
+  for(const task of tasks){
+    assert.equal(task.status,'planned')
+    assert.deepEqual(task.sources,[task.source])
+    assert.equal(task.demand_sources[0].name,'Memories')
+    assert.equal(task.duration.value,null)
+    assert.equal(task.quantity.value,null)
+    assert.deepEqual(task.related_datasets,[])
+  }
+  assert.deepEqual(applyTaskHistory(structuredClone(result)).tasks,result.tasks)
+  assert.deepEqual(new Map(tasks.map(task=>[task.id,task])),new Map(snapshot.tasks.filter(task=>task.source_key?.includes('|memories-2027|')).map(task=>[task.id,task])))
+  assert.deepEqual(JSON.parse(JSON.stringify(result.datasets)),snapshot.datasets)
+})

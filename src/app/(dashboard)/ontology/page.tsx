@@ -12,13 +12,12 @@ import { matchesOntologySelection, type OntologySelection } from '@/components/o
 import {OntologyTaskDialog} from '@/components/ontology/OntologyTaskDialog'
 import {Phase1Planning} from '@/components/ontology/Phase1Planning'
 import {buildPhase1Planning,taskTagValues} from '@/lib/phase1-planning.mjs'
+import {getSourceName} from '@/lib/utils'
 
 const CubeVisualization = dynamic(() => import('@/components/ontology/CubeVisualization'), {
   ssr: false,
   loading: () => <p role="status" className="p-5 text-gray-500">正在加载三维视图…</p>,
 })
-
-const sourceNames: Record<string, string> = { qianjue: '千觉机器人', xinyi: '星依智能', boden: '博登智能', custom: '其他', inventory: '存量记录' }
 
 export default function OntologyPage() {
   const { data, error, loading, retry } = useWorkbench()
@@ -70,7 +69,7 @@ export default function OntologyPage() {
       <p className="text-sm text-gray-600 dark:text-gray-400">{Object.values(selection).length ? Object.values(selection).join(' × ') : '选择上方标签或矩阵单元格，查看关联任务。'}</p>
       <input aria-label="搜索关联任务" placeholder="搜索关联任务名称或代码…" value={query} onChange={event => { setQuery(event.target.value); setPage(0) }} className="w-full border border-gray-300 dark:border-gray-600 bg-transparent rounded p-2 text-sm" />
       {matches.length === 0 ? <p className="py-6 text-sm text-gray-500">当前去重清单中没有对应任务。原表候选标记和未填写的任务标签均不会自动产生任务。</p> : <>
-        <div className="overflow-x-auto"><table className="w-full text-sm"><thead><tr className="text-left text-gray-500 border-b border-gray-200"><th className="py-3 pr-3">任务</th><th className="py-3 pr-3">来源</th><th className="py-3">本体标签</th></tr></thead><tbody>{matches.slice(effectivePage * 25, (effectivePage + 1) * 25).map(task => <tr key={task.id} className="border-b border-gray-100 dark:border-gray-700"><td className="py-3 pr-3 min-w-52"><Link href={`/tasks/?task=${encodeURIComponent(task.id)}`} className="font-medium text-blue-800 hover:underline">{task.name}</Link><p className="text-xs text-gray-500">{task.code}</p></td><td className="py-3 pr-3 min-w-24">{task.sources.map(source => sourceNames[source] || source).join('、') || '待确认'}</td><td className="py-3 min-w-48 text-xs">{[...taskTagValues(task,'scene'), ...task.tags.capability, ...task.tags.object].filter(Boolean).join(' · ') || '未填写'}</td></tr>)}</tbody></table></div>
+        <div className="overflow-x-auto"><table className="w-full text-sm"><thead><tr className="text-left text-gray-500 border-b border-gray-200"><th className="py-3 pr-3">任务</th><th className="py-3 pr-3">来源</th><th className="py-3">本体标签</th></tr></thead><tbody>{matches.slice(effectivePage * 25, (effectivePage + 1) * 25).map(task => <tr key={task.id} className="border-b border-gray-100 dark:border-gray-700"><td className="py-3 pr-3 min-w-52"><Link href={`/tasks/?task=${encodeURIComponent(task.id)}`} className="font-medium text-blue-800 hover:underline">{task.name}</Link><p className="text-xs text-gray-500">{task.code}</p></td><td className="py-3 pr-3 min-w-24">{task.sources.map(getSourceName).join('、') || '待确认'}</td><td className="py-3 min-w-48 text-xs">{[...taskTagValues(task,'scene'), ...task.tags.capability, ...task.tags.object].filter(Boolean).join(' · ') || '未填写'}</td></tr>)}</tbody></table></div>
         <div className="flex flex-wrap items-center justify-between gap-3 text-sm"><p>第 {effectivePage + 1} / {pageCount} 页，共 {matches.length} 个任务</p><div className="flex gap-2"><button type="button" disabled={effectivePage === 0} onClick={() => setPage(effectivePage - 1)} className="px-3 py-2 rounded border disabled:opacity-40">上一页</button><button type="button" disabled={effectivePage + 1 >= pageCount} onClick={() => setPage(effectivePage + 1)} className="px-3 py-2 rounded border disabled:opacity-40">下一页</button></div></div>
       </>}
     </section>

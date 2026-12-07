@@ -5,7 +5,8 @@ import {taskTagValues} from '@/lib/phase1-planning.mjs'
 export function TaskDetailInfo({task}:{task:Task}) {
   return <>
     <section><h3 className="text-lg font-semibold mb-3">基本信息</h3><div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-      <InfoItem icon={FileText} label="场景" value={`${task.scene_primary} / ${task.scene_secondary}`}/>
+      {task.requirement_code&&<InfoItem icon={FileText} label="需求任务编号" value={task.requirement_code}/>}
+      <InfoItem icon={FileText} label="场景" value={[task.scene_primary,task.scene_secondary].filter(Boolean).join(' / ')}/>
       <InfoItem icon={FileText} label="配置" value={task.config}/>
       {task.duration.value!==null&&<InfoItem icon={Clock} label="时长" value={`${task.duration.value} ${task.duration.unit}`}/>}
       {task.quantity.value!==null&&<InfoItem icon={FileText} label="数量" value={`${task.quantity.value} ${task.quantity.unit}`}/>}

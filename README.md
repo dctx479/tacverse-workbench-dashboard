@@ -47,6 +47,7 @@ node --input-type=module -e "import {createHash} from 'node:crypto'; let text=''
 | `千觉-UMI视触觉平行夹爪数据采集任务规划.xlsx` | 星依智能任务原表；名称有删除线的任务不计入 |
 | `博登5个一级场景50任务清单.xlsx` | 博登智能任务原表；同名任务按场景区分 |
 | `千觉-星依UMI数采记录整理.xlsx` | 每日任务编号对应的完成记录；新增 MC001–MC009 需求方为 Memories、采集方为星依智能，数据量留空 |
+| `UMI + 触觉数据采集需求书（服务商版 · 2027 扩量）.pdf` | Memories 的 25 项任务。截图标黄的 15 项分配给苏州人才发展，其余 10 项待分配。来源及分配记录保存在 `data/memories-task-assignments.json` |
 | 246任务汇总表／274任务本体表 | 补充标签、别名和操作细节，不决定任务归属或新增来源任务 |
 | HuggingFace／ModelScope | 唯一的数据量依据：LeRobot 的 `meta/info.json` 或 MCAP 的索引元数据 |
 

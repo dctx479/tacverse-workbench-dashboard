@@ -1,5 +1,5 @@
 import type {Task,TaskSource,TaskStatus,DatasetPlatform} from './types'
-export interface TaskFilterState {sources:TaskSource[];statuses:TaskStatus[];scenes:string[];tags:string[];query:string;coverage:'all'|'linked'|'gap';mode:string;platform:string;split:boolean;view:'table'|'board'|'stats';basis:'collection'|'publication'}
+export interface TaskFilterState {sources:TaskSource[];requesters:string[];statuses:TaskStatus[];scenes:string[];tags:string[];requirementCodes:string[];configurations:string[];capabilities:string[];objects:string[];query:string;coverage:'all'|'linked'|'gap';mode:string;platform:string;split:boolean;view:'table'|'board'|'stats';basis:'collection'|'publication'}
 export interface DatasetFilterState {platform:DatasetPlatform;mode:string;query:string;page:number;basis:'collection'|'publication'}
 export const taskFilterDefaults:TaskFilterState
 export const datasetFilterDefaults:DatasetFilterState

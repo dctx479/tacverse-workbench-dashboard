@@ -1,14 +1,14 @@
 import { createHash } from 'node:crypto'
 import {enrichSnapshot} from '../src/lib/data-domain.mjs'
 import {sourceFileName} from '../src/lib/source-files.mjs'
-import {canAssignDataset} from '../src/lib/companies.mjs'
+import {canAssignDataset,TASK_COLLECTORS} from '../src/lib/companies.mjs'
 import {ONTOLOGY_OPTIONS,PHASE1_PLAN,taskTagValues} from '../src/lib/phase1-planning.mjs'
 
 export const emptyEdits = () => ({ version: 1, tasks: {}, datasets: {}, mappings: {}, created_tasks: {} })
 export const digest = value => createHash('sha256').update(typeof value === 'string' ? value : JSON.stringify(value)).digest('hex')
 const fail = message => { throw new Error(message) }
 const object = value => value && typeof value === 'object' && !Array.isArray(value)
-const taskSources = ['qianjue', 'xinyi', 'boden', 'custom']
+const taskSources = TASK_COLLECTORS
 const taskStatuses = ['planned', 'in_progress', 'completed', 'failed', 'merged']
 function text(value, label, allowEmpty = true) {
   if (typeof value !== 'string' || value.length > 20000 || (!allowEmpty && !value.trim())) fail(`${label}格式不正确`)
@@ -56,6 +56,7 @@ export function validateTaskPatch(value, snapshot, existing) {
   if ('sources' in value) {
     result.sources = strings(value.sources, '任务来源', taskSources)
     if (!result.sources.length) fail('至少选择一个任务来源')
+    if(result.sources.includes('unassigned')&&result.sources.length>1)fail('待分配不能与已指定的采集方同时选择')
     if(result.sources.length>1&&!multiple)fail('未允许多来源，每个任务只能有一个采集方')
   }
   if ('priority' in value) {

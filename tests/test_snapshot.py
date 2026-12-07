@@ -197,8 +197,9 @@ class SnapshotTests(unittest.TestCase):
                 self.assertTrue(all(p['file']==self.data['metadata']['task_progress']['file'] for p in origins))
                 self.assertEqual(task['demand_sources'][0]['name'],'Memories')
             else:
-                original_company=next(company for company,file in policy['authoritative'].items() if file==task['source_location']['file'])
-                self.assertTrue(all(p['file']==policy['authoritative'][original_company] for p in origins))
+                original_company=origins[0]['company']
+                self.assertEqual(task['source_location']['file'],policy['authoritative'][original_company])
+                self.assertTrue(all(p['company']==original_company and p['file']==policy['authoritative'][original_company] for p in origins))
             for source in task.get('demand_sources',[]):self.assertNotIn(source['file'],policy['references'])
             if 'sources' not in self.approved.get('tasks',{}).get(task['id'],{}):self.assertEqual(task['sources'],[original_company])
 
