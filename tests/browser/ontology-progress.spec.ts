@@ -137,8 +137,9 @@ test('requester and collector filters combine and persist after reload',async({p
   await collectors.getByRole('button',{name:'星依智能',exact:true}).click()
   await expect(rows).toHaveCount(9)
   await expect(rows.filter({hasText:'MC001'})).toHaveCount(1)
+  const xinyiTaskCount=tasks.filter(task=>task.source==='xinyi').length
   await page.getByRole('button',{name:'移除筛选：需求方：Memories',exact:true}).click()
-  await expect(page.getByText(`当前 ${snapshot.tasks.length} 项`)).toBeVisible()
+  await expect(page.getByText(`当前 ${xinyiTaskCount} 项`)).toBeVisible()
 })
 
 test('advanced task fields filter demand codes, configuration and ontology axes',async({page})=>{
