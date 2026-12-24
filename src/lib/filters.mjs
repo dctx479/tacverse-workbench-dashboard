@@ -34,7 +34,7 @@ export function writeFilters(params, filters, defaults) {
   return next
 }
 export function taskSearchText(task) {
-  return [task.name,task.code,task.requirement_code||'',task.config||'',task.workflow_bucket||'',task.completion_evidence?.code||'',...task.aliases,...(task.english_names||[]),
+  return [task.name,task.code,task.requirement_code||'',task.config||'',task.workflow_bucket||'',task.completion_evidence?.code||'',...task.aliases,...(task.english_names||[]),...(task.subtask_english_names||[]),
     ...resolveDemandSources(task).flatMap(s=>[s.name,s.file,s.description]),
     ...Object.values(task.closed_loop||{}),
     ...(task.scenes_primary||[]),task.scene_primary,task.scene_secondary,task.tags.scene_domain,

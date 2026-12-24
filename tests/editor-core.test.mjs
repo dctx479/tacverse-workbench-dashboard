@@ -68,7 +68,7 @@ test('mapping edits rebuild symmetric links and update unmapped inventory withou
 })
 test('new custom tasks and edits remain idempotent when approved overrides are reapplied',()=>{
   const edits=emptyEdits(),id='task-custom-test-123'
-  edits.created_tasks[id]={name:'人工规划',tags:{capability:['精密插接']}}
+  edits.created_tasks[id]={name:'人工规划',scene_primary:'家庭场景 / 办公场景',tags:{capability:['精密插接']}}
   edits.tasks[id]={notes:'确认后保留',tags:{custom:['验收']}}
   const result=applyEdits(base,edits)
   const again=applyEdits(result,edits)
@@ -76,6 +76,7 @@ test('new custom tasks and edits remain idempotent when approved overrides are r
   const task=again.tasks.find(t=>t.id===id)
   assert.deepEqual(task.tags.capability,['精密插接'])
   assert.deepEqual(task.tags.custom,['验收'])
+  assert.deepEqual(task.scenes_primary,['家庭场景','办公场景'])
   assert.equal(task.notes,'确认后保留')
   assert.equal(task.source_location.file,'editor.json')
 })
@@ -146,4 +147,22 @@ test('multiple collectors and demand references require explicit per-task permis
   const revoked=applyEdits(allowed,revoke).tasks.find(t=>t.id===id)
   assert.equal(revoked.sources.length,1);assert.equal(revoked.demand_sources.length,1)
   assert.ok(revoked.demand_source_candidates.some(s=>s.file==='b.xlsx'))
+})
+test('desktop cleanup keeps its own English name separate from its diversity subtasks',()=>{
+  const id='task-custom-desktop-cleanup'
+  const task=base.tasks.find(row=>row.id===id)
+  assert.ok(task)
+  assert.deepEqual(task.sources,['xinyi','taiying'])
+  assert.equal(task.source,'xinyi')
+  assert.equal(task.allow_multiple_sources,true)
+  assert.deepEqual(task.demand_sources.map(source=>source.name),['Simate'])
+  assert.deepEqual(task.english_names,['desktop-cleanup'])
+  assert.deepEqual(task.subtask_english_names,[
+    'paper-books-stationery-easy',
+    'snack-food-items-easy',
+    'electronic-device-items-easy',
+    'paper-books-stationery-complex',
+    'snack-food-items-complex',
+    'electronic-device-items-complex',
+  ])
 })

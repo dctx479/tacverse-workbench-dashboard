@@ -1,0 +1,442 @@
+{
+  "version": 1,
+  "tasks": {
+    "task-aa07c647714d4396": {
+      "english_names": [
+        "sweep-aisle"
+      ]
+    },
+    "task-dabab6fa843d5e86": {
+      "english_names": [
+        "collect-shopping-carts"
+      ]
+    },
+    "task-e00ae0bc9434a02b": {
+      "english_names": [
+        "checkout-customer"
+      ]
+    },
+    "task-07052823bc1b7fd1": {
+      "english_names": [
+        "pack-bulk-goods"
+      ]
+    },
+    "task-1264e23f38f0f757": {
+      "english_names": [
+        "weigh-bulk-goods"
+      ]
+    },
+    "task-3592a1b1ba8a0b9f": {
+      "english_names": [
+        "replace-towel"
+      ]
+    },
+    "task-37866a18f0b2d1f2": {
+      "english_names": [
+        "pack-vegetables"
+      ]
+    },
+    "task-d8feea6350ee8d5e": {
+      "english_names": [
+        "wash-dishes"
+      ]
+    },
+    "task-fa762de72b7f7cc2": {
+      "english_names": [
+        "sort-waste"
+      ]
+    },
+    "task-f7b8edd68cf655d5": {
+      "english_names": [
+        "clear-charging-port-debris"
+      ]
+    },
+    "task-e84f78f19ea3c659": {
+      "english_names": [
+        "return-charging-gun"
+      ]
+    },
+    "task-dc83b362c28a1ba3": {
+      "english_names": [
+        "clear-buffet-table"
+      ]
+    },
+    "task-70c4678ba586c13f": {
+      "english_names": [
+        "clear-dining-table"
+      ]
+    },
+    "task-2627fe5f749b895d": {
+      "english_names": [
+        "refill-food"
+      ]
+    },
+    "task-1ccde27a7e1ef624": {
+      "english_names": [
+        "restock-plates"
+      ]
+    },
+    "task-e4787959b35de8f9": {
+      "english_names": [
+        "pick-up-lawn-litter"
+      ]
+    },
+    "task-d8d3649fbe28f707": {
+      "english_names": [
+        "wrap-flower-bouquet"
+      ]
+    },
+    "task-3a1ed6fa9fd9c0b3": {
+      "english_names": [
+        "replace-vase-water"
+      ]
+    },
+    "task-eeaf8e09892c0008": {
+      "english_names": [
+        "trim-flower-stems"
+      ]
+    },
+    "task-e8955db50e2cdf86": {
+      "english_names": [
+        "wipe-gym-equipment"
+      ]
+    },
+    "task-46178c479fec5a4f": {
+      "english_names": [
+        "tidy-bedding"
+      ]
+    },
+    "task-f4262a71378ff221": {
+      "english_names": [
+        "replace-sheet"
+      ]
+    },
+    "task-dae974a101da38ec": {
+      "english_names": [
+        "compress-garbage"
+      ]
+    },
+    "task-dc3cec35867a49df": {
+      "english_names": [
+        "pack-garbage-bag"
+      ]
+    },
+    "task-0cbce051f462d174": {
+      "english_names": [
+        "return-balls-to-rack"
+      ]
+    },
+    "task-932c019beca11c64": {
+      "english_names": [
+        "store-parcel"
+      ]
+    },
+    "task-646016da354433da": {
+      "english_names": [
+        "arrange-tools"
+      ]
+    },
+    "task-848f811d67de2bde": {
+      "english_names": [
+        "wipe-dust"
+      ]
+    },
+    "task-1c62b0665135fe4e": {
+      "english_names": [
+        "vacuum-vehicle-interior"
+      ]
+    },
+    "task-323615f2d14e16e4": {
+      "english_names": [
+        "wipe-water-stains"
+      ]
+    },
+    "task-2b51545b9d8d849f": {
+      "english_names": [
+        "hang-garment"
+      ]
+    },
+    "task-2c7a1af88ee8dfe6": {
+      "english_names": [
+        "return-balls-to-rack"
+      ]
+    },
+    "task-b09b247f4119b3e5": {
+      "english_names": [
+        "wipe-bus-stop-sign"
+      ]
+    },
+    "task-1281d6c8268a9764": {
+      "english_names": [
+        "clear-bench-litter"
+      ]
+    },
+    "task-951c6fcd1fc923c9": {
+      "english_names": [
+        "make-bed"
+      ]
+    },
+    "task-68b14cb4c8157232": {
+      "english_names": [
+        "carry-medical-waste"
+      ]
+    },
+    "task-0689ea7496811d89": {
+      "english_names": [
+        "wipe-medical-equipment"
+      ]
+    },
+    "task-2dc5340ebf8a7bee": {
+      "english_names": [
+        "wipe-shelves"
+      ]
+    },
+    "task-82514d9f8ae1103c": {
+      "english_names": [
+        "replace-cutting-tool"
+      ]
+    },
+    "task-8ef13dddc3efaec7": {
+      "english_names": [
+        "clear-machine-chips"
+      ]
+    },
+    "task-8368fb5ba59512cb": {
+      "english_names": [
+        "remove-workpiece-from-machine"
+      ]
+    },
+    "task-db2ebdfd05421c57": {
+      "english_names": [
+        "load-raw-material"
+      ]
+    },
+    "task-442348626f559f83": {
+      "english_names": [
+        "label-item"
+      ]
+    },
+    "task-a46c6b0d7a6b52ed": {
+      "english_names": [
+        "sort-items"
+      ]
+    },
+    "task-9544c0968a00f0d9": {
+      "english_names": [
+        "return-scattered-items-to-shelf"
+      ]
+    },
+    "task-5269a61fbe088efe": {
+      "english_names": [
+        "restock-shelf"
+      ]
+    },
+    "task-b311ec77795a04c4": {
+      "english_names": [
+        "clean-floor-surfaces"
+      ]
+    },
+    "task-245de746b17b8fa0": {
+      "english_names": [
+        "count-inventory"
+      ]
+    },
+    "task-ecf7fab4826a0604": {
+      "english_names": [
+        "arrange-shelf-items"
+      ]
+    },
+    "task-68d5c73e261864aa": {
+      "english_names": [
+        "sort-express-parcels"
+      ]
+    },
+    "task-322f20e6fa20c42a": {
+      "english_names": [
+        "open-zif-latch-insert-fpc-cable-press-latch"
+      ]
+    },
+    "task-8573e825e5e14c4e": {
+      "english_names": [
+        "snap-board-to-board-connector"
+      ]
+    },
+    "task-d768f889e2e5c49a": {
+      "english_names": [
+        "pick-screw-align-hole-tighten-screw"
+      ]
+    },
+    "task-20e88c07c434d587": {
+      "english_names": [
+        "insert-terminal-connector-housing-pull-back-verify"
+      ]
+    },
+    "task-6657adf24c1e9d6b": {
+      "english_names": [
+        "route-wire-press-retaining-clips"
+      ]
+    },
+    "task-8185b7d0b6b616bc": {
+      "english_names": [
+        "wrap-cable-tie-thread-buckle-tighten-cut-tail"
+      ]
+    },
+    "task-eb0b091d28b7d4d6": {
+      "english_names": [
+        "place-o-ring-into-groove"
+      ]
+    },
+    "task-b1793421542ea509": {
+      "english_names": [
+        "insert-hose-fitting-fit-spring-clamp"
+      ]
+    },
+    "task-dd267c69d85bb41c": {
+      "english_names": [
+        "place-gear-motor-into-housing-close-cover"
+      ]
+    },
+    "task-01c5ff2497cbf8e8": {
+      "english_names": [
+        "pry-open-housing-remove-module"
+      ]
+    },
+    "task-c05633d7fbbbe306": {
+      "english_names": [
+        "press-pin-bushing-into-hole"
+      ]
+    },
+    "task-8ce7a6129d8aaeeb": {
+      "english_names": [
+        "place-washer-nut-on-bolt-tighten"
+      ]
+    },
+    "task-49000cd4938a75da": {
+      "english_names": [
+        "measure-workpiece-caliper-sort"
+      ]
+    },
+    "task-8e32ce82f9f209ea": {
+      "english_names": [
+        "unplug-battery-screen-latch-replace-sim-tray"
+      ]
+    },
+    "task-19835653bfa09465": {
+      "english_names": [
+        "fit-chain-quick-link"
+      ]
+    },
+    "task-95cd5e6d80a75856": {
+      "english_names": [
+        "replace-fuse-unplug-reinsert-harness-plug"
+      ]
+    },
+    "task-d71b1ec0f3968b90": {
+      "english_names": [
+        "attach-pipette-tip-dispense-well-plate-eject-tip"
+      ]
+    },
+    "task-01965cbe1af52c1d": {
+      "english_names": [
+        "open-centrifuge-tube-load-sample-close-cap-rack"
+      ]
+    },
+    "task-0cc01ff57f1fb999": {
+      "english_names": [
+        "assemble-syringe-insert-plunger-fit-cap"
+      ]
+    },
+    "task-ff532a2e38d66a4f": {
+      "english_names": [
+        "align-fabric-pieces-fasten-clips-pins"
+      ]
+    },
+    "task-7a87e227b413c3df": {
+      "english_names": [
+        "open-jump-ring-connect-accessory"
+      ]
+    },
+    "task-7886fc44b57a9151": {
+      "english_names": [
+        "route-whole-wire-harness"
+      ]
+    },
+    "task-17895a6233fa29ce": {
+      "english_names": [
+        "disassemble-reassemble-whole-machine"
+      ]
+    },
+    "task-b17c5db1dc081569": {
+      "english_names": [
+        "replace-phone-screen"
+      ]
+    },
+    "task-04723b071590ce6e": {
+      "english_names": [
+        "replace-spark-plug"
+      ]
+    },
+    "task-custom-desktop-cleanup": {
+      "sources": [
+        "xinyi",
+        "taiying"
+      ],
+      "allow_multiple_sources": true,
+      "demand_sources": [
+        {
+          "name": "Simate",
+          "file": "",
+          "reference": "",
+          "description": "用户确认：桌面清理多样性子任务需求方为 Simate，采集方为星依智能和泰盈。",
+          "url": ""
+        }
+      ],
+      "english_names": [
+        "desktop-cleanup"
+      ],
+      "subtask_english_names": [
+        "paper-books-stationery-easy",
+        "snack-food-items-easy",
+        "electronic-device-items-easy",
+        "paper-books-stationery-complex",
+        "snack-food-items-complex",
+        "electronic-device-items-complex"
+      ]
+    }
+  },
+  "datasets": {},
+  "mappings": {},
+  "created_tasks": {
+    "task-custom-desktop-cleanup": {
+      "name": "桌面清理",
+      "status": "in_progress",
+      "sources": [
+        "xinyi",
+        "taiying"
+      ],
+      "scene_primary": "家庭场景 / 办公场景",
+      "english_names": [
+        "desktop-cleanup"
+      ],
+      "notes": "多样性子任务按纸本文具、零食食品、电子设备三类分别设置 easy 和 complex。《任务完成情况.xlsx》工作表1 G2:G37 有 5 种指令的 36 条完成记录，electronic-device-items-complex 暂无完成记录。",
+      "allow_multiple_sources": true,
+      "demand_sources": [
+        {
+          "name": "Simate",
+          "file": "",
+          "reference": "",
+          "description": "用户确认：桌面清理多样性子任务需求方为 Simate，采集方为星依智能和泰盈。",
+          "url": ""
+        }
+      ],
+      "subtask_english_names": [
+        "paper-books-stationery-easy",
+        "snack-food-items-easy",
+        "electronic-device-items-easy",
+        "paper-books-stationery-complex",
+        "snack-food-items-complex",
+        "electronic-device-items-complex"
+      ]
+    }
+  }
+}

@@ -7,7 +7,7 @@
 
 export type TaskStatus = 'planned' | 'in_progress' | 'completed' | 'failed' | 'merged'
 
-export type TaskSource = 'qianjue' | 'xinyi' | 'boden' | 'suzhou' | 'custom' | 'unassigned' | 'inventory'
+export type TaskSource = 'qianjue' | 'xinyi' | 'boden' | 'taiying' | 'suzhou' | 'custom' | 'unassigned' | 'inventory'
 
 export interface Task {
   ontology_version?:number
@@ -25,6 +25,7 @@ export interface Task {
   source_candidates?:TaskSource[]
   demand_source_candidates?:{name:string;file:string;reference:string;description:string;url:string}[]
   english_names?:string[]
+  subtask_english_names?:string[]
   english_names_mode?:'auto'|'manual'
   collection_modes?:string[]
   demand_sources?:{name:string;file:string;reference:string;description:string;url:string}[]

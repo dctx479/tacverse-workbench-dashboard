@@ -42,7 +42,7 @@ function tags(value, dataset = false) {
   return result
 }
 export function validateTaskPatch(value, snapshot, existing) {
-  fields(value, ['name', 'status', 'sources', 'scene_primary', 'scene_secondary', 'config', 'notes', 'priority', 'market_grade', 'task_tier', 'closed_loop', 'tags','english_names','demand_sources','allow_multiple_sources'], '任务')
+  fields(value, ['name', 'status', 'sources', 'scene_primary', 'scene_secondary', 'config', 'notes', 'priority', 'market_grade', 'task_tier', 'closed_loop', 'tags','english_names','subtask_english_names','demand_sources','allow_multiple_sources'], '任务')
   const result = {}
   if('allow_multiple_sources' in value){if(typeof value.allow_multiple_sources!=='boolean')fail('多来源许可必须为布尔值');result.allow_multiple_sources=value.allow_multiple_sources}
   const multiple='allow_multiple_sources' in value?value.allow_multiple_sources:existing?.allow_multiple_sources===true
@@ -73,6 +73,7 @@ export function validateTaskPatch(value, snapshot, existing) {
   }
   if ('tags' in value) result.tags = tags(value.tags)
   if('english_names' in value){result.english_names=strings(value.english_names,'英文数据名');if(result.english_names.some(v=>! /^[a-z0-9][a-z0-9_-]*$/.test(v)))fail('英文数据名只接受小写字母、数字、连字符与下划线')}
+  if('subtask_english_names' in value){result.subtask_english_names=strings(value.subtask_english_names,'子任务英文名');if(result.subtask_english_names.some(v=>! /^[a-z0-9][a-z0-9_-]*$/.test(v)))fail('子任务英文名只接受小写字母、数字、连字符与下划线')}
   if('demand_sources' in value){
     if(!Array.isArray(value.demand_sources)||value.demand_sources.length>50)fail('需求来源格式错误')
     result.demand_sources=value.demand_sources.map(v=>{fields(v,['name','file','reference','description','url'],'需求来源');return Object.fromEntries(['name','file','reference','description','url'].map(k=>[k,text(v[k]??'',k)]))})
@@ -128,7 +129,11 @@ export function applyEdits(base, edits = emptyEdits()) {
     if (patch.name && patch.name !== task.name) task.aliases = [...new Set([...task.aliases, task.name])]
     Object.assign(task, { ...patch, tags: { ...task.tags, ...patch.tags } })
     if('english_names' in patch)task.english_names_mode='manual'
-    if ('scene_primary' in patch) task.scenes_primary = patch.scene_primary ? [patch.scene_primary] : []
+    if ('scene_primary' in patch) {
+      // The snapshot displays multiple scenes joined with " / ".
+      task.scenes_primary = [...new Set(patch.scene_primary.split(' / ').map(scene => scene.trim()).filter(Boolean))]
+      task.scene_primary = task.scenes_primary.join(' / ')
+    }
     if ('scene_secondary' in patch) task.scenes_secondary = patch.scene_secondary ? [patch.scene_secondary] : []
     task.source = task.sources[0]
     if('english_names' in patch&&snapshot.datasets.some(d=>[d.english_name,d.source_english_name,d.repo_id.split('/').at(-1)].some(name=>patch.english_names.includes(name))&&!canAssignDataset(task,d)))fail('英文数据名已属于其他采集方，请使用独立命名；当前存量由千觉机器人采集')
@@ -201,7 +206,7 @@ export function editSummary(base, edits) {
   for (const [section, beforeRows, afterRows] of [['tasks', base.tasks, after.tasks], ['datasets', base.datasets, after.datasets]]) {
     const before = new Map(beforeRows.map(row => [row.id, row]))
     for (const row of afterRows) {
-      const fields = section === 'tasks' ? ['name', 'status', 'sources', 'scene_primary', 'scene_secondary', 'config', 'notes', 'priority', 'market_grade','task_tier','closed_loop','tags','english_names','demand_sources','allow_multiple_sources'] : ['name', 'notes', 'tags']
+      const fields = section === 'tasks' ? ['name', 'status', 'sources', 'scene_primary', 'scene_secondary', 'config', 'notes', 'priority', 'market_grade','task_tier','closed_loop','tags','english_names','subtask_english_names','demand_sources','allow_multiple_sources'] : ['name', 'notes', 'tags']
       for (const field of fields) {
         const previous = before.get(row.id)?.[field] ?? null
         const next = row[field] ?? null

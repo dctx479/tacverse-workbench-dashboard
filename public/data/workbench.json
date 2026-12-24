@@ -39722,7 +39722,9 @@
       "source_candidates": [
         "boden"
       ],
-      "english_names": [],
+      "english_names": [
+        "sweep-aisle"
+      ],
       "collection_modes": [],
       "demand_sources": [
         {
@@ -39741,7 +39743,8 @@
           "description": "任务源文件",
           "url": ""
         }
-      ]
+      ],
+      "english_names_mode": "manual"
     },
     {
       "id": "task-dabab6fa843d5e86",
@@ -39848,7 +39851,9 @@
       "source_candidates": [
         "boden"
       ],
-      "english_names": [],
+      "english_names": [
+        "collect-shopping-carts"
+      ],
       "collection_modes": [],
       "demand_sources": [
         {
@@ -39867,7 +39872,8 @@
           "description": "任务源文件",
           "url": ""
         }
-      ]
+      ],
+      "english_names_mode": "manual"
     },
     {
       "id": "task-e00ae0bc9434a02b",
@@ -39977,7 +39983,9 @@
       "source_candidates": [
         "boden"
       ],
-      "english_names": [],
+      "english_names": [
+        "checkout-customer"
+      ],
       "collection_modes": [],
       "demand_sources": [
         {
@@ -39996,7 +40004,8 @@
           "description": "任务源文件",
           "url": ""
         }
-      ]
+      ],
+      "english_names_mode": "manual"
     },
     {
       "id": "task-07052823bc1b7fd1",
@@ -40109,7 +40118,9 @@
       "source_candidates": [
         "boden"
       ],
-      "english_names": [],
+      "english_names": [
+        "pack-bulk-goods"
+      ],
       "collection_modes": [],
       "demand_sources": [
         {
@@ -40128,7 +40139,8 @@
           "description": "任务源文件",
           "url": ""
         }
-      ]
+      ],
+      "english_names_mode": "manual"
     },
     {
       "id": "task-1264e23f38f0f757",
@@ -40244,7 +40256,9 @@
       "source_candidates": [
         "boden"
       ],
-      "english_names": [],
+      "english_names": [
+        "weigh-bulk-goods"
+      ],
       "collection_modes": [],
       "demand_sources": [
         {
@@ -40263,7 +40277,8 @@
           "description": "任务源文件",
           "url": ""
         }
-      ]
+      ],
+      "english_names_mode": "manual"
     },
     {
       "id": "task-3592a1b1ba8a0b9f",
@@ -40376,7 +40391,9 @@
       "source_candidates": [
         "boden"
       ],
-      "english_names": [],
+      "english_names": [
+        "replace-towel"
+      ],
       "collection_modes": [],
       "demand_sources": [
         {
@@ -40395,7 +40412,8 @@
           "description": "任务源文件",
           "url": ""
         }
-      ]
+      ],
+      "english_names_mode": "manual"
     },
     {
       "id": "task-37866a18f0b2d1f2",
@@ -40513,7 +40531,9 @@
       "source_candidates": [
         "boden"
       ],
-      "english_names": [],
+      "english_names": [
+        "pack-vegetables"
+      ],
       "collection_modes": [],
       "demand_sources": [
         {
@@ -40532,7 +40552,8 @@
           "description": "任务源文件",
           "url": ""
         }
-      ]
+      ],
+      "english_names_mode": "manual"
     },
     {
       "id": "task-d8feea6350ee8d5e",
@@ -40652,7 +40673,9 @@
       "source_candidates": [
         "boden"
       ],
-      "english_names": [],
+      "english_names": [
+        "wash-dishes"
+      ],
       "collection_modes": [],
       "demand_sources": [
         {
@@ -40671,7 +40694,8 @@
           "description": "任务源文件",
           "url": ""
         }
-      ]
+      ],
+      "english_names_mode": "manual"
     },
     {
       "id": "task-fa762de72b7f7cc2",
@@ -40781,7 +40805,9 @@
       "source_candidates": [
         "boden"
       ],
-      "english_names": [],
+      "english_names": [
+        "sort-waste"
+      ],
       "collection_modes": [],
       "demand_sources": [
         {
@@ -40800,7 +40826,8 @@
           "description": "任务源文件",
           "url": ""
         }
-      ]
+      ],
+      "english_names_mode": "manual"
     },
     {
       "id": "task-f7b8edd68cf655d5",
@@ -40914,7 +40941,9 @@
       "source_candidates": [
         "boden"
       ],
-      "english_names": [],
+      "english_names": [
+        "clear-charging-port-debris"
+      ],
       "collection_modes": [],
       "demand_sources": [
         {
@@ -40933,7 +40962,8 @@
           "description": "任务源文件",
           "url": ""
         }
-      ]
+      ],
+      "english_names_mode": "manual"
     },
     {
       "id": "task-e84f78f19ea3c659",
@@ -41046,7 +41076,9 @@
       "source_candidates": [
         "boden"
       ],
-      "english_names": [],
+      "english_names": [
+        "return-charging-gun"
+      ],
       "collection_modes": [],
       "demand_sources": [
         {
@@ -41065,7 +41097,8 @@
           "description": "任务源文件",
           "url": ""
         }
-      ]
+      ],
+      "english_names_mode": "manual"
     },
     {
       "id": "task-dc83b362c28a1ba3",
@@ -41185,7 +41218,9 @@
       "source_candidates": [
         "boden"
       ],
-      "english_names": [],
+      "english_names": [
+        "clear-buffet-table"
+      ],
       "collection_modes": [],
       "demand_sources": [
         {
@@ -41204,7 +41239,8 @@
           "description": "任务源文件",
           "url": ""
         }
-      ]
+      ],
+      "english_names_mode": "manual"
     },
     {
       "id": "task-70c4678ba586c13f",
@@ -41321,7 +41357,9 @@
       "source_candidates": [
         "boden"
       ],
-      "english_names": [],
+      "english_names": [
+        "clear-dining-table"
+      ],
       "collection_modes": [],
       "demand_sources": [
         {
@@ -41340,7 +41378,8 @@
           "description": "任务源文件",
           "url": ""
         }
-      ]
+      ],
+      "english_names_mode": "manual"
     },
     {
       "id": "task-2627fe5f749b895d",
@@ -41456,7 +41495,9 @@
       "source_candidates": [
         "boden"
       ],
-      "english_names": [],
+      "english_names": [
+        "refill-food"
+      ],
       "collection_modes": [],
       "demand_sources": [
         {
@@ -41475,7 +41516,8 @@
           "description": "任务源文件",
           "url": ""
         }
-      ]
+      ],
+      "english_names_mode": "manual"
     },
     {
       "id": "task-1ccde27a7e1ef624",
@@ -41592,7 +41634,9 @@
       "source_candidates": [
         "boden"
       ],
-      "english_names": [],
+      "english_names": [
+        "restock-plates"
+      ],
       "collection_modes": [],
       "demand_sources": [
         {
@@ -41611,7 +41655,8 @@
           "description": "任务源文件",
           "url": ""
         }
-      ]
+      ],
+      "english_names_mode": "manual"
     },
     {
       "id": "task-e4787959b35de8f9",
@@ -41721,7 +41766,9 @@
       "source_candidates": [
         "boden"
       ],
-      "english_names": [],
+      "english_names": [
+        "pick-up-lawn-litter"
+      ],
       "collection_modes": [],
       "demand_sources": [
         {
@@ -41740,7 +41787,8 @@
           "description": "任务源文件",
           "url": ""
         }
-      ]
+      ],
+      "english_names_mode": "manual"
     },
     {
       "id": "task-d8d3649fbe28f707",
@@ -41854,7 +41902,9 @@
       "source_candidates": [
         "boden"
       ],
-      "english_names": [],
+      "english_names": [
+        "wrap-flower-bouquet"
+      ],
       "collection_modes": [],
       "demand_sources": [
         {
@@ -41873,7 +41923,8 @@
           "description": "任务源文件",
           "url": ""
         }
-      ]
+      ],
+      "english_names_mode": "manual"
     },
     {
       "id": "task-3a1ed6fa9fd9c0b3",
@@ -41987,7 +42038,9 @@
       "source_candidates": [
         "boden"
       ],
-      "english_names": [],
+      "english_names": [
+        "replace-vase-water"
+      ],
       "collection_modes": [],
       "demand_sources": [
         {
@@ -42006,7 +42059,8 @@
           "description": "任务源文件",
           "url": ""
         }
-      ]
+      ],
+      "english_names_mode": "manual"
     },
     {
       "id": "task-eeaf8e09892c0008",
@@ -42116,7 +42170,9 @@
       "source_candidates": [
         "boden"
       ],
-      "english_names": [],
+      "english_names": [
+        "trim-flower-stems"
+      ],
       "collection_modes": [],
       "demand_sources": [
         {
@@ -42135,7 +42191,8 @@
           "description": "任务源文件",
           "url": ""
         }
-      ]
+      ],
+      "english_names_mode": "manual"
     },
     {
       "id": "task-e8955db50e2cdf86",
@@ -42252,7 +42309,9 @@
       "source_candidates": [
         "boden"
       ],
-      "english_names": [],
+      "english_names": [
+        "wipe-gym-equipment"
+      ],
       "collection_modes": [],
       "demand_sources": [
         {
@@ -42271,7 +42330,8 @@
           "description": "任务源文件",
           "url": ""
         }
-      ]
+      ],
+      "english_names_mode": "manual"
     },
     {
       "id": "task-46178c479fec5a4f",
@@ -42385,7 +42445,9 @@
       "source_candidates": [
         "boden"
       ],
-      "english_names": [],
+      "english_names": [
+        "tidy-bedding"
+      ],
       "collection_modes": [],
       "demand_sources": [
         {
@@ -42404,7 +42466,8 @@
           "description": "任务源文件",
           "url": ""
         }
-      ]
+      ],
+      "english_names_mode": "manual"
     },
     {
       "id": "task-f4262a71378ff221",
@@ -42518,7 +42581,9 @@
       "source_candidates": [
         "boden"
       ],
-      "english_names": [],
+      "english_names": [
+        "replace-sheet"
+      ],
       "collection_modes": [],
       "demand_sources": [
         {
@@ -42537,7 +42602,8 @@
           "description": "任务源文件",
           "url": ""
         }
-      ]
+      ],
+      "english_names_mode": "manual"
     },
     {
       "id": "task-dae974a101da38ec",
@@ -42647,7 +42713,9 @@
       "source_candidates": [
         "boden"
       ],
-      "english_names": [],
+      "english_names": [
+        "compress-garbage"
+      ],
       "collection_modes": [],
       "demand_sources": [
         {
@@ -42666,7 +42734,8 @@
           "description": "任务源文件",
           "url": ""
         }
-      ]
+      ],
+      "english_names_mode": "manual"
     },
     {
       "id": "task-dc3cec35867a49df",
@@ -42777,7 +42846,9 @@
       "source_candidates": [
         "boden"
       ],
-      "english_names": [],
+      "english_names": [
+        "pack-garbage-bag"
+      ],
       "collection_modes": [],
       "demand_sources": [
         {
@@ -42796,7 +42867,8 @@
           "description": "任务源文件",
           "url": ""
         }
-      ]
+      ],
+      "english_names_mode": "manual"
     },
     {
       "id": "task-0cbce051f462d174",
@@ -42912,7 +42984,9 @@
       "source_candidates": [
         "boden"
       ],
-      "english_names": [],
+      "english_names": [
+        "return-balls-to-rack"
+      ],
       "collection_modes": [],
       "demand_sources": [
         {
@@ -42931,7 +43005,8 @@
           "description": "任务源文件",
           "url": ""
         }
-      ]
+      ],
+      "english_names_mode": "manual"
     },
     {
       "id": "task-932c019beca11c64",
@@ -43047,7 +43122,9 @@
       "source_candidates": [
         "boden"
       ],
-      "english_names": [],
+      "english_names": [
+        "store-parcel"
+      ],
       "collection_modes": [],
       "demand_sources": [
         {
@@ -43066,7 +43143,8 @@
           "description": "任务源文件",
           "url": ""
         }
-      ]
+      ],
+      "english_names_mode": "manual"
     },
     {
       "id": "task-646016da354433da",
@@ -43179,7 +43257,9 @@
       "source_candidates": [
         "boden"
       ],
-      "english_names": [],
+      "english_names": [
+        "arrange-tools"
+      ],
       "collection_modes": [],
       "demand_sources": [
         {
@@ -43198,7 +43278,8 @@
           "description": "任务源文件",
           "url": ""
         }
-      ]
+      ],
+      "english_names_mode": "manual"
     },
     {
       "id": "task-848f811d67de2bde",
@@ -43315,7 +43396,9 @@
       "source_candidates": [
         "boden"
       ],
-      "english_names": [],
+      "english_names": [
+        "wipe-dust"
+      ],
       "collection_modes": [],
       "demand_sources": [
         {
@@ -43334,7 +43417,8 @@
           "description": "任务源文件",
           "url": ""
         }
-      ]
+      ],
+      "english_names_mode": "manual"
     },
     {
       "id": "task-1c62b0665135fe4e",
@@ -43451,7 +43535,9 @@
       "source_candidates": [
         "boden"
       ],
-      "english_names": [],
+      "english_names": [
+        "vacuum-vehicle-interior"
+      ],
       "collection_modes": [],
       "demand_sources": [
         {
@@ -43470,7 +43556,8 @@
           "description": "任务源文件",
           "url": ""
         }
-      ]
+      ],
+      "english_names_mode": "manual"
     },
     {
       "id": "task-323615f2d14e16e4",
@@ -43587,7 +43674,9 @@
       "source_candidates": [
         "boden"
       ],
-      "english_names": [],
+      "english_names": [
+        "wipe-water-stains"
+      ],
       "collection_modes": [],
       "demand_sources": [
         {
@@ -43606,7 +43695,8 @@
           "description": "任务源文件",
           "url": ""
         }
-      ]
+      ],
+      "english_names_mode": "manual"
     },
     {
       "id": "task-2b51545b9d8d849f",
@@ -43719,7 +43809,9 @@
       "source_candidates": [
         "boden"
       ],
-      "english_names": [],
+      "english_names": [
+        "hang-garment"
+      ],
       "collection_modes": [],
       "demand_sources": [
         {
@@ -43738,7 +43830,8 @@
           "description": "任务源文件",
           "url": ""
         }
-      ]
+      ],
+      "english_names_mode": "manual"
     },
     {
       "id": "task-2c7a1af88ee8dfe6",
@@ -43854,7 +43947,9 @@
       "source_candidates": [
         "boden"
       ],
-      "english_names": [],
+      "english_names": [
+        "return-balls-to-rack"
+      ],
       "collection_modes": [],
       "demand_sources": [
         {
@@ -43873,7 +43968,8 @@
           "description": "任务源文件",
           "url": ""
         }
-      ]
+      ],
+      "english_names_mode": "manual"
     },
     {
       "id": "task-b09b247f4119b3e5",
@@ -43990,7 +44086,9 @@
       "source_candidates": [
         "boden"
       ],
-      "english_names": [],
+      "english_names": [
+        "wipe-bus-stop-sign"
+      ],
       "collection_modes": [],
       "demand_sources": [
         {
@@ -44009,7 +44107,8 @@
           "description": "任务源文件",
           "url": ""
         }
-      ]
+      ],
+      "english_names_mode": "manual"
     },
     {
       "id": "task-1281d6c8268a9764",
@@ -44119,7 +44218,9 @@
       "source_candidates": [
         "boden"
       ],
-      "english_names": [],
+      "english_names": [
+        "clear-bench-litter"
+      ],
       "collection_modes": [],
       "demand_sources": [
         {
@@ -44138,7 +44239,8 @@
           "description": "任务源文件",
           "url": ""
         }
-      ]
+      ],
+      "english_names_mode": "manual"
     },
     {
       "id": "task-951c6fcd1fc923c9",
@@ -44252,7 +44354,9 @@
       "source_candidates": [
         "boden"
       ],
-      "english_names": [],
+      "english_names": [
+        "make-bed"
+      ],
       "collection_modes": [],
       "demand_sources": [
         {
@@ -44271,7 +44375,8 @@
           "description": "任务源文件",
           "url": ""
         }
-      ]
+      ],
+      "english_names_mode": "manual"
     },
     {
       "id": "task-68b14cb4c8157232",
@@ -44375,7 +44480,9 @@
       "source_candidates": [
         "boden"
       ],
-      "english_names": [],
+      "english_names": [
+        "carry-medical-waste"
+      ],
       "collection_modes": [],
       "demand_sources": [
         {
@@ -44394,7 +44501,8 @@
           "description": "任务源文件",
           "url": ""
         }
-      ]
+      ],
+      "english_names_mode": "manual"
     },
     {
       "id": "task-0689ea7496811d89",
@@ -44508,7 +44616,9 @@
       "source_candidates": [
         "boden"
       ],
-      "english_names": [],
+      "english_names": [
+        "wipe-medical-equipment"
+      ],
       "collection_modes": [],
       "demand_sources": [
         {
@@ -44527,7 +44637,8 @@
           "description": "任务源文件",
           "url": ""
         }
-      ]
+      ],
+      "english_names_mode": "manual"
     },
     {
       "id": "task-2dc5340ebf8a7bee",
@@ -44644,7 +44755,9 @@
       "source_candidates": [
         "boden"
       ],
-      "english_names": [],
+      "english_names": [
+        "wipe-shelves"
+      ],
       "collection_modes": [],
       "demand_sources": [
         {
@@ -44663,7 +44776,8 @@
           "description": "任务源文件",
           "url": ""
         }
-      ]
+      ],
+      "english_names_mode": "manual"
     },
     {
       "id": "task-82514d9f8ae1103c",
@@ -44784,7 +44898,9 @@
       "source_candidates": [
         "boden"
       ],
-      "english_names": [],
+      "english_names": [
+        "replace-cutting-tool"
+      ],
       "collection_modes": [],
       "demand_sources": [
         {
@@ -44803,7 +44919,8 @@
           "description": "任务源文件",
           "url": ""
         }
-      ]
+      ],
+      "english_names_mode": "manual"
     },
     {
       "id": "task-8ef13dddc3efaec7",
@@ -44920,7 +45037,9 @@
       "source_candidates": [
         "boden"
       ],
-      "english_names": [],
+      "english_names": [
+        "clear-machine-chips"
+      ],
       "collection_modes": [],
       "demand_sources": [
         {
@@ -44939,7 +45058,8 @@
           "description": "任务源文件",
           "url": ""
         }
-      ]
+      ],
+      "english_names_mode": "manual"
     },
     {
       "id": "task-8368fb5ba59512cb",
@@ -45053,7 +45173,9 @@
       "source_candidates": [
         "boden"
       ],
-      "english_names": [],
+      "english_names": [
+        "remove-workpiece-from-machine"
+      ],
       "collection_modes": [],
       "demand_sources": [
         {
@@ -45072,7 +45194,8 @@
           "description": "任务源文件",
           "url": ""
         }
-      ]
+      ],
+      "english_names_mode": "manual"
     },
     {
       "id": "task-db2ebdfd05421c57",
@@ -45186,7 +45309,9 @@
       "source_candidates": [
         "boden"
       ],
-      "english_names": [],
+      "english_names": [
+        "load-raw-material"
+      ],
       "collection_modes": [],
       "demand_sources": [
         {
@@ -45205,7 +45330,8 @@
           "description": "任务源文件",
           "url": ""
         }
-      ]
+      ],
+      "english_names_mode": "manual"
     },
     {
       "id": "task-442348626f559f83",
@@ -45321,7 +45447,9 @@
       "source_candidates": [
         "boden"
       ],
-      "english_names": [],
+      "english_names": [
+        "label-item"
+      ],
       "collection_modes": [],
       "demand_sources": [
         {
@@ -45340,7 +45468,8 @@
           "description": "任务源文件",
           "url": ""
         }
-      ]
+      ],
+      "english_names_mode": "manual"
     },
     {
       "id": "task-a46c6b0d7a6b52ed",
@@ -45453,7 +45582,9 @@
       "source_candidates": [
         "boden"
       ],
-      "english_names": [],
+      "english_names": [
+        "sort-items"
+      ],
       "collection_modes": [],
       "demand_sources": [
         {
@@ -45472,7 +45603,8 @@
           "description": "任务源文件",
           "url": ""
         }
-      ]
+      ],
+      "english_names_mode": "manual"
     },
     {
       "id": "task-9544c0968a00f0d9",
@@ -45585,7 +45717,9 @@
       "source_candidates": [
         "boden"
       ],
-      "english_names": [],
+      "english_names": [
+        "return-scattered-items-to-shelf"
+      ],
       "collection_modes": [],
       "demand_sources": [
         {
@@ -45604,7 +45738,8 @@
           "description": "任务源文件",
           "url": ""
         }
-      ]
+      ],
+      "english_names_mode": "manual"
     },
     {
       "id": "task-5269a61fbe088efe",
@@ -45718,7 +45853,9 @@
       "source_candidates": [
         "boden"
       ],
-      "english_names": [],
+      "english_names": [
+        "restock-shelf"
+      ],
       "collection_modes": [],
       "demand_sources": [
         {
@@ -45737,7 +45874,8 @@
           "description": "任务源文件",
           "url": ""
         }
-      ]
+      ],
+      "english_names_mode": "manual"
     },
     {
       "id": "task-b311ec77795a04c4",
@@ -45857,7 +45995,9 @@
       "source_candidates": [
         "boden"
       ],
-      "english_names": [],
+      "english_names": [
+        "clean-floor-surfaces"
+      ],
       "collection_modes": [],
       "demand_sources": [
         {
@@ -45876,7 +46016,8 @@
           "description": "任务源文件",
           "url": ""
         }
-      ]
+      ],
+      "english_names_mode": "manual"
     },
     {
       "id": "task-245de746b17b8fa0",
@@ -45983,7 +46124,9 @@
       "source_candidates": [
         "boden"
       ],
-      "english_names": [],
+      "english_names": [
+        "count-inventory"
+      ],
       "collection_modes": [],
       "demand_sources": [
         {
@@ -46002,7 +46145,8 @@
           "description": "任务源文件",
           "url": ""
         }
-      ]
+      ],
+      "english_names_mode": "manual"
     },
     {
       "id": "task-ecf7fab4826a0604",
@@ -46118,7 +46262,9 @@
       "source_candidates": [
         "boden"
       ],
-      "english_names": [],
+      "english_names": [
+        "arrange-shelf-items"
+      ],
       "collection_modes": [],
       "demand_sources": [
         {
@@ -46137,7 +46283,8 @@
           "description": "任务源文件",
           "url": ""
         }
-      ]
+      ],
+      "english_names_mode": "manual"
     },
     {
       "id": "task-68d5c73e261864aa",
@@ -46253,7 +46400,9 @@
       "source_candidates": [
         "boden"
       ],
-      "english_names": [],
+      "english_names": [
+        "sort-express-parcels"
+      ],
       "collection_modes": [],
       "demand_sources": [
         {
@@ -46272,7 +46421,8 @@
           "description": "任务源文件",
           "url": ""
         }
-      ]
+      ],
+      "english_names_mode": "manual"
     },
     {
       "id": "task-77eb1baba19c8a6e",
@@ -47815,7 +47965,9 @@
       "source_candidates": [
         "suzhou"
       ],
-      "english_names": [],
+      "english_names": [
+        "open-zif-latch-insert-fpc-cable-press-latch"
+      ],
       "collection_modes": [],
       "demand_source_candidates": [
         {
@@ -47825,7 +47977,8 @@
           "description": "双夹爪分工：左开／压锁扣，右插线\n难点：0.5 mm 级对位，软排线受控插入",
           "url": ""
         }
-      ]
+      ],
+      "english_names_mode": "manual"
     },
     {
       "id": "task-8573e825e5e14c4e",
@@ -47901,7 +48054,9 @@
       "source_candidates": [
         "suzhou"
       ],
-      "english_names": [],
+      "english_names": [
+        "snap-board-to-board-connector"
+      ],
       "collection_modes": [],
       "demand_source_candidates": [
         {
@@ -47911,7 +48066,8 @@
           "description": "双夹爪分工：左扶主板，右放小板\n难点：连接器被挡住，靠触觉对位",
           "url": ""
         }
-      ]
+      ],
+      "english_names_mode": "manual"
     },
     {
       "id": "task-d768f889e2e5c49a",
@@ -47987,7 +48143,9 @@
       "source_candidates": [
         "suzhou"
       ],
-      "english_names": [],
+      "english_names": [
+        "pick-screw-align-hole-tighten-screw"
+      ],
       "collection_modes": [],
       "demand_source_candidates": [
         {
@@ -47997,7 +48155,8 @@
           "description": "双夹爪分工：左扶工件，右持螺丝刀\n难点：起扣、扭矩控制",
           "url": ""
         }
-      ]
+      ],
+      "english_names_mode": "manual"
     },
     {
       "id": "task-20e88c07c434d587",
@@ -48073,7 +48232,9 @@
       "source_candidates": [
         "suzhou"
       ],
-      "english_names": [],
+      "english_names": [
+        "insert-terminal-connector-housing-pull-back-verify"
+      ],
       "collection_modes": [],
       "demand_source_candidates": [
         {
@@ -48083,7 +48244,8 @@
           "description": "双夹爪分工：左持壳体，右插端子\n难点：小孔对位、卡扣反馈",
           "url": ""
         }
-      ]
+      ],
+      "english_names_mode": "manual"
     },
     {
       "id": "task-6657adf24c1e9d6b",
@@ -48159,7 +48321,9 @@
       "source_candidates": [
         "unassigned"
       ],
-      "english_names": [],
+      "english_names": [
+        "route-wire-press-retaining-clips"
+      ],
       "collection_modes": [],
       "demand_source_candidates": [
         {
@@ -48169,7 +48333,8 @@
           "description": "双夹爪分工：左拉紧线，右压卡扣\n难点：柔性物体、双手协作",
           "url": ""
         }
-      ]
+      ],
+      "english_names_mode": "manual"
     },
     {
       "id": "task-8185b7d0b6b616bc",
@@ -48245,7 +48410,9 @@
       "source_candidates": [
         "suzhou"
       ],
-      "english_names": [],
+      "english_names": [
+        "wrap-cable-tie-thread-buckle-tighten-cut-tail"
+      ],
       "collection_modes": [],
       "demand_source_candidates": [
         {
@@ -48255,7 +48422,8 @@
           "description": "双夹爪分工：左拢线束，右穿拉\n难点：细小柔性件、工具",
           "url": ""
         }
-      ]
+      ],
+      "english_names_mode": "manual"
     },
     {
       "id": "task-eb0b091d28b7d4d6",
@@ -48331,7 +48499,9 @@
       "source_candidates": [
         "suzhou"
       ],
-      "english_names": [],
+      "english_names": [
+        "place-o-ring-into-groove"
+      ],
       "collection_modes": [],
       "demand_source_candidates": [
         {
@@ -48341,7 +48511,8 @@
           "description": "双夹爪分工：左持零件，右撑圈\n难点：弹性体变形",
           "url": ""
         }
-      ]
+      ],
+      "english_names_mode": "manual"
     },
     {
       "id": "task-b1793421542ea509",
@@ -48417,7 +48588,9 @@
       "source_candidates": [
         "suzhou"
       ],
-      "english_names": [],
+      "english_names": [
+        "insert-hose-fitting-fit-spring-clamp"
+      ],
       "collection_modes": [],
       "demand_source_candidates": [
         {
@@ -48427,7 +48600,8 @@
           "description": "双夹爪分工：左捏卡箍，右推软管\n难点：大力 + 对位",
           "url": ""
         }
-      ]
+      ],
+      "english_names_mode": "manual"
     },
     {
       "id": "task-dd267c69d85bb41c",
@@ -48503,7 +48677,9 @@
       "source_candidates": [
         "suzhou"
       ],
-      "english_names": [],
+      "english_names": [
+        "place-gear-motor-into-housing-close-cover"
+      ],
       "collection_modes": [],
       "demand_source_candidates": [
         {
@@ -48513,7 +48689,8 @@
           "description": "双夹爪分工：左扶壳体，右放件合盖\n难点：多点同时对齐",
           "url": ""
         }
-      ]
+      ],
+      "english_names_mode": "manual"
     },
     {
       "id": "task-01c5ff2497cbf8e8",
@@ -48589,7 +48766,9 @@
       "source_candidates": [
         "suzhou"
       ],
-      "english_names": [],
+      "english_names": [
+        "pry-open-housing-remove-module"
+      ],
       "collection_modes": [],
       "demand_source_candidates": [
         {
@@ -48599,7 +48778,8 @@
           "description": "双夹爪分工：左固定，右用撬棒\n难点：力度控制、防损坏",
           "url": ""
         }
-      ]
+      ],
+      "english_names_mode": "manual"
     },
     {
       "id": "task-c05633d7fbbbe306",
@@ -48675,7 +48855,9 @@
       "source_candidates": [
         "suzhou"
       ],
-      "english_names": [],
+      "english_names": [
+        "press-pin-bushing-into-hole"
+      ],
       "collection_modes": [],
       "demand_source_candidates": [
         {
@@ -48685,7 +48867,8 @@
           "description": "双夹爪分工：左放件，右放销压下\n难点：紧配合、对正",
           "url": ""
         }
-      ]
+      ],
+      "english_names_mode": "manual"
     },
     {
       "id": "task-8ce7a6129d8aaeeb",
@@ -48761,7 +48944,9 @@
       "source_candidates": [
         "suzhou"
       ],
-      "english_names": [],
+      "english_names": [
+        "place-washer-nut-on-bolt-tighten"
+      ],
       "collection_modes": [],
       "demand_source_candidates": [
         {
@@ -48771,7 +48956,8 @@
           "description": "双夹爪分工：左持螺栓，右套件拧紧\n难点：小件起扣",
           "url": ""
         }
-      ]
+      ],
+      "english_names_mode": "manual"
     },
     {
       "id": "task-49000cd4938a75da",
@@ -48847,7 +49033,9 @@
       "source_candidates": [
         "unassigned"
       ],
-      "english_names": [],
+      "english_names": [
+        "measure-workpiece-caliper-sort"
+      ],
       "collection_modes": [],
       "demand_source_candidates": [
         {
@@ -48857,7 +49045,8 @@
           "description": "双夹爪分工：左持件，右持量具\n难点：量具精确接触",
           "url": ""
         }
-      ]
+      ],
+      "english_names_mode": "manual"
     },
     {
       "id": "task-8e32ce82f9f209ea",
@@ -48933,7 +49122,9 @@
       "source_candidates": [
         "suzhou"
       ],
-      "english_names": [],
+      "english_names": [
+        "unplug-battery-screen-latch-replace-sim-tray"
+      ],
       "collection_modes": [],
       "demand_source_candidates": [
         {
@@ -48943,7 +49134,8 @@
           "description": "双夹爪分工：左按机身，右撬扣\n难点：精密、易损",
           "url": ""
         }
-      ]
+      ],
+      "english_names_mode": "manual"
     },
     {
       "id": "task-19835653bfa09465",
@@ -49019,7 +49211,9 @@
       "source_candidates": [
         "suzhou"
       ],
-      "english_names": [],
+      "english_names": [
+        "fit-chain-quick-link"
+      ],
       "collection_modes": [],
       "demand_source_candidates": [
         {
@@ -49029,7 +49223,8 @@
           "description": "双夹爪分工：左对链节，右压快扣\n难点：小件 + 大力",
           "url": ""
         }
-      ]
+      ],
+      "english_names_mode": "manual"
     },
     {
       "id": "task-95cd5e6d80a75856",
@@ -49105,7 +49300,9 @@
       "source_candidates": [
         "suzhou"
       ],
-      "english_names": [],
+      "english_names": [
+        "replace-fuse-unplug-reinsert-harness-plug"
+      ],
       "collection_modes": [],
       "demand_source_candidates": [
         {
@@ -49115,7 +49312,8 @@
           "description": "双夹爪分工：左按锁扣，右拔插\n难点：狭窄空间、锁扣",
           "url": ""
         }
-      ]
+      ],
+      "english_names_mode": "manual"
     },
     {
       "id": "task-d71b1ec0f3968b90",
@@ -49191,7 +49389,9 @@
       "source_candidates": [
         "unassigned"
       ],
-      "english_names": [],
+      "english_names": [
+        "attach-pipette-tip-dispense-well-plate-eject-tip"
+      ],
       "collection_modes": [],
       "demand_source_candidates": [
         {
@@ -49201,7 +49401,8 @@
           "description": "双夹爪分工：左扶孔板，右持移液枪\n难点：精确对孔",
           "url": ""
         }
-      ]
+      ],
+      "english_names_mode": "manual"
     },
     {
       "id": "task-01965cbe1af52c1d",
@@ -49277,7 +49478,9 @@
       "source_candidates": [
         "unassigned"
       ],
-      "english_names": [],
+      "english_names": [
+        "open-centrifuge-tube-load-sample-close-cap-rack"
+      ],
       "collection_modes": [],
       "demand_source_candidates": [
         {
@@ -49287,7 +49490,8 @@
           "description": "双夹爪分工：左持管，右开合盖\n难点：双手开合小盖",
           "url": ""
         }
-      ]
+      ],
+      "english_names_mode": "manual"
     },
     {
       "id": "task-0cc01ff57f1fb999",
@@ -49363,7 +49567,9 @@
       "source_candidates": [
         "unassigned"
       ],
-      "english_names": [],
+      "english_names": [
+        "assemble-syringe-insert-plunger-fit-cap"
+      ],
       "collection_modes": [],
       "demand_source_candidates": [
         {
@@ -49373,7 +49579,8 @@
           "description": "双夹爪分工：左持针筒，右推活塞\n难点：同轴对位",
           "url": ""
         }
-      ]
+      ],
+      "english_names_mode": "manual"
     },
     {
       "id": "task-ff532a2e38d66a4f",
@@ -49449,7 +49656,9 @@
       "source_candidates": [
         "suzhou"
       ],
-      "english_names": [],
+      "english_names": [
+        "align-fabric-pieces-fasten-clips-pins"
+      ],
       "collection_modes": [],
       "demand_source_candidates": [
         {
@@ -49459,7 +49668,8 @@
           "description": "双夹爪分工：左对齐，右上夹\n难点：布料对位",
           "url": ""
         }
-      ]
+      ],
+      "english_names_mode": "manual"
     },
     {
       "id": "task-7a87e227b413c3df",
@@ -49535,7 +49745,9 @@
       "source_candidates": [
         "unassigned"
       ],
-      "english_names": [],
+      "english_names": [
+        "open-jump-ring-connect-accessory"
+      ],
       "collection_modes": [],
       "demand_source_candidates": [
         {
@@ -49545,7 +49757,8 @@
           "description": "双夹爪分工：左持件，右持钳\n难点：毫米级、工具",
           "url": ""
         }
-      ]
+      ],
+      "english_names_mode": "manual"
     },
     {
       "id": "task-7886fc44b57a9151",
@@ -49621,7 +49834,9 @@
       "source_candidates": [
         "unassigned"
       ],
-      "english_names": [],
+      "english_names": [
+        "route-whole-wire-harness"
+      ],
       "collection_modes": [],
       "demand_source_candidates": [
         {
@@ -49631,7 +49846,8 @@
           "description": "双夹爪分工：双手持续协作\n难点：多步骤、柔性件",
           "url": ""
         }
-      ]
+      ],
+      "english_names_mode": "manual"
     },
     {
       "id": "task-17895a6233fa29ce",
@@ -49707,7 +49923,9 @@
       "source_candidates": [
         "unassigned"
       ],
-      "english_names": [],
+      "english_names": [
+        "disassemble-reassemble-whole-machine"
+      ],
       "collection_modes": [],
       "demand_source_candidates": [
         {
@@ -49717,7 +49935,8 @@
           "description": "双夹爪分工：左固定，右拆装\n难点：多步骤、工具切换",
           "url": ""
         }
-      ]
+      ],
+      "english_names_mode": "manual"
     },
     {
       "id": "task-b17c5db1dc081569",
@@ -49793,7 +50012,9 @@
       "source_candidates": [
         "unassigned"
       ],
-      "english_names": [],
+      "english_names": [
+        "replace-phone-screen"
+      ],
       "collection_modes": [],
       "demand_source_candidates": [
         {
@@ -49803,7 +50024,8 @@
           "description": "双夹爪分工：左按机身，右操作\n难点：精密、易损",
           "url": ""
         }
-      ]
+      ],
+      "english_names_mode": "manual"
     },
     {
       "id": "task-04723b071590ce6e",
@@ -49879,7 +50101,9 @@
       "source_candidates": [
         "unassigned"
       ],
-      "english_names": [],
+      "english_names": [
+        "replace-spark-plug"
+      ],
       "collection_modes": [],
       "demand_source_candidates": [
         {
@@ -49887,6 +50111,105 @@
           "file": "UMI + 触觉数据采集需求书（服务商版 · 2027 扩量）.pdf",
           "reference": "PDF 第 5 页 · L04",
           "description": "双夹爪分工：左扶／递件，右用工具\n难点：狭窄空间、扭矩",
+          "url": ""
+        }
+      ],
+      "english_names_mode": "manual"
+    },
+    {
+      "id": "task-custom-desktop-cleanup",
+      "code": "XR-CUSTOM--cleanup",
+      "name": "桌面清理",
+      "aliases": [],
+      "source": "xinyi",
+      "sources": [
+        "xinyi",
+        "taiying"
+      ],
+      "status": "in_progress",
+      "scene_primary": "家庭场景 / 办公场景",
+      "scene_secondary": "",
+      "config": "",
+      "notes": "多样性子任务按纸本文具、零食食品、电子设备三类分别设置 easy 和 complex。《任务完成情况.xlsx》工作表1 G2:G37 有 5 种指令的 36 条完成记录，electronic-device-items-complex 暂无完成记录。",
+      "priority": null,
+      "duration": {
+        "value": null,
+        "unit": "小时"
+      },
+      "quantity": {
+        "value": null,
+        "unit": "episodes"
+      },
+      "tags": {
+        "scene_domain": "",
+        "capability": [],
+        "object": [],
+        "custom": [],
+        "scene_domains": [],
+        "core_difficulties": [],
+        "information_closure": []
+      },
+      "source_location": {
+        "file": "editor.json",
+        "sheet": "本地新增任务",
+        "row": 0
+      },
+      "provenance": [
+        {
+          "file": "editor.json",
+          "sheet": "本地新增任务",
+          "row": 0,
+          "company": "custom",
+          "original_name": "桌面清理",
+          "original_code": "task-custom-desktop-cleanup",
+          "details": {
+            "来源": "本地面板人工创建"
+          }
+        }
+      ],
+      "related_datasets": [],
+      "allow_multiple_sources": true,
+      "english_names": [
+        "desktop-cleanup"
+      ],
+      "subtask_english_names": [
+        "paper-books-stationery-easy",
+        "snack-food-items-easy",
+        "electronic-device-items-easy",
+        "paper-books-stationery-complex",
+        "snack-food-items-complex",
+        "electronic-device-items-complex"
+      ],
+      "demand_sources": [
+        {
+          "name": "Simate",
+          "file": "",
+          "reference": "",
+          "description": "用户确认：桌面清理多样性子任务需求方为 Simate，采集方为星依智能和泰盈。",
+          "url": ""
+        }
+      ],
+      "english_names_mode": "manual",
+      "scenes_primary": [
+        "家庭场景",
+        "办公场景"
+      ],
+      "market_grade": null,
+      "task_tier": null,
+      "ontology_version": 3,
+      "planning_market_grade": null,
+      "phase1_label_status": "partial",
+      "source_candidates": [
+        "xinyi",
+        "taiying"
+      ],
+      "collection_modes": [],
+      "demand_source_candidates": [
+        {
+          "name": "Simate",
+          "file": "",
+          "reference": "",
+          "description": "用户确认：桌面清理多样性子任务需求方为 Simate，采集方为星依智能和泰盈。",
           "url": ""
         }
       ]
@@ -267280,6 +267603,17 @@
       ],
       "datasets": [],
       "coverage_status": "gap"
+    },
+    {
+      "task_id": "task-custom-desktop-cleanup",
+      "task_name": "桌面清理",
+      "task_source": "xinyi",
+      "task_sources": [
+        "xinyi",
+        "taiying"
+      ],
+      "datasets": [],
+      "coverage_status": "gap"
     }
   ],
   "taxonomy": {
@@ -268837,13 +269171,13 @@
   },
   "metadata": {
     "version": "2.0.0",
-    "generated_at": "2026-12-24T13:16:34.644Z",
+    "generated_at": "2026-12-24T14:03:58.700Z",
     "aggregator_version": "2.0.0",
     "statistics": {
-      "total_tasks": 344,
+      "total_tasks": 345,
       "total_datasets": 1260,
       "total_mappings": 149,
-      "coverage_rate": 43.31,
+      "coverage_rate": 43.19,
       "inventory_hours": 2485.28392631258,
       "baseline_records": 246,
       "xinyi_records": 113,
@@ -268851,10 +269185,11 @@
       "boden_records": 50,
       "source_counts": {
         "qianjue": 149,
-        "xinyi": 120,
+        "xinyi": 121,
         "boden": 50,
         "suzhou": 15,
-        "unassigned": 10
+        "unassigned": 10,
+        "taiying": 1
       },
       "collection_items": 188,
       "collection_records": 704,
@@ -280207,9 +280542,9 @@
       },
       "closed_loop_protocols": 0,
       "missing_core_tags": {
-        "scene": 131,
-        "capability": 56,
-        "object": 73
+        "scene": 132,
+        "capability": 57,
+        "object": 74
       },
       "unmapped_phase1_labels": {
         "scene": [],
@@ -280232,6 +280567,10 @@
       ],
       "reviewed_rows": 55,
       "task_count": 45
+    },
+    "editor": {
+      "source": "data/overrides/editor.json",
+      "sha256": "c14334fc361c563d807a6ed9596ccde74ea4dba173583861f90a528e91bb5450"
     }
   }
 }

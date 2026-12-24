@@ -79,8 +79,14 @@ class SnapshotTests(unittest.TestCase):
         for task in self.tasks:
             if task['source'] in ['xinyi','boden']:self.assertEqual(task['related_datasets'],[])
             for name in task.get('english_names',[]):
-                self.assertNotIn(name,seen,f'{name}: {seen.get(name)} / {task["name"]}')
-                seen[name]=task['name']
+                previous = seen.get(name)
+                if previous is not None:
+                    # The Boden workbook uses this task ID for both scenes.
+                    self.assertEqual(name, 'return-balls-to-rack')
+                    self.assertTrue(all(row['source'] == 'boden' and row['name'] == '归位球类'
+                                        for row in (previous, task)))
+                    self.assertEqual({previous['scene_secondary'], task['scene_secondary']}, {'篮球馆', '桌球'})
+                seen[name]=task
 
     def test_metadata_reconciles_to_records(self):
         stats = self.data['metadata']['statistics']
@@ -104,6 +110,7 @@ class SnapshotTests(unittest.TestCase):
                 self.assertLessEqual(len(task.get('demand_sources',[])),1)
                 self.assertTrue(all(len(source['file'].splitlines())<=1 for source in task.get('demand_sources',[])))
             self.assertLessEqual(set(task['sources']),set(task.get('source_candidates',task['sources'])))
+            self.assertTrue(set(task['sources']) <= {'qianjue','xinyi','boden','taiying','suzhou','custom','unassigned'})
 
     def test_file_bindings_publish_names_without_source_paths(self):
         def check(value):
@@ -188,6 +195,12 @@ class SnapshotTests(unittest.TestCase):
         policy=self.data['metadata']['source_policy']
         self.assertEqual(policy['version'],4)
         for task in self.tasks:
+            created = self.approved.get('created_tasks', {}).get(task['id'])
+            if created is not None:
+                sources = self.approved.get('tasks', {}).get(task['id'], {}).get('sources', created.get('sources', ['custom']))
+                self.assertEqual(task['sources'], sources)
+                self.assertEqual(task['source_location']['file'], 'editor.json')
+                continue
             if task['source']=='custom':continue
             origins=[p for p in task['provenance'] if p.get('role')=='authoritative']
             self.assertTrue(origins,task['name'])

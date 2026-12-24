@@ -14,8 +14,8 @@ export function getTaskStatusText(s:string){return ({planned:'计划中',in_prog
 export function getPlatformText(s:string){return ({huggingface:'HuggingFace',modelscope:'ModelScope',local:'本地',inventory:'汇总（HF / MS）'} as Record<string,string>)[s]||s}
 export function getPriorityText(s:string){return ({S:'S级',A:'A级',B:'B级',C:'C级'} as Record<string,string>)[s]||s}
 export const getSourceName=companyName
-export function getSourceColor(s:string){return ({qianjue:'#2563eb',xinyi:'#7c3aed',boden:'#059669',custom:'#6b7280',inventory:'#b45309'} as Record<string,string>)[s]||'#6b7280'}
-export function getSourceIcon(s:string){return ({qianjue:'QJ',xinyi:'XY',boden:'BD',custom:'自',inventory:'存'} as Record<string,string>)[s]||s}
+export function getSourceColor(s:string){return ({qianjue:'#2563eb',xinyi:'#7c3aed',boden:'#059669',taiying:'#0f766e',custom:'#6b7280',inventory:'#b45309'} as Record<string,string>)[s]||'#6b7280'}
+export function getSourceIcon(s:string){return ({qianjue:'QJ',xinyi:'XY',boden:'BD',taiying:'TY',custom:'自',inventory:'存'} as Record<string,string>)[s]||s}
 function download(content:string,filename:string,type:string){const url=URL.createObjectURL(new Blob([content],{type}));const link=document.createElement('a');link.href=url;link.download=filename;document.body.appendChild(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)}
 export function downloadJSON(data:unknown,filename:string){download(JSON.stringify(data,null,2),filename,'application/json;charset=utf-8')}
 export function downloadCSV(data:Record<string,unknown>[],filename:string){
