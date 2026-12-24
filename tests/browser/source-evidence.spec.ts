@@ -66,6 +66,6 @@ test('current task demand evidence uses the company source workbook, never a ref
     await expect(demand).toContainText(snapshot.metadata.source_policy.authoritative[company])
     for(const file of snapshot.metadata.source_policy.references)await expect(demand).not.toContainText(file)
     await dialog.locator('summary').filter({hasText:'历史来源与原始任务记录'}).click()
-    if(task.provenance.some(origin=>origin.role==='reference'))await expect(dialog).toContainText('补充参考，不作为来源依据')
+    if(task.provenance.some(origin=>'role' in origin&&origin.role==='reference'))await expect(dialog).toContainText('补充参考，不作为来源依据')
   }
 })
